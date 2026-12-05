@@ -29,7 +29,7 @@ quantizer settings kept private
 - **Converter.** We used Morrowmake/fitq `98378b86` with the local Qwen4 patch already staged on DGX Spark #2. Quantizer settings kept private; its SHA-256 is in quantizer settings kept private (quantizer settings kept private). The queue card asked for `42d29304`, but that commit exists neither in the local clone nor upstream, whose `main` is `c3dcb3ed`. We therefore kept the converter that produced the target.
 - **Rounding.** All 47 linears use split-trellis t6 codes in the rotated basis: Hadamard input blocks of at most 4,096, `rot_out = 1`, fp16 RMS row scales, and a tail-biting Viterbi search with H = I. The 34 norm and selector tensors stay exact. No calibration data was used, so the conversion has no effect on target KL.
 - **Pairing.** Pairing is generic, through `model_type=qwen4_moe` and `config_sha256=14f1a7430d1af641`. These are the same values the Morrowmake card listed.
-- **Verify.** `fitq verify` returned **ok** on both the bare output and the staged folder: 128/128 payloads, 102,144 scales, sidecar verified, 0 errors and 0 warnings. Verify receipt (quantizer settings kept private) · [Quant log](quant/quant.log)
+- **Verify.** `fitq verify` returned **ok** on both the bare output and the staged folder: 128/128 payloads, 102,144 scales, sidecar verified, 0 errors and 0 warnings. Verify receipt (quantizer settings kept private). The quantizer log is not published, like the quantizer settings.
 - **Size.** The file is 64 bytes larger than the Morrowmake t6 file (455,691,776 bytes). Both files have the same payload (455,648,512 bytes) and the same record count, so the difference is in the header only.
 - **Wall time.** 181 s on DGX Spark #2, with a peak RSS of 4.3 GiB.
 

@@ -15,7 +15,7 @@ Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal collab
   - **D**: `--drafter` Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98, `.fitq` sha256 `d93c0dcd…`.
 - Server settings: `--context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, greedy decoding.
 - Prompts: 8,192 calibrated input IDs, 400 output IDs, code/prose/structured × 2 reps, at c=1/4/8. No prefill sweep, per the Owner Directive.
-- Harness: Internal run's, unchanged except for an `mtp` mode. [Runner](harness/run.sh) · [Digests](build/load-digests.txt)
+- Harness: Internal run's, unchanged except for an `mtp` mode. [Runner](harness/run.sh) · [Digests](load/load-digests.txt)
 
 ## Engine wiring (step a)
 
