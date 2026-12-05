@@ -151,7 +151,7 @@ Add `--no-thinking` to disable the reasoning preamble. Throughput (`--parallel 8
 With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded. Pick the manifest for the tier you serve (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`):
 
 ```sh
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.5 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json \
   --engine-version dd2cfe0a --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
 ```
