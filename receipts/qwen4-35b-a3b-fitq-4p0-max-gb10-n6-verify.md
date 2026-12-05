@@ -4,7 +4,7 @@
 
 ## Summary
 
-End-to-end FITQ 1.0 quantizer settings kept private (full multi-domain sensitivity allocation + two-sided `hout` + `convert` + `verify`) quantization of **`Qwen/Qwen4-35B-A3B`** on **DGX Spark (`DGX Spark #6`, NVIDIA GB10 `sm_121`)**, targeting the `24 GB / <= 4.0 bpw Spark` tier (quantizer settings kept private, quantizer settings kept private, zero `t2`/`t2p5`).
+End-to-end FITQ 1.0 quantizer settings kept private (full multi-domain sensitivity allocation + two-sided quantizer settings kept private + `convert` + `verify`) quantization of **`Qwen/Qwen4-35B-A3B`** on **DGX Spark (`DGX Spark #6`, NVIDIA GB10 `sm_121`)**, targeting the `24 GB / <= 4.0 bpw Spark` tier (quantizer settings kept private, quantizer settings kept private, zero `t2`/`t2p5`).
 
 ## Key Metrics
 
@@ -13,7 +13,7 @@ End-to-end FITQ 1.0 quantizer settings kept private (full multi-domain sensitivi
 | Source checkpoint | `Qwen/Qwen4-35B-A3B` @ `c06f0c19d9411aba77f8d5948f69ae825c7161cb` (33 shards, 105.84 GiB) |
 | Converter | `morrowmake/fitq` @ `98378b86789e79057f51df626c98aa53492b758d` |
 | Runtime | `torch 2.15.0+cu132`, `transformers 5.26.0.dev0` (`e5f7ee36`), `flash-linear-attention==0.6.1` |
-| Quality / calibration | quantizer settings kept private, FITQ bundled 6-domain default corpus (`384x2048` rows) |
+| Quantizer settings | kept private |
 | Format | FITQ `1.0` |
 | Target trunk width | `4.00 bpw` (quantizer settings kept private, quantizer settings kept private) |
 | On-disk size | `39.612 GB` (`39,611,841,216 B`) |

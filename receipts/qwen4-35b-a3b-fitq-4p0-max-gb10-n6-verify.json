@@ -32,7 +32,6 @@
     "vision": "int8",
     "mtp": "omit",
     "quality": "max",
-    "calibration_corpus": "fitq bundled 6-domain default corpus (384x2048 rows)",
     "convert_time_sec": 18686.5,
     "weights_packed": 33827000000,
     "truncation_reruns": 0,

@@ -10,7 +10,7 @@
 |---|---|
 | Convert | quantizer settings kept private, fitq `42d293043cda` + control patch `0001-qwen4-sm121-42d29304` (diff sha256 `fb9037ae…c5f5c1`), wall 32,824 s (9.1 h), rc 0, memguard 0 triggers (min MemAvailable 73.2 GiB, peak RSS 66.9 GiB) |
 | Pack integrity | `model.fitq` 37,932,645,504 B (37.93 GB), sha256 `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` (`fitq verify --write-sha256` PASS, `sha256sum` re-check identical); weights sha256 `a944210c315f319dabe068d7b6d80094049fdb3068baeb55ed62b91841467df0` |
-| Contents | 33,166 tensors; trellis codes t3 12,580 / t3p5 3,388 / t4 3,714 / t5 842 / t6 573; lm_head plain 8-bit (LDLQ); embedding int8row; MTP 541 tensors kept; vision 333 tensors int8 |
+| Contents | 33,166 tensors; trellis codes t3 12,580 / t3p5 3,388 / t4 3,714 / t5 842 / t6 573; quantizer settings kept private; embedding int8row; MTP 541 tensors kept; vision 333 tensors int8 |
 | quantizer settings kept private| quantizer settings kept private, `n_over_4096=0` |
 | `tf-fitq-admit --card-cap 24` | **ADMITTED: 212 groups, 0 refused, 0 skipped**, card-resident **15.12 GiB** (16,236,008,376 B) of 24.00 GiB |
 | `fitq eval` vs local BF16 (6-domain default, 32 × 2048, A8, 65,504 tok) | **KL 0.051858 nats/tok** (p95 0.2146, p99 0.7076, max 8.54), **top-1 92.76 %**, top-5 99.58 %, HC flips 0.1325 % (44 / 33,216), PPL 3.799 vs 3.809 |
@@ -41,8 +41,7 @@ The c=8 iterate cells (200 tokens) are dominated by the other streams' 8K prefil
 ## Notes / deviations
 
 - The previous worker's Claude CLI hit SIGABRT mid-run; the conversion job (`gpu_run.py` job `convert-3p50`) was never interrupted and was re-attached with `gpu_run.py wait --max-wait 480`. Stall detection was disabled on re-attach (`--stall-seconds 0`) because the sensitivity stage is CPU-bound with no log growth for long stretches.
-- Stage timing: ingest 0.1 min, sensitivity ~2 h 37 min (`causal_conv1d` PyTorch fallback), hout ~35 min, convert/pack 5.9 h (rounding 7,341 card-s, packing 12,994 card-s), verify < 1 min.
-- Experts with < 256 calibration tokens got the shrinkage fallback in several layers (2–4 of 256 per layer; min 13 tokens, none at zero); see `logs/convert.log`.
+- Quantizer settings kept private
 - The serve folder is the verified pack plus the upstream `tokenizer-compat/tokenizer.json` and `chat_template.jinja` (copied in by `serve_bench.sh`); add both to the pack folder before publishing this tier.
 - All GPU jobs ran through `tools/gpu_run.py run|wait --lease-epoch 7 --max-wait 480`, every heavy process under `memguard.sh 2.5 / 4 s / 1.0` (`scripts/guarded.sh`).
 
