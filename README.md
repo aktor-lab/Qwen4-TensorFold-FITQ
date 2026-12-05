@@ -6,6 +6,8 @@
 
 By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
+> **Known issue (2026-12-05):** the published 4.00 bpw pack does not load yet on the pinned engine from a plain Hugging Face download (a metadata file it lists is not published). A TensorFold update is in progress; this notice goes away when it is pinned.
+
 | | |
 |---|---|
 | **Recipes (this repo)** | [`aktor-lab/Qwen4-TensorFold-FITQ`](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ) |
@@ -28,6 +30,8 @@ Headline numbers:
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
 | `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (upload pending) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
 | [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
+
+> **Known issue (2026-12-05):** the published 4.00 bpw pack does not load yet on the pinned engine from a plain Hugging Face download (a metadata file it lists is not published). A TensorFold update is in progress; this notice goes away when it is pinned.
 
 The 6.00, 5.00 and 3.50 bpw repos are still uploading. Their SHA-256 values above are final, and the links go live once each upload is verified.
 
@@ -112,6 +116,8 @@ Verify downloads with `sha256sum -c` against the `.sha256` files in each repo (v
 
 ## Quick start
 
+The 4.00 bpw commands below do not work yet from a plain Hugging Face download; see the known-issue notice under [Models](#models).
+
 ```sh
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Use -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout dd2cfe0adf2ac88ab8be72b4635506692e00254e
@@ -122,7 +128,7 @@ hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --local-dir Qwen4-35B-A3B-FITQ-
 hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
 ```
 
-One-line launches (OpenAI-compatible server on `127.0.0.1:8000`):
+Launch commands (OpenAI-compatible server on `127.0.0.1:8000`; the 4.00 bpw line is blocked by the [known issue](#models) for now):
 
 ```sh
 # RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context
