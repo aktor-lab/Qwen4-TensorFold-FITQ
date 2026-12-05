@@ -1,0 +1,259 @@
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (flashnext_fact.fatbin) w
+./zig/kernels/cuda/flashnext_fact.cu(175): warning #128-D: loop is not reachable
+              for (int kt = 0; kt < GS / 16; ++kt) {
+              ^
+          detected during instantiation of "void fact::fact_kernel<BM,BN,WM,WN,STAGES,GPS,DBUF,MINB,FOLD,OUT16,BLOCKED>(const __nv_bfloat16 *, const float *, const uint32_t *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int) [with BM=64, BN=128, WM=2, WN=4, STAGES=3, GPS=2, DBUF=false, MINB=2, FOLD=true, OUT16=true, BLOCKED=true]" at line 264
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (fitq_rot.fatbin) w
+./zig/kernels/cuda/fitq_rot.cuh(66): warning #128-D: loop is not reachable
+      for (int h = 1; h < BS; h <<= 1) {
+      ^
+          detected during:
+            instantiation of "void tf_fitq::fwht_cta<E,BS>(float (&)[E], int, int, int, float *) [with E=64, BS=2048]" at line 142
+            instantiation of "void tf_fitq::rot_row<E,BS>(size_t, int, int, const uint16_t *, int, int, const uint32_t *, const int *, int, int8_t *, int, float *, int *) [with E=64, BS=2048]" at line 14 of ./zig/kernels/cuda/fitq_rot.cu
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./zig/kernels/cuda/fitq_rot.cuh(66): warning #128-D: loop is not reachable
+      for (int h = 1; h < BS; h <<= 1) {
+      ^
+          detected during:
+            instantiation of "void tf_fitq::fwht_cta<E,BS>(float (&)[E], int, int, int, float *) [with E=128, BS=4096]" at line 142
+            instantiation of "void tf_fitq::rot_row<E,BS>(size_t, int, int, const uint16_t *, int, int, const uint32_t *, const int *, int, int8_t *, int, float *, int *) [with E=128, BS=4096]" at line 15 of ./zig/kernels/cuda/fitq_rot.cu
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (drama3_fp8.fatbin) w
+./zig/kernels/cuda/drama3_fp8.cu(179): warning #177-D: variable "RW" was declared but never referenced
+    constexpr int RW = PromptCfg<M, RT, CW>::RW;
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (fitq_fuse.fatbin) w
+./zig/kernels/cuda/fitq_rot.cuh(66): warning #128-D: loop is not reachable
+      for (int h = 1; h < BS; h <<= 1) {
+      ^
+          detected during:
+            instantiation of "void tf_fitq::fwht_cta<E,BS>(float (&)[E], int, int, int, float *) [with E=64, BS=2048]" at line 142
+            instantiation of "void tf_fitq::rot_row<E,BS>(size_t, int, int, const uint16_t *, int, int, const uint32_t *, const int *, int, int8_t *, int, float *, int *) [with E=64, BS=2048]" at line 19 of ./zig/kernels/cuda/fitq_fuse.cu
+            instantiation of "void <unnamed>::norm_feed<E,BS>(__nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float, int, const int *, float *, int, const uint32_t *, int8_t *, int, float *, int *) [with E=64, BS=2048]" at line 81 of ./zig/kernels/cuda/fitq_fuse.cu
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./zig/kernels/cuda/fitq_rot.cuh(66): warning #128-D: loop is not reachable
+      for (int h = 1; h < BS; h <<= 1) {
+      ^
+          detected during:
+            instantiation of "void tf_fitq::fwht_cta<E,BS>(float (&)[E], int, int, int, float *) [with E=128, BS=4096]" at line 142
+            instantiation of "void tf_fitq::rot_row<E,BS>(size_t, int, int, const uint16_t *, int, int, const uint32_t *, const int *, int, int8_t *, int, float *, int *) [with E=128, BS=4096]" at line 19 of ./zig/kernels/cuda/fitq_fuse.cu
+            instantiation of "void <unnamed>::norm_feed<E,BS>(__nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float, int, const int *, float *, int, const uint32_t *, int8_t *, int, float *, int *) [with E=128, BS=4096]" at line 81 of ./zig/kernels/cuda/fitq_fuse.cu
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (fp8_experts.fatbin) w
+./zig/kernels/cuda/fp8_experts.cu(143): warning #177-D: variable "RW" was declared but never referenced
+    constexpr int RW = PromptCfg<M, RT, CW>::RW;
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (flashnext_attn.fatbin) w
+./zig/kernels/cuda/flashnext_attn_pairs.cuh(42): warning #1556-D: name linkage conflicts with previous declaration of variable "smem_raw" (declared at line 27 of ./zig/kernels/cuda/flashnext_attn_rows2.cuh)
+      extern __attribute__((shared)) __attribute__((aligned(16))) unsigned char smem_raw[];
+                                                                                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./zig/kernels/cuda/flashnext_attn.cu(407): warning #128-D: loop is not reachable
+      for (int h = 0; h < 2; ++h) {
+      ^
+          detected during instantiation of "void attn_chunks<NB,ONE,FUSE,PAGED,KV8>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, float *, float *, float *, const int *, const int *, const int *, int, int, int, int, int, float, int, int, fn_attn::Pg) [with NB=1, ONE=false, FUSE=true, PAGED=false, KV8=false]" at line 462
+
+./zig/kernels/cuda/flashnext_attn.cu(407): warning #128-D: loop is not reachable
+      for (int h = 0; h < 2; ++h) {
+      ^
+          detected during instantiation of "void attn_chunks<NB,ONE,FUSE,PAGED,KV8>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, float *, float *, float *, const int *, const int *, const int *, int, int, int, int, int, float, int, int, fn_attn::Pg) [with NB=1, ONE=true, FUSE=true, PAGED=false, KV8=true]" at line 493
+
+./zig/kernels/cuda/flashnext_attn.cu(407): warning #128-D: loop is not reachable
+      for (int h = 0; h < 2; ++h) {
+      ^
+          detected during instantiation of "void attn_chunks<NB,ONE,FUSE,PAGED,KV8>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, float *, float *, float *, const int *, const int *, const int *, int, int, int, int, int, float, int, int, fn_attn::Pg) [with NB=1, ONE=true, FUSE=true, PAGED=true, KV8=false]" at line 513
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (flashnext_batch.fatbin) w
+./zig/kernels/cuda/flashnext_gdn_opt_front.cuh(325): warning #1556-D: name linkage conflicts with previous declaration of variable "fn_gdn_opt::smem" (declared at line 204 of ./zig/kernels/cuda/flashnext_gdn_opt_scan_v4.cuh)
+      extern __attribute__((shared)) __attribute__((aligned(16))) unsigned char smem[];
+                                                                                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (qwen4_moe_batch.fatbin) w
+./zig/kernels/cuda/flashnext_gdn_opt_front.cuh(325): warning #1556-D: name linkage conflicts with previous declaration of variable "fn_gdn_opt::smem" (declared at line 204 of ./zig/kernels/cuda/flashnext_gdn_opt_scan_v4.cuh)
+      extern __attribute__((shared)) __attribute__((aligned(16))) unsigned char smem[];
+                                                                                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (qmmf.fatbin) w
+./zig/kernels/cuda/qmmf.cu(102): warning #177-D: variable "npad" was declared but never referenced
+      const int N = selected->n, npad = selected->npad;
+                                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (glm_mm.fatbin) w
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=16, BM=64, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=16, BM=32, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=16, BM=16, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=8, BM=128, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=8, BM=64, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=8, BM=32, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=8, BM=16, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=6, BM=128, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=6, BM=64, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=6, BM=32, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=6, BM=16, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=4, BM=128, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=4, BM=64, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=4, BM=32, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=4, BM=16, WM=1, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+./zig/kernels/cuda/glm_mm.cu(85): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES>::SMEM [with BITS=16, BM=128, WM=2, STAGES=3]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run <work>/.local/bin/nvcc (exl3_linear.fatbin) w
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=8, MT=2, KS=2, NS=4, FOLD=true]" at line 215
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=8, MT=2, KS=4, NS=4, FOLD=true]" at line 215
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=8, MT=4, KS=2, NS=4, FOLD=true]" at line 215
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=8, MT=4, KS=4, NS=4, FOLD=true]" at line 215
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=12, MT=2, KS=2, NS=4, FOLD=true]" at line 215
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=12, MT=2, KS=4, NS=4, FOLD=true]" at line 215
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=12, MT=4, KS=2, NS=4, FOLD=true]" at line 215
+
+./zig/kernels/cuda/exl3_linear_wc.cuh(179): warning #128-D: loop is not reachable
+      for (int idx = threadIdx.x; idx < rows * 32; idx += NTH) {
+      ^
+          detected during instantiation of "void tf_exl3::linear_wc_body<K2,MT,KS,NS,FOLD>(const tf_exl3::WcArgs &) [with K2=12, MT=4, KS=4, NS=4, FOLD=true]" at line 215
+
+
+
+real	8m46.827s
+user	21m56.959s
+sys	1m7.044s

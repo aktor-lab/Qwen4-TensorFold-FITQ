@@ -1,0 +1,15 @@
+{
+ "old": "runs/old-plain.parity.json",
+ "new": "runs/old-df2.parity.json",
+ "c1": {
+  "requests": 8,
+  "equal": 8,
+  "ids_compared": 452
+ },
+ "c8": {
+  "requests": 8,
+  "equal": 8,
+  "ids_compared": 452
+ },
+ "pass": true
+}

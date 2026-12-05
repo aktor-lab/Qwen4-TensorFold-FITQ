@@ -1,0 +1,2 @@
+name, clocks.current.sm [MHz], clocks.max.sm [MHz]
+NVIDIA RTX PRO 4500 Blackwell, 367 MHz, 3090 MHz

@@ -1,0 +1,18 @@
+total 39086008
+drwxrwxr-x 3 user user        4096 Dec  5 18:36 .
+drwxrwxr-x 4 user user        4096 Dec  5 18:36 ..
+drwxrwxr-x 3 user user        4096 Dec  5 18:25 .cache
+-rw-rw-r-- 1 user user        1672 Dec  5 18:25 .gitattributes
+-rw-rw-r-- 1 user user       11544 Dec  5 18:25 LICENSE
+-rw-rw-r-- 1 user user       11554 Dec  5 18:25 README.md
+-rw-rw-r-- 1 user user       11897 Dec  5 18:25 chat_template.jinja
+-rw-rw-r-- 1 user user        3831 Dec  5 18:25 config.json
+-rw-rw-r-- 1 user user         201 Dec  5 18:25 generation_config.json
+-rw-rw-r-- 1 user user 40005459712 Dec  5 18:36 model.fitq
+-rw-rw-r-- 1 user user          77 Dec  5 18:25 model.fitq.sha256
+-rw-rw-r-- 1 user user         476 Dec  5 18:25 preprocessor_config.json
+-rw-rw-r-- 1 user user      387552 Dec  5 18:25 preview-banner.png
+-rw-rw-r-- 1 user user     4827458 Dec  5 18:25 tiktoken.model
+-rw-rw-r-- 1 user user    13305274 Dec  5 18:25 tokenizer.json
+-rw-rw-r-- 1 user user        7334 Dec  5 18:25 tokenizer_config.json
+-rw-rw-r-- 1 user user         471 Dec  5 18:25 video_preprocessor_config.json

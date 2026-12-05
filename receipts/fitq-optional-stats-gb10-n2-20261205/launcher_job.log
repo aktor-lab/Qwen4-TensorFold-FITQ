@@ -1,0 +1,66 @@
+total 39086008
+drwxrwxr-x 3 user user        4096 Dec  5 18:36 .
+drwxrwxr-x 4 user user        4096 Dec  5 18:36 ..
+drwxrwxr-x 3 user user        4096 Dec  5 18:25 .cache
+-rw-rw-r-- 1 user user        1672 Dec  5 18:25 .gitattributes
+-rw-rw-r-- 1 user user       11544 Dec  5 18:25 LICENSE
+-rw-rw-r-- 1 user user       11554 Dec  5 18:25 README.md
+-rw-rw-r-- 1 user user       11897 Dec  5 18:25 chat_template.jinja
+-rw-rw-r-- 1 user user        3831 Dec  5 18:25 config.json
+-rw-rw-r-- 1 user user         201 Dec  5 18:25 generation_config.json
+-rw-rw-r-- 1 user user 40005459712 Dec  5 18:36 model.fitq
+-rw-rw-r-- 1 user user          77 Dec  5 18:25 model.fitq.sha256
+-rw-rw-r-- 1 user user         476 Dec  5 18:25 preprocessor_config.json
+-rw-rw-r-- 1 user user      387552 Dec  5 18:25 preview-banner.png
+-rw-rw-r-- 1 user user     4827458 Dec  5 18:25 tiktoken.model
+-rw-rw-r-- 1 user user    13305274 Dec  5 18:25 tokenizer.json
+-rw-rw-r-- 1 user user        7334 Dec  5 18:25 tokenizer_config.json
+-rw-rw-r-- 1 user user         471 Dec  5 18:25 video_preprocessor_config.json
+== 1: reference, old binary on the full local pack
+UP ref-old-local after 36s
+{"label": "ref-old-local", "model": "Qwen4-35B-A3B-FITQ-4.00bpw", "max_tokens": 128, "temperature": 0, "prompts": 6, "bad": 0, "compare": "integer token IDs (tensorfold.token_ids)", "text_check": "content or reasoning_content non-empty, no U+FFFD", "text_fields": {"content": 0, "reasoning_content": 6, "both": 0, "none": 0}, "pass": true}
+{"name":"ref-old-local","rc":0,"wall_s":51,"min_memavailable_gib":69.44,"peak_pgid_rss_gib":45.61,"memguard_triggers":0}
+== 2: README one-liner, new binary, HF folder
+UP gate-new-hf after 57s
+{"prompt": "code", "prompt_tokens": 46, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "prose", "prompt_tokens": 42, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "structured", "prompt_tokens": 42, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "math", "prompt_tokens": 54, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "multilingual", "prompt_tokens": 41, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "tools", "prompt_tokens": 43, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"label": "gate-new-hf", "model": "Qwen4-35B-A3B-FITQ-4.00bpw", "max_tokens": 128, "temperature": 0, "prompts": 6, "bad": 0, "compare": "integer token IDs (tensorfold.token_ids)", "text_check": "content or reasoning_content non-empty, no U+FFFD", "text_fields": {"content": 0, "reasoning_content": 6, "both": 0, "none": 0}, "equal_to_reference": 6, "pass": true}
+token_check_rc=0
+verify_rc=0
+  sanity 3/8 ...
+  sanity 4/8 ...
+  sanity 5/8 ...
+  sanity 6/8 ...
+  sanity 7/8 ...
+  sanity 8/8 ...
+  hashing weights (37.3 GiB) ...
++---------------------------------------------------------------------+
+|  82.2 tok/s decode                                                  |
+|  DGX Spark (GB10)  ·  Qwen4-35B-A3B  ·  TensorFold  ·  FITQ         |
+|                                                                     |
+|  Prefill, 8K           2,873 tok/s                                  |
+|  First token, 8K       2.85 s                                       |
+|  Prose decode          67.3 tok/s                                   |
+|  Peak system memory    55.6 GiB                                     |
+|  Sanity                8/8 pass                                     |
+|  Weights               verified, sha256 4067a980                    |
+|                                                                     |
+|  100% of Aktor Lab's reference on a DGX Spark                       |
+|                                                                     |
+|  @AktorLab  ·  0fdf0708  ·  AVP-1  ·  Self-reported  ·  2026-12-05  |
++---------------------------------------------------------------------+
+card:    aktor-receipt-2026-12-05-0fdf0708/receipt.png
+receipt: aktor-receipt-2026-12-05-0fdf0708/receipt.json
+verify_rc=0
+{"name":"gate-new-hf","rc":0,"wall_s":157,"min_memavailable_gib":65.65,"peak_pgid_rss_gib":60.56,"memguard_triggers":0}
+info: fitq: payload record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000002482ef.rec: none yet; full check
+info: fitq: 33166 records, 39991897344 payload bytes checked in 23.0 s on 6 threads
+info: fitq: payload record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000002482ef.rec written
+info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-05T17:49:20Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000002813c4.rec); skipped
+info: dflash2: drafter from Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.29 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.32 GiB of scratch on the device
+[tensorfold] serving Qwen4-35B-A3B-FITQ-4.00bpw at http://127.0.0.1:8000/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) + copies, draft KV 270630912 bytes, bf16, per stream at maximum context; context: 132096; loaded in 58.3s)
+DONE

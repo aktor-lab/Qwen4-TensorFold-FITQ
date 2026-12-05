@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "label": "old-plain",
+  "model": "qwen4-fitq-4p0",
+  "max_tokens": 256,
+  "median_decode_tok_s": 121.27171518465006,
+  "n": 6
+ },
+ "runs": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "completion_tokens": 256,
+   "decode_s": 2.102716199005954,
+   "decode_tok_s": 121.27171518465006
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "completion_tokens": 229,
+   "decode_s": 1.9247809099615552,
+   "decode_tok_s": 118.45504016587218
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "completion_tokens": 256,
+   "decode_s": 2.0023025929694995,
+   "decode_tok_s": 127.35337850300849
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "completion_tokens": 181,
+   "decode_s": 1.506812132021878,
+   "decode_tok_s": 119.45749319025693
+  },
+  {
+   "prompt": "code",
+   "rep": 2,
+   "completion_tokens": 256,
+   "decode_s": 1.981237078027334,
+   "decode_tok_s": 128.70746405265987
+  },
+  {
+   "prompt": "prose",
+   "rep": 2,
+   "completion_tokens": 208,
+   "decode_s": 1.757053677982185,
+   "decode_tok_s": 117.81085722874472
+  }
+ ]
+}

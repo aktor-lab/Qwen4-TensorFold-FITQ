@@ -1,0 +1,3 @@
+error: FITQ file refused: meta.source_files['fitq_stats.json']: missing beside the weights file
+tensorfold: the native CUDA engine cannot load Qwen4-35B-A3B-FITQ-4.00bpw with its own glue kernels (SourceFileMissing)
+old_rc=1

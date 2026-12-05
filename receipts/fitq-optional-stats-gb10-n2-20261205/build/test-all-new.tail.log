@@ -1,0 +1,257 @@
+rk and render the human refusal (test)
+           try std.testing.expect(admissionFirst(source));
+           ^
+error: 'src.families.flashnext.load_admission_test.test.the Flash Next open path validates the environment before any engine device or pack work' failed:
+       <work>/.local/zig-0.17.0/lib/std/testing.zig:584:14: 0x132bb93 in expect (test)
+           if (!ok) return error.TestUnexpectedResult;
+                    ^
+       <work>/run/new/zig/src/families/flashnext/load_admission_test.zig:146:5: 0x15912c3 in test.the Flash Next open path validates the environment before any engine device or pack work (test)
+           try std.testing.expect(std.mem.startsWith(u8, body, "try @import(\"env_validate.zig\").startup();"));
+           ^
+failed command: ./.zig-cache/o/bc591de64c2696beaa3cc329dac0abc7/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+test
++- test-env-defaults-host
+   +- run test w
+[default] (warn): TF_GLM_L2PF: layer 0's site n reads 0x10000000, which starts no weight buffer; prefetch off
+failed command: ./.zig-cache/o/2ec62b05185c9a1761a53db863515010/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+test
++- run test w
+
+Qwen3.8-27B target, theta 1e7 over 64 rotated dims (load.zig)
+    i  old word    new word    old             new             |old - new|  old - new
+    0  0x3f800000  0x3f800000  1.00000000e0  1.00000000e0  0.000e0    0 ulp
+    1  0x3f1ab32b  0x3f1ab32b  6.04296400e-1  6.04296400e-1  0.000e0    0 ulp
+    2  0x3ebaf81a  0x3ebaf81b  3.65174100e-1  3.65174140e-1  2.980e-8    -1 ulp
+    3  0x3e61f836  0x3e61f835  2.20673410e-1  2.20673400e-1  1.490e-8    1 ulp
+    4  0x3e088d77  0x3e088d77  1.33352150e-1  1.33352150e-1  0.000e0    0 ulp
+    5  0x3da50957  0x3da50956  8.05842200e-2  8.05842100e-2  7.451e-9    1 ulp
+    6  0x3d47763f  0x3d47763f  4.86967530e-2  4.86967530e-2  0.000e0    0 ulp
+    7  0x3cf11176  0x3cf11177  2.94272710e-2  2.94272730e-2  1.863e-9    -1 ulp
+    8  0x3c91ad39  0x3c91ad39  1.77827940e-2  1.77827940e-2  0.000e0    0 ulp
+    9  0x3c301052  0x3c301052  1.07460790e-2  1.07460790e-2  0.000e0    0 ulp
+   10  0x3bd4ca14  0x3bd4ca15  6.49381600e-3  6.49381660e-3  4.657e-10    -1 ulp
+   11  0x3b80967d  0x3b80967d  3.92418960e-3  3.92418960e-3  0.000e0    0 ulp
+   12  0x3b1b690d  0x3b1b690d  2.37137380e-3  2.37137380e-3  0.000e0    0 ulp
+   13  0x3abbd3ec  0x3abbd3ed  1.43301250e-3  1.43301270e-3  1.164e-10    -1 ulp
+   14  0x3a6301e2  0x3a6301e2  8.65964340e-4  8.65964340e-4  0.000e0    0 ulp
+   15  0x3a092e02  0x3a092e02  5.23299100e-4  5.23299100e-4  0.000e0    0 ulp
+   16  0x39a5cb5f  0x39a5cb60  3.16227760e-4  3.16227800e-4  2.910e-11    -1 ulp
+   17  0x394860c1  0x394860c1  1.91095300e-4  1.91095300e-4  0.000e0    0 ulp
+   18  0x38f22ce3  0x38f22ce2  1.15478200e-4  1.15478190e-4  7.276e-12    1 ulp
+   19  0x3892587f  0x3892587e  6.97830600e-5  6.97830550e-5  7.276e-12    1 ulp
+   20  0x3830df51  0x3830df52  4.21696500e-5  4.21696530e-5  3.638e-12    -1 ulp
+   21  0x37d5c442  0x37d5c441  2.54829680e-5  2.54829670e-5  1.819e-12    1 ulp
+   22  0x37812dac  0x37812dab  1.53992660e-5  1.53992640e-5  1.819e-12    1 ulp
+   23  0x371c1fc4  0x371c1fc4  9.30572100e-6  9.30572100e-6  0.000e0    0 ulp
+   24  0x36bcb0c1  0x36bcb0c1  5.62341350e-6  5.62341350e-6  0.000e0    0 ulp
+   25  0x36640cc6  0x36640cc6  3.39820830e-6  3.39820830e-6  0.000e0    0 ulp
+   26  0x3609cf4b  0x3609cf4a  2.05352510e-6  2.05352500e-6  2.274e-13    1 ulp
+   27  0x35a68e4c  0x35a68e4c  1.24093780e-6  1.24093780e-6  0.000e0    0 ulp
+   28  0x35494c56  0x35494c57  7.49894200e-7  7.49894240e-7  5.684e-14    -1 ulp
+   29  0x34f3499c  0x34f3499d  4.53158350e-7  4.53158380e-7  2.842e-14    -1 ulp
+   30  0x3493048e  0x3493048e  2.73841980e-7  2.73841980e-7  0.000e0    0 ulp
+   31  0x3431af44  0x3431af44  1.65481710e-7  1.65481710e-7  0.000e0    0 ulp
+  15 of 32 words differ; largest absolute difference 2.980e-8, largest relative 1.181e-7
+
+Qwen3.8-27B DFlash2 drafter, theta 1e7 over 128 (drafter.zig)
+    i  old word    new word    old             new             |old - new|  old - new
+    0  0x3f800000  0x3f800000  1.00000000e0  1.00000000e0  0.000e0    0 ulp
+    1  0x3f470165  0x3f470165  7.77365000e-1  7.77365000e-1  0.000e0    0 ulp
+    2  0x3f1ab32b  0x3f1ab32b  6.04296400e-1  6.04296400e-1  0.000e0    0 ulp
+    3  0x3ef0843c  0x3ef0843c  4.69758870e-1  4.69758870e-1  0.000e0    0 ulp
+    4  0x3ebaf81a  0x3ebaf81b  3.65174100e-1  3.65174140e-1  2.980e-8    -1 ulp
+    5  0x3e9157e1  0x3e9157e1  2.83873600e-1  2.83873600e-1  0.000e0    0 ulp
+    6  0x3e61f836  0x3e61f835  2.20673410e-1  2.20673400e-1  1.490e-8    1 ulp
+    7  0x3e2fa92d  0x3e2fa92d  1.71543790e-1  1.71543790e-1  0.000e0    0 ulp
+    8  0x3e088d77  0x3e088d77  1.33352150e-1  1.33352150e-1  0.000e0    0 ulp
+    9  0x3dd44d6c  0x3dd44d6c  1.03663296e-1  1.03663296e-1  0.000e0    0 ulp
+   10  0x3da50957  0x3da50956  8.05842200e-2  8.05842100e-2  7.451e-9    1 ulp
+   11  0x3d804b29  0x3d804b29  6.26433600e-2  6.26433600e-2  0.000e0    0 ulp
+   12  0x3d47763f  0x3d47763f  4.86967530e-2  4.86967530e-2  0.000e0    0 ulp
+   13  0x3d1b0e01  0x3d1b0e01  3.78551520e-2  3.78551520e-2  0.000e0    0 ulp
+   14  0x3cf11176  0x3cf11177  2.94272710e-2  2.94272730e-2  1.863e-9    -1 ulp
+   15  0x3cbb65e3  0x3cbb65e3  2.28757320e-2  2.28757320e-2  0.000e0    0 ulp
+   16  0x3c91ad39  0x3c91ad39  1.77827940e-2  1.77827940e-2  0.000e0    0 ulp
+   17  0x3c627ce5  0x3c627ce5  1.38237225e-2  1.38237225e-2  0.000e0    0 ulp
+   18  0x3c301052  0x3c301052  1.07460790e-2  1.07460790e-2  0.000e0    0 ulp
+   19  0x3c08dda5  0x3c08dda5  8.35362500e-3  8.35362500e-3  0.000e0    0 ulp
+   20  0x3bd4ca14  0x3bd4ca15  6.49381600e-3  6.49381660e-3  4.657e-10    -1 ulp
+   21  0x3ba56a3f  0x3ba56a3f  5.04806600e-3  5.04806600e-3  0.000e0    0 ulp
+   22  0x3b80967d  0x3b80967d  3.92418960e-3  3.92418960e-3  0.000e0    0 ulp
+   23  0x3b47eb5e  0x3b47eb5e  3.05052800e-3  3.05052800e-3  0.000e0    0 ulp
+   24  0x3b1b690d  0x3b1b690d  2.37137380e-3  2.37137380e-3  0.000e0    0 ulp
+   25  0x3af19f03  0x3af19f02  1.84342300e-3  1.84342290e-3  1.164e-10    1 ulp
+   26  0x3abbd3ec  0x3abbd3ed  1.43301250e-3  1.43301270e-3  1.164e-10    -1 ulp
+   27  0x3a9202c3  0x3a9202c3  1.11397390e-3  1.11397390e-3  0.000e0    0 ulp
+   28  0x3a6301e2  0x3a6301e2  8.65964340e-4  8.65964340e-4  0.000e0    0 ulp
+   29  0x3a3077b3  0x3a3077b3  6.73170400e-4  6.73170400e-4  0.000e0    0 ulp
+   30  0x3a092e02  0x3a092e02  5.23299100e-4  5.23299100e-4  0.000e0    0 ulp
+   31  0x39d54706  0x39d54706  4.06794420e-4  4.06794420e-4  0.000e0    0 ulp
+   32  0x39a5cb5f  0x39a5cb60  3.16227760e-4  3.16227800e-4  2.910e-11    -1 ulp
+   33  0x3980e1fe  0x3980e1fe  2.45824400e-4  2.45824400e-4  0.000e0    0 ulp
+   34  0x394860c1  0x394860c1  1.91095300e-4  1.91095300e-4  0.000e0    0 ulp
+   35  0x391bc44d  0x391bc44e  1.48550800e-4  1.48550810e-4  1.455e-11    -1 ulp
+   36  0x38f22ce3  0x38f22ce2  1.15478200e-4  1.15478190e-4  7.276e-12    1 ulp
+   37  0x38bc4236  0x38bc4236  8.97687100e-5  8.97687100e-5  0.000e0    0 ulp
+   38  0x3892587f  0x3892587e  6.97830600e-5  6.97830550e-5  7.276e-12    1 ulp
+   39  0x3863872d  0x3863872c  5.42469100e-5  5.42469060e-5  3.638e-12    1 ulp
+   40  0x3830df51  0x3830df52  4.21696500e-5  4.21696530e-5  3.638e-12    -1 ulp
+   41  0x38097e8f  0x38097e8f  3.27812120e-5  3.27812120e-5  0.000e0    0 ulp
+   42  0x37d5c442  0x37d5c441  2.54829680e-5  2.54829670e-5  1.819e-12    1 ulp
+   43  0x37a62cb9  0x37a62cb9  1.98095680e-5  1.98095680e-5  0.000e0    0 ulp
+   44  0x37812dac  0x37812dab  1.53992660e-5  1.53992640e-5  1.819e-12    1 ulp
+   45  0x3748d669  0x3748d669  1.19708500e-5  1.19708500e-5  0.000e0    0 ulp
+   46  0x371c1fc4  0x371c1fc4  9.30572100e-6  9.30572100e-6  0.000e0    0 ulp
+   47  0x36f2bb16  0x36f2bb16  7.23394170e-6  7.23394170e-6  0.000e0    0 ulp
+   48  0x36bcb0c1  0x36bcb0c1  5.62341350e-6  5.62341350e-6  0.000e0    0 ulp
+   49  0x3692ae6d  0x3692ae6d  4.37144500e-6  4.37144500e-6  0.000e0    0 ulp
+   50  0x36640cc6  0x36640cc6  3.39820830e-6  3.39820830e-6  0.000e0    0 ulp
+   51  0x3631472c  0x3631472c  2.64164830e-6  2.64164830e-6  0.000e0    0 ulp
+   52  0x3609cf4b  0x3609cf4a  2.05352510e-6  2.05352500e-6  2.274e-13    1 ulp
+   53  0x35d641c6  0x35d641c6  1.59633850e-6  1.59633850e-6  0.000e0    0 ulp
+   54  0x35a68e4c  0x35a68e4c  1.24093780e-6  1.24093780e-6  0.000e0    0 ulp
+   55  0x35817985  0x35817985  9.64661600e-7  9.64661600e-7  0.000e0    0 ulp
+   56  0x35494c56  0x35494c57  7.49894200e-7  7.49894240e-7  5.684e-14    -1 ulp
+   57  0x351c7b70  0x351c7b70  5.82941540e-7  5.82941540e-7  0.000e0    0 ulp
+   58  0x34f3499c  0x34f3499d  4.53158350e-7  4.53158380e-7  2.842e-14    -1 ulp
+   59  0x34bd1f8c  0x34bd1f8c  3.52269470e-7  3.52269470e-7  0.000e0    0 ulp
+   60  0x3493048e  0x3493048e  2.73841980e-7  2.73841980e-7  0.000e0    0 ulp
+   61  0x346492ae  0x346492ae  2.12875160e-7  2.12875160e-7  0.000e0    0 ulp
+   62  0x3431af44  0x3431af44  1.65481710e-7  1.65481710e-7  0.000e0    0 ulp
+   63  0x340a2036  0x340a2036  1.28639700e-7  1.28639700e-7  0.000e0    0 ulp
+  18 of 64 words differ; largest absolute difference 2.980e-8, largest relative 1.181e-7
+failed command: ./.zig-cache/o/b84f0957e3fcce5be0d08daeb6079c1c/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+test
++- test-flashnext-constraint-host
+   +- run test w
+[default] (warn): lane host: a round failed (GpuFailed): the round's streams fail
+failed command: ./.zig-cache/o/96f7421a34b2e56f4933f426773b8121/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+test
++- test-checkpoint-security
+   +- run test w
+[default] (warn): fitq: .zig-cache/tmp/JvDri63rkBLfxNn1/p4.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['t.prow4'].kind: unknown kind 'packed4row'
+failed command: cd . && ./.zig-cache/o/ecab0946fae40215bc46f62f34c57269/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+test
++- run test 18 pass, 1 fail (19 total)
+unregistered Metal source export: fixture.slice (36 bytes)
+unregistered Metal source export: fixture.files.text (37 bytes)
+unregistered Metal source export: fixture.near_duplicate (150 bytes)
+unregistered Metal source export: ling_sources.route (4683 bytes)
+unregistered Metal source export: kernel_sources.qwen3_heads (1026 bytes)
+unregistered Metal source export: fixture.prefix (55 bytes)
+error: 'runtime_sources.coverage_test.test.Metal runtime source coverage: every export is registered or explicitly excluded' failed:
+       unregistered Metal source export: kernel_sources.flashnext_dflash2 (17109 bytes)
+       unregistered Metal source export: kernel_sources.fitq.simt (29120 bytes)
+       unregistered Metal source export: kernel_sources.fitq.decode (12307 bytes)
+       unregistered Metal source export: kernel_sources.fitq.rows (46778 bytes)
+       unregistered Metal source export: kernel_sources.fitq.rows_metal (2084 bytes)
+       unregistered Metal source export: kernel_sources.fitq.dtime_metal (5857 bytes)
+       unregistered Metal source export: kernel_sources.fitq.num (1634 bytes)
+       unregistered Metal source export: kernel_sources.fitq.rot (6764 bytes)
+       unregistered Metal source export: kernel_sources.fitq.epi (2872 bytes)
+       unregistered Metal source export: kernel_sources.fitq.moe (67565 bytes)
+       unregistered Metal source export: kernel_sources.fitq.experts_metal (11700 bytes)
+       unregistered Metal source export: kernel_sources.fitq.seam (6697 bytes)
+       unregistered Metal source export: kernel_sources.core_bf16_matvec (5125 bytes)
+       <work>/run/new/zig/runtime_sources/coverage_test.zig:178:32: 0x185bcef in test.Metal runtime source coverage: every export is registered or explicitly excluded (test)
+           if (checker.failures != 0) return error.UnregisteredMetalSources;
+                                      ^
+failed command: ./.zig-cache/o/ea6de3b685a63b5e39c0e5f463271235/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+test
++- test-cuda-host
+   +- run test w
+tensorfold: --confidential reads no TensorFold or loader setting from the environment: unset TENSORFOLD_REQUEST_LOG
+tensorfold: API key file cannot be opened safely
+tensorfold: --confidential reads no TensorFold or loader setting from the environment: unset TENSORFOLD_REQUEST_LOG
+tensorfold: --confidential reads no TensorFold or loader setting from the environment: unset TENSORFOLD_REQUEST_LOG
+[default] (warn): --confidential loads no library from outside the engine's folder: refused libm.so.6
+assistant prefill: skipped, TF_TOKENIZER_DIRS names no tokenizer directories
+command buffer failed: fault
+command buffer failed: fault
+DEEPSEEK_CHAT_GOLDENS 234 committed encoding.py cases (56 with a response_format)
+FIXTURE case=13 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=15 refused=this server accepts text parts only; image, audio and video inputs are unsupported
+FIXTURE case=26 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=47 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=63 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=78 refused=response_format type must be text, json_object or json_schema, not 'string'
+FIXTURE case=84 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=96 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=119 refused=response_format type must be text, json_object or json_schema, not 'string'
+FIXTURE case=135 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=139 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=143 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=146 refused=this server accepts text parts only; image, audio and video inputs are unsupported
+FIXTURE case=161 refused=response_format type must be text, json_object or json_schema, not 'string'
+FIXTURE case=174 refused=response_format type must be text, json_object or json_schema, not 'string'
+FIXTURE case=190 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=203 refused=response_format type must be text, json_object or json_schema, not 'string'
+FIXTURE case=211 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=216 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=229 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=230 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=235 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=242 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE case=261 refused=response_format type must be text, json_object or json_schema, not 'string'
+FIXTURE case=275 refused=response_format type must be text, json_object or json_schema, not 'object'
+FIXTURE total=328 accepted=78 equal=50 qualified=3 refused=25
+quoted markers: skipped, TF_TOKENIZER_DIRS names no tokenizer directories (quoted spellings)
+quoted markers: skipped, TF_TOKENIZER_DIRS names no tokenizer directories (refusal)
+Clef tokens: skipped, TF_CLEF_DIR names no clef-flash checkpoint (12 records pinned)
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+EMPTY_RECALL_PLAN 271dec087ec65c4c0544b4a2faa228717455226648a7c1b2da85f2e318b49e62 bytes=209261
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[default] (warn): libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+INKLING_STOP_CELL lane=false stride=0 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=false stride=1 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=false stride=2 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=false stride=3 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=false stride=256 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=true stride=0 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=true stride=1 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=true stride=2 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=true stride=3 exact=true calls=lookuplookup eos=2/2
+INKLING_STOP_CELL lane=true stride=256 exact=true calls=lookuplookup eos=2/2
+failed command: ./.zig-cache/o/1edb093b0c5b0e49a049ce0e642b0657/test --cache-dir=./.zig-cache --seed=0x41d6ba91 --listen=-
+
+Build Summary: 1021/1046 steps succeeded (13 failed); 15860/15999 tests passed (129 skipped, 8 failed, 2 crashed)
+test transitive failure
++- test-qwen4-host transitive failure
+|  +- run test transitive failure
+|     +- compile test safe native 4 errors
++- test-qwen4-gdn-host transitive failure
+|  +- run test transitive failure
+|     +- compile test debug native 4 errors
++- test-qwen4-projection-bodies transitive failure
+|  +- compile obj qwen4-projection-bodies debug native 4 errors
++- test-kernel-symbols-host transitive failure
+|  +- run test 5 pass, 1 fail (6 total)
++- run test 18 pass, 1 fail (19 total)
++- run test 0 pass, 1 fail (1 total)
++- run test 182 pass, 3 skip, 2 fail (187 total)
++- test-flashnext-batch-host transitive failure
+|  +- run test transitive failure
+|     +- compile test debug native 6 errors
++- test-cuda-host transitive failure
+|  +- run test 12 pass, 1 fail (13 total)
+|  +- run test 22 pass, 1 crash (23 total)
+|  +- run test 292 pass, 1 skip, 2 fail, 1 crash (296 total)
++- run test transitive failure
+|  +- compile test debug native 1 errors
++- run test transitive failure
+   +- compile test debug native 1 errors
+
+
+real	9m5.647s
+user	65m23.360s
+sys	5m34.447s

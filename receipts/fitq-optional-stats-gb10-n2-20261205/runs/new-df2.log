@@ -1,0 +1,115 @@
+info: fitq: 33166 records, 39991897344 payload bytes: payload verified 2026-12-04T09:39:10Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000006e63b5.rec); skipped
+info: flashnext: n-gram table: 128 shards, stored int8row [160003584, 128] in all
+info: flashnext: load: kits (kernels, n-gram table mapped) 0.1 s (load so far 0.1 s)
+info: flashnext: token table (embedding) [248320, 2048]: stored int8row, held on the card as int8row
+info: flashnext: load: embedding, mixer, head 1.2 s (load so far 1.4 s)
+info: flashnext: rank 1/1 loaded layer 1/48
+info: flashnext: rank 1/1 loaded layer 2/48
+info: flashnext: rank 1/1 loaded layer 3/48
+info: flashnext: rank 1/1 loaded layer 4/48
+info: flashnext: rank 1/1 loaded layer 5/48
+info: flashnext: rank 1/1 loaded layer 6/48
+info: flashnext: rank 1/1 loaded layer 7/48
+info: flashnext: rank 1/1 loaded layer 8/48
+info: flashnext: rank 1/1 loaded layer 9/48
+info: flashnext: rank 1/1 loaded layer 10/48
+info: flashnext: rank 1/1 loaded layer 11/48
+info: flashnext: rank 1/1 loaded layer 12/48
+info: flashnext: rank 1/1 loaded layer 13/48
+info: flashnext: rank 1/1 loaded layer 14/48
+info: flashnext: rank 1/1 loaded layer 15/48
+info: flashnext: rank 1/1 loaded layer 16/48
+info: flashnext: rank 1/1 loaded layer 17/48
+info: flashnext: rank 1/1 loaded layer 18/48
+info: flashnext: rank 1/1 loaded layer 19/48
+info: flashnext: rank 1/1 loaded layer 20/48
+info: flashnext: rank 1/1 loaded layer 21/48
+info: flashnext: rank 1/1 loaded layer 22/48
+info: flashnext: rank 1/1 loaded layer 23/48
+info: flashnext: rank 1/1 loaded layer 24/48
+info: flashnext: rank 1/1 loaded layer 25/48
+info: flashnext: rank 1/1 loaded layer 26/48
+info: flashnext: rank 1/1 loaded layer 27/48
+info: flashnext: rank 1/1 loaded layer 28/48
+info: flashnext: rank 1/1 loaded layer 29/48
+info: flashnext: rank 1/1 loaded layer 30/48
+info: flashnext: rank 1/1 loaded layer 31/48
+info: flashnext: rank 1/1 loaded layer 32/48
+info: flashnext: rank 1/1 loaded layer 33/48
+info: flashnext: rank 1/1 loaded layer 34/48
+info: flashnext: rank 1/1 loaded layer 35/48
+info: flashnext: rank 1/1 loaded layer 36/48
+info: flashnext: rank 1/1 loaded layer 37/48
+info: flashnext: rank 1/1 loaded layer 38/48
+info: flashnext: rank 1/1 loaded layer 39/48
+info: flashnext: rank 1/1 loaded layer 40/48
+info: flashnext: load: 20753 records, 16.2 GiB: 24.0 s inside upload (host copy 22.8 s, waits for a slot 0.0 s), the final flush 0.0 s; process cpu 15.9 s so far
+info: flashnext: load read-ahead: 17.0 GiB advised
+info: flashnext: load: layers 26.0 s (load so far 27.4 s)
+info: flashnext: load: model file in the page cache 19.4 GiB before the release, 19.4 GiB after (TF_FLASHNEXT_LOAD_CACHE)
+info: flashnext: n-gram table warm: 20800465920 bytes read in 470 ms
+info: flashnext: n-gram table held in anonymous memory (TF_FLASHNEXT_PLE_HOLD=anon): 20800471040 bytes at 0xee682d362000-0xee6d05042000, copied on 16 threads, not locked (anon)
+info: flashnext: n-gram rows built on the card (TF_FLASHNEXT_DEVICE_NGRAM=1): the table's 20800471040 bytes (TF_FLASHNEXT_PLE_HOLD=anon) mapped for it in 552 ms
+info: flashnext: load: n-gram table settled, card mapping 1.5 s (load so far 28.9 s)
+info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-04T21:17:38Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-00000000000000000000000000746a90.rec); skipped
+info: dflash2: drafter from <work>/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
+[tensorfold] chat template: the checkpoint's
+warning: libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 19.19 GiB; 8 streams at once, 0.43 GiB each at a 16384-token window (fp8 caches), of 62.8 GiB left after a 12.2 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
+[tensorfold] profile: stable; registered overrides: none
+[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18940/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (<work>/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 29.7s)
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-eb9d80dc99900bfe50309c3b7b01538c prompt=47 cached=0 thinking=False effort=none tokens=64 sha=ea89f0259ed8 finish=length rounds=22 accepted=42/64 ttft=0.063 decode=0.642 elapsed=0.704 queued=0.000 tok/s=98.2
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-2d1abf397337c5a0d85255d7c89b1d4f prompt=43 cached=0 thinking=False effort=none tokens=64 sha=4f2f9725389a finish=length rounds=38 accepted=25/50 ttft=0.060 decode=0.952 elapsed=1.011 queued=0.000 tok/s=66.2
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-a06f64deab513f8b8847b095387b1230 prompt=43 cached=0 thinking=False effort=none tokens=64 sha=238fa8d3abca finish=length rounds=18 accepted=46/62 ttft=0.058 decode=0.492 elapsed=0.550 queued=0.000 tok/s=128.1
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-f5247a7af7b8e4d6c1cecc0d0655ce77 prompt=55 cached=0 thinking=False effort=none tokens=64 sha=2bdc7dbc79cc finish=length rounds=16 accepted=47/70 ttft=0.064 decode=0.451 elapsed=0.514 queued=0.000 tok/s=139.8
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-44b2472f6ec25118cd3b02091b863c0a prompt=42 cached=0 thinking=False effort=none tokens=44 sha=9696cc19b7f8 finish=stop rounds=25 accepted=20/52 ttft=0.058 decode=0.645 elapsed=0.703 queued=0.000 tok/s=66.6
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-8fc787ca24df78bc329e2493e416311f prompt=44 cached=0 thinking=False effort=none tokens=24 sha=dcb91ad1fb89 finish=stop rounds=7 accepted=18/26 ttft=0.059 decode=0.199 elapsed=0.258 queued=0.000 tok/s=115.7
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-20cde651b5ae238dfa82fb828c3670e8 prompt=32 cached=0 thinking=False effort=none tokens=64 sha=97a4a8c34ed3 finish=length rounds=30 accepted=33/61 ttft=0.051 decode=0.766 elapsed=0.816 queued=0.000 tok/s=82.3
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-c7ab534131bbd485953c0bc5e6c29294 prompt=40 cached=0 thinking=False effort=none tokens=64 sha=715a570da61e finish=length rounds=33 accepted=30/49 ttft=0.057 decode=0.823 elapsed=0.880 queued=0.000 tok/s=76.5
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-e767958b95d697d4dcc2e7d324fd95df prompt=44 cached=0 thinking=False effort=none tokens=24 sha=dcb91ad1fb89 finish=stop rounds=9 accepted=14/20 ttft=0.273 decode=0.532 elapsed=0.805 queued=0.118 tok/s=43.2
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-b9f642c77b7629b729c2ab341b173be4 prompt=55 cached=0 thinking=False effort=none tokens=64 sha=2bdc7dbc79cc finish=length rounds=19 accepted=44/61 ttft=0.272 decode=1.058 elapsed=1.330 queued=0.117 tok/s=59.5
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-50ece67e24550b2bcb4b79316481e750 prompt=43 cached=0 thinking=False effort=none tokens=64 sha=238fa8d3abca finish=length rounds=23 accepted=41/56 ttft=0.116 decode=1.426 elapsed=1.542 queued=0.000 tok/s=44.2
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-17436afbdcac6cac17fcfffa81383f17 prompt=47 cached=0 thinking=False effort=none tokens=64 sha=ea89f0259ed8 finish=length rounds=26 accepted=38/56 ttft=0.116 decode=1.555 elapsed=1.671 queued=0.000 tok/s=40.5
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-a5364032aaaf4ef720522a8296fdc185 prompt=42 cached=0 thinking=False effort=none tokens=44 sha=9696cc19b7f8 finish=stop rounds=29 accepted=16/39 ttft=0.273 decode=1.519 elapsed=1.792 queued=0.119 tok/s=28.3
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-5cfb993824fe415cc8e785ac797fc44f prompt=32 cached=0 thinking=False effort=none tokens=64 sha=97a4a8c34ed3 finish=length rounds=32 accepted=31/46 ttft=0.271 decode=1.629 elapsed=1.900 queued=0.117 tok/s=38.7
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-5dabe2d49412132672821afc275d6bb6 prompt=43 cached=0 thinking=False effort=none tokens=64 sha=4f2f9725389a finish=length rounds=38 accepted=25/42 ttft=0.116 decode=1.966 elapsed=2.082 queued=0.000 tok/s=32.0
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-8702dcebd233d5ecab5f51e3e4c8c7e3 prompt=40 cached=0 thinking=False effort=none tokens=64 sha=715a570da61e finish=length rounds=39 accepted=24/46 ttft=0.271 decode=1.832 elapsed=2.103 queued=0.117 tok/s=34.4
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+info: cuda_window_graph.Key graphs after 256 passes: 13 captured, 64 updated, 171 replayed, 8 eager, 0 mended, 13 held
+info: cuda_window_graph.RollbackKey graphs after 256 passes: 13 captured, 108 updated, 128 replayed, 7 eager, 0 mended, 13 held
+[tensorfold] done chatcmpl-0d34ac4e45db4d81149679e6e78bd206 prompt=52 cached=0 thinking=False effort=none tokens=256 sha=80ae20e7b03d finish=length rounds=70 accepted=185/279 ttft=0.066 decode=1.948 elapsed=2.014 queued=0.000 tok/s=130.9
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-a63283db6c6e6adfcd2df6ba31e9b2af prompt=48 cached=0 thinking=False effort=none tokens=229 sha=81fc6db98efd finish=stop rounds=139 accepted=91/208 ttft=0.061 decode=3.416 elapsed=3.477 queued=0.000 tok/s=66.8
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-39b398ef1948160fbc778823069ebc24 prompt=52 cached=0 thinking=False effort=none tokens=256 sha=81520bca54ae finish=length rounds=71 accepted=185/283 ttft=0.065 decode=2.011 elapsed=2.075 queued=0.000 tok/s=126.8
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+info: cuda_window_graph.Key graphs after 512 passes: 23 captured, 72 updated, 409 replayed, 8 eager, 0 mended, 23 held
+[tensorfold] done chatcmpl-d792b988a428212cf979b263f7d85f3c prompt=48 cached=0 thinking=False effort=none tokens=181 sha=a13a382e588d finish=stop rounds=100 accepted=82/150 ttft=0.061 decode=2.460 elapsed=2.521 queued=0.000 tok/s=73.2
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-3c97fb87bf66f8491556953683c394dd prompt=52 cached=0 thinking=False effort=none tokens=256 sha=80ae20e7b03d finish=length rounds=71 accepted=184/266 ttft=0.063 decode=1.927 elapsed=1.990 queued=0.000 tok/s=132.3
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+info: cuda_window_graph.RollbackKey graphs after 512 passes: 13 captured, 147 updated, 345 replayed, 7 eager, 0 mended, 13 held
+[tensorfold] done chatcmpl-b0f865520e6e97234672281b0539805d prompt=48 cached=0 thinking=False effort=none tokens=208 sha=ca819972f0fb finish=stop rounds=117 accepted=91/167 ttft=0.062 decode=2.843 elapsed=2.906 queued=0.000 tok/s=72.8
+[tensorfold] shutting down (SIGTERM): draining: new requests get 503; 0 request(s) in progress may finish within 20.0 s
+[tensorfold] shutting down: drained
+info: flashnext: prompt chunk calls: 2 shared (8 streams, 346 rows), 14 of one stream
+[tensorfold] shutting down: stopped

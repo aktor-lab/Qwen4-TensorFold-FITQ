@@ -1,0 +1,80 @@
+4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a  ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq
+21bc7975eea2e87935245713d343bee57a7145edaebf1a5de32302360af3005a  ./qwen4-basalt/qwen4-basalt/run/withstats/Qwen4-35B-A3B-FITQ-4.00bpw/fitq_stats.json
+== A: parity + ABBA
+UP old-plain after 18s
+{"label": "old-plain", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-plain", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 121.27171518465006, "n": 6}
+{"name":"old-plain","rc":75,"wall_s":39,"min_memavailable_gib":21.57,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+UP new-plain after 18s
+{"label": "new-plain", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-plain", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 122.31099961603189, "n": 6}
+{"name":"new-plain","rc":75,"wall_s":39,"min_memavailable_gib":21.70,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+UP new-plain2 after 18s
+{"label": "new-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 122.62928548194063, "n": 6}
+{"name":"new-plain2","rc":75,"wall_s":38,"min_memavailable_gib":21.71,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+UP old-plain2 after 15s
+{"label": "old-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 121.84329740946615, "n": 6}
+{"name":"old-plain2","rc":75,"wall_s":37,"min_memavailable_gib":21.64,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+UP new-df2 after 15s
+{"label": "new-df2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-df2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 247.6633790618872, "n": 6}
+{"name":"new-df2","rc":75,"wall_s":30,"min_memavailable_gib":20.90,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+UP old-df2 after 18s
+{"label": "old-df2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-df2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 269.3166356249447, "n": 6}
+{"name":"old-df2","rc":75,"wall_s":33,"min_memavailable_gib":21.27,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+{"old": "runs/old-plain.parity.json", "new": "runs/new-plain.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/old-plain2.parity.json", "new": "runs/new-plain2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/old-df2.parity.json", "new": "runs/new-df2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/old-plain.parity.json", "new": "runs/old-df2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/new-plain.parity.json", "new": "runs/new-df2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+DONE
+== B0: old binary on the pure HF folder (expect refusal)
+old_rc=1
+error: FITQ file refused: meta.source_files['fitq_stats.json']: missing beside the weights file
+tensorfold: the native CUDA engine cannot load Qwen4-35B-A3B-FITQ-4.00bpw with its own glue kernels (SourceFileMissing)
+== B1: reference, old binary on the pack with fitq_stats.json, one-liner flags
+UP ref-old-withstats after 21s
+{"label": "ref-old-withstats", "model": "Qwen4-35B-A3B-FITQ-4.00bpw", "max_tokens": 128, "temperature": 0, "prompts": 6, "bad": 0, "compare": "integer token IDs (tensorfold.token_ids)", "text_check": "content or reasoning_content non-empty, no U+FFFD", "text_fields": {"content": 0, "reasoning_content": 6, "both": 0, "none": 0}, "pass": true}
+{"name":"ref-old-withstats","rc":75,"wall_s":31,"min_memavailable_gib":21.43,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+== B2: README one-liner, new binary, pure HF folder
+UP gate-new-hf after 24s
+{"prompt": "code", "prompt_tokens": 46, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "prose", "prompt_tokens": 42, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "structured", "prompt_tokens": 42, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "math", "prompt_tokens": 54, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "multilingual", "prompt_tokens": 41, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"prompt": "tools", "prompt_tokens": 43, "completion_tokens": 128, "n_ids": 128, "finish": "length", "text_field": "reasoning_content", "bad": false, "equal_to_reference": true, "first_diff": null}
+{"label": "gate-new-hf", "model": "Qwen4-35B-A3B-FITQ-4.00bpw", "max_tokens": 128, "temperature": 0, "prompts": 6, "bad": 0, "compare": "integer token IDs (tensorfold.token_ids)", "text_check": "content or reasoning_content non-empty, no U+FFFD", "text_fields": {"content": 0, "reasoning_content": 6, "both": 0, "none": 0}, "equal_to_reference": 6, "pass": true}
+token_check_rc=0
+verify_rc=0
+  sanity 4/8 ...
+  sanity 5/8 ...
+  sanity 6/8 ...
+  sanity 7/8 ...
+  sanity 8/8 ...
+  hashing weights (37.3 GiB) ...
++---------------------------------------------------------------------+
+|  194 tok/s decode                                                   |
+|  RTX PRO 4500 32 GB  ·  Qwen4-35B-A3B  ·  TensorFold  ·  FITQ       |
+|                                                                     |
+|  Prefill, 8K           6,470 tok/s                                  |
+|  First token, 8K       1.27 s                                       |
+|  Prose decode          159 tok/s                                    |
+|  Peak VRAM             27.7 GiB                                     |
+|  Sanity                8/8 pass                                     |
+|  Weights               verified, sha256 4067a980                    |
+|                                                                     |
+|  @AktorLab  ·  c5e2b11e  ·  AVP-1  ·  Self-reported  ·  2026-12-05  |
++---------------------------------------------------------------------+
+card:    aktor-receipt-2026-12-05-c5e2b11e/receipt.png
+receipt: aktor-receipt-2026-12-05-c5e2b11e/receipt.json
+verify_rc=0
+{"name":"gate-new-hf","rc":75,"wall_s":107,"min_memavailable_gib":19.58,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+info: fitq: 33166 records, 39991897344 payload bytes: payload verified 2026-12-05T20:06:29Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000da4981.rec); skipped
+info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-05T20:12:52Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000da6ab8.rec); skipped
+[tensorfold] serving Qwen4-35B-A3B-FITQ-4.00bpw at http://127.0.0.1:8000/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) + copies, draft KV 270630912 bytes, bf16, per stream at maximum context; context: 132096; loaded in 24.2s)
+DONE

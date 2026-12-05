@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "label": "old-df2d",
+  "model": "qwen4-fitq-4p0",
+  "max_tokens": 256,
+  "median_decode_tok_s": 276.1463708957814,
+  "n": 6
+ },
+ "runs": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "completion_tokens": 256,
+   "decode_s": 0.9019467940088362,
+   "decode_tok_s": 282.7217765990549
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "completion_tokens": 229,
+   "decode_s": 1.5677530959947035,
+   "decode_tok_s": 145.43106346432646
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "completion_tokens": 256,
+   "decode_s": 0.9234233250026591,
+   "decode_tok_s": 276.1463708957814
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "completion_tokens": 181,
+   "decode_s": 1.1284244289854541,
+   "decode_tok_s": 159.51444808921295
+  },
+  {
+   "prompt": "code",
+   "rep": 2,
+   "completion_tokens": 256,
+   "decode_s": 0.8513399080256931,
+   "decode_tok_s": 299.5278355872684
+  },
+  {
+   "prompt": "prose",
+   "rep": 2,
+   "completion_tokens": 208,
+   "decode_s": 1.269089697045274,
+   "decode_tok_s": 163.10903829882355
+  }
+ ]
+}

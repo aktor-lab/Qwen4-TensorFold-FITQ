@@ -1,0 +1,10 @@
+UP old-df2b after 24s
+{"label": "old-df2b", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-df2b", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 269.87316256015816, "n": 6}
+{"name":"old-df2b","rc":75,"wall_s":39,"min_memavailable_gib":21.40,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+UP new-df2b after 30s
+{"label": "new-df2b", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-df2b", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 267.9068539276895, "n": 6}
+{"name":"new-df2b","rc":75,"wall_s":45,"min_memavailable_gib":21.39,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
+{"old": "runs/old-df2b.parity.json", "new": "runs/new-df2b.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+DONE

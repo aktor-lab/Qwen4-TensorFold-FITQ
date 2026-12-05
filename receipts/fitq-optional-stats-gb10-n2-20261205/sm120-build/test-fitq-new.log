@@ -1,0 +1,31 @@
+test-fitq
++- run test w
+[default] (warn): fitq: .zig-cache/tmp/3HI-IzB3ZuBMBYWo/p4.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['t.prow4'].kind: unknown kind 'packed4row'
+failed command: cd . && ./.zig-cache/o/2c31d537f23e1526ff87a3b90c54e3cb/test --cache-dir=./.zig-cache --seed=0xb567a42 --listen=-
+
+test-fitq
++- run test w
+[default] (warn): fitq: .zig-cache/tmp/3MHV0Kk-0dO1ehEZ/model.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['m.t2'].code: unknown code type 'cu_x32'
+[default] (warn): fitq: .zig-cache/tmp/23JRGyGhapY7zzRR/model.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['m.t2'].code: unknown code type 'sd_es3m'
+[default] (warn): fitq: .zig-cache/tmp/MXLQfTmJdtbKjIsh/model.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['m.t2'].code: unknown code type 'v2_pd0102'
+[default] (warn): fitq: .zig-cache/tmp/-LDWV2a3hpfMDdWz/model.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['m.t2'].code: unknown code type 't7'
+[default] (warn): fitq: .zig-cache/tmp/_FdudJa3Zbu1mZTz/model.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['m.t2'].code: unknown code type 'T2'
+[default] (warn): fitq: .zig-cache/tmp/FAhkpbUKASYmScvO/p4.fitq: 1 records skipped (not indexed; a loader needing one is refused): tensors['t.prow4'].kind: unknown kind 'packed4row'
+failed command: cd . && ./.zig-cache/o/3437b90fdc1f2f7b0959200ccbb9b8f8/test --cache-dir=./.zig-cache --seed=0xb567a42 --listen=-
+
+Build Summary: 10/10 steps succeeded; 123/129 tests passed (6 skipped)
+test-fitq success
++- run test 35 pass, 3 skip (38 total) 553ms MaxRSS:34M
+|  +- compile test debug native success 881ms MaxRSS:194M
++- run test 80 pass, 3 skip (83 total) 850ms MaxRSS:45M
+|  +- compile test debug native success 1s MaxRSS:206M
++- run test 6 pass (6 total) 15ms MaxRSS:7M
+|  +- compile test debug native success 575ms MaxRSS:161M
++- run test 2 pass (2 total) 498ms MaxRSS:20M
+   +- compile test debug native success 795ms MaxRSS:181M
+      +- options success
+
+
+real	0m3.934s
+user	0m8.291s
+sys	0m3.071s

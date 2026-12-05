@@ -19,8 +19,6 @@ tags:
 
 By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
-> **Known issue (2026-12-05):** the published 4.00 bpw pack does not load yet on the pinned engine from a plain Hugging Face download (a metadata file it lists is not published). A TensorFold update is in progress; this notice goes away when it is pinned.
-
 FITQ (trellis) 4.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for NVIDIA Blackwell (`sm_120` RTX PRO 6000 / RTX 50-series, `sm_121` DGX Spark), served by TensorFold.
 
 The speed tier: **242.4 tok/s** single-stream with DFlash2 and **363.3 tok/s** aggregate at 8 streams on the RTX PRO 6000; **75.2 tok/s** single-stream on DGX Spark with the FITQ-6 drafter. Forward KL **0.03695** vs BF16, **93.97 %** top-1, PPL 3.807 vs 3.813.
@@ -113,11 +111,11 @@ Verify with `sha256sum -c` against the `.sha256` file shipped in each repo.
 
 ## Quick start
 
-These commands do not work yet from a plain Hugging Face download; see the known-issue notice at the top of this card.
+The pinned engine `76055ac6` loads this repo straight from a plain Hugging Face download, without the optional `fitq_stats.json`, with greedy output identical to the previous pin `dd2cfe0a` and unchanged decode speed ([DGX Spark receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-gb10-n2-20261205/README.md) · [RTX PRO 4500 receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 
 ```sh
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
-git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout dd2cfe0adf2ac88ab8be72b4635506692e00254e
+git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout 76055ac6e318e0d630b9c8f12d1f575691ea5372
 zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out
 
 # Weights + drafter
@@ -125,13 +123,15 @@ hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --local-dir Qwen4-35B-A3B-FITQ-
 hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
 ```
 
-Launch command (OpenAI-compatible server on `127.0.0.1:8000`; blocked by the known issue above for now):
+Launch command (OpenAI-compatible server on `127.0.0.1:8000`):
 
 ```sh
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --host 127.0.0.1 --port 8000
 ```
 
 Add `--no-thinking` to disable the reasoning preamble. For throughput serving at 8 streams, `--drafter off` is as fast or faster.
+
+Hosts with little system RAM (e.g. 32 GB): prefix the launch command with `TF_FLASHNEXT_PLE_HOLD=mapped`. By default the server copies the 20.8 GB PLE n-gram table into anonymous memory when it cannot hold it in `/dev/shm`, which tripped the memory guard on a 31 GB host; `mapped` reads the same bytes from the page cache ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 
 ## Credits & license
 

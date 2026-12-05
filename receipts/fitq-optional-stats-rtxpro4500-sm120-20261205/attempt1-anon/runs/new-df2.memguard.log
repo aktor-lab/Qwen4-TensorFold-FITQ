@@ -1,0 +1,9 @@
+2026-12-05 21:12:23 memguard: watching pid:1321449, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 22 GiB now)
+2026-12-05 21:12:58 memguard: MemAvailable 2085 MiB (min 2033 MiB) breached floor 2.5/1.0 GiB (soft SIGTERM->SIGKILL): killed pid:1321449
+      RSS     PID COMMAND
+    21886176 1321558 tensorfold-nati
+    94852 3028453 claude
+    81152   51607 orca-ide
+    59768    9758 claude
+    54252 3123050 claude
+    46932    2048 dockerd

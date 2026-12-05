@@ -6,12 +6,10 @@
 
 By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
-> **Known issue (2026-12-05):** the published 4.00 bpw pack does not load yet on the pinned engine from a plain Hugging Face download (a metadata file it lists is not published). A TensorFold update is in progress; this notice goes away when it is pinned.
-
 | | |
 |---|---|
 | **Recipes (this repo)** | [`aktor-lab/Qwen4-TensorFold-FITQ`](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ) |
-| **Engine** | [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), branch `qwen4-fitq` @ [`dd2cfe0a`](https://github.com/aktor-lab/TensorFold/commit/dd2cfe0adf2ac88ab8be72b4635506692e00254e) (pin in [`ENGINE_PIN.json`](ENGINE_PIN.json)) |
+| **Engine** | [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), branch `qwen4-fitq` @ [`76055ac6`](https://github.com/aktor-lab/TensorFold/commit/76055ac6e318e0d630b9c8f12d1f575691ea5372) (pin in [`ENGINE_PIN.json`](ENGINE_PIN.json)) |
 | **Weights** | [`huggingface.co/aktor-lab`](https://huggingface.co/aktor-lab) |
 | **Receipts** | [`RESULTS.md`](RESULTS.md) and [`receipts/`](receipts/): every number below links back to a stock-clock server receipt |
 
@@ -31,7 +29,7 @@ Headline numbers:
 | `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (not released) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
 | [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
 
-> **Known issue (2026-12-05):** the published 4.00 bpw pack does not load yet on the pinned engine from a plain Hugging Face download (a metadata file it lists is not published). A TensorFold update is in progress; this notice goes away when it is pinned.
+The pinned engine loads a pack straight from a plain Hugging Face download, without the optional `fitq_stats.json` ([receipt](receipts/fitq-optional-stats-gb10-n2-20261205/README.md)).
 
 Only the 4.00 bpw pack and the FITQ-6 drafter are released. The 6.00, 5.00 and 3.50 bpw packs are not released; their SHA-256 values above are what a release would carry.
 
@@ -80,7 +78,7 @@ Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 outpu
 
 ¹ End-to-end aggregate including prefill (the internal run harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
 
-### FITQ-6 DFlash2 drafter vs BF16 drafter on DGX Spark (pinned engine `dd2cfe0a`)
+### FITQ-6 DFlash2 drafter vs BF16 drafter on DGX Spark (engine `dd2cfe0a`)
 
 Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code / prose / structured. Every greedy integer token ID matched the plain target.
 
@@ -116,19 +114,18 @@ Verify downloads with `sha256sum -c` against the `.sha256` files in each repo (v
 
 ## Quick start
 
-The 4.00 bpw commands below do not work yet from a plain Hugging Face download; see the known-issue notice under [Models](#models).
-
 ```sh
-# 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Use -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
-git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout dd2cfe0adf2ac88ab8be72b4635506692e00254e
-zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out
+# 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Run the build line for your card.
+git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout 76055ac6e318e0d630b9c8f12d1f575691ea5372
+zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
+zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out   # DGX Spark (GB10)
 
 # 2. Weights + drafter
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --local-dir Qwen4-35B-A3B-FITQ-4.00bpw
 hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
 ```
 
-Launch commands (OpenAI-compatible server on `127.0.0.1:8000`; the 4.00 bpw line is blocked by the [known issue](#models) for now):
+Launch commands (OpenAI-compatible server on `127.0.0.1:8000`):
 
 ```sh
 # RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context
@@ -149,6 +146,8 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qw
 
 Add `--no-thinking` to disable the reasoning preamble. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
 
+Hosts with little system RAM (e.g. 32 GB): prefix the launch command with `TF_FLASHNEXT_PLE_HOLD=mapped`. By default the server copies the 20.8 GB PLE n-gram table into anonymous memory when it cannot hold it in `/dev/shm`, which tripped the memory guard on a 31 GB host; `mapped` reads the same bytes from the page cache ([receipt](receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
+
 ## Verify your setup (`aktor-verify`)
 
 With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded. Pick the manifest for the tier you serve (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`):
@@ -156,7 +155,7 @@ With the server running, one command measures it and writes a sealed receipt (`r
 ```sh
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json \
-  --engine-version dd2cfe0a --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
+  --engine-version 76055ac6 --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
 ```
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM (peak system memory on DGX Spark), 8 sanity checks and the weights check: `--weights` takes the path to the `model.fitq` file the server loaded, hashes it and says `verified` when it matches the Models table above (`declared` otherwise). The manifests send `enable_thinking: false`. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
@@ -167,7 +166,8 @@ Sample card (from a Basalt run on an RTX 5090, to show the layout).
 
 ## Engine notes
 
-- The receipts above were measured on TensorFold `e8d655b3` (internal runs) and on the pinned `dd2cfe0a` (drafter A/B rows). `dd2cfe0a` is `e8d655b3` plus DFlash2 verify-graph buckets; it reproduced all 192 parity requests (15,360 greedy integer token IDs) of its parent on both GB10 hosts.
+- The receipts above were measured on TensorFold `e8d655b3` (internal runs) and on `dd2cfe0a` (drafter A/B rows). `dd2cfe0a` is `e8d655b3` plus DFlash2 verify-graph buckets; it reproduced all 192 parity requests (15,360 greedy integer token IDs) of its parent on both GB10 hosts.
+- The pinned `76055ac6` is `dd2cfe0a` plus one loader change: a pack loads without `fitq_stats.json` (a present copy is still checked for size and SHA-256; any other missing file is still refused). No CUDA changes. Against `dd2cfe0a` it gave identical greedy token IDs (8/8 prompts at c=1 and c=8, plain and DFlash2) and unchanged plain c=1 decode on DGX Spark (54.70 vs 54.60 tok/s) and RTX PRO 4500 (121.56 vs 122.47 tok/s), and it launches the README command from a pure Hugging Face download where `dd2cfe0a` refuses ([GB10 receipt](receipts/fitq-optional-stats-gb10-n2-20261205/README.md) · [RTX PRO 4500 receipt](receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 - Exact parity: on every tier, DFlash2 output equals plain greedy output, and c=6/c=8 concurrent output equals solo output.
 - All runs used stock clocks and a memory guard (2.5 GiB soft / 1.0 GiB hard floor), with zero guard trips.
 

@@ -113,7 +113,7 @@ Verify with `sha256sum -c` against the `.sha256` file shipped in each repo.
 
 ```sh
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
-git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout dd2cfe0adf2ac88ab8be72b4635506692e00254e
+git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout 76055ac6e318e0d630b9c8f12d1f575691ea5372
 zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out
 
 # Weights + drafter

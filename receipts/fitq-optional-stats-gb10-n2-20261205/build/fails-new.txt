@@ -1,0 +1,50 @@
+CACHE/qwen4_cuda_attention_host.cpp:37:19: error: use of undeclared identifier 'GATE'
+CACHE/qwen4_cuda_attention_host.cpp:37:19: error: use of undeclared identifier 'GATE'
+CACHE/qwen4_cuda_attention_host.cpp:37:19: error: use of undeclared identifier 'GATE'
+CACHE/qwen4_cuda_attention_host.cpp:38:25: error: use of undeclared identifier 'bf'
+CACHE/qwen4_cuda_attention_host.cpp:38:25: error: use of undeclared identifier 'bf'
+CACHE/qwen4_cuda_attention_host.cpp:38:25: error: use of undeclared identifier 'bf'
+CACHE/qwen4_cuda_attention_host.cpp:39:41: error: use of undeclared identifier 'bf'
+CACHE/qwen4_cuda_attention_host.cpp:39:41: error: use of undeclared identifier 'bf'
+CACHE/qwen4_cuda_attention_host.cpp:39:41: error: use of undeclared identifier 'bf'
+CACHE/qwen4_cuda_attention_host.cpp:41:27: error: use of undeclared identifier 'warp_sum'
+CACHE/qwen4_cuda_attention_host.cpp:41:27: error: use of undeclared identifier 'warp_sum'
+CACHE/qwen4_cuda_attention_host.cpp:41:27: error: use of undeclared identifier 'warp_sum'
+error: 1 compilation errors
+error: 1 compilation errors
+error: 4 compilation errors
+error: 4 compilation errors
+error: 4 compilation errors
+error: 6 compilation errors
+error: 'contract_q35_launch_args_host.test.every attributed shared or replayed launch resolves and its real CUDA source waits correctly' failed:
+error: 'cuda_keep_others_test.test.keep others: the registry row names exactly the CUDA families with a host prompt cache' failed:
+error: 'cuda_kept_test.test.CUDA kept: Flash Next's permit takes a state at its served window whole, within the RAM store's budget' terminated with signal ABRT with stderr:
+error: 'cuda_kept_test.test.CUDA kept: Flash Next's permit takes a state at its served window whole, within the RAM store's budget' terminated with signal ABRT with stderr:
+error: 'cuda_startup_test.test.CUDA startup: unset Flash Next chunk reports the default stored pass' failed:
+error: 'inkling2_source_owners_host.test.every current generated Inkling and LFM2 library is byte-identical to supplied main' failed:
+error: 'kernel_symbols.test.every literal device function lookup has a CUDA or HIP source token' failed:
+error: 'runtime_sources.coverage_test.test.Metal runtime source coverage: every export is registered or explicitly excluded' failed:
+error: 'src.families.flashnext.load_admission_test.test.normal and dump load paths admit before any engine device or pack work and render the human refusal' failed:
+error: 'src.families.flashnext.load_admission_test.test.the Flash Next open path validates the environment before any engine device or pack work' failed:
++- run test 0 pass, 1 fail (1 total)
++- run test 0 pass, 1 fail (1 total)
+   +- run test 12 pass, 1 fail (13 total)
+|  +- run test 12 pass, 1 fail (13 total)
++- run test 182 pass, 3 skip, 2 fail (187 total)
++- run test 182 pass, 3 skip, 2 fail (187 total)
++- run test 18 pass, 1 fail (19 total)
++- run test 18 pass, 1 fail (19 total)
+   +- run test 22 pass, 1 crash (23 total)
+|  +- run test 22 pass, 1 crash (23 total)
+   +- run test 292 pass, 1 skip, 2 fail, 1 crash (296 total)
+|  +- run test 292 pass, 1 skip, 2 fail, 1 crash (296 total)
+   +- run test 5 pass, 1 fail (6 total)
+|  +- run test 5 pass, 1 fail (6 total)
+zig/src/families/flashnext/fitq_seam.zig:246:25: error: no field or member function named 'gpuAddress' in 'flashnext_recording_metal.Buffer'
+zig/src/families/flashnext/fitq_seam.zig:307:10: error: no field or member function named 'useResource' in 'flashnext_recording_metal.ComputeEncoder'
+zig/src/families/flashnext/fitq_seam.zig:434:25: error: no field or member function named 'gpuAddress' in 'flashnext_recording_metal.Buffer'
+zig/src/families/flashnext/fitq_seam.zig:481:10: error: no field or member function named 'useResource' in 'flashnext_recording_metal.ComputeEncoder'
+zig/src/families/flashnext/fitq_seam.zig:555:37: error: no field or member function named 'useResource' in 'flashnext_recording_metal.ComputeEncoder'
+zig/src/families/flashnext/fitq_seam.zig:572:14: error: no field or member function named 'useResource' in 'flashnext_recording_metal.ComputeEncoder'
+zig/src/families/flashnext/xpu_store.zig:405:37: error: expected 1 argument(s), found 2
+zig/src/families/flashnext/xpu_store.zig:405:37: error: expected 1 argument(s), found 2

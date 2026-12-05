@@ -1,0 +1,13 @@
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:01,  7.47it/s]Fetching 14 files:  21%|██▏       | 3/14 [00:00<00:00, 12.57it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:00<00:00, 25.92it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:01<00:00,  6.96it/s]Fetching 14 files:  93%|█████████▎| 13/14 [00:20<00:00,  6.96it/s]Fetching 14 files: 100%|██████████| 14/14 [11:03<00:00, 83.17s/it]Fetching 14 files: 100%|██████████| 14/14 [11:03<00:00, 47.36s/it]
+[32m✓ Downloaded[0m
+  path: ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-FITQ-4.00bpw
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  6.81it/s]Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00, 12.08it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:01<00:00,  3.76it/s]Fetching 7 files: 100%|██████████| 7/7 [00:10<00:00,  2.28s/it]Fetching 7 files: 100%|██████████| 7/7 [00:10<00:00,  1.51s/it]
+[32m✓ Downloaded[0m
+  path: ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
+
+real	11m14.938s
+user	0m32.580s
+sys	1m12.480s

@@ -1,0 +1,4 @@
+2026-12-05 21:11:29 memguard: watching pid:1314806, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 22 GiB now)
+2026-12-05 21:12:14 memguard: MemAvailable under 2.5 GiB for 3777 ms (min 2405 MiB) and recovered
+2026-12-05 21:12:15 memguard: MemAvailable under 2.5 GiB for 504 ms (min 2559 MiB) and recovered
+2026-12-05 21:12:18 memguard: MemAvailable under 2.5 GiB for 3274 ms (min 2484 MiB) and recovered

@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "label": "new-df2",
+  "model": "qwen4-fitq-4p0",
+  "max_tokens": 256,
+  "median_decode_tok_s": 126.84601983930497,
+  "n": 6
+ },
+ "runs": [
+  {
+   "prompt": "code",
+   "rep": 0,
+   "completion_tokens": 256,
+   "decode_s": 1.947877487167716,
+   "decode_tok_s": 130.91172400723167
+  },
+  {
+   "prompt": "prose",
+   "rep": 0,
+   "completion_tokens": 229,
+   "decode_s": 3.4147250950336456,
+   "decode_tok_s": 66.7696501635232
+  },
+  {
+   "prompt": "code",
+   "rep": 1,
+   "completion_tokens": 256,
+   "decode_s": 2.010311402147636,
+   "decode_tok_s": 126.84601983930497
+  },
+  {
+   "prompt": "prose",
+   "rep": 1,
+   "completion_tokens": 181,
+   "decode_s": 2.4603243300225586,
+   "decode_tok_s": 73.1610860419974
+  },
+  {
+   "prompt": "code",
+   "rep": 2,
+   "completion_tokens": 256,
+   "decode_s": 1.9267838969826698,
+   "decode_tok_s": 132.34488849493098
+  },
+  {
+   "prompt": "prose",
+   "rep": 2,
+   "completion_tokens": 208,
+   "decode_s": 2.8180013538803905,
+   "decode_tok_s": 73.45631673134606
+  }
+ ]
+}

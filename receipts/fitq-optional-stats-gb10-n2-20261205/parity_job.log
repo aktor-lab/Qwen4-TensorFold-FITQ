@@ -1,0 +1,30 @@
+UP old-plain after 57s
+{"label": "old-plain", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-plain", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 54.67672579101311, "n": 6}
+{"name":"old-plain","rc":0,"wall_s":99,"min_memavailable_gib":75.20,"peak_pgid_rss_gib":39.91,"memguard_triggers":0}
+UP new-plain after 30s
+{"label": "new-plain", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-plain", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 54.68676768687368, "n": 6}
+{"name":"new-plain","rc":0,"wall_s":71,"min_memavailable_gib":75.19,"peak_pgid_rss_gib":39.92,"memguard_triggers":0}
+UP new-plain2 after 30s
+{"label": "new-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 54.52079756920856, "n": 6}
+{"name":"new-plain2","rc":0,"wall_s":71,"min_memavailable_gib":75.21,"peak_pgid_rss_gib":39.92,"memguard_triggers":0}
+UP old-plain2 after 30s
+{"label": "old-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-plain2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 54.716320551541465, "n": 6}
+{"name":"old-plain2","rc":0,"wall_s":71,"min_memavailable_gib":75.22,"peak_pgid_rss_gib":39.92,"memguard_triggers":0}
+UP new-df2 after 27s
+{"label": "new-df2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "new-df2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 126.84601983930497, "n": 6}
+{"name":"new-df2","rc":0,"wall_s":54,"min_memavailable_gib":72.52,"peak_pgid_rss_gib":42.58,"memguard_triggers":0}
+UP old-df2 after 27s
+{"label": "old-df2", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
+{"label": "old-df2", "model": "qwen4-fitq-4p0", "max_tokens": 256, "median_decode_tok_s": 128.51754686160618, "n": 6}
+{"name":"old-df2","rc":0,"wall_s":55,"min_memavailable_gib":72.49,"peak_pgid_rss_gib":42.58,"memguard_triggers":0}
+{"old": "runs/old-plain.parity.json", "new": "runs/new-plain.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/old-plain2.parity.json", "new": "runs/new-plain2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/old-df2.parity.json", "new": "runs/new-df2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/old-plain.parity.json", "new": "runs/old-df2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+{"old": "runs/new-plain.parity.json", "new": "runs/new-df2.parity.json", "c1": {"requests": 8, "equal": 8, "ids_compared": 452}, "c8": {"requests": 8, "equal": 8, "ids_compared": 452}, "pass": true}
+DONE
