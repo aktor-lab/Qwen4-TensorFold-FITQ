@@ -24,9 +24,9 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 |---|---|---|---|---|
 | sm_121 (aarch64) | DGX Spark #2 | Zig 0.17.0, nvcc 13.0 | `76055ac6` (new) | `5577a1242c5b8f7b51771752f6c0c99ea1f61b6e878ce34beb54d399f65c7b76` |
 | sm_121 (aarch64) | DGX Spark #2 | Zig 0.17.0, nvcc 13.0 | `dd2cfe0a` (old) | `5dfa4afcb2908d155d66bbbfa72d50223ddc162449e708abfb4dfed5cdf607a6` |
-| sm_120 (x86_64) | RTX PRO 4500 box | Zig 0.17.0, nvcc 13.4 | `76055ac6` (new) | `5930d489cbe9b7698f57cefd366302f45d1b4a72a3fbab8dd97deaa6e42294f3` |
+| sm_120 (x86_64) | RTX PRO 4500 box | Zig 0.17.0, nvcc 13.4 | `76055ac6` (new; separate build for `test-fitq` only) | `5930d489cbe9b7698f57cefd366302f45d1b4a72a3fbab8dd97deaa6e42294f3` |
 
-Every binary was built with `zig build native -Doptimize=safe -Dnvcc=<nvcc> -Dsm=<sm> -p out`. Fresh builds are not byte-reproducible.
+Every binary in this table was built with `zig build native -Doptimize=safe -Dnvcc=<nvcc> -Dsm=<sm> -p out`. Fresh builds are not byte-reproducible. The sm_120 row is a separate build used only for `test-fitq` here; the sm_120 parity and speed gate ran binary `6e5ec0bd…`, built without `-Dnvcc` ([RTX PRO 4500 receipt](../fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)), and that is the sm_120 hash in `ENGINE_PIN.json`.
 
 - **`zig build test-fitq`**: 123/129 passed with 6 skipped, on both sm_121/aarch64 and sm_120/x86_64. `dd2cfe0a` gives 121/127. The new test runs once under each of the two test roots, which accounts for the +2. [DGX Spark #2 log](build/test-fitq-new.log) · [RTX PRO 4500 box log](sm120-build/test-fitq-new.log)
 - **Broad `zig build test`** (DGX Spark #2, sm_121): it fails on both commits, with the **identical** 50-line failure set. The failures are Metal `fitq_seam` compile errors, the Qwen4 attention host `.cpp`, `xpu_store`, `kernel_symbols`, the CUDA keep/startup tests and the Qwen3.5 launch scan. The only difference is +1 passing test in two test runs, which is the new test. [old failure set](build/fails-old.txt) · [new failure set](build/fails-new.txt)

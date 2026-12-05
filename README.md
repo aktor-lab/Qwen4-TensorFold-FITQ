@@ -175,7 +175,7 @@ Sample card (from a Basalt run on an RTX 5090, to show the layout).
 
 - [`RESULTS.md`](RESULTS.md): consolidated result tables.
 - [`receipts/`](receipts/): per-item server receipts with raw JSON, harness scripts and logs.
-- [`ENGINE_PIN.json`](ENGINE_PIN.json): pinned engine commit, binary and artifact digests.
+- [`ENGINE_PIN.json`](ENGINE_PIN.json): pinned engine commit and artifact digests. Its binary SHA-256 values identify the binaries the release gates ran; they are not a check for your own build, because builds are not byte-reproducible (the binary embeds build paths). Check the pinned commit, then run the token check or aktor-verify.
 - [`hf-model-cards/`](hf-model-cards/): the Hugging Face model cards for the five `aktor-lab` repos.
 - [`assets/`](assets/): preview banner (rendered by [`scripts/render_preview_banner.py`](scripts/render_preview_banner.py)) and the vendored OFL Space Grotesk fonts.
 - [`configs/`](configs/): per-card launch presets.

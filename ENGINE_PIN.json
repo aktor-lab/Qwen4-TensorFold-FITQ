@@ -19,6 +19,7 @@
       "tensorfold-native.sm_121.aarch64.sha256": "5577a1242c5b8f7b51771752f6c0c99ea1f61b6e878ce34beb54d399f65c7b76",
       "tensorfold-native.sm_120.x86_64.sha256": "6e5ec0bdb6522d41a2086145dc3adb1edeea768c33e5fcd7c3857f8847f531e8"
     },
+    "binaries_note": "SHA-256 of the binaries the release gates ran: sm_121 on the DGX Spark gate (zig 0.17.0, nvcc 13.0, with -Dnvcc), sm_120 on the RTX PRO 4500 gate (zig 0.17.0, nvcc 13.4, without -Dnvcc). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
     "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"}
   },
   "base_model": "Qwen/Qwen4-35B-A3B",
