@@ -42,5 +42,5 @@ sweep-confirm/1-head-tile-b2.guard
 10ac8db1f1024ba574e2f77fc7589d424d0e401f6d68986ae8b116f00abaddad  head-tile/chain.cubin
 fea99be657ec6fe191a88a0728dca950950f7f6902d17e9985988b28c0443549  lane-first/chain.cubin
 015e5cdf7433f952e9414c8a3ce09ec7c0f6c83116b9cfdf7ee514304b7a9236  served-fatbin/qwen4_moe_batch.fatbin
-87fc96fbef21305168ab680fcbf3f972070e3d3fe9a36ff4986f2bdfc4232beb  <work>/qwen4-work/item68/base-out/native/bin/tensorfold-native
+87fc96fbef21305168ab680fcbf3f972070e3d3fe9a36ff4986f2bdfc4232beb  <work>/qwen4-work/run/base-out/native/bin/tensorfold-native
 4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a  model.fitq

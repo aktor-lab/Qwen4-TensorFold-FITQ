@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n2-fitq-4p0-item86-skip-plain-ingest-reject",
+  "id": "tensorfold-gb10-n2-fitq-4p0-skip-plain-ingest-reject",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -16,6 +16,6 @@
   "verdict": "REJECT",
   "mechanistic_why": "Skipping drafter ingest preserves the target path but restarts draft context after saturation. C8 acceptance falls and the measured removal of ingest work does not offset remaining verify and scheduler overhead.",
   "reusable_rule": "Gate drafter ingest bypass on exact outputs and recovered aggregate throughput through mixed-width c8 tail rounds; proposal suppression and context reset alone did not reach plain TensorFold throughput here.",
-  "evidence_ref": "Spark 2 <work>/runs/item86-20261204/candidate-summary.json plus Maxrio9/qwen4-fitq-recipes receipts/gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/candidate-summary.json. Equal collaborators Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).",
+  "evidence_ref": "Spark 2 <work>/runs/20261204/candidate-summary.json plus private recipe repo receipts/gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/candidate-summary.json. Equal collaborators Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).",
   "quality_impact": "39/39 32-token requests and 78/78 256-token requests exact against default DFlash2. The 78 extended requests also matched plain and the proposal-only flag."
 }

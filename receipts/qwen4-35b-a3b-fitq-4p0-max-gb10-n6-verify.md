@@ -1,10 +1,10 @@
-# Qwen4-35B-A3B FITQ 1.0 (`4.00 bpw`, `--quality max` / 24 GB & Spark Tier) — Verification Receipt
+# Qwen4-35B-A3B FITQ 1.0 (`4.00 bpw`, quantizer settings kept private / 24 GB & Spark Tier) — Verification Receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**
 
 ## Summary
 
-End-to-end FITQ 1.0 `--quality max` (full multi-domain sensitivity allocation + two-sided `hout` + `convert` + `verify`) quantization of **`Qwen/Qwen4-35B-A3B`** on **DGX Spark (`DGX Spark #6`, NVIDIA GB10 `sm_121`)**, targeting the `24 GB / <= 4.0 bpw Spark` tier (`--vision int8`, `--mtp omit`, zero `t2`/`t2p5`).
+End-to-end FITQ 1.0 quantizer settings kept private (full multi-domain sensitivity allocation + two-sided `hout` + `convert` + `verify`) quantization of **`Qwen/Qwen4-35B-A3B`** on **DGX Spark (`DGX Spark #6`, NVIDIA GB10 `sm_121`)**, targeting the `24 GB / <= 4.0 bpw Spark` tier (quantizer settings kept private, quantizer settings kept private, zero `t2`/`t2p5`).
 
 ## Key Metrics
 
@@ -13,9 +13,9 @@ End-to-end FITQ 1.0 `--quality max` (full multi-domain sensitivity allocation + 
 | Source checkpoint | `Qwen/Qwen4-35B-A3B` @ `c06f0c19d9411aba77f8d5948f69ae825c7161cb` (33 shards, 105.84 GiB) |
 | Converter | `morrowmake/fitq` @ `98378b86789e79057f51df626c98aa53492b758d` |
 | Runtime | `torch 2.15.0+cu132`, `transformers 5.26.0.dev0` (`e5f7ee36`), `flash-linear-attention==0.6.1` |
-| Quality / calibration | `--quality max`, FITQ bundled 6-domain default corpus (`384x2048` rows) |
+| Quality / calibration | quantizer settings kept private, FITQ bundled 6-domain default corpus (`384x2048` rows) |
 | Format | FITQ `1.0` |
-| Target trunk width | `4.00 bpw` (`--vision int8`, `--mtp omit`) |
+| Target trunk width | `4.00 bpw` (quantizer settings kept private, quantizer settings kept private) |
 | On-disk size | `39.612 GB` (`39,611,841,216 B`) |
 | Text GPU VRAM weights | `17.087 GiB` |
 | File SHA-256 | `4f19be43fe4c9dec9b859a6d89188ce5c7275edfbf8b4a27415ae3469cbf8f58` |

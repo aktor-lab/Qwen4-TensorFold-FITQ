@@ -1,5 +1,5 @@
-Generating SQLite file <work>/qwen4-fitq/runs/tf-fitq-profile-item51/nsys_plain_c1.sqlite from <work>/qwen4-fitq/runs/tf-fitq-profile-item51/nsys_plain_c1.nsys-rep
-Processing [<work>/qwen4-fitq/runs/tf-fitq-profile-item51/nsys_plain_c1.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-armv8/reports/cuda_gpu_kern_sum.py]... 
+Generating SQLite file <work>/qwen4-fitq/runs/tf-fitq-profile/nsys_plain_c1.sqlite from <work>/qwen4-fitq/runs/tf-fitq-profile/nsys_plain_c1.nsys-rep
+Processing [<work>/qwen4-fitq/runs/tf-fitq-profile/nsys_plain_c1.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-armv8/reports/cuda_gpu_kern_sum.py]... 
 Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
 17.2,11906163456,173475,68633.3,45536.0,24384,605664,52239.3,tf_fitq_dec_plain8_16
 16.2,11227611416,186917,60067.4,10848.0,10080,2617472,194395.5,tf_fitq_dec_plain8_u1

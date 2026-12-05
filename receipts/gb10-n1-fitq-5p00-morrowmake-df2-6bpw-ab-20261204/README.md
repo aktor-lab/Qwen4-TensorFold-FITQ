@@ -1,15 +1,15 @@
-# Item 150 · Morrowmake DFlash2 FITQ 6.00-bpw drafter vs BF16 DFlash2 on DGX Spark #5 (5.00-bpw target)
+# Internal run · Morrowmake DFlash2 FITQ 6.00-bpw drafter vs BF16 DFlash2 on DGX Spark #5 (5.00-bpw target)
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
-**KEEP, not a breakthrough.** On DGX Spark #5 (GB10, `sm_121`) with the Item 131 FITQ 5.00-bpw r4096 MTP target, swapping the BF16 RadixArk DFlash2 drafter for Morrowmake's FITQ 6.00-bpw build raised 8K DFlash2 c=1 decode from 68.246 to 71.372 tok/s. That is **+4.58%**, with a paired 95% interval of +4.16% to +6.83%. c=4 rose +0.82% and c=8 rose +0.84%. Neither of those intervals excludes zero, and no cell regressed. Every greedy integer token ID matched the plain target and the BF16-drafter output. The c=1 gain is just under the +5% breakthrough bar. The result reproduces Item 134 (DGX Spark #4, 6.00-bpw target, c=1 +4.54%) on a second box and a second target tier.
+**KEEP, not a breakthrough.** On DGX Spark #5 (GB10, `sm_121`) with the internal run FITQ 5.00-bpw r4096 MTP target, swapping the BF16 RadixArk DFlash2 drafter for Morrowmake's FITQ 6.00-bpw build raised 8K DFlash2 c=1 decode from 68.246 to 71.372 tok/s. That is **+4.58%**, with a paired 95% interval of +4.16% to +6.83%. c=4 rose +0.82% and c=8 rose +0.84%. Neither of those intervals excludes zero, and no cell regressed. Every greedy integer token ID matched the plain target and the BF16-drafter output. The c=1 gain is just under the +5% breakthrough bar. The result reproduces internal run (DGX Spark #4, 6.00-bpw target, c=1 +4.54%) on a second box and a second target tier.
 
 ## Setup
 
-- Engine: the pinned Item 99 KEEP TensorFold `dd2cfe0adf2ac88ab8be72b4635506692e00254e`, binary SHA-256 `b7919e54…`, copied read-only from DGX Spark #4, with zero rebuild.
-- Target: the Item 131 Qwen4-35B-A3B FITQ 5.00-bpw r4096 + packed4 MTP pack, `model.fitq` SHA-256 `33846eb9…`. The serve folder is the verified pack symlinked unchanged, plus `tokenizer.json` and `chat_template.jinja`, as in Item 131.
+- Engine: the pinned internal run KEEP TensorFold `dd2cfe0adf2ac88ab8be72b4635506692e00254e`, binary SHA-256 `b7919e54…`, copied read-only from DGX Spark #4, with zero rebuild.
+- Target: the internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 + packed4 MTP pack, `model.fitq` SHA-256 `33846eb9…`. The serve folder is the verified pack symlinked unchanged, plus `tokenizer.json` and `chat_template.jinja`, as in internal run.
 - A: `RadixArk/Qwen4-35B-A3B-Dflash2` BF16, `model.safetensors` SHA-256 `50dd263e…`.
-- B: `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake` at revision `df32b98cc0a3`, `.fitq` SHA-256 `d93c0dcd…`. It was copied read-only from DGX Spark #4, the Item 134 download, and `sha256sum -c` passed against the upstream `.sha256`.
+- B: `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake` at revision `df32b98cc0a3`, `.fitq` SHA-256 `d93c0dcd…`. It was copied read-only from DGX Spark #4, the internal run download, and `sha256sum -c` passed against the upstream `.sha256`.
 - Server: stock clocks (SM 2,184 MHz under load), eight slots, 16,384-token context, greedy, thinking disabled, prompt cache 0. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. All jobs ran through `tools/gpu_run.py run --lease-epoch 4 --profile iterate`. There was no prefill sweep, per owner policy. [Digests](build/load-digests.txt) · [Environment](build/run-environment.txt) · [Runner](harness/run.sh)
 
 ## Load
@@ -31,7 +31,7 @@ All 48 B requests had rejected draft positions, so the verify path was exercised
 
 ## Speed: matched cold ABBA (A1 → B1 → B2 → A2), 8K calibrated prompts, 400 output IDs
 
-This uses the Item 134 harness with 400 output IDs instead of 128, which matches the Item 131/43 decode setting and avoids prefill contamination at c=8. Every request used exactly 8,192 input IDs and a distinct per-stream nonce. The panel was code, prose and structured, two reps each, at c=1/4/8. The metric is aggregate continuation tokens per interval, from the first output of any stream to the last output of any stream. All 234 B1, B2 and A2 streams matched A1's IDs exactly (93,600 greedy IDs).
+This uses the internal run harness with 400 output IDs instead of 128, which matches the internal runs decode setting and avoids prefill contamination at c=8. Every request used exactly 8,192 input IDs and a distinct per-stream nonce. The panel was code, prose and structured, two reps each, at c=1/4/8. The metric is aggregate continuation tokens per interval, from the first output of any stream to the last output of any stream. All 234 B1, B2 and A2 streams matched A1's IDs exactly (93,600 greedy IDs).
 
 | Streams | A1 | B1 | B2 | A2 | Pooled A | Pooled B | B vs faster A | Paired 95% interval |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -55,13 +55,13 @@ Spread (min to max sample, tok/s): at c=1, A was 54.5–89.1 and B was 57.5–92
 
 All 4 ABBA servers, plus the load server and the 3 parity servers, finished with zero memguard trips. The lowest MemAvailable was 66.81 GiB and the peak server RSS was 21.4 GiB. [ABBA summary](speed/abba-summary.json)
 
-## Versus Item 131 (e8d655b3, 2 reps, not a matched pair)
+## Versus internal run (e8d655b3, 2 reps, not a matched pair)
 
-Item 131 measured 8K DFlash2 c=1 at 75.3 / 57.9 / 66.2 tok/s (code / prose / structured) on the e8d655b3 binary with the BF16 drafter. Here, dd2cfe0a with the FITQ drafter measured 91.0 / 58.0 / 71.3, and dd2cfe0a with the BF16 drafter measured 86.2 / 54.8 / 68.2. Item 131's c=8 DFlash2 figures were 95.6 / 90.0 / 88.8; here B measured 111.2 / 99.0 / 101.6. Most of that c=8 gain comes from Item 99's verify-graph buckets in dd2cfe0a, not from the drafter.
+Internal run measured 8K DFlash2 c=1 at 75.3 / 57.9 / 66.2 tok/s (code / prose / structured) on the e8d655b3 binary with the BF16 drafter. Here, dd2cfe0a with the FITQ drafter measured 91.0 / 58.0 / 71.3, and dd2cfe0a with the BF16 drafter measured 86.2 / 54.8 / 68.2. Internal run's c=8 DFlash2 figures were 95.6 / 90.0 / 88.8; here B measured 111.2 / 99.0 / 101.6. Most of that c=8 gain comes from internal run's verify-graph buckets in dd2cfe0a, not from the drafter.
 
 ## Why
 
-Acceptance is unchanged, within 1.1 pp at c=1 and 0.2 pp at c=4/8. The gain comes from shorter rounds: at c=1 the round time fell 4.1%, from 29.32 to 28.13 ms. The t6 FITQ drafter reads about 1.8× fewer weight bytes than the BF16 `glm_mm16` path, which shortens the serial drafter phase. Item 86 measured that phase at about 8% of GPU time at c=1 and about 4% at c=8. At c=4 and c=8, batched target verification dominates and the gain stays inside noise.
+Acceptance is unchanged, within 1.1 pp at c=1 and 0.2 pp at c=4/8. The gain comes from shorter rounds: at c=1 the round time fell 4.1%, from 29.32 to 28.13 ms. The t6 FITQ drafter reads about 1.8× fewer weight bytes than the BF16 `glm_mm16` path, which shortens the serial drafter phase. Internal run measured that phase at about 8% of GPU time at c=1 and about 4% at c=8. At c=4 and c=8, batched target verification dominates and the gain stays inside noise.
 
 ## Files
 

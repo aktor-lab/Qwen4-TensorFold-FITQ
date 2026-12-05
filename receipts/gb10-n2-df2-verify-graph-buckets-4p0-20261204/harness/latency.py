@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 124: per-cell TTFT and active-span medians for each ABBA arm (A pooled a1+a2, B pooled b1+b2)."""
+"""Internal run: per-cell TTFT and active-span medians for each ABBA arm (A pooled a1+a2, B pooled b1+b2)."""
 import json
 from pathlib import Path
 from statistics import median

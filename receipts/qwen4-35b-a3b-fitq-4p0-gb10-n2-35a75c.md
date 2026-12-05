@@ -1,9 +1,9 @@
-# Qwen4-35B-A3B FITQ 1.0 4.00 bpw on TensorFold, DGX Spark (`DGX Spark #2`, GB10 `sm_121`) — Item #51 P0 Profile & Env-Knob A/B Receipt
+# Qwen4-35B-A3B FITQ 1.0 4.00 bpw on TensorFold, DGX Spark (`DGX Spark #2`, GB10 `sm_121`) — internal run P0 Profile & Env-Knob A/B Receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
 Date: 2026-12-04. Stock clocks. Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s hold / 1.0 GiB hard): **0 triggers** (115–116 GiB `MemAvailable` at launch across all 12 server launches).
-Raw artifacts: [`gb10-n2-20261204-36b84b/`](gb10-n2-20261204-36b84b/) (`.nsys-rep` / `.sqlite` retained on `gb10-n2:<work>/qwen4-fitq/runs/tf-fitq-profile-item51/`).
+Raw artifacts: [`gb10-n2-20261204-36b84b/`](gb10-n2-20261204-36b84b/) (`.nsys-rep` / `.sqlite` retained on `gb10-n2:<work>/qwen4-fitq/runs/tf-fitq-profile/`).
 
 ## Summary & Verdict
 
@@ -17,7 +17,7 @@ Raw artifacts: [`gb10-n2-20261204-36b84b/`](gb10-n2-20261204-36b84b/) (`.nsys-re
 
 | Item | Value |
 |---|---|
-| Engine | TensorFold `Maxrio9/tensorfold-lab` `item43-qwen4-load-fixes` @ `e8d655b3858df49e6c7b95984b8ced2f38b207be` |
+| Engine | TensorFold `private lab engine` `qwen4-load-fixes` @ `e8d655b3858df49e6c7b95984b8ced2f38b207be` |
 | Model | `Qwen4-35B-A3B-fitq-4p0-r4096/model.fitq` (sha256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a`) |
 | Drafter | `RadixArk/Qwen4-35B-A3B-Dflash2` (or `off` for `P_plain`) |
 | Serve flags | `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0` |

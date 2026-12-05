@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Item #131 job A: sha check + tf-fitq-admit --card-cap 32 + fitq eval KL/top-1 vs local BF16 (memguarded).
+# Internal run job A: sha check + tf-fitq-admit --card-cap 32 + fitq eval KL/top-1 vs local BF16 (memguarded).
 set -u
-R=<work>/runs/20261204-item131-fitq-5p00-serve
+R=<work>/runs/20261204-fitq-5p00-serve
 P=<work>/runs/20261204-qwen4-35b-a3b-5p00-42d29304/out
 G=<work>/runs/20261204-fitq-42d29304-gate42
 cd "$R"; chmod +x guarded.sh

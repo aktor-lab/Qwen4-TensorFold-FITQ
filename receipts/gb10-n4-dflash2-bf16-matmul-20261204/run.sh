@@ -2,10 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 [[ $(hostname -s) == DGX Spark #4 ]]
-model=$HOME/runs/item66-20261204/serve-model
+model=$HOME/runs/20261204/serve-model
 draft=$HOME/models/RadixArk--Qwen4-35B-A3B-Dflash2
 binary=$PWD/candidate/native/bin/tensorfold-native
-oracle=$HOME/runs/item99-20261204
+oracle=$HOME/runs/20261204
 phase=$1
 exec 9>/tmp/gpu.lock
 flock -w 180 9

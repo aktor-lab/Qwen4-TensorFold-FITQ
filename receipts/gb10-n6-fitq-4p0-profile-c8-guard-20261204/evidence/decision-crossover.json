@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n2-fitq-4p0-item86-dflash2-crossover",
+  "id": "tensorfold-gb10-n2-fitq-4p0-dflash2-crossover",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -16,6 +16,6 @@
   "verdict": "CONDITIONAL",
   "mechanistic_why": "At c8 the draft verifier handles 16\u201327 rows for eight active requests, and graph-attributed kernel coverage fell to 24.1% versus the plain round graph's 99.4%. This overhead near saturation offsets the saved target rounds for some workloads, while code retained a throughput lead.",
   "reusable_rule": "Enable DFlash2 for c1\u20134 on this GB10 FITQ pack and measure the actual workload mix from c5 upward before choosing a fixed threshold. Use both E2E and common decode-window rates when prefill is staggered.",
-  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/crossover-all.json and profile-summary.json. Equal collaborators Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).",
+  "evidence_ref": "private recipe repo receipts/gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/crossover-all.json and profile-summary.json. Equal collaborators Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).",
   "quality_impact": "252/252 256-token greedy results matched exactly."
 }

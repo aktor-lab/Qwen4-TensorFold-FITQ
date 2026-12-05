@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-model=<work>/runs/item66-20261204/serve-model
+model=<work>/runs/20261204/serve-model
 draft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
-baseline=${ITEM99_BASELINE:-./baseline-native}
-candidate=${ITEM74_BINARY:-./tensorfold-native}
+baseline=${BASELINE:-./baseline-native}
+candidate=${BINARY:-./tensorfold-native}
 server_label=
 [[ $(hostname -s) == DGX Spark #4 ]]
 exec 9>/tmp/gpu.lock

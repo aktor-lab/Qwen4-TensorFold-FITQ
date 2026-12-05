@@ -16,6 +16,6 @@
     "DGX Spark #5",
     "DGX Spark #6"
   ],
-  "notes": "Scout card 20261204-1929 (df32b98cc0a3): Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake vs baseline RadixArk/Qwen4-35B-A3B-Dflash2 (BF16) on Item 99 KEEP TensorFold binary (dd2cfe0a, zero rebuild). Item 86 Nsight showed drafter BF16 matmuls (glm_mm16_16/64) take 8.0% at c=1 and 4.1% at c=8; 6.00 bpw FITQ cuts drafter DRAM traffic ~2.6x on GB10 while target verification keeps exact greedy parity. Verify TensorFold loads the FITQ drafter cleanly, check exact greedy token ID parity against target, measure mean accept length + c=1/4/8 tok/s via matched cold ABBA on GB10 (4.00 or 6.00 bpw r4096 target). Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai).",
+  "notes": "Scout card 20261204-1929 (df32b98cc0a3): Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake vs baseline RadixArk/Qwen4-35B-A3B-Dflash2 (BF16) on internal run KEEP TensorFold binary (dd2cfe0a, zero rebuild). Internal run Nsight showed drafter BF16 matmuls (glm_mm16_16/64) take 8.0% at c=1 and 4.1% at c=8; 6.00 bpw FITQ cuts drafter DRAM traffic ~2.6x on GB10 while target verification keeps exact greedy parity. Verify TensorFold loads the FITQ drafter cleanly, check exact greedy token ID parity against target, measure mean accept length + c=1/4/8 tok/s via matched cold ABBA on GB10 (4.00 or 6.00 bpw r4096 target). Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai).",
   "tier_class": "exact"
 }

@@ -1,4 +1,4 @@
-# Item #238: TensorFold 1.3.10 (`e02a3e4e`) TFQ v6 / TFP6 CUDA Evaluation on Qwen4-35B-A3B (GB10 `sm_121a`)
+# Internal run: TensorFold 1.3.10 (`e02a3e4e`) TFQ v6 / TFP6 CUDA Evaluation on Qwen4-35B-A3B (GB10 `sm_121a`)
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.  
 **Date:** 2026-12-05  
@@ -6,17 +6,17 @@
 **Hardware:** NVIDIA GB10 DGX Spark (121 GiB unified LPDDR5X, `sm_121a`, stock clocks, `lease_epoch=21`)  
 **Evaluated Upstream Release:** `ashhart/TensorFold@e02a3e4e1a647ae44c0b546cf9257e3ee153a85c` (v1.3.10, range `ec066317..e02a3e4e`, commits `15bac5f65`, `64c86075f`, `4e953e409`, `ff78f74ce`, `5cb7b5010`)  
 **Evaluated Checkpoint:** `TensorFold/Qwen4-35B-A3B-TFQ-Ultra-4.50bpw@76b5c11840f0abd833ff81c7cdd431837a848249` (`62.69 GiB` disk / `24.54 GiB` VRAM: 40 `moe_L00..39.tffp6` shards at 4.50 bpw routed + 6.0 bpw shared, 13 untouched BF16 non-MoE/PLE shards)  
-**Incumbent Champion:** `Maxrio9/tensorfold-lab@dd2cfe0ad` serving `Qwen4-35B-A3B-fitq-4p0-r4096` (`40.01 GB` disk, SHA-256 `4067a980...`); DFlash2 champion adds self-quantized FITQ-6.00bpw drafter (`Item #160`)
+**Incumbent Champion:** `private lab engine @ dd2cfe0ad` serving `Qwen4-35B-A3B-fitq-4p0-r4096` (`40.01 GB` disk, SHA-256 `4067a980...`); DFlash2 champion adds self-quantized FITQ-6.00bpw drafter (`internal run`)
 
 ---
 
-## Verdict: **REJECT** (3.27×–11.2× slower decode than incumbent FITQ; does not supersede `tensorfold-lab`)
+## Verdict: **REJECT** (3.27×–11.2× slower decode than incumbent FITQ; does not supersede `private lab engine`)
 
-1. **(a) Decode `c=1 / c=4 / c=8` and KL vs BF16:** Upstream TensorFold 1.3.10 (`e02a3e4e` + `TFQ-Ultra-4.50bpw`) passes exact greedy token-ID parity (`512/512` on both `spec_0` repeat and `spec_8` concurrent `c=8`), and achieves `0.03254` mean forward KL vs BF16 (`0.03140` under Item #43's uniform domain weights, PPL ratio `0.99855`, between FITQ 4.00 bpw `0.03695` and FITQ 6.00 bpw `0.02479`). However, its GB10 decode throughput is **dramatically slower** than our incumbent FITQ 4.00 bpw FlashNext stack across every concurrency level:
+1. **(a) Decode `c=1 / c=4 / c=8` and KL vs BF16:** Upstream TensorFold 1.3.10 (`e02a3e4e` + `TFQ-Ultra-4.50bpw`) passes exact greedy token-ID parity (`512/512` on both `spec_0` repeat and `spec_8` concurrent `c=8`), and achieves `0.03254` mean forward KL vs BF16 (`0.03140` under internal run's uniform domain weights, PPL ratio `0.99855`, between FITQ 4.00 bpw `0.03695` and FITQ 6.00 bpw `0.02479`). However, its GB10 decode throughput is **dramatically slower** than our incumbent FITQ 4.00 bpw FlashNext stack across every concurrency level:
    - **`c=1` decode:** `53.42 -> 16.34 tok/s` (**`-69.42%`**, `3.27×` slower plain; **`4.60×` slower** vs FITQ 4.00 bpw + DFlash2 6.00 bpw at `75.17 tok/s`). Confirmed at exact 8,192-token prompt as well (`15.7–17.0 tok/s`, `ttft=152.0 s`).
    - **`c=4` aggregate decode:** `102.94 -> 9.53 tok/s` (**`-90.74%`**, `10.8×` slower; per-stream `28.69 -> 5.10 tok/s`).
    - **`c=8` aggregate decode:** `136.54 -> 12.18 tok/s` (**`-91.08%`**, `11.2×` slower; per-stream `21.34 -> 4.42 tok/s`).
-2. **(b) Supersede vs Rebase (`Maxrio9/tensorfold-lab` `qwen4-fitq` / `dd2cfe0ad`):** **`e02a3e4e` does NOT supersede our `tensorfold-lab` patches.** Upstream implements an independent clean-room `families/qwen4/` stack for its own `.tffp6` format with zero `.fitq` support, zero CUDA graphs, zero Qwen4 DFlash2/MTP drafting (`native_host.zig` explicitly refuses `--drafter` and `--mtp-*`), and zero Qwen4 logprobs support. Merging or rebasing `tensorfold-lab` (13–14 commits past merge-base `420bd93f`) onto `e02a3e4e` (1,121 commits past `420bd93f`) hits **47 conflicting files** (`git merge-tree --write-tree`).
+2. **(b) Supersede vs Rebase (`private lab engine` `qwen4-fitq` / `dd2cfe0ad`):** **`e02a3e4e` does NOT supersede our `private lab engine` patches.** Upstream implements an independent clean-room `families/qwen4/` stack for its own `.tffp6` format with zero `.fitq` support, zero CUDA graphs, zero Qwen4 DFlash2/MTP drafting (`native_host.zig` explicitly refuses `--drafter` and `--mtp-*`), and zero Qwen4 logprobs support. Merging or rebasing `private lab engine` (13–14 commits past merge-base `420bd93f`) onto `e02a3e4e` (1,121 commits past `420bd93f`) hits **47 conflicting files** (`git merge-tree --write-tree`).
 3. **Levers to enqueue:** **None.** Zero kernels or runtime flags in `e02a3e4e` outperform our existing FlashNext FITQ stack on GB10 decode (`c=1/4/8`).
 
 ---
@@ -35,7 +35,7 @@ Fresh cold processes in `A1 -> B1 -> A2` order via `tools/gpu_run.py` (`--lease-
 | **`c=1`** | Median TTFT (`1068/1079` tok) | `0.385 s` (`~2,791 tok/s`) | `20.253 s` (`~53.0 tok/s`) | `52.6×` slower |
 | **`c=8`** | Median TTFT (`1068/1079` tok) | `1.758 s` | `163.386 s` | `92.9×` slower |
 
-**8,192-token prompt observation on `e02a3e4e` (`parity_b_8k_observed.log`, 4 requests + repeat, `cached=0`):** `c=1` decode `15.7–17.0 tok/s`, `ttft=152.0–152.4 s` (~54 tok/s ungraphed 16-tok chunk prefill), confirming `c=1` decode rate is context-invariant (`~16.3 tok/s`) vs our incumbent FITQ 4.00 bpw Plain `53.36 tok/s` (`2.90 s` TTFT) and DFlash2 FITQ-6.00bpw `75.17 tok/s` (Item #160).
+**8,192-token prompt observation on `e02a3e4e` (`parity_b_8k_observed.log`, 4 requests + repeat, `cached=0`):** `c=1` decode `15.7–17.0 tok/s`, `ttft=152.0–152.4 s` (~54 tok/s ungraphed 16-tok chunk prefill), confirming `c=1` decode rate is context-invariant (`~16.3 tok/s`) vs our incumbent FITQ 4.00 bpw Plain `53.36 tok/s` (`2.90 s` TTFT) and DFlash2 FITQ-6.00bpw `75.17 tok/s` (internal run).
 
 **Unified-memory safety (`memguard.sh 2.5/4s/1.0`):**
 - `iter_a1`: `rc=0`, min `MemAvailable=74.28 GiB`, peak RSS `42.71 GiB`, **0 triggers**.
@@ -51,11 +51,11 @@ Evaluated on the bundled 6-domain `fitq eval` held-out set (`32 × 2048 = 65,504
 
 | Pack | Disk / VRAM | Forward KL mean | Top-1 | Top-5 | PPL Quant / BF16 (`ratio`) | HC Flips (`p >= 0.9`) |
 |---|---|---:|---:|---:|---:|---:|
-| **FITQ 4.00 bpw r4096** (Item #43, DGX Spark #2) | `40.01 GB` | `0.03695` | `93.97%` | `99.71%` | `3.807 / 3.813` (`0.9983`) | `25 / 33,226` (`0.0752%`) |
+| **FITQ 4.00 bpw r4096** (internal run, DGX Spark #2) | `40.01 GB` | `0.03695` | `93.97%` | `99.71%` | `3.807 / 3.813` (`0.9983`) | `25 / 33,226` (`0.0752%`) |
 | **TFP6 Ultra 4.50 bpw** (`e02a3e4e` A8, DGX Spark #2) | `62.69 GiB` / `24.54 GiB` | **`0.03254`** (`0.03140`*)| **`94.17%`** | **`99.76%`** | `4.1637 / 4.1697` (`0.99855`) | `13 / 31,405` (`0.0414%`) |
-| **FITQ 6.00 bpw 96gb** (Item #95, DGX Spark #4) | `48.43 GB` | **`0.02479`** | **`95.03%`** | **`99.87%`** | `3.808 / 3.804` (`1.0009`) | `8 / 33,181` (`0.0241%`) |
+| **FITQ 6.00 bpw 96gb** (internal run, DGX Spark #4) | `48.43 GB` | **`0.02479`** | **`95.03%`** | **`99.87%`** | `3.808 / 3.804` (`1.0009`) | `8 / 33,181` (`0.0241%`) |
 
-*\*Weighted by Item #43's exact `(6, 6, 5, 5, 5, 5)/32` domain row counts (raw run used `7, 6, 5, 5, 7, 2`).*
+*\*Weighted by internal run's exact `(6, 6, 5, 5, 5, 5)/32` domain row counts (raw run used `7, 6, 5, 5, 7, 2`).*
 
 | Domain | FITQ 4.00 KL | **TFP6 Ultra 4.50 KL** | FITQ 6.00 KL | TFP6 Top-1 | TFP6 PPL Ratio |
 |---|---:|---:|---:|---:|---:|
@@ -99,10 +99,10 @@ TFP6 Ultra 4.50 bpw improves KL over FITQ 4.00 bpw by ~12–15% (expected from +
 
 ---
 
-## Rebase vs Supersede Audit (`Maxrio9/tensorfold-lab` vs `ashhart/TensorFold@e02a3e4e`)
+## Rebase vs Supersede Audit (`private lab engine` vs `ashhart/TensorFold@e02a3e4e`)
 
 - **Merge-base:** `420bd93fbec9b019e5c3b3f3b317e9169892e963`
-- **Divergence:** `1,121` upstream commits (`420bd93f..e02a3e4e`) vs `13` commits (`lab/qwen4-fitq` @ `132382609`) / `14` commits (`lab/feat/item99-df2-tp1-verify-graph-buckets` @ `dd2cfe0ad`).
+- **Divergence:** `1,121` upstream commits (`420bd93f..e02a3e4e`) vs `13` commits (`lab/qwen4-fitq` @ `132382609`) / `14` commits (`lab/feat/df2-tp1-verify-graph-buckets` @ `dd2cfe0ad`).
 - **Supersede verdict:** **NO.** `e02a3e4e` provides zero `.fitq` support, zero FlashNext Qwen4 FITQ kernels, zero CUDA graphs for Qwen4, zero Qwen4 DFlash2/MTP drafting, and zero Qwen4 logprobs.
 - **Exact `git merge-tree --write-tree` conflict list (47 files, identical for both `lab/qwen4-fitq` and `dd2cfe0ad`):**
   - **Build & CUDA registry (3):** `build.zig`, `zig/build/cuda_kernels.zig`, `zig/src/cuda/root.zig`

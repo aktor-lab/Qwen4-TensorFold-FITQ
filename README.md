@@ -33,7 +33,7 @@ The 6.00, 5.00 and 3.50 bpw repos are still uploading. Their SHA-256 values abov
 
 All four targets are `r4096` packs: every Hadamard input block is at most 4,096 wide, so TensorFold's admission check accepts them unchanged. "File size" counts the `.fitq` file bytes (10⁹ B). The large on-disk size relative to the bpw comes from the int8 vision tower, the int8 embedding and the host-side PLE n-gram tables. Only the text trunk is GPU-resident (see the card-resident column below).
 
-The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35B-A3B-Dflash2` BF16 drafter (47 t6 linears + 34 exact tensors, no calibration data). See [Item #160](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md).
+The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35B-A3B-Dflash2` BF16 drafter (47 t6 linears + 34 exact tensors, no calibration data). See [receipt](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md).
 
 ## Accuracy vs BF16
 
@@ -41,22 +41,22 @@ The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35
 
 | Tier | Size | Forward KL (nats/tok) | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | MTP head | Receipt |
 |---|---:|---:|---:|---:|---:|---|---:|---|---|
-| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [#95](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [#248](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
-| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [#131](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
-| **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [#43](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [#128](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [receipt 1](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
+| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
 
 - 5.00 bpw cuts mean KL by about 17 % against 4.00 bpw; 6.00 bpw cuts it by 33 % and has a third of the high-confidence flips.
 - **Multilingual is the weakest domain at every tier.** KL is 0.069 at 6.00, 0.082 at 5.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**. The other five domains sit between 0.009 and 0.046 at every tier.
 - Perplexity stays within ±0.3 % of BF16 for all tiers. BF16 reference PPL differs slightly between hosts (3.804–3.813) because of a PyTorch fallback kernel on some hosts; compare KL and top-k, which are scored within each run.
 - `weights_sha256` (FITQ payload digest): 6.00 `020ee0c7…`, 4.00 `670a2ce5…`, 3.50 `a944210c…`.
-- The built-in MTP heads (4.00, 5.00, 3.50) serve exactly but are slower than plain decode on this engine (Items #43, #170), so use the DFlash2 drafter instead.
+- The built-in MTP heads (4.00, 5.00, 3.50) serve exactly but are slower than plain decode on this engine (internal runs), so use the DFlash2 drafter instead.
 
 ## Speed
 
 Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 output tokens unless noted. Cells are **code / prose / structured**. "DFlash2" in the first two tables uses the RadixArk BF16 drafter; the FITQ-6 drafter table follows.
 
-### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw ([Item #82](receipts/qwen4-35b-a3b-fitq-4p0-rtxpro6000-sm120.md))
+### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw ([receipt](receipts/qwen4-35b-a3b-fitq-4p0-rtxpro6000-sm120.md))
 
 | Mode | c=1 decode tok/s | c=4 aggregate | c=8 aggregate | 128K c=1 decode | Peak VRAM (8K×8 / 128K×1) |
 |---|---|---|---|---|---|
@@ -69,12 +69,12 @@ Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 outpu
 
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg | DFlash2 c=8 agg | 128K c=1 plain / DFlash2 (code) | Receipt |
 |---|---|---|---|---|---|---|
-| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [#248](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
-| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [#131](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
-| 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [#43](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [#128](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [receipt](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
+| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
 
-¹ End-to-end aggregate including prefill (the Item #43 harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
+¹ End-to-end aggregate including prefill (the internal run harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
 
 ### FITQ-6 DFlash2 drafter vs BF16 drafter on DGX Spark (pinned engine `dd2cfe0a`)
 
@@ -82,9 +82,9 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 | Target tier | BF16 drafter c=1 | **FITQ-6 drafter c=1** | Δ c=1 (95 % CI) | Δ c=4 / c=8 | Output tokens | Receipt |
 |---|---:|---:|---|---|---:|---|
-| 4.00 bpw | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % | 128 | [#160](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md) |
-| 5.00 bpw | 68.25 | 71.37 | +4.58 % (+4.16 to +6.83) † | +0.82 % / +0.84 % | 400 | Item #150 |
-| 6.00 bpw | 66.57 | 69.66 | +4.54 % (+3.43 to +5.45) † | +1.16 % / +0.41 % | 128 | Item #134 |
+| 4.00 bpw | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % | 128 | [receipt](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md) |
+| 5.00 bpw | 68.25 | 71.37 | +4.58 % (+4.16 to +6.83) † | +0.82 % / +0.84 % | 400 | Internal run |
+| 6.00 bpw | 66.57 | 69.66 | +4.54 % (+3.43 to +5.45) † | +1.16 % / +0.41 % | 128 | Internal run |
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter (same 47 t6 linears, same payload size). On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target, which is within noise. The drafter uses 0.28 GiB of FITQ weights plus 0.19 GiB of scratch, against 0.51 GiB of BF16 weights; acceptance is unchanged and the gain comes from shorter drafter rounds.
 
@@ -140,9 +140,25 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qw
 
 Add `--no-thinking` to disable the reasoning preamble. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
 
+## Verify your setup (`aktor-verify`)
+
+With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded. Pick the manifest for the tier you serve (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`):
+
+```sh
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.5 aktor-verify \
+  --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json \
+  --engine-version dd2cfe0a --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
+```
+
+The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM (peak system memory on DGX Spark), 8 sanity checks and the weights check: `--weights` takes the path to the `model.fitq` file the server loaded, hashes it and says `verified` when it matches the Models table above (`declared` otherwise). The manifests send `enable_thinking: false`. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
+
+<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.3/docs/sample-card.png" alt="aktor-verify sample card" width="360">
+
+Sample card (from a Basalt run on an RTX 5090, to show the layout).
+
 ## Engine notes
 
-- The receipts above were measured on TensorFold `e8d655b3` (Items #43, #82, #128, #131, #248) and on the pinned `dd2cfe0a` (drafter A/B rows). `dd2cfe0a` is `e8d655b3` plus DFlash2 verify-graph buckets; it reproduced all 192 parity requests (15,360 greedy integer token IDs) of its parent on both GB10 hosts.
+- The receipts above were measured on TensorFold `e8d655b3` (internal runs) and on the pinned `dd2cfe0a` (drafter A/B rows). `dd2cfe0a` is `e8d655b3` plus DFlash2 verify-graph buckets; it reproduced all 192 parity requests (15,360 greedy integer token IDs) of its parent on both GB10 hosts.
 - Exact parity: on every tier, DFlash2 output equals plain greedy output, and c=6/c=8 concurrent output equals solo output.
 - All runs used stock clocks and a memory guard (2.5 GiB soft / 1.0 GiB hard floor), with zero guard trips.
 

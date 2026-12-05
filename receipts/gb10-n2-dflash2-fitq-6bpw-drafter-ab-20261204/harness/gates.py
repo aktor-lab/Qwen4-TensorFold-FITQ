@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 74 exact-ID parity and eight-arm speed receipt."""
+"""Internal run exact-ID parity and eight-arm speed receipt."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json

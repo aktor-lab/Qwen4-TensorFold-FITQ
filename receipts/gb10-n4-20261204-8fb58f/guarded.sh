@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Item #95 guarded runner: setsid process group + memguard (2.5 GiB soft / 4s / 1.0 GiB hard) + min MemAvailable sampler.
+# Internal run guarded runner: setsid process group + memguard (2.5 GiB soft / 4s / 1.0 GiB hard) + min MemAvailable sampler.
 # usage: guarded.sh NAME -- CMD...    (cwd = run dir; writes NAME.log NAME.pgid NAME.memguard.log NAME.summary.json)
 set -u; export LC_ALL=C
-D=<work>/runs/item95-20261204; cd "$D"
+D=<work>/runs/20261204; cd "$D"
 name=$1; shift; [[ "$1" == "--" ]] && shift
 MG=<lab>/fleet/memguard.sh
 t0=$(date +%s)

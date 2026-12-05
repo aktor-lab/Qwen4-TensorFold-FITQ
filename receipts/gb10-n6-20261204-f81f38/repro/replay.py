@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import time
 
-from item68_bench import exact_prompt, parallel
+from bench import exact_prompt, parallel
 from speed_receipt import chat_once
 
 
@@ -32,7 +32,7 @@ def main():
         for rep in range(args.reps):
             for workload in args.workloads:
                 for width in args.concurrency:
-                    nonce = f"item111-{args.phase}-{workload}-c{width}-r{rep}"
+                    nonce = f"run-{args.phase}-{workload}-c{width}-r{rep}"
                     prompts = [exact_prompt(base, workload, f"{nonce}-s{i}") for i in range(width)]
                     prompt_hashes = [hashlib.sha256(prompt.encode()).hexdigest() for prompt in prompts]
                     epoch = time.time()

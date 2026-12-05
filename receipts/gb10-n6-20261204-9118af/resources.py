@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the SM121a resources for all Item #71 Qwen4 GDN dispatch targets."""
+"""Verify the SM121a resources for all internal run Qwen4 GDN dispatch targets."""
 import json
 from pathlib import Path
 import re

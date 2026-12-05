@@ -1,4 +1,4 @@
-# Item 137 · Morrowmake DFlash2 FITQ 6.00-bpw drafter vs the BF16 DFlash2 drafter on DGX Spark #2 (4.00-bpw r4096 target)
+# Internal run · Morrowmake DFlash2 FITQ 6.00-bpw drafter vs the BF16 DFlash2 drafter on DGX Spark #2 (4.00-bpw r4096 target)
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
@@ -10,7 +10,7 @@ No build ran. Both arms used one SHA-verified TensorFold binary and one target. 
 
 | | |
 |---|---|
-| Engine | TensorFold `dd2cfe0adf2ac88ab8be72b4635506692e00254e`, `tensorfold-native` SHA-256 `b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64` (the Item 99/124 binary) |
+| Engine | TensorFold `dd2cfe0adf2ac88ab8be72b4635506692e00254e`, `tensorfold-native` SHA-256 `b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64` (the internal runs binary) |
 | Target | Qwen4-35B-A3B FITQ 4.00-bpw r4096, `model.fitq` `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` |
 | A (control) | RadixArk/Qwen4-35B-A3B-Dflash2 BF16, `model.safetensors` `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`, 0.51 GiB of weights on the device |
 | B (candidate) | Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake @ `df32b98c`, a single `.fitq` file of 455,691,776 bytes with SHA-256 `d93c0dcd9a15c504b8d37e5711d606e96b5907b4be6f27f849ba45ed42f232a1`, 47 t6 linears using 0.28 GiB of FITQ matrices and kit plus 0.19 GiB of scratch |
@@ -18,11 +18,11 @@ No build ran. Both arms used one SHA-verified TensorFold binary and one target. 
 | Serve | `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12 TF_FLASHNEXT_PLE_HOLD=anon`, `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, FP8 KV, greedy |
 | Guard | Every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. All 7 servers had **0 trips**, and minimum MemAvailable was 72.4 GiB. |
 
-The harness is Item 124's `gates.py`, `prompts.py` and `guarded.sh`, unchanged. `run.sh` was reduced to one binary with two drafter arms. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
+The harness is internal run's `gates.py`, `prompts.py` and `guarded.sh`, unchanged. `run.sh` was reduced to one binary with two drafter arms. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
 
 ### Artifact provenance
 
-The Hugging Face repo returned 200 at around 19:48 UTC and listed the `.fitq` file at the size shown above. A direct download on DGX Spark #2 stalled at 67 MB. By about 19:59 UTC the repo and its pinned-revision `resolve` URL both returned **401**, and `author=Morrowmake` listed no Qwen4 repos, which means the drafter was withdrawn or made private upstream. The exact file was instead copied from DGX Spark #4's Item 134 staging directory (`~/models/Morrowmake--…`), which had downloaded it at 19:46 UTC. It was checked against the upstream `.fitq.sha256` (`d93c0dcd…`) on both hosts before use. [Withdrawal evidence](evidence/gb10-n2-artifact-check.txt) · [Upstream config](evidence/upstream-config.json)
+The Hugging Face repo returned 200 at around 19:48 UTC and listed the `.fitq` file at the size shown above. A direct download on DGX Spark #2 stalled at 67 MB. By about 19:59 UTC the repo and its pinned-revision `resolve` URL both returned **401**, and `author=Morrowmake` listed no Qwen4 repos, which means the drafter was withdrawn or made private upstream. The exact file was instead copied from DGX Spark #4's internal run staging directory (`~/models/Morrowmake--…`), which had downloaded it at 19:46 UTC. It was checked against the upstream `.fitq.sha256` (`d93c0dcd…`) on both hosts before use. [Withdrawal evidence](evidence/gb10-n2-artifact-check.txt) · [Upstream config](evidence/upstream-config.json)
 
 ## Step 1: load
 
@@ -30,7 +30,7 @@ The drafter loaded cleanly on the 4.00-bpw target with no pairing error. TensorF
 
 ## Step 2: parity against the plain-target oracle (exact integer IDs)
 
-The oracle was Item 124's `tier2-plain-128.json`, which is the plain (no-drafter) output of the same binary and target on DGX Spark #2, SHA-256 `0693caec…`. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs at c=1, 4 and 8 with a 128-token cap. Concurrent rows were also checked against the solo rows.
+The oracle was internal run's `tier2-plain-128.json`, which is the plain (no-drafter) output of the same binary and target on DGX Spark #2, SHA-256 `0693caec…`. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs at c=1, 4 and 8 with a 128-token cap. Concurrent rows were also checked against the solo rows.
 
 | Drafter | Requests | IDs | Mismatches | Tokens per round | Requests with rejected drafts |
 |---|---:|---:|---:|---:|---:|
@@ -65,7 +65,7 @@ Here "tokens/round" means output tokens per verify round, including the bonus to
 
 - **Accept length held.** At c=1 the two drafters had exactly the same accepted count (712 over 818 rounds). At c=4 and c=8 the difference was within 0.4%. Quantizing the drafter to t6 did not measurably change proposal quality on this panel.
 - **The gain comes from the drafter's weight reads.** The device-resident drafter weights shrink from 0.51 GiB to 0.28 GiB. At c=1 a round is dominated by memory traffic, and the measured 1.6 ms saved per round fits a smaller draft weight stream on GB10's roughly 273 GB/s LPDDR5X. At c=4 and c=8 the target's verify work dominates each round. The drafter's share is smaller there, so the active-span gain falls inside noise, while per-stream decode still gains 2–3%.
-- **Scope.** This result covers the 4.00-bpw r4096 target on DGX Spark #2. Item 134 on DGX Spark #4 tests the same drafter on the 6.00-bpw pack.
+- **Scope.** This result covers the 4.00-bpw r4096 target on DGX Spark #2. Internal run on DGX Spark #4 tests the same drafter on the 6.00-bpw pack.
 
 ## Follow-ups
 

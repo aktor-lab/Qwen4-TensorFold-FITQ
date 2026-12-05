@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n1-gb10-fitq5p0-item170-native-mtp-vs-dflash2-fitq6-reject",
+  "id": "tensorfold-gb10-n1-gb10-fitq5p0-native-mtp-vs-dflash2-fitq6-reject",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -9,24 +9,15 @@
   "quant": "FITQ-5.00bpw-r4096-mtp target (528 packed4 + 13 exact mtp.* tensors); drafters: native MTP head vs Morrowmake DFlash2-FITQ-6.00bpw",
   "bottleneck_class": "speculative_verify",
   "lever": "speculative_decoding",
-  "knob": "--drafter mtp (native FITQ packed4 MTP head, 'drafts: MTP + copies') vs --drafter Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98 vs --drafter off on TensorFold e8d655b38 (binary a7644bd6, Item 131 build), zero rebuild; DGX Spark #5 Item 131 5.00-bpw pack.",
+  "knob": "--drafter mtp (native FITQ packed4 MTP head, 'drafts: MTP + copies') vs --drafter Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98 vs --drafter off on TensorFold e8d655b38 (binary a7644bd6, internal run build), zero rebuild; DGX Spark #5 internal run 5.00-bpw pack.",
   "baseline": "DGX Spark #5 matched P1->M1->D1->P2, 8,192-ID calibrated prompts, 400 output IDs, prompt cache 0, code/prose/structured x2. Plain P1/P2 c=1/4/8 51.39|51.96 / 85.55|85.54 / 99.96|99.87 tok/s; 19.4/35.7/44.8 ms per round.",
   "candidate": "Native MTP M1 c=1/4/8 50.75/70.16/82.06 tok/s, dl 1.297/1.222/1.224 tok/round, accept 24.8/18.5/18.6%, 26.4/49.4/69.5 ms per round. DFlash2-FITQ6 D1 71.23/90.90/100.44 tok/s, dl 1.956/1.824/1.827, 28.2/59.3/79.2 ms per round.",
   "delta": "MTP vs faster plain: c=1 -2.3% (95% -9.0% to +0.0%), c=4 -18.0% (-20.8% to -16.7%), c=8 -17.9% (-21.3% to -16.2%). DFlash2-FITQ6 vs faster plain: c=1 +37.1% (+11.3% to +74.5%), c=4 +6.25% (+1.7% to +15.8%), c=8 +0.5% (-3.1% to +9.6%). MTP vs DFlash2: -28.8% / -22.8% / -18.3%.",
   "verdict": "REJECT",
   "mechanistic_why": "Native packed4 MTP drafts ~1.2 tokens per round at only 18.6-24.8% per-draft acceptance (dl 1.22-1.30), while the draft step lengthens each round to 1.36x a plain step at c=1 and 1.38-1.55x at c=4/8; break-even dl is ~1.36-1.55, so every cell loses. DFlash2-FITQ6 rounds cost about the same but yield dl 1.83-1.96.",
   "reusable_rule": "On TensorFold e8d655b38 / GB10 FITQ targets, do not enable --drafter mtp with a packed4 MTP head: it is exact but slower than plain at c=1/4/8. Keep DFlash2-FITQ-6.00bpw as the FITQ drafter (c<=4) and plain at c=8. Re-test MTP only after the head precision (exact/BF16 MTP linears) or the MTP draft-step batching changes, and gate on dl > round-time ratio vs plain.",
-  "evidence_ref": "Maxrio9/qwen4-fitq-recipes@544b1c3 receipts/gb10-n5-mtp-vs-df2-20261204/README.md, speed/aba-summary.json, parity/parity-summary.json, parity/fast-gate-m.json",
+  "evidence_ref": "private recipe repo @ 544b1c3 receipts/gb10-n5-mtp-vs-df2-20261204/README.md, speed/aba-summary.json, parity/parity-summary.json, parity/fast-gate-m.json",
   "quality_impact": "none: MTP and DFlash2 each matched plain on 48/48 parity requests (6,144 IDs, c=1/4/8), fast_gate exact parity-first PASS for both; 234/234 ABA streams (93,600 IDs) matched P1. Zero memguard trips in 9 servers.",
-  "tags": [
-    "qwen4",
-    "fitq",
-    "mtp",
-    "dflash2",
-    "sm121",
-    "aba",
-    "DGX Spark #5",
-    "item170"
-  ],
+  "tags": ["qwen4", "fitq", "mtp", "dflash2", "sm121", "aba", "DGX Spark #5", "internal run"],
   "notes": "Engine gap for Neon follow-up: FITQ packed4 MTP serving is wired (no CLI gap) but acceptance is low; test an exact/BF16 MTP head and MTP draft-step batching at c>=4. Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
 }

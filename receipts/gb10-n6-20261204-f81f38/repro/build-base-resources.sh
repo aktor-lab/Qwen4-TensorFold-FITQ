@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 [[ $(hostname -s) == DGX Spark #2 ]]
 root=$PWD
-staged=$HOME/runs/item71-20261204
+staged=$HOME/runs/20261204
 base=e8d655b3858df49e6c7b95984b8ced2f38b207be
 nv=/usr/local/cuda/bin
 exec 9>/tmp/gpu.lock

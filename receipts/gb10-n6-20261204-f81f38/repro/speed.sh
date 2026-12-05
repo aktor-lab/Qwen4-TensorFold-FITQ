@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-exec 8>/tmp/item111-speed.lock
+exec 8>/tmp/speed.lock
 flock -n 8
 for ((i=0;i<240;i++)); do
     if [[ -s evidence/profile-summary.json ]]; then break; fi

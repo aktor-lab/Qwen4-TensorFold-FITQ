@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # srvctl.sh start NAME DRAFTER CONTEXT PARALLEL | stop NAME
-D=<work>/runs/item58-20261204; cd "$D"
+D=<work>/runs/20261204; cd "$D"
 case $1 in
 start)
   nohup ./guarded.sh "$2" -- ./serve.sh "$3" "$4" "$5" >/dev/null 2>&1 &

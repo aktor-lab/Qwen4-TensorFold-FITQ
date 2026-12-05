@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #82 greedy integer-ID parity (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai).
+"""Internal run greedy integer-ID parity (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai).
 6 short prompts + one ~8K-token prompt, temperature 0, return_token_ids=true. Checks: solo repeat, solo vs concurrent,
 and (with --reference) drafted vs plain, by exact integer token-ID sequence from the response tensorfold.token_ids."""
 import argparse, concurrent.futures as cf, json, time, urllib.request

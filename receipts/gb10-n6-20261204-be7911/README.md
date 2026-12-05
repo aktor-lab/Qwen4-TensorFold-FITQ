@@ -1,4 +1,4 @@
-# Item 75 | Qwen4 MoE GDN decode on DGX Spark #6
+# Internal run | Qwen4 MoE GDN decode on DGX Spark #6
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
@@ -36,11 +36,11 @@ Every throughput cell is the higher parent arm median → mean of the candidate 
 - Six-prompt 128-token chat parity matched 12/12 requests in each mode, six solo and six submitted together. All 60 ABBA workloads per mode produced identical IDs in all four arms, including the 48 8K c=8 requests. There were 480 measured requests across both brackets.
 - All eight servers drained with zero memguard triggers. Guard-recorded minimum MemAvailable was 69.26 GiB. During server PID observation, peak MemAvailable was 114.91 GiB plain and 114.80 GiB DFlash2. Peak observed compute-process memory was 24.07 GiB. Swap held at 1,505.82 MiB throughout sampled execution. GPU temperature peaked at 75 °C.
 - Native CUDA and card-side n-gram lookup were active. The server recorded zero prompt-cache hits and zero prefix-restore fallbacks. DFlash2 logged 5,691–5,713 verified draft tokens and 2,899–2,906 accepted per arm including warmup. Its aggregate acceptance was stable across ABBA. Both builds reported the same optional grammar library warning. The benchmark sent plain generation requests, including text prompts about structured output and tools.
-- Item 71 supplied the staged candidate's Tier-0 and 62/62 FITQ contract evidence. Item 75 verified the binary hashes and ran the new quality and performance gates. The bracket measures the combined dispatch change, so it leaves the contribution of individual kernels unresolved.
+- internal run supplied the staged candidate's Tier-0 and 62/62 FITQ contract evidence. Internal run verified the binary hashes and ran the new quality and performance gates. The bracket measures the combined dispatch change, so it leaves the contribution of individual kernels unresolved.
 
 ## Reproduction
 
-The test ran on a single NVIDIA GB10 DGX Spark (SM121a, 121.63 GiB unified memory) at stock clocks under DGX Spark #6 lease epoch 3. Both arms used native TensorFold CUDA and the same Qwen4-35B-A3B r4096 4.00 bpw FITQ pack from Item 58. The pack file SHA-256 recorded by Item 71 is `60d1a7fe704768de15593fba3a6843761f949cba81a42430553e36c095d24071`. The binaries match the recorded Item 71 SHA-256 sums. The baseline uses `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The measured candidate uses `7ac5f40e347ce280e35fd011b92681df42261d78` with `TF_FLASHNEXT_GDN_KHEAD=0`. DFlash2 uses the staged `RadixArk/Qwen4-35B-A3B-Dflash2` drafter.
+The test ran on a single NVIDIA GB10 DGX Spark (SM121a, 121.63 GiB unified memory) at stock clocks under DGX Spark #6 lease epoch 3. Both arms used native TensorFold CUDA and the same Qwen4-35B-A3B r4096 4.00 bpw FITQ pack from internal run. The pack file SHA-256 recorded by internal run is `60d1a7fe704768de15593fba3a6843761f949cba81a42430553e36c095d24071`. The binaries match the recorded internal run SHA-256 sums. The baseline uses `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The measured candidate uses `7ac5f40e347ce280e35fd011b92681df42261d78` with `TF_FLASHNEXT_GDN_KHEAD=0`. DFlash2 uses the staged `RadixArk/Qwen4-35B-A3B-Dflash2` drafter.
 
 The parity gate used six fixed chat prompts at 128 generated token IDs, once solo and once concurrently, for each arm and mode. Benchmarks used a fresh server in each arm, identical warmup with a separate prompt, `--context 33792 --parallel 8 --no-thinking --prompt-cache-gib 0`, greedy generation with EOS ignored, and per-request nonces formatted identically across arms. Each mode used its own A1 → B1 → B2 → A2 bracket. Each arm ran six samples per cell, two repetitions each of code, prose and structured prompts. Tokenized inputs were clipped to exactly 8,192 or 32,768 IDs and checked against server usage. The 8K cells generated exactly 128 tokens per stream. The 32K cell generated one token to isolate prefill.
 

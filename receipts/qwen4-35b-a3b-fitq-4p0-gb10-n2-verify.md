@@ -31,7 +31,7 @@ First end-to-end FITQ 1.0 quantization and independent verification of **`Qwen/Q
 
 ## Linked Files
 
-- Recipe config: `configs/qwen4-35b-a3b-fitq-4p0-spark-32gb.json`
-- Widthmap: `configs/qwen4-35b-a3b-fitq-4p0-spark-32gb.widthmap.json`
-- Planner JSON: `receipts/qwen4-35b-a3b-fitq-4p0-plan.json`
+- Recipe config: quantizer settings kept private
+- Quantizer settings kept private
+- Planner JSON: quantizer settings kept private
 - Verification JSON: `receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-verify.json`

@@ -1,23 +1,23 @@
-# Item 124 · Item 99 DFlash2 verify graphs cross-checked on DGX Spark #2 (4.00-bpw r4096)
+# Internal run · internal run DFlash2 verify graphs cross-checked on DGX Spark #2 (4.00-bpw r4096)
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
-**REJECT for the 4.00-bpw GB10 cross.** The candidate reproduced every greedy integer token ID. The Item 99 c=8 DFlash2 gain did not carry over: DFlash2 c=8 measured 41.064 tok/s against the faster control at 41.145, a change of -0.20% with a paired 95% interval of -1.58% to +0.43%. DFlash2 c=4 improved by +0.73% (+0.02% to +0.88%), and DFlash2 c=1 regressed by -0.89% (-2.18% to -0.67%). Every cell stayed inside the 2% regression gate. This result applies only to the 4.00-bpw pack on DGX Spark #2. It does not overturn the Item 99 KEEP for the 6.00-bpw pack on DGX Spark #4.
+**REJECT for the 4.00-bpw GB10 cross.** The candidate reproduced every greedy integer token ID. The internal run c=8 DFlash2 gain did not carry over: DFlash2 c=8 measured 41.064 tok/s against the faster control at 41.145, a change of -0.20% with a paired 95% interval of -1.58% to +0.43%. DFlash2 c=4 improved by +0.73% (+0.02% to +0.88%), and DFlash2 c=1 regressed by -0.89% (-2.18% to -0.67%). Every cell stayed inside the 2% regression gate. This result applies only to the 4.00-bpw pack on DGX Spark #2. It does not overturn the internal run KEEP for the 6.00-bpw pack on DGX Spark #4.
 
 ## Binaries
 
-No build ran. DGX Spark #1 built both binaries for Item 99. They were copied to DGX Spark #2 and SHA-256 verified on both hosts. [DGX Spark #1 hashes](build/gb10-n1-source.sha256) · [DGX Spark #2 hashes and environment](build/run-environment.txt)
+No build ran. DGX Spark #1 built both binaries for internal run. They were copied to DGX Spark #2 and SHA-256 verified on both hosts. [DGX Spark #1 hashes](build/gb10-n1-source.sha256) · [DGX Spark #2 hashes and environment](build/run-environment.txt)
 
-| Arm | Commit | DGX Spark #1 path in `~/runs/item99-20261204` | SHA-256 |
+| Arm | Commit | DGX Spark #1 path in `~/runs/20261204` | SHA-256 |
 |---|---|---|---|
 | A (parent) | `e8d655b3858df49e6c7b95984b8ced2f38b207be` | `build-base/native/bin/tensorfold-native` | `91e292f387ac721e9efadbc610c30df567dddb805855b57b0191620b751dad44` |
 | B (candidate) | `dd2cfe0adf2ac88ab8be72b4635506692e00254e` | `build-fixed/native/bin/tensorfold-native` | `b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64` |
 
-Note: DGX Spark #2 had no SHA-matched parent binary already staged, so this run used the Item 99 A build, which is the same one used in the Item 99 receipt.
+Note: DGX Spark #2 had no SHA-matched parent binary already staged, so this run used the internal run A build, which is the same one used in the internal run receipt.
 
 ## Settings
 
-The model was Qwen4-35B-A3B FITQ 4.00-bpw r4096, with `model.fitq` SHA-256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a`, the same file as Items 68 and 86. The drafter was local RadixArk DFlash2 (`model.safetensors` `50dd263e…`). Every server had `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12` and `TF_FLASHNEXT_PLE_HOLD=anon` pinned, which are the Item 68 and Item 99 values. The serve flags were `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, with FP8 KV, greedy sampling and stock clocks. Every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. The harness is Item 99's, changed only in its paths, model name and host check. [Runner](harness/run.sh)
+The model was Qwen4-35B-A3B FITQ 4.00-bpw r4096, with `model.fitq` SHA-256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a`, the same file as internal runs and 86. The drafter was local RadixArk DFlash2 (`model.safetensors` `50dd263e…`). Every server had `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12` and `TF_FLASHNEXT_PLE_HOLD=anon` pinned, which are the internal run and internal run values. The serve flags were `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, with FP8 KV, greedy sampling and stock clocks. Every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. The harness is internal run's, changed only in its paths, model name and host check. [Runner](harness/run.sh)
 
 ## Parity (parent oracle → candidate, exact integer IDs)
 
@@ -64,4 +64,4 @@ Each request used exactly 8,192 input IDs and 128 output IDs, with code, prose a
 
 ## Interpretation
 
-On DGX Spark #2 with the 4.00-bpw pack, the verify-graph buckets do not raise c=8 DFlash2 throughput, which was the KEEP criterion for Item 99. The one gain that cleared its interval was DFlash2 c=4, at about +0.7% active-span and +2.0% summed decode. That gain is offset by a small but significant DFlash2 c=1 loss. The c=1 loss is plausible because the candidate replays padded row buckets, which adds launch rows (Item 99 measured +1.58 mean rows per verify). With the lighter 4.00-bpw weights, those rows cost more relative to the host-launch time the graph saves. Plain mode is flat, as expected, because the change only touches the shared DFlash2 verify path. At c=8 on this pack, DFlash2 is still slightly slower than plain (41.06–41.15 against 41.39–41.46 tok/s).
+On DGX Spark #2 with the 4.00-bpw pack, the verify-graph buckets do not raise c=8 DFlash2 throughput, which was the KEEP criterion for internal run. The one gain that cleared its interval was DFlash2 c=4, at about +0.7% active-span and +2.0% summed decode. That gain is offset by a small but significant DFlash2 c=1 loss. The c=1 loss is plausible because the candidate replays padded row buckets, which adds launch rows (internal run measured +1.58 mean rows per verify). With the lighter 4.00-bpw weights, those rows cost more relative to the host-launch time the graph saves. Plain mode is flat, as expected, because the change only touches the shared DFlash2 verify path. At c=8 on this pack, DFlash2 is still slightly slower than plain (41.06–41.15 against 41.39–41.46 tok/s).

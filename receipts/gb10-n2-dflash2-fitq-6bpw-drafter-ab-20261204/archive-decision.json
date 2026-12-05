@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n2-gb10-fitq4p0-item137-dflash2-fitq6-drafter-keep",
+  "id": "tensorfold-gb10-n2-gb10-fitq4p0-dflash2-fitq6-drafter-keep",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -16,16 +16,8 @@
   "verdict": "KEEP",
   "mechanistic_why": "The DFlash2 drafter is weight-read bound on GB10 LPDDR5X; t6 FITQ cuts its resident weights from 0.51 to 0.28 GiB, saving ~1.6 ms per c=1 round (27.9 -> 26.3 ms) with identical acceptance. At c>=4 the target verify dominates the round, so the saving shrinks to 2-3% of per-stream decode.",
   "reusable_rule": "Quantize DFlash2 drafters to ~6 bpw FITQ on bandwidth-bound unified-memory cards: acceptance is unchanged and c=1 gains scale with drafter-bytes / round-bytes. Expect gains to fade as concurrency grows and target verify dominates.",
-  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n2-dflash2-fitq-6bpw-drafter-ab-20261204/README.md, speed/abba-summary.json, parity/parity-b-128.json",
+  "evidence_ref": "private recipe repo receipts/gb10-n2-dflash2-fitq-6bpw-drafter-ab-20261204/README.md, speed/abba-summary.json, parity/parity-b-128.json",
   "quality_impact": "96/96 parity requests (12,288 IDs) matched the plain-target oracle exactly at c=1/4/8; 234/234 ABBA rows (29,952 IDs) matched A1. Zero memguard trips in 7 servers.",
-  "tags": [
-    "qwen4",
-    "fitq",
-    "dflash2",
-    "drafter-quant",
-    "sm121",
-    "abba",
-    "DGX Spark #2"
-  ],
-  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Upstream HF repo withdrawn (401) mid-run; SHA-verified copy taken from DGX Spark #4 Item 134 staging. Re-confirm licence before redistribution. Scoped to the 4.00-bpw r4096 target on DGX Spark #2."
+  "tags": ["qwen4", "fitq", "dflash2", "drafter-quant", "sm121", "abba", "DGX Spark #2"],
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Upstream HF repo withdrawn (401) mid-run; SHA-verified copy taken from DGX Spark #4 internal run staging. Re-confirm licence before redistribution. Scoped to the 4.00-bpw r4096 target on DGX Spark #2."
 }

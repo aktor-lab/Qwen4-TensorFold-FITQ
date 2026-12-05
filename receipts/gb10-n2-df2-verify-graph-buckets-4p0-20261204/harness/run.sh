@@ -3,8 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 model=<work>/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096
 draft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
-baseline=${ITEM124_BASELINE:-./baseline-native}
-candidate=${ITEM124_CANDIDATE:-./tensorfold-native}
+baseline=${BASELINE:-./baseline-native}
+candidate=${CANDIDATE:-./tensorfold-native}
 server_label=
 [[ $(hostname -s) == spark-edf7 ]]
 exec 9>/tmp/gpu.lock

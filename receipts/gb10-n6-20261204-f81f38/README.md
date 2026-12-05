@@ -1,4 +1,4 @@
-# Item 111 · GB10 FITQ lean expert pipeline
+# Internal run · GB10 FITQ lean expert pipeline
 
 Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai) are equal collaborators.
 
@@ -24,14 +24,14 @@ The native build passed 11/11 steps. The focused FlashNext FITQ host target repo
 
 Across plain and DFlash2, all 26 one-stage requests at c=1/4/8 returned the control's 128 greedy IDs (3,328/3,328 IDs). Independently restarted controls and plain versus DFlash2 matched on the same panel.
 
-| c8 mode | Projection | Control ns/routed row | One stage ns/routed row | Change | Item 86 routed-row coverage |
+| c8 mode | Projection | Control ns/routed row | One stage ns/routed row | Change | Internal run routed-row coverage |
 |---|---|---:|---:|---:|---:|
 | Plain | Gate/up | 2927.13 | 2957.16 | +1.03% | 100% |
 | Plain | Down | 1634.36 | 1606.40 | −1.71% | 100% |
 | DFlash2 | Gate/up | 2063.52 | 2038.76 | −1.20% | 94.12% |
 | DFlash2 | Down | 1039.67 | 1023.12 | −1.59% | 94.04% |
 
-Plain's two changes cancel out. DFlash2's timing advantage is concentrated in B2. The common DFlash2 replay buckets cover 16–25 target rows. The profiler also saw larger launch grids beyond the Item 86 range. Those grids no longer identify target row count uniquely and were excluded from the weighted comparison. The raw traces remain on Spark 2, and the per-shape call counts and times are in the receipt.
+Plain's two changes cancel out. DFlash2's timing advantage is concentrated in B2. The common DFlash2 replay buckets cover 16–25 target rows. The profiler also saw larger launch grids beyond the internal run range. Those grids no longer identify target row count uniquely and were excluded from the weighted comparison. The raw traces remain on Spark 2, and the per-shape call counts and times are in the receipt.
 
 ## Cold served ABBA
 
@@ -48,4 +48,4 @@ Each mode ran 72 timed batches over the four arms. The stronger plain c8 baselin
 
 All 312 timed candidate responses (39,936/39,936 IDs) matched the corresponding controls. Both restarted controls passed, as did the c8 profile replays at 256 IDs. The audit verified exact prompt lengths, zero cached prompt tokens and active drafting for DFlash2. Across 22 guarded containers, the minimum MemAvailable was 68.17 GiB, with clean exits and zero watchdog trips.
 
-The evidence includes [per-arm throughput and parity](evidence/speed-summary.json), [per-shape kernel timing](evidence/profile-summary.json), [container audit](evidence/arm-audit.json) and [binary and fatbin hashes](evidence/binaries.sha256). The run used a fenced fleet lease for Item 111. There was no matching issue in the private lab and ATC was absent.
+The evidence includes [per-arm throughput and parity](evidence/speed-summary.json), [per-shape kernel timing](evidence/profile-summary.json), [container audit](evidence/arm-audit.json) and [binary and fatbin hashes](evidence/binaries.sha256). The run used a fenced fleet lease for internal run. There was no matching issue in the private lab and ATC was absent.

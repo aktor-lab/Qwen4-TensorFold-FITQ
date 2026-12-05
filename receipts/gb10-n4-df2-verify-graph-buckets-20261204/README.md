@@ -1,19 +1,19 @@
-# Item 99 · Qwen4 TP1 DFlash2 verify graphs on DGX Spark #4
+# Internal run · Qwen4 TP1 DFlash2 verify graphs on DGX Spark #4
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
-**KEEP for the new matched DGX Spark #4 workload best.** DFlash2 c=8 reached 43.565 tok/s against the faster control at 43.386, a +0.413% gain with a paired 95% interval of +0.017% to +0.832%. Both candidate arms cleared the faster control and the previous Item 74 matched result. All protected c=1 and c=4 cells cleared the 2% regression gate.
+**KEEP for the new matched DGX Spark #4 workload best.** DFlash2 c=8 reached 43.565 tok/s against the faster control at 43.386, a +0.413% gain with a paired 95% interval of +0.017% to +0.832%. Both candidate arms cleared the faster control and the previous internal run matched result. All protected c=1 and c=4 cells cleared the 2% regression gate.
 
 ## Candidate
 
-`dd2cfe0adf2ac88ab8be72b4635506692e00254e` branches directly from `e8d655b3858df49e6c7b95984b8ced2f38b207be`. It stages attention, GDN and PLE descriptors for eligible Qwen4 TP1 shared DFlash2 verify passes and replays the padded row shape with `SharedKey`. The graph writes the shared logits slab. The post-replay copies use each lane's real row count and destination, and positions, cache writes, rollback keeps and drafter bookkeeping continue to use real lane counts. The candidate uses the existing verify kernels and adds a negative-lane guard to FP8 attention for synthetic rows. [Private TensorFold commit](https://github.com/Maxrio9/tensorfold-lab/commit/dd2cfe0adf2ac88ab8be72b4635506692e00254e)
+`dd2cfe0adf2ac88ab8be72b4635506692e00254e` branches directly from `e8d655b3858df49e6c7b95984b8ced2f38b207be`. It stages attention, GDN and PLE descriptors for eligible Qwen4 TP1 shared DFlash2 verify passes and replays the padded row shape with `SharedKey`. The graph writes the shared logits slab. The post-replay copies use each lane's real row count and destination, and positions, cache writes, rollback keeps and drafter bookkeeping continue to use real lane counts. The candidate uses the existing verify kernels and adds a negative-lane guard to FP8 attention for synthetic rows. [Private TensorFold commit](https://github.com/aktor-lab/TensorFold/commit/dd2cfe0adf2ac88ab8be72b4635506692e00254e)
 
 ## Build and parity
 
 - DGX Spark #1 Grace cores 12–19 built A and B with Zig 0.17.0, nvcc 13.0, `-Dsm=121` and the same frozen kernel assets apart from B's Qwen4 GDN and Flash Next attention images. The affected CUDA translation units compiled for both `sm_121a` and `sm_120a`. The audited staged and attention entries had no register spills and used at most 17 KiB of static shared memory. The staged Qwen4 chain went from 72 registers and 16 bytes each of spill loads and stores to 64 registers and zero spills. Three unrelated entries in the Qwen4 image retain the parent's spills. [Static audit](build/static-final.json) · [Whole-image spill comparison](build/whole-image-spill-delta.json) · [Artifact hashes](build/artifacts.sha256)
 - The 142 focused graph, glue and nonfinite host tests passed. The broader host suite logged existing failures, including the Qwen3.5 launch scan reproduced against A. [Focused build](build/fixed.log) · [Broader run](build/tier0.log) · [Parent launch-scan rerun](build/baseline-launch-scan.log)
 - The first build reproduced 48 plain short and long requests and eight solo DFlash2 requests, then encountered an illegal address on its first shared c=4 DFlash2 request. The FP8 pair kernel was reading cache descriptors using the synthetic lane index of `-1`. The final build checks that index before reading the pointer. The failed run terminated under memguard with zero watchdog triggers. [First-attempt evidence](parity/first-attempt/qualify.log)
-- The final build reproduced all 192 requests and 15,360 greedy integer token IDs against the parent. Plain and DFlash2 each used eight short and eight exactly 8,192-ID prompts at c=1, c=4 and c=8 for both 32 and 128 generated IDs. The short group included the six-prompt panel and two fillers. All DFlash2 requests had rejected draft positions, including 41 distinct drafted/accepted count pairs in the 128-token panel. The rebuilt A also reproduced all 128 overlapping Item 74 oracle cases. [Parity summary](parity/parity-summary.json) · [Item 74 comparison](parity/oracle-comparison.json)
+- The final build reproduced all 192 requests and 15,360 greedy integer token IDs against the parent. Plain and DFlash2 each used eight short and eight exactly 8,192-ID prompts at c=1, c=4 and c=8 for both 32 and 128 generated IDs. The short group included the six-prompt panel and two fillers. All DFlash2 requests had rejected draft positions, including 41 distinct drafted/accepted count pairs in the 128-token panel. The rebuilt A also reproduced all 128 overlapping internal run oracle cases. [Parity summary](parity/parity-summary.json) · [comparison](parity/oracle-comparison.json)
 
 ## DGX Spark #4 steady c=8 Nsight comparison
 
@@ -40,13 +40,13 @@ B used 16, 20, 24, 28 and 32 launch rows. Graph attribution rose 75.89 percentag
 | RollbackManyKey | A | 0 | 0 | 0 | 0 | 0 |
 | RollbackManyKey | B | 0 | 0 | 0 | 0 | 0 |
 
-The per-key receipt records timestamps, action, replay rows and launch calls for each instrumented cache pass. The coverage and launch measurements use separately built instrumented binaries. [Profile summary](profile/profile-summary.json) · [Per-pass keys](profile/key-telemetry.json) · [Nsight A trace](profile/profile-a-c8.nsys-rep) · [Nsight B trace](profile/profile-b-c8.nsys-rep)
+The per-key receipt records timestamps, action, replay rows and launch calls for each instrumented cache pass. The coverage and launch measurements use separately built instrumented binaries. [Profile summary](profile/profile-summary.json) · [Per-pass keys](profile/key-telemetry.json) · Nsight A trace (profiler capture kept private) · Nsight B trace (profiler capture kept private)
 
 ## Benchmark settings
 
 DGX Spark #4 used the existing Qwen4-35B-A3B 6.00-bpw r4096 FITQ pack with SHA-256 `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` and local RadixArk DFlash2. The server used stock clocks, eight slots, a 16,384-token capacity, FP8 KV, greedy sampling, disabled thinking and zero prompt cache. Every server ran under memguard with a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor. [Environment and model digests](build/run-environment.txt) · [Reproduction runner](harness/run.sh)
 
-Each mode used four cold server processes in A1, B1, B2, A2 order. The workload panel used code, prose and structured output, with two matched samples each at c=1, c=4 and c=8. Every request in the timed panel used exactly 8,192 input IDs and 128 output IDs, with distinct per-stream nonces. The benchmark gates use aggregate continuation tokens per interval from the first output of any stream to the last output of any stream, matching the Item 74 metric. Later requests can prefill during that interval. The paired bootstrap compares the pooled B median with the faster A median.
+Each mode used four cold server processes in A1, B1, B2, A2 order. The workload panel used code, prose and structured output, with two matched samples each at c=1, c=4 and c=8. Every request in the timed panel used exactly 8,192 input IDs and 128 output IDs, with distinct per-stream nonces. The benchmark gates use aggregate continuation tokens per interval from the first output of any stream to the last output of any stream, matching the internal run metric. Later requests can prefill during that interval. The paired bootstrap compares the pooled B median with the faster A median.
 
 ## Cold ABBA results
 

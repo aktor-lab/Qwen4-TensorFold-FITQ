@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Item 150 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): Morrowmake DFlash2-FITQ-6.00bpw drafter vs BF16 RadixArk DFlash2
-# on DGX Spark #5 (GB10), FITQ 5.00-bpw r4096 MTP target (Item 131 pack), pinned Item 99 KEEP TensorFold dd2cfe0a
-# (sha256 b7919e54...), zero rebuild. Item 134 harness, 400 output tokens (Item 131/43 decode setting).
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): Morrowmake DFlash2-FITQ-6.00bpw drafter vs BF16 RadixArk DFlash2
+# on DGX Spark #5 (GB10), FITQ 5.00-bpw r4096 MTP target (internal run pack), pinned internal run KEEP TensorFold dd2cfe0a
+# (sha256 b7919e54...), zero rebuild. Internal run harness, 400 output tokens (internal runs decode setting).
 set -euo pipefail
 cd "$(dirname "$0")"
-model=<work>/runs/20261204-item131-fitq-5p00-serve/pack
-draft_a=<work>/runs/20261204-item131-fitq-5p00-serve/models/RadixArk--Qwen4-35B-A3B-Dflash2
+model=<work>/runs/20261204-fitq-5p00-serve/pack
+draft_a=<work>/runs/20261204-fitq-5p00-serve/models/RadixArk--Qwen4-35B-A3B-Dflash2
 draft_b=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
 exe=../bin/tensorfold-native
 [[ $(hostname -s) == spark ]]
@@ -60,10 +60,10 @@ case "$mode" in
     python3 -u gates.py parity --mode plain --cap 128 --out parity-plain-128.json
     stop_server
     start_server parity-a "$draft_a"
-    ITEM150_COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-a-128.json --reference parity-plain-128.json || echo "PARITY_A_RC=$?"
+    COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-a-128.json --reference parity-plain-128.json || echo "PARITY_A_RC=$?"
     stop_server
     start_server parity-b "$draft_b"
-    ITEM150_COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-b-128.json --reference parity-plain-128.json || echo "PARITY_B_RC=$?"
+    COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-b-128.json --reference parity-plain-128.json || echo "PARITY_B_RC=$?"
     stop_server
     python3 parity_summary.py | tee parity-summary.json
     ;;

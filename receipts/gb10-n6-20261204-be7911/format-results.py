@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Format the Item 75 ABBA throughput and headroom tables from the summary."""
+"""Format the internal run ABBA throughput and headroom tables from the summary."""
 import json
 from pathlib import Path
 

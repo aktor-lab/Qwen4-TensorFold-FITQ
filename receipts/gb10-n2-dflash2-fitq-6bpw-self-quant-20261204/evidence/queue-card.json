@@ -15,5 +15,5 @@
     "DGX Spark #5",
     "DGX Spark #6"
   ],
-  "notes": "Unblocks Track 2 public release after Morrowmake HF drafter returned HTTP 401 (Item #137 KEEP: +7.62% c=1 69.78->75.29 tok/s, exact parity, receipt 69c78d8). Quantize local RadixArk--Qwen4-35B-A3B-Dflash2 BF16 checkpoint (~0.51 GiB) to 6.00-bpw FITQ using Morrowmake/fitq 42d29304 (rot_in<=4096, fitq verify PASS), confirm TensorFold dd2cfe0a (b7919e54, zero rebuild) loads cleanly, verify 100% exact greedy token-ID parity (c=1/4/8) vs plain target and cold ABBA vs BF16 drafter under memguard.sh, sanitize & push receipt to Maxrio9/qwen4-fitq-recipes, and record/validate in archive.py. Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
+  "notes": "Unblocks Track 2 public release after Morrowmake HF drafter returned HTTP 401 (internal run KEEP: +7.62% c=1 69.78->75.29 tok/s, exact parity, receipt 69c78d8). Quantizer settings kept private, fitq verify PASS), confirm TensorFold dd2cfe0a (b7919e54, zero rebuild) loads cleanly, verify 100% exact greedy token-ID parity (c=1/4/8) vs plain target and cold ABBA vs BF16 drafter under memguard.sh, sanitize & push receipt to private recipe repo, and record/validate in archive.py. Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
 }

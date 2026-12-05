@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 [[ $(hostname -s) == DGX Spark #2 ]]
 exec 9>/tmp/gpu.lock
 flock -w 3600 9
-base=$HOME/runs/item71-20261204
+base=$HOME/runs/20261204
 sha=e8d655b3858df49e6c7b95984b8ced2f38b207be
 if [[ ! -d candidate-src/.git ]]; then
     git clone --quiet "$base/base.bundle" candidate-src

@@ -10,7 +10,7 @@
         "context": 33792,
         "concurrency": 8,
         "datasets": [
-          "Item 71 six-prompt parity panel and three matched raw prompt workloads, 6 samples per arm per ABBA cell"
+          "Internal run six-prompt parity panel and three matched raw prompt workloads, 6 samples per arm per ABBA cell"
         ],
         "metrics": {
           "exactness": "pass"
@@ -26,7 +26,7 @@
   "changed": "7ac5f40e347ce280e35fd011b92681df42261d78, TF_FLASHNEXT_GDN_KHEAD=0 on candidate only",
   "engine": "TensorFold",
   "engine_version": "e8d655b38 and 7ac5f40e, SM121a SASS",
-  "engine_repo": "Maxrio9/tensorfold-lab",
+  "engine_repo": "private lab engine",
   "image": null,
   "launch_cmd": null,
   "launch_file": "run-gates.sh",
@@ -43,7 +43,7 @@
   "spec": "plain and DFlash2",
   "drafter": "off and RadixArk/Qwen4-35B-A3B-Dflash2",
   "datasets": [
-    "Item 71 six-prompt parity panel and three matched raw prompt workloads, 6 samples per arm per ABBA cell"
+    "Internal run six-prompt parity panel and three matched raw prompt workloads, 6 samples per arm per ABBA cell"
   ],
   "harness": "gates.py, run-gates.sh",
   "seed": null,
@@ -79,7 +79,7 @@
   "launch": {
     "path": "run-gates.sh",
     "sha256": "10d0bd054ddf417dfa4cf09c648feedcaf912de3d1d5981efc71825db37c50cd",
-    "text": "#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nmodel=<work>/runs/20261204-qwen4-35b-a3b-24gb-spark/out-r4096\ndraft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2\nstaged=<work>/runs/item71-20261204\nserver_label=\nserver_wrapper=\nstop_server() {\n  if [[ -z $server_wrapper ]]; then return; fi\n  if read -r pid < \"$server_label.pgid\" && kill -0 \"$pid\" 2>/dev/null; then\n    kill -TERM -- \"-$pid\"\n  fi\n  wait \"$server_wrapper\" || true\n  server_wrapper=\n}\ntrap stop_server EXIT\ntrap 'exit 143' TERM\ntrap 'exit 130' INT\n\nstart_server() {\n  server_label=$1-server\n  local exe=$2 drafter=$3 context=$4\n  rm -f \"$server_label.pgid\"\n  local -a config=(env -u TF_FLASHNEXT_GDN_KHEAD)\n  [[ $exe == \"$staged/build-b/\"* ]] && config+=(TF_FLASHNEXT_GDN_KHEAD=0)\n  ./guarded.sh \"$server_label\" -- \"${config[@]}\" \"$exe\" serve \"$model\" --host 127.0.0.1 --port 19071     --name qwen4-fitq-4p0 --backend cuda --no-update-check --drafter \"$drafter\" --context \"$context\"     --parallel 8 --no-thinking --prompt-cache-gib 0 > \"$server_label.outer\" 2>&1 &\n  server_wrapper=$!\n  for ((i=0;i<180;i++)); do\n    if curl -fsS http://127.0.0.1:19071/v1/models > /dev/null 2>&1; then return; fi\n    if ! kill -0 \"$server_wrapper\" 2>/dev/null; then tail -30 \"$server_label.log\" >&2; return 1; fi\n    sleep 1\n  done\n  tail -30 \"$server_label.log\" >&2\n  return 1\n}\n\nmode=$1\ncase \"$mode\" in\n  oracle)\n    for d in plain dflash2; do\n      drafter=off\n      [[ $d == dflash2 ]] && drafter=$draft\n      name=tier1-$d-a\n      start_server \"$name\" baseline/native/bin/tensorfold-native \"$drafter\" 16384\n      for phase in parity long-parity; do\n        python3 -u gates.py \"$phase\" --cap 32 --out \"$name-$phase.json\"\n      done\n      stop_server\n    done\n    ;;\n  tier1|parity128)\n    cap=32\n    [[ $mode == parity128 ]] && cap=128\n    for d in plain dflash2; do\n      drafter=off\n      [[ $d == dflash2 ]] && drafter=$draft\n      for arm in a b; do\n        exe=$staged/baseline/native/bin/tensorfold-native\n        [[ $arm == b ]] && exe=$staged/build-b/native/bin/tensorfold-native\n        name=$mode-$d-$arm\n        if [[ $mode == tier1 && $arm == a && -s $name-parity.json && -s $name-long-parity.json ]]; then continue; fi\n        start_server \"$name\" \"$exe\" \"$drafter\" 16384\n        for phase in parity long-parity; do\n          if [[ $mode == parity128 && $phase == long-parity ]]; then continue; fi\n          ref=()\n          [[ $arm == b ]] && ref=(--reference \"$mode-$d-a-$phase.json\")\n          python3 -u gates.py \"$phase\" --cap \"$cap\" --out \"$name-$phase.json\" \"${ref[@]}\" || {\n            status=$?\n            if [[ $status != 3 ]]; then exit \"$status\"; fi\n            touch \"$name-$phase.mismatch\"\n          }\n        done\n        stop_server\n      done\n    done\n    if compgen -G \"$mode-*.mismatch\" > /dev/null; then exit 3; fi\n    ;;\n  abba)\n    for d in plain dflash2; do\n      drafter=off\n      [[ $d == dflash2 ]] && drafter=$draft\n      for arm in a1 b1 b2 a2; do\n        exe=$staged/baseline/native/bin/tensorfold-native\n        [[ $arm == b* ]] && exe=$staged/build-b/native/bin/tensorfold-native\n        name=$mode-$d-$arm\n        nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv > \"$name.gpu.start\"\n        start_server \"$name\" \"$exe\" \"$drafter\" 33792\n        python3 -u gates.py warm\n        python3 -u gates.py speed --out \"$name.jsonl\"\n        curl -fsS http://127.0.0.1:19071/metrics > \"$name.metrics\"\n        stop_server\n        nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv > \"$name.gpu.stop\"\n      done\n    done\n    ;;\n  *) exit 2 ;;\nesac\n"
+    "text": "#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nmodel=<work>/runs/20261204-qwen4-35b-a3b-24gb-spark/out-r4096\ndraft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2\nstaged=<work>/runs/20261204\nserver_label=\nserver_wrapper=\nstop_server() {\n  if [[ -z $server_wrapper ]]; then return; fi\n  if read -r pid < \"$server_label.pgid\" && kill -0 \"$pid\" 2>/dev/null; then\n    kill -TERM -- \"-$pid\"\n  fi\n  wait \"$server_wrapper\" || true\n  server_wrapper=\n}\ntrap stop_server EXIT\ntrap 'exit 143' TERM\ntrap 'exit 130' INT\n\nstart_server() {\n  server_label=$1-server\n  local exe=$2 drafter=$3 context=$4\n  rm -f \"$server_label.pgid\"\n  local -a config=(env -u TF_FLASHNEXT_GDN_KHEAD)\n  [[ $exe == \"$staged/build-b/\"* ]] && config+=(TF_FLASHNEXT_GDN_KHEAD=0)\n  ./guarded.sh \"$server_label\" -- \"${config[@]}\" \"$exe\" serve \"$model\" --host 127.0.0.1 --port 19071     --name qwen4-fitq-4p0 --backend cuda --no-update-check --drafter \"$drafter\" --context \"$context\"     --parallel 8 --no-thinking --prompt-cache-gib 0 > \"$server_label.outer\" 2>&1 &\n  server_wrapper=$!\n  for ((i=0;i<180;i++)); do\n    if curl -fsS http://127.0.0.1:19071/v1/models > /dev/null 2>&1; then return; fi\n    if ! kill -0 \"$server_wrapper\" 2>/dev/null; then tail -30 \"$server_label.log\" >&2; return 1; fi\n    sleep 1\n  done\n  tail -30 \"$server_label.log\" >&2\n  return 1\n}\n\nmode=$1\ncase \"$mode\" in\n  oracle)\n    for d in plain dflash2; do\n      drafter=off\n      [[ $d == dflash2 ]] && drafter=$draft\n      name=tier1-$d-a\n      start_server \"$name\" baseline/native/bin/tensorfold-native \"$drafter\" 16384\n      for phase in parity long-parity; do\n        python3 -u gates.py \"$phase\" --cap 32 --out \"$name-$phase.json\"\n      done\n      stop_server\n    done\n    ;;\n  tier1|parity128)\n    cap=32\n    [[ $mode == parity128 ]] && cap=128\n    for d in plain dflash2; do\n      drafter=off\n      [[ $d == dflash2 ]] && drafter=$draft\n      for arm in a b; do\n        exe=$staged/baseline/native/bin/tensorfold-native\n        [[ $arm == b ]] && exe=$staged/build-b/native/bin/tensorfold-native\n        name=$mode-$d-$arm\n        if [[ $mode == tier1 && $arm == a && -s $name-parity.json && -s $name-long-parity.json ]]; then continue; fi\n        start_server \"$name\" \"$exe\" \"$drafter\" 16384\n        for phase in parity long-parity; do\n          if [[ $mode == parity128 && $phase == long-parity ]]; then continue; fi\n          ref=()\n          [[ $arm == b ]] && ref=(--reference \"$mode-$d-a-$phase.json\")\n          python3 -u gates.py \"$phase\" --cap \"$cap\" --out \"$name-$phase.json\" \"${ref[@]}\" || {\n            status=$?\n            if [[ $status != 3 ]]; then exit \"$status\"; fi\n            touch \"$name-$phase.mismatch\"\n          }\n        done\n        stop_server\n      done\n    done\n    if compgen -G \"$mode-*.mismatch\" > /dev/null; then exit 3; fi\n    ;;\n  abba)\n    for d in plain dflash2; do\n      drafter=off\n      [[ $d == dflash2 ]] && drafter=$draft\n      for arm in a1 b1 b2 a2; do\n        exe=$staged/baseline/native/bin/tensorfold-native\n        [[ $arm == b* ]] && exe=$staged/build-b/native/bin/tensorfold-native\n        name=$mode-$d-$arm\n        nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv > \"$name.gpu.start\"\n        start_server \"$name\" \"$exe\" \"$drafter\" 33792\n        python3 -u gates.py warm\n        python3 -u gates.py speed --out \"$name.jsonl\"\n        curl -fsS http://127.0.0.1:19071/metrics > \"$name.metrics\"\n        stop_server\n        nvidia-smi --query-gpu=temperature.gpu,clocks.sm,power.draw,utilization.gpu --format=csv > \"$name.gpu.stop\"\n      done\n    done\n    ;;\n  *) exit 2 ;;\nesac\n"
   },
   "model_files": {
     "total_bytes": 39611841216,
@@ -96,7 +96,7 @@
   "engine_git": null,
   "harness_git": null,
   "status": "complete",
-  "summary": "Item 75 REJECT. Exact parity passed. No primary metric had a positive 95% confidence lower bound, and DFlash2 8K c=8 decode fell 1.08%.",
+  "summary": "Internal run REJECT. Exact parity passed. No primary metric had a positive 95% confidence lower bound, and DFlash2 8K c=8 decode fell 1.08%.",
   "results": {
     "verdict": "REJECT",
     "breakthrough": "false",
@@ -117,8 +117,8 @@
     "peak_gpu_mem_mib": 24643.0,
     "peak_gpu_mem_source": "compute_apps",
     "peak_by_process": {
-      "<work>/runs/item71-20261204/baseline/native/bin/tensorfold-native": 24643.0,
-      "<work>/runs/item71-20261204/build-b/native/bin/tensorfold-native": 24535.0
+      "<work>/runs/20261204/baseline/native/bin/tensorfold-native": 24643.0,
+      "<work>/runs/20261204/build-b/native/bin/tensorfold-native": 24535.0
     },
     "baseline_gpu_mem_mib": 11976.0,
     "min_mem_available_mib": 70914.9765625,

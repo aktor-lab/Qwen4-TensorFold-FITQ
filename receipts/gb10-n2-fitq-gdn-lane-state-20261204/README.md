@@ -1,4 +1,4 @@
-# Item 123 — Qwen4 MoE GDN lane state on GB10
+# Internal run — Qwen4 MoE GDN lane state on GB10
 
 **REJECT at the isolated kernel screen.** Keep the pinned parent. Lane-first slowed both fixtures. Head-first contiguous tiles occasionally improved the kernel by about 4%, and the gain failed to repeat across both candidate arms against the faster control. No candidate reached the served exact-token or cold ABBA gates.
 
@@ -10,18 +10,18 @@ The Qwen4 loader selects `qwen4_moe_batch`. The active by-value `fn_gdn_lanes_ch
 
 Each c=8 in-place update reads 16 MiB and writes 16 MiB of logical state per layer. Q, K, values, gates and readout add traffic. Late speculative calls can skip the end-state write when no destination is requested, so the 32 MiB figure applies to the in-place plain path. CTA permutation changes traversal of disjoint state tiles. It leaves the state byte count and register-limited residency unchanged.
 
-Tier-0 `ptxas` and the served fatbin both report 64 registers/thread for the direct kernel. The source compile reports zero stack, spill stores and spill loads. The cubin metadata lists 1 KiB static shared memory, while the two historical trace exports list zero static and dynamic shared memory. Either value leaves registers as the occupancy limit. On 48 GB10 SMs with 48 warp slots each, the theoretical direct-kernel cap is eight 128-thread CTAs or 32 warps per SM, 66.7%. The separate pointer-table entry point compiles at 72 registers with 16-byte stack, 16-byte spill stores and 16-byte spill loads. Item 86's cited kernel time belongs to the direct by-value symbol.
+Tier-0 `ptxas` and the served fatbin both report 64 registers/thread for the direct kernel. The source compile reports zero stack, spill stores and spill loads. The cubin metadata lists 1 KiB static shared memory, while the two historical trace exports list zero static and dynamic shared memory. Either value leaves registers as the occupancy limit. On 48 GB10 SMs with 48 warp slots each, the theoretical direct-kernel cap is eight 128-thread CTAs or 32 warps per SM, 66.7%. The separate pointer-table entry point compiles at 72 registers with 16-byte stack, 16-byte spill stores and 16-byte spill loads. Internal run's cited kernel time belongs to the direct by-value symbol.
 
 ## Plain c=8 roofline
 
-The same parent kernel appears in the earlier Item 51 and Item 68 plain trace exports. All counts below select the nv32 launch shape, and the fit uses the median at each actual lane count from four through eight. Logical state throughput includes writes that can retire into L2 and reads that can hit L2.
+The same parent kernel appears in the earlier internal run and internal run plain trace exports. All counts below select the nv32 launch shape, and the fit uses the median at each actual lane count from four through eight. Logical state throughput includes writes that can retire into L2 and reads that can hit L2.
 
 | Trace | nv32 c=8 launches | c=8 median | c=8 logical state | Increment per lane | Marginal state rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Item 51 | 39,420 | 135.136 µs | 248.3 GB/s | 18.20 µs | 230.5 GB/s |
-| Item 68 | 5,460 | 135.712 µs | 247.2 GB/s | 18.51 µs | 226.6 GB/s |
+| Internal run | 39,420 | 135.136 µs | 248.3 GB/s | 18.20 µs | 230.5 GB/s |
+| Internal run | 5,460 | 135.712 µs | 247.2 GB/s | 18.51 µs | 226.6 GB/s |
 
-The marginal rate corresponds to 93.6–95.3% of the 242 GB/s local GB10 copy calibration (241–243 GB/s). The full c=8 logical rate can exceed the copy rate because these are logical kernel bytes. The Nsight Systems trace supplies timings, and the bandwidth estimate uses the logical byte count. Item 86 measured `fn_gdn_lanes_chain` at 11.10% of kernel time while all eight plain streams were decoding, and 7.32% for DFlash2 in that same window.
+The marginal rate corresponds to 93.6–95.3% of the 242 GB/s local GB10 copy calibration (241–243 GB/s). The full c=8 logical rate can exceed the copy rate because these are logical kernel bytes. The Nsight Systems trace supplies timings, and the bandwidth estimate uses the logical byte count. Internal run measured `fn_gdn_lanes_chain` at 11.10% of kernel time while all eight plain streams were decoding, and 7.32% for DFlash2 in that same window.
 
 ## Nsight Compute counters
 
@@ -55,7 +55,7 @@ The [fixture](evidence/profile-chain.cc), [sweep fixture](evidence/sweep-chain.c
 
 ## Historical parent throughput
 
-Item 68's code panel measured these same-parent controls on exact 8,192-token prompts at 256 generated tokens. These rates are historical references and have no Item 123 candidate arm.
+Internal run's code panel measured these same-parent controls on exact 8,192-token prompts at 256 generated tokens. These rates are historical references and have no internal run candidate arm.
 
 | Mode | Concurrency | Summed decode (tok/s) | Active span (tok/s) | Median TTFT (s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,6 +64,6 @@ Item 68's code panel measured these same-parent controls on exact 8,192-token pr
 | DFlash2 | 1 | 79.51 | 79.51 | 2.916 |
 | DFlash2 | 8 | 186.33 | 72.46 | 19.891 |
 
-Sources are [Item 51](../qwen4-35b-a3b-fitq-4p0-gb10-n2-35a75c.md), [Item 68](../gb10-n2-20261204-e49c4f/final-summary.json) and [Item 86](../gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/profile-summary.json).
+Sources are [receipt](../qwen4-35b-a3b-fitq-4p0-gb10-n2-35a75c.md), [receipt](../gb10-n2-20261204-e49c4f/final-summary.json) and [receipt](../gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/profile-summary.json).
 
 Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).

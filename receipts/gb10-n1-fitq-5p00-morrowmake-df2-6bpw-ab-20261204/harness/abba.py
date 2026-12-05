@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 150 (DGX Spark #5, 5.00-bpw target, 400 tok) matched ABBA summary (Item 99 method; Lasse / Maxrio9 and Niklas Lenz / Nipale-ai).
+"""Internal run (DGX Spark #5, 5.00-bpw target, 400 tok) matched ABBA summary (internal run method; Lasse / Maxrio9 and Niklas Lenz / Nipale-ai).
 A = BF16 RadixArk DFlash2 drafter, B = Morrowmake FITQ-6.00bpw drafter. Paired bootstrap by workload/repeat."""
 import json
 from pathlib import Path

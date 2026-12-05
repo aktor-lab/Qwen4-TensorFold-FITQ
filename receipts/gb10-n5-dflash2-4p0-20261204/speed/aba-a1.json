@@ -95,7 +95,7 @@
   ],
   "calibration_cache": {
     "enabled": true,
-    "path": "<work>/runs/20261204-item162-fitq-df2-4p0-ab/cal-cache.json",
+    "path": "<work>/runs/20261204-fitq-df2-4p0-ab/cal-cache.json",
     "hits": 0,
     "misses": 2,
     "invalidated": 0,

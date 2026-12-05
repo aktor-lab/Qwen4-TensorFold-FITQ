@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-fast-gate/1",
   "timestamp_utc": "2026-12-04T21:32:23.268836+00:00",
-  "candidate": "item162-dflash2-fitq-4p00-t4",
+  "candidate": "dflash2-fitq-4p00-t4",
   "track": "tensorfold",
   "arch": "sm_121",
   "tier": 1,

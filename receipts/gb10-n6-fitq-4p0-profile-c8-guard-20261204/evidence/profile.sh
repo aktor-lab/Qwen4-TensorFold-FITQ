@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
 image=ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 home=<work>
-bin=$home/runs/item71-20261204/baseline/native/bin/tensorfold-native
+bin=$home/runs/20261204/baseline/native/bin/tensorfold-native
 model=$home/runs/20261204-qwen4-35b-a3b-24gb-spark/out-r4096
 draft=$home/qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2
 mg=$home/qwen4/fleet/memguard.sh
@@ -31,7 +31,7 @@ trap 'exit 143' TERM
 trap 'exit 130' INT
 start_server() {
     local drafter=$1 threshold=$2 trace=$3
-    name=item86-${arm//_/-}
+    name=run-${arm//_/-}
     guard=$out/$arm.memguard.pid
     local -a entry=()
     local -a extra=()
@@ -41,10 +41,10 @@ start_server() {
         entry=("$nsys" launch --session-new="$name" --trace=cuda,nvtx --cuda-graph-trace=node)
     fi
     docker create --name "$name" --device nvidia.com/gpu=all -p "127.0.0.1:$port:$port" \
-        --ulimit memlock=-1 -e HOME=/root -e XDG_CACHE_HOME=/item86/cache \
+        --ulimit memlock=-1 -e HOME=/root -e XDG_CACHE_HOME=/run/cache \
         -e TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS="$threshold" \
-        -v "$home/runs/item71-20261204/baseline/native:$home/runs/item71-20261204/baseline/native:ro" \
-        -v "$model:$model:ro" -v "$draft:$draft:ro" -v "$out:/item86" \
+        -v "$home/runs/20261204/baseline/native:$home/runs/20261204/baseline/native:ro" \
+        -v "$model:$model:ro" -v "$draft:$draft:ro" -v "$out:/run" \
         "${extra[@]}" "$image" "${entry[@]}" "$bin" serve "$model" --host 0.0.0.0 --port "$port" \
         --name qwen4-fitq-4p0 --backend cuda --no-update-check --drafter "$drafter" \
         --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0 >/dev/null
@@ -71,7 +71,7 @@ speed() {
     python3 -u speed_receipt.py --base-url "http://127.0.0.1:$port/v1" --model qwen4-fitq-4p0 \
         --engine tensorfold-e8d655b38 --quant fitq-4.00bpw-r4096 --card gb10-n6-gb10 \
         --drafter "$arm" --contexts 8192 --concurrency "$1" --calibrate-prompts \
-        --reps "$2" --max-tokens "$3" --workloads "$4" --nonce-seed item86-fixed --out "$arm.speed.json"
+        --reps "$2" --max-tokens "$3" --workloads "$4" --nonce-seed fixed --out "$arm.speed.json"
     curl -fsS "http://127.0.0.1:$port/metrics" > "$arm.metrics"
 }
 case "$1" in
@@ -93,7 +93,7 @@ case "$1" in
             [[ $arm != profile_plain_* ]] || drafter=off
             conc=${arm##*_c}
             start_server "$drafter" 12 1
-            docker exec "$name" /opt/nvidia/nsight-systems/2025.3.2/target-linux-sbsa-armv8/nsys start --session="$name" --output="/item86/$arm" --sample=none --cpuctxsw=none
+            docker exec "$name" /opt/nvidia/nsight-systems/2025.3.2/target-linux-sbsa-armv8/nsys start --session="$name" --output="/run/$arm" --sample=none --cpuctxsw=none
             cap=96
             [[ $conc != 8 ]] || cap=256
             speed "$conc" 1 "$cap" code

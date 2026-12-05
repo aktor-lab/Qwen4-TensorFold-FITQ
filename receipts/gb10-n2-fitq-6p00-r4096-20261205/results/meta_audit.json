@@ -1,5 +1,5 @@
 {
- "file": "<work>/runs/item248-20261205/out/model.fitq",
+ "file": "<work>/runs/20261205/out/model.fitq",
  "size": 48431239424,
  "signature_ok": true,
  "header_len": 13511728,
@@ -29,12 +29,6 @@
   "text",
   "weights_sha256"
  ],
- "rot_in_hist": {
-  "512": 10240,
-  "2048": 10311,
-  "4096": 40
- },
- "max_rot_in": 4096,
  "n_over_4096": 0,
  "over_4096_kinds": {},
  "over_4096_sample": [],
@@ -46,7 +40,7 @@
   "layer",
   "parts",
   "role",
-  "rot_in",
+  "quantizer settings kept private",
   "rot_out",
   "shape",
   "sign_in"

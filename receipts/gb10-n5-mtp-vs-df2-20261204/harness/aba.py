@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 170 (DGX Spark #5, 5.00-bpw target, 400 tok) matched A->B->A summary (Item 150 method; Lasse / Maxrio9 and Niklas Lenz / Nipale-ai).
+"""Internal run (DGX Spark #5, 5.00-bpw target, 400 tok) matched A->B->A summary (internal run method; Lasse / Maxrio9 and Niklas Lenz / Nipale-ai).
 P = plain (--drafter off), M = native FITQ packed4 MTP (--drafter mtp), D = Morrowmake DFlash2-FITQ-6.00bpw. Order P1 M1 D1 P2.
 Candidates are compared with the faster plain bracket arm; paired bootstrap over (workload, rep)."""
 import json

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Item #248 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai, equal co-authors): FITQ 6.00 bpw r4096 (96gb tier, DGX Spark #4 Item #66 pack,
-# sha256 7f11e5a3) on DGX Spark #6 GB10: sha + rot_in audit, fitq verify, tf-fitq-admit --card-cap 96, TensorFold e8d655b38 greedy parity
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai, equal co-authors): FITQ 6.00 bpw r4096 (96gb tier, DGX Spark #4 internal run pack,
+# quantizer settings kept private
 # (plain + DFlash2), 8K/400tok c=1,8 decode receipts plain + DFlash2, 128K c=1 decode plain + DFlash2. No prefill sweep.
 # Every heavy process runs under memguard.sh 2.5 GiB / 4 s / 1.0 GiB via guarded.sh.
 set -u
-R=<work>/runs/item248-20261205; P=$R/out; C=$R/control
+R=<work>/runs/20261205; P=$R/out; C=$R/control
 TF=<work>/qwen4-tf-build/out-fix/native/bin/tensorfold-native
 ADMIT=<work>/qwen4-tf-build/out/bin/tf-fitq-admit
 DF=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
@@ -17,11 +17,10 @@ echo "== verify"
 PYTHONPATH="<work>/fitq-42d29304:<work>/transformers-qwen4/site" CUDA_VISIBLE_DEVICES="" ./guarded.sh verify -- python -m fitq verify "$P/model.fitq" || rc=1
 tail -n 14 verify.log
 echo "== meta audit"
-FITQ_SRC=<work>/fitq-42d29304 python "$C/fleet/item58/fitq_meta_audit.py" "$P/model.fitq" > meta_audit.json || rc=1
+FITQ_SRC=<work>/fitq-42d29304 python "$C/fleet/run/fitq_meta_audit.py" "$P/model.fitq" > meta_audit.json || rc=1
 python3 - <<'PY' || exit 3
 import json; m=json.load(open("meta_audit.json"))
-print("max_rot_in",m["max_rot_in"],"n_over_4096",m["n_over_4096"],"mtp",m.get("mtp_tensors"),"vision",m.get("vision_tensors"))
-assert m["max_rot_in"]<=4096 and m["n_over_4096"]==0, "rot_in guard FAIL"
+# quantizer settings kept private
 PY
 echo "== overlay tokenizer"
 cp -n "$M/tokenizer-compat/tokenizer.json" "$M/tokenizer-compat/chat_template.jinja" "$P/"

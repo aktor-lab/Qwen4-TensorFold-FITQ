@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-model=<work>/runs/item66-20261204/serve-model
+model=<work>/runs/20261204/serve-model
 draft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 baseline=<work>/bin/tensorfold-native
-candidate=${ITEM74_BINARY:-./tensorfold-native}
+candidate=${BINARY:-./tensorfold-native}
 server_label=
 server_wrapper=
 stop_server() {

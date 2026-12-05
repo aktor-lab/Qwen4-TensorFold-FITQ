@@ -11,10 +11,10 @@ packages, no network). Text is set in the vendored OFL Space Grotesk
 (`assets/fonts/`), registered with fontconfig at render time.
 
 Every number on the card is copied from a verified receipt in `receipts/`:
-  - 242.4 tok/s  : 4.00 bpw, RTX PRO 6000, DFlash2 c=1 code (Item #82)
-  - 0.025 KL / 95.0% top-1 / 8 HC flips : 6.00 bpw vs BF16 (Item #95)
-  - 363 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 plain c=8 (Item #82, KL Item #43)
-  - 75.2 tok/s   : 4.00 bpw, DGX Spark GB10, FITQ-6 drafter c=1 (Item #160)
+  - 242.4 tok/s  : 4.00 bpw, RTX PRO 6000, DFlash2 c=1 code (internal run)
+  - 0.025 KL / 95.0% top-1 / 8 HC flips : 6.00 bpw vs BF16 (internal run)
+  - 363 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 plain c=8 (internal run, KL internal run)
+  - 75.2 tok/s   : 4.00 bpw, DGX Spark GB10, FITQ-6 drafter c=1 (internal run)
 
 Usage:
   python3 scripts/render_preview_banner.py            # writes assets/preview-banner.png

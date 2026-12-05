@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 137: drafter ABBA (A=BF16 RadixArk, B=FITQ 6.00-bpw Morrowmake) summary.
+"""Internal run: drafter ABBA (A=BF16 RadixArk, B=FITQ 6.00-bpw Morrowmake) summary.
 
 Per concurrency cell: active-span aggregate decode, summed per-stream decode, TTFT,
 pooled accept length, and a paired bootstrap (workload x rep) on the B / faster-A ratio.

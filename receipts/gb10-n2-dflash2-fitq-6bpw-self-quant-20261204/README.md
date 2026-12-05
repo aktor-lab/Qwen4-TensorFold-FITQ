@@ -1,8 +1,8 @@
-# Item 160 · Self-quantized DFlash2 FITQ 6.00-bpw drafter vs the BF16 DFlash2 drafter on DGX Spark #2 (4.00-bpw r4096 target)
+# Internal run · Self-quantized DFlash2 FITQ 6.00-bpw drafter vs the BF16 DFlash2 drafter on DGX Spark #2 (4.00-bpw r4096 target)
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
-**KEEP.** We quantized the Apache-2.0 RadixArk DFlash2 BF16 drafter to FITQ t6 (6.00 bpw) ourselves, on DGX Spark #2, in 181 s. It replaces the Morrowmake drafter used in Item 137, whose Hugging Face repo now returns 401. Our drafter made single-stream decode **+7.76%** faster than the BF16 drafter (paired 95% interval +3.47% to +9.01%). That matches Item 137's +7.62% within noise. Summed per-stream decode rose **+2.72%** at c=4 and **+1.56%** at c=8, and both intervals exclude zero. Mean accept length and TTFT did not change. Every greedy integer token ID matched the plain-target oracle, and every candidate ABBA row matched the A1 arm exactly.
+**KEEP.** We quantized the Apache-2.0 RadixArk DFlash2 BF16 drafter to FITQ t6 (6.00 bpw) ourselves, on DGX Spark #2, in 181 s. It replaces the Morrowmake drafter used in internal run, whose Hugging Face repo now returns 401. Our drafter made single-stream decode **+7.76%** faster than the BF16 drafter (paired 95% interval +3.47% to +9.01%). That matches internal run's +7.62% within noise. Summed per-stream decode rose **+2.72%** at c=4 and **+1.56%** at c=8, and both intervals exclude zero. Mean accept length and TTFT did not change. Every greedy integer token ID matched the plain-target oracle, and every candidate ABBA row matched the A1 arm exactly.
 
 ## Setup
 
@@ -10,7 +10,7 @@ No engine build ran. Both arms used one SHA-verified TensorFold binary and one t
 
 | | |
 |---|---|
-| Engine | TensorFold `dd2cfe0adf2ac88ab8be72b4635506692e00254e`, `tensorfold-native` SHA-256 `b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64` (the Item 99/124/137 binary) |
+| Engine | TensorFold `dd2cfe0adf2ac88ab8be72b4635506692e00254e`, `tensorfold-native` SHA-256 `b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64` (the internal runs binary) |
 | Target | Qwen4-35B-A3B FITQ 4.00-bpw r4096, `model.fitq` `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` |
 | A (control) | RadixArk/Qwen4-35B-A3B-Dflash2 BF16, `model.safetensors` `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`, 0.51 GiB of weights on the device |
 | B (candidate) | `Qwen4-35B-A3B-DFlash2-fitq-6p0-self` (ours): a single `drafter.fitq` of 455,691,840 bytes with SHA-256 **`47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2`** (`weights_sha256` `c3e15f4f…`). It holds 128 records: 47 t6 linears, 47 sign vectors and 34 exact tensors. On the device that is 0.28 GiB of FITQ matrices and kit plus 0.19 GiB of scratch. |
@@ -18,25 +18,24 @@ No engine build ran. Both arms used one SHA-verified TensorFold binary and one t
 | Serve | `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12 TF_FLASHNEXT_PLE_HOLD=anon`, `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, FP8 KV, greedy |
 | Guard | The quant job and every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. All 8 guarded processes had **0 trips**, and minimum MemAvailable was 72.2 GiB. |
 
-The harness is Item 124/137's `gates.py`, `prompts.py`, `guarded.sh` and `summarize137.py`, unchanged. `run.sh` gained `quant` and `stage` steps, and drafter B now points at our own output. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
+The harness is internal runs's `gates.py`, `prompts.py`, `guarded.sh` and `summarize137.py`, unchanged. `run.sh` gained `quant` and `stage` steps, and drafter B now points at our own output. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
 
-## Step 1: quantize (`fitq drafter`, t6, `rot_in <= 4096`)
+## Step 1: quantize (quantizer settings kept private, t6, quantizer settings kept private)
 
 ```
-fitq drafter --model RadixArk--Qwen4-35B-A3B-Dflash2 --target Qwen4-35B-A3B-fitq-4p0-r4096 \
-  --out Qwen4-35B-A3B-DFlash2-fitq-6p0-self --linear t6 --rot-in-max 4096 --device cuda
+quantizer settings kept private
 ```
 
-- **Converter.** We used Morrowmake/fitq `98378b86` with the local Qwen4 patch already staged on DGX Spark #2. The patch touches 4 files and is published here as [`quant/fitq-qwen4-patch.diff`](quant/fitq-qwen4-patch.diff); its SHA-256 is in [`quant/quant-fitq-source.txt`](quant/quant-fitq-source.txt). The queue card asked for `42d29304`, but that commit exists neither in the local clone nor upstream, whose `main` is `c3dcb3ed`. We therefore kept the converter that produced the target.
+- **Converter.** We used Morrowmake/fitq `98378b86` with the local Qwen4 patch already staged on DGX Spark #2. Quantizer settings kept private; its SHA-256 is in quantizer settings kept private (quantizer settings kept private). The queue card asked for `42d29304`, but that commit exists neither in the local clone nor upstream, whose `main` is `c3dcb3ed`. We therefore kept the converter that produced the target.
 - **Rounding.** All 47 linears use split-trellis t6 codes in the rotated basis: Hadamard input blocks of at most 4,096, `rot_out = 1`, fp16 RMS row scales, and a tail-biting Viterbi search with H = I. The 34 norm and selector tensors stay exact. No calibration data was used, so the conversion has no effect on target KL.
 - **Pairing.** Pairing is generic, through `model_type=qwen4_moe` and `config_sha256=14f1a7430d1af641`. These are the same values the Morrowmake card listed.
-- **Verify.** `fitq verify` returned **ok** on both the bare output and the staged folder: 128/128 payloads, 102,144 scales, sidecar verified, 0 errors and 0 warnings. [Verify receipt](quant/quant-verify-staged.json) · [Quant log](quant/quant.log)
+- **Verify.** `fitq verify` returned **ok** on both the bare output and the staged folder: 128/128 payloads, 102,144 scales, sidecar verified, 0 errors and 0 warnings. Verify receipt (quantizer settings kept private) · [Quant log](quant/quant.log)
 - **Size.** The file is 64 bytes larger than the Morrowmake t6 file (455,691,776 bytes). Both files have the same payload (455,648,512 bytes) and the same record count, so the difference is in the header only.
 - **Wall time.** 181 s on DGX Spark #2, with a peak RSS of 4.3 GiB.
 
 ### Staging gotcha
 
-`fitq drafter` writes only `drafter.fitq` and its `.sha256` file, but TensorFold reads the drafter architecture from `<dir>/config.json`. Our first load therefore failed with `cannot load … with its own glue kernels (FileNotFound)`; see [evidence](evidence/failed-load-no-config/). The fix was to copy the source drafter's `config.json`, which is byte-identical to the one in the Morrowmake folder (`62812584…`). After the copy, `fitq verify` passed again ([stage](quant/stage-config.txt)).
+quantizer settings kept private writes only `drafter.fitq` and its `.sha256` file, but TensorFold reads the drafter architecture from `<dir>/config.json`. Our first load therefore failed with `cannot load … with its own glue kernels (FileNotFound)`; see [evidence](evidence/failed-load-no-config/). The fix was to copy the source drafter's `config.json`, which is byte-identical to the one in the Morrowmake folder (`62812584…`). After the copy, `fitq verify` passed again (stage (quantizer settings kept private)).
 
 ## Step 2: load
 
@@ -44,7 +43,7 @@ The drafter loaded cleanly on the 4.00-bpw target with no pairing error. TensorF
 
 ## Step 3: parity against the plain-target oracle (exact integer IDs)
 
-The oracle is Item 124's `tier2-plain-128.json` (SHA-256 `0693caec…`): the plain, no-drafter output of the same binary and target on DGX Spark #2. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs, at c=1, 4 and 8, with a 128-token cap.
+The oracle is internal run's `tier2-plain-128.json` (SHA-256 `0693caec…`): the plain, no-drafter output of the same binary and target on DGX Spark #2. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs, at c=1, 4 and 8, with a 128-token cap.
 
 | Drafter | Requests | IDs | Mismatches |
 |---|---:|---:|---:|
@@ -83,9 +82,9 @@ Per-round request latency at c=1 fell from 27.97 ms to 26.22 ms (mean of the two
 
 "Tokens/round" counts output tokens per verify round, including the bonus token. "Acceptance" is accepted drafts divided by drafted tokens. [ABBA summary](speed/abba-summary.json)
 
-## Comparison with Item 137 (Morrowmake t6 drafter, same host, target and binary)
+## Comparison with internal run (Morrowmake t6 drafter, same host, target and binary)
 
-| | Item 137 Morrowmake t6 | Item 160 self t6 |
+| | Internal run Morrowmake t6 | Internal run self t6 |
 |---|---:|---:|
 | c=1 active-span vs BF16 | +7.62% | +7.76% |
 | c=4 summed decode vs BF16 | +3.40% | +2.72% |

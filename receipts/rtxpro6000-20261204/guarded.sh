@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #82 guarded runner (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): setsid process group + memguard (2.5 GiB soft / 4s / 1.0 GiB hard) + min MemAvailable / peak RSS sampler.
+# Internal run guarded runner (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): setsid process group + memguard (2.5 GiB soft / 4s / 1.0 GiB hard) + min MemAvailable / peak RSS sampler.
 export LC_ALL=C
 set -u
 D=/scratch/work/tensorfold-sm120/run; cd "$D"

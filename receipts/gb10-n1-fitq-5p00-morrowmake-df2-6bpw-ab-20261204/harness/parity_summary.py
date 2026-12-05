@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Item 150 parity summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): B (FITQ 6.00-bpw drafter) vs plain target and vs
-A (BF16 DFlash2), all served by the same dd2cfe0a binary on the Item 131 5.00-bpw pack, 128 greedy IDs per request."""
+"""Internal run parity summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): B (FITQ 6.00-bpw drafter) vs plain target and vs
+A (BF16 DFlash2), all served by the same dd2cfe0a binary on the internal run 5.00-bpw pack, 128 greedy IDs per request."""
 import json
 from pathlib import Path
 

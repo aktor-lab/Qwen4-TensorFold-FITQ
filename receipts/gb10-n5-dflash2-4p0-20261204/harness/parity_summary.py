@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Item 162 parity summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): B (self-quantized FITQ 4.00-bpw t4 drafter) vs plain
-target and vs A (Morrowmake FITQ 6.00-bpw drafter), same e8d655b3 binary, Item 131 5.00-bpw pack, 128 greedy IDs per request."""
+"""Internal run parity summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): B (self-quantized FITQ 4.00-bpw t4 drafter) vs plain
+target and vs A (Morrowmake FITQ 6.00-bpw drafter), same e8d655b3 binary, internal run 5.00-bpw pack, 128 greedy IDs per request."""
 import json
 from pathlib import Path
 

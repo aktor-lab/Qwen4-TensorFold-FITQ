@@ -1,4 +1,4 @@
-# Item 74 · TensorFold FITQ decode on DGX Spark #4
+# Internal run · TensorFold FITQ decode on DGX Spark #4
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
@@ -10,7 +10,7 @@ The first matched plain decode graph in both controls contained 1,319 nodes. Bot
 
 ## Candidate
 
-The private branch `feat/item74-qwen4-bw-splitk-route-fuse` contains [77b5da84375a275010bf0995a25a5f1b50856aa4](https://github.com/Maxrio9/tensorfold-lab/commit/77b5da84375a275010bf0995a25a5f1b50856aa4) with direct parent `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The two changes calibrate FITQ narrow and wave split-K by card bandwidth and SM count, and fuse the Qwen4-35B-A3B router for at most 16 rows. The fused kernel uses an eight-block cluster for each eight-row tile and keeps logits in distributed shared memory. The shared top-k code retains the lower expert ID on ties and uses the reference expert normalization and BF16-rounded shared sigmoid gate.
+The private branch `feat/qwen4-bw-splitk-route-fuse` contains 77b5da84375a275010bf0995a25a5f1b50856aa4 with direct parent `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The two changes calibrate FITQ narrow and wave split-K by card bandwidth and SM count, and fuse the Qwen4-35B-A3B router for at most 16 rows. The fused kernel uses an eight-block cluster for each eight-row tile and keeps logits in distributed shared memory. The shared top-k code retains the lower expert ID on ties and uses the reference expert normalization and BF16-rounded shared sigmoid gate.
 
 The five-profile host test used 24 output blocks and 256 K tiles. GB10 planned 48 wide and 48 wave work units. RTX 5090 planned 264 wide and 240 wave work units. RTX PRO 6000 planned 288 wide and 264 wave work units. These are planner results. Device verification for this run used DGX Spark #4 only.
 
@@ -24,7 +24,7 @@ The five-profile host test used 24 output blocks and 256 K tiles. GB10 planned 4
 
 ## Workload
 
-DGX Spark #4 GB10 ran the [Item 66 6.00 bpw r4096 FITQ checkpoint](../qwen4-35b-a3b-fitq-6p0-96gb-gb10-n4.md), using the existing tokenizer-compatible serve directory and local RadixArk DFlash2 drafter. The checkpoint file SHA-256 is `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01`. The baseline executable SHA-256 is `a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147`. Both arms used stock clocks, an eight-slot server, 16,384-token capacity, disabled thinking and zero prompt cache. The guard used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor.
+DGX Spark #4 GB10 ran the [6.00 bpw r4096 FITQ checkpoint](../qwen4-35b-a3b-fitq-6p0-96gb-gb10-n4.md), using the existing tokenizer-compatible serve directory and local RadixArk DFlash2 drafter. The checkpoint file SHA-256 is `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01`. The baseline executable SHA-256 is `a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147`. Both arms used stock clocks, an eight-slot server, 16,384-token capacity, disabled thinking and zero prompt cache. The guard used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor.
 
 ## ABBA protocol
 
@@ -44,4 +44,4 @@ Each mode ran four cold server processes in A1, B1, B2, A2 order. The three work
 
 A and B in the table are pooled medians across the two corresponding arms. The relative column and paired bootstrap use the faster control arm. All 468 matched speed requests reproduced their A1 token IDs across both brackets. All 20 recorded guard summaries show zero triggers. Minimum MemAvailable was 60.46 GiB.
 
-The [full throughput summary](speed/abba-summary.json) includes individual arm medians and exact values. Source and transferred executable hashes are in [build-inputs.sha256](build-inputs.sha256) and [candidate.sha256](device/candidate.sha256). The archive verdict ID is `tensorfold-gb10-n4-gb10-fitq-item74-splitk-route-fuse-reject`. The private receipt folder is `receipts/gb10-n4-20261204-8f4277`. The raw DGX Spark #4 run lives at `<work>/runs/item74-20261204`.
+The [full throughput summary](speed/abba-summary.json) includes individual arm medians and exact values. Source and transferred executable hashes are in [build-inputs.sha256](build-inputs.sha256) and [candidate.sha256](device/candidate.sha256). The archive verdict ID is `tensorfold-gb10-n4-gb10-fitq-splitk-route-fuse-reject`. The private receipt folder is `receipts/gb10-n4-20261204-8f4277`. The raw DGX Spark #4 run lives at `<work>/runs/20261204`.

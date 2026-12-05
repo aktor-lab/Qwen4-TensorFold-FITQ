@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Item 162 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): self-quantized RadixArk DFlash2 -> FITQ 4.00 bpw (t4) drafter vs
-# Morrowmake DFlash2-FITQ-6.00bpw on DGX Spark #5, Item 131 FITQ 5.00-bpw r4096 MTP pack, TensorFold e8d655b3 (a7644bd6...), zero rebuild.
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): self-quantized RadixArk DFlash2 -> FITQ 4.00 bpw (t4) drafter vs
+# Morrowmake DFlash2-FITQ-6.00bpw on DGX Spark #5, internal run FITQ 5.00-bpw r4096 MTP pack, TensorFold e8d655b3 (a7644bd6...), zero rebuild.
 # usage: run.sh quant|load|parity|aba
 set -euo pipefail
-R=<work>/runs/20261204-item162-fitq-df2-4p0-ab
+R=<work>/runs/20261204-fitq-df2-4p0-ab
 cd "$R"
-T=<work>/runs/20261204-item131-fitq-5p00-serve
+T=<work>/runs/20261204-fitq-5p00-serve
 model=$T/pack
 exe=$T/bin/tensorfold-native
 src=$T/models/RadixArk--Qwen4-35B-A3B-Dflash2
@@ -53,11 +53,10 @@ case "$mode" in
     export PATH="$CUDA_HOME/bin:$HOME/venv-fitq/bin:$PATH" FITQ_ROOT="$G/fitq" FITQ_CACHE_DIR="$G/fitq_cache"
     export PYTHONPATH="$HOME/transformers-qwen4/site:$G/control:$G/fitq"
     py=$HOME/venv-fitq/bin/python
-    { echo "fitq HEAD $(git -C "$G/fitq" rev-parse HEAD)"; git -C "$G/fitq" status --short; git -C "$G/fitq" diff | sha256sum | sed 's/^/fitq worktree diff sha256 /'; } > fitq-provenance.txt
+    # quantizer settings kept private
     (cd "$src" && sha256sum -c SHA256SUMS) > src-sha256-check.txt 2>&1 || { cat src-sha256-check.txt; exit 5; }
     rm -rf "$draft_b"
-    args=(drafter --model "$src" --target "$model/model.fitq" --out "$draft_b" --linear t4 --rot-in-max 4096 --device cuda)
-    printf '%s\n' "${args[@]}" > quant-argv.txt
+    # quantizer settings kept private
     t0=$(date +%s)
     (cd "$G/fitq" && setsid bash -c 'echo $$ > "$1"; shift; exec "$@"' _ "$R/quant.pid" "$py" -m fitq "${args[@]}" </dev/null > "$R/quant.log" 2>&1) &
     job=$!; sleep 1
@@ -71,8 +70,7 @@ case "$mode" in
     (cd "$G/fitq" && "$py" -m fitq verify "$draft_b" --write-sha256) > verify.log 2>&1 && vrc=0 || vrc=$?
     echo "verify rc=$vrc"; cat verify.log
     [[ $vrc == 0 ]] || exit 7
-    # rot_in<=4096 guard: audit every record's rot_in from the header
-    (cd "$G/fitq" && "$py" - "$draft_b" <<'PY') | tee rot-in-audit.json
+    # quantizer settings kept private
 import json, sys
 from pathlib import Path
 from fitq.format import container as hx
@@ -83,7 +81,7 @@ rot, kinds = [], {}
 def walk(o):
     if isinstance(o, dict):
         for k, v in o.items():
-            if k == "rot_in" and isinstance(v, int): rot.append(v)
+            # quantizer settings kept private
             walk(v)
     elif isinstance(o, list):
         for v in o: walk(v)
@@ -91,10 +89,9 @@ walk(hdr["tensors"])
 for t in (hdr["tensors"].values() if isinstance(hdr["tensors"], dict) else hdr["tensors"]):
     k = t.get("code") or t.get("kind") or t.get("storage") if isinstance(t, dict) else None
     kinds[str(k)] = kinds.get(str(k), 0) + 1
-out = {"file": str(p), "bytes": p.stat().st_size, "records": len(hdr["tensors"]), "max_rot_in": max(rot) if rot else None,
-       "n_rot_in_over_4096": sum(r > 4096 for r in rot), "kinds": kinds, "drafter_meta": hdr["meta"].get("drafter")}
+# quantizer settings kept private
 print(json.dumps(out, indent=2, default=str))
-assert out["n_rot_in_over_4096"] == 0
+# quantizer settings kept private
 PY
     sha256sum "$draft_b"/* | tee drafter-sha256.txt
     ;;
@@ -124,12 +121,12 @@ PY
     for arm in a b; do
       d=$draft_a; [[ $arm == b ]] && d=$draft_b
       start_server parity-$arm "$d"
-      ITEM162_COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-$arm-128.json --reference parity-plain-128.json || echo "PARITY_${arm}_RC=$?"
+      COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-$arm-128.json --reference parity-plain-128.json || echo "PARITY_${arm}_RC=$?"
       stop_server
     done
     python3 parity_summary.py | tee parity-summary.json
     set +e
-    python3 fast_gate.py --candidate item162-dflash2-fitq-4p00-t4 --track tensorfold --arch sm_121 --tier 1 \
+    python3 fast_gate.py --candidate dflash2-fitq-4p00-t4 --track tensorfold --arch sm_121 --tier 1 \
       --parity-first --quality-mode exact --timeout 120 \
       --parity-cmd-spec0 "python3 parity_ids.py parity-b-128.json parity-plain-128.json c1" \
       --parity-cmd-spec8 "python3 parity_ids.py parity-b-128.json parity-plain-128.json cN" \

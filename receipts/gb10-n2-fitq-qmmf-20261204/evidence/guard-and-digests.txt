@@ -4,6 +4,6 @@ DFlash2 c8 Nsight: memguard started at 18:26:12 UTC with MemAvailable 116 GiB
 All three guards: 2.5 GiB soft floor for 4 s, 1.0 GiB hard floor, zero breaches
 DGX Spark #2 GPU lock free and benchmark endpoint stopped after collection
 
-a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147  Item 120 baseline TensorFold native binary
-87fc96fbef21305168ab680fcbf3f972070e3d3fe9a36ff4986f2bdfc4232beb  Item 68 baseline TensorFold native binary
-edb475c068ceacdd92627bf551374f086e5ae038fa6d4341ead3e19e09b6afe1  Item 68 baseline qmmf fatbin
+a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147  internal run baseline TensorFold native binary
+87fc96fbef21305168ab680fcbf3f972070e3d3fe9a36ff4986f2bdfc4232beb  internal run baseline TensorFold native binary
+edb475c068ceacdd92627bf551374f086e5ae038fa6d4341ead3e19e09b6afe1  internal run baseline qmmf fatbin

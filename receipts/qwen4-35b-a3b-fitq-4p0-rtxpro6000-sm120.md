@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B FITQ 1.0 4.00 bpw (r4096) on TensorFold, RTX PRO 6000 Blackwell (`RTX PRO 6000 box`, `sm_120`) — Item #82 receipt
+# Qwen4-35B-A3B FITQ 1.0 4.00 bpw (r4096) on TensorFold, RTX PRO 6000 Blackwell (`RTX PRO 6000 box`, `sm_120`) — internal run receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
@@ -9,7 +9,7 @@ used). Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB h
 
 ## Verdict: PASS. Cross-architecture sm_120 serving gate
 
-The Item #43 artifact (`weights_sha256 670a2ce5…`) and engine tip (`tensorfold-lab@e8d655b38`) build, load and serve on
+The internal run artifact (`weights_sha256 670a2ce5…`) and engine tip (`private lab engine @ e8d655b38`) build, load and serve on
 `sm_120` without any code change. All Tier-1 gates pass. DFlash2 decodes to the same integer token IDs as plain greedy.
 
 | 8K prompt (8,207–8,250 tok), 400 tokens, greedy | c=1 decode tok/s (code / prose / structured) | c=4 aggregate decode | c=8 aggregate decode |
@@ -34,7 +34,7 @@ The Item #43 artifact (`weights_sha256 670a2ce5…`) and engine tip (`tensorfold
 | DFlash2 | **232.8 / 195.5 / 229.0** (+60.8 / +35.0 / +58.4 %) | 31.0 / 30.2 / 30.9 | 11,696–11,718 | 11.19–11.21 s |
 
 **Recipe (PRO 6000):** use **DFlash2 for 1–4 streams** (+29 % to +62 % at c=1, at 8K and 128K alike). At c=4 it is about
-even with plain. Turn **drafts off at 8 streams** (−2 % to −8 %). This is the same shape as GB10 Item #43. The P0 card
+even with plain. Turn **drafts off at 8 streams** (−2 % to −8 %). This is the same shape as GB10 internal run. The P0 card
 `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS` (`dflash.zig:151`, default 12) still leaves DFlash2 on at c=8 here.
 
 ### Peak VRAM (whole GPU, `nvidia-smi`)
@@ -46,9 +46,9 @@ even with plain. Turn **drafts off at 8 streams** (−2 % to −8 %). This is th
 | plain, 132,096 × 1 | 22.68 GiB + 1.79 GiB | 25,828 MiB | 27,546 MiB |
 | DFlash2, 132,096 × 1 | 23.52 GiB + 1.95 GiB | 27,236 MiB | 28,704 MiB |
 
-### Cross-card context (same artifact and engine, Item #43 on GB10 `sm_121`)
+### Cross-card context (same artifact and engine, internal run on GB10 `sm_121`)
 
-| | GB10 (DGX Spark #2, Item #43) | PRO 6000 (this receipt) | ratio |
+| | GB10 (DGX Spark #2, internal run) | PRO 6000 (this receipt) | ratio |
 |---|---|---|---|
 | plain c=1 8K decode | 53.6 / 53.7 / 53.8 | 149.6 / 148.7 / 148.5 | 2.8× |
 | plain c=8 8K E2E aggregate | 87.4 / 86.9 / 86.9 | 332.4 / 333.2 / 333.7 | 3.8× |
@@ -62,11 +62,11 @@ On PRO 6000, 128K decode is only 3 % below 8K. On GB10 it was 7–27 % below.
 
 | Item | Value |
 |---|---|
-| Engine source | `Maxrio9/tensorfold-lab` `item43-qwen4-load-fixes` @ `e8d655b3858df49e6c7b95984b8ced2f38b207be` (`git archive`, no local edits) |
+| Engine source | `private lab engine` `qwen4-load-fixes` @ `e8d655b3858df49e6c7b95984b8ced2f38b207be` (`git archive`, no local edits) |
 | Build | RTX PRO 6000 box (Xeon, 56 threads), Zig 0.17.0 x86_64, CUDA 13.1 `nvcc`: `zig build native|install-cuda-test|fitq-admit -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -Dcommit=e8d655b3…` (arch-specific kernels as `sm_120a`), 19.7 min, 0 errors (`build.sh`, `build.summary.txt`) |
 | `tensorfold-native` 1.3.7 sha256 | `4f5a515766c9b064003de880f3f5b01b6d29a5bede63d2869fd2092c57913b6a` |
 | `tf-cuda-test` / `tf-fitq-admit` sha256 | `351535ef…` / `8db947b1…` (`binaries.sha256`) |
-| Weights | `Qwen4-35B-A3B-fitq-4p0-r4096/model.fitq`, 40,005,459,712 B, sha256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` (re-hashed on RTX PRO 6000 box after rsync DGX Spark #2 → RTX PRO 6000 box over LAN), `weights_sha256 670a2ce5…`, KL 0.03695 (Item #43) |
+| Weights | `Qwen4-35B-A3B-fitq-4p0-r4096/model.fitq`, 40,005,459,712 B, sha256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` (re-hashed on RTX PRO 6000 box after rsync DGX Spark #2 → RTX PRO 6000 box over LAN), `weights_sha256 670a2ce5…`, KL 0.03695 (internal run) |
 | DFlash2 drafter | `RadixArk/Qwen4-35B-A3B-Dflash2` (754 MiB), `SHA256SUMS` OK on RTX PRO 6000 box |
 | Serve flags | `--backend cuda --no-thinking --prompt-cache-gib 0`; `--context 16384 --parallel 8` (8K cells, parity) or `--context 132096 --parallel 1` (128K); fp8 KV (default); `--drafter off|<dir>` |
 | Harness | `bench/speed_receipt.py --calibrate-prompts` (prompt tokens within ±0.71 % of target, per-stream nonces), 3 reps/cell, 400 tokens, temperature 0. TensorFold `serve` has no answer-room flag. `--prompt-cache-gib 0` disables the prompt cache, and the per-stream nonces prevent prefix reuse |
@@ -89,7 +89,7 @@ On PRO 6000, 128K decode is only 3 % below 8K. On GB10 it was 7–27 % below.
 | DFlash2 8K (123 requests) | 1.805 | 20,958 / 41,868 (50.1 %) |
 | DFlash2 128K (12 requests) | 2.028 | 1,816 / 3,789 (47.9 %) |
 
-Acceptance matches GB10 Item #43 (1.80 / 1.92 tokens per round), as it should for the same drafter and greedy targets.
+Acceptance matches GB10 internal run (1.80 / 1.92 tokens per round), as it should for the same drafter and greedy targets.
 
 ## Caveats
 

@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B FITQ 1.0 6.00 bpw (`96gb`, `--quality max`): KL and quality vs BF16, DGX Spark (`DGX Spark #4`, GB10 `sm_121`). Item #95 receipt
+# Qwen4-35B-A3B FITQ 1.0 6.00 bpw (`96gb`, quantizer settings kept private): KL and quality vs BF16, DGX Spark (`DGX Spark #4`, GB10 `sm_121`). Internal run receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
@@ -19,21 +19,21 @@ KL is lower in all six domains. Perplexity stays within ±0.1 % of BF16. The cos
 |---|---|
 | File | `gb10-n4:~/runs/20261204-qwen4-35b-a3b-96gb/out/model.fitq`, 48,431,239,424 B |
 | `file_sha256` | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01`. I re-hashed it on DGX Spark #4 for this item and it matches the recorded value ([`model.fitq.sha256.check`](gb10-n4-20261204-8fb58f/model.fitq.sha256.check)) |
-| `weights_sha256` | `020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485` (Item #66) |
-| Recipe | `run_fitq.py quantize --tier 96gb` → 6.00 bpw, `--vision int8 --mtp omit --quality max`, `max(rot_in) = 4096` |
+| `weights_sha256` | `020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485` (internal run) |
+| Recipe | quantizer settings kept private → 6.00 bpw, quantizer settings kept private, quantizer settings kept private |
 | BF16 reference | `gb10-n4:~/models/Qwen--Qwen4-35B-A3B` (51 files, 106 GB) |
 
-## Method (same as the 4.00 bpw Item #43 eval)
+## Method (same as the 4.00 bpw internal run eval)
 
-`fitq eval` (fitq `98378b86`) ran through `quant/fitq/run_fitq.py eval` ([`kl_eval.sh`](gb10-n4-20261204-8fb58f/kl_eval.sh)) with the same settings as the 4.00 bpw eval:
+`fitq eval` (fitq `98378b86`) ran through quantizer settings kept private ([`kl_eval.sh`](gb10-n4-20261204-8fb58f/kl_eval.sh)) with the same settings as the 4.00 bpw eval:
 the bundled 6-domain held-out set, **32 rows × 2048 = 65,504 predictions**, the A8 activation route, bf16 layer execution, and
 `--model-settings quant/fitq/models/qwen4_moe.json`. The evaluated token stream is **identical**: `ids_sha256
-ac6f80788160a32977aa2988c966caca78d1e3aa372c676fc38eb413bacbeeab` matches the Item #43 report. Domain rows are chat 6, code 6,
+ac6f80788160a32977aa2988c966caca78d1e3aa372c676fc38eb413bacbeeab` matches the internal run report. Domain rows are chat 6, code 6,
 math 5, multilingual 5, structured 5 and tools 5.
 
 ## Results: BF16 vs FITQ
 
-| | 4.00 bpw r4096 (Item #43, DGX Spark #2) | **6.00 bpw 96gb (Item #95, DGX Spark #4)** | Δ |
+| | 4.00 bpw r4096 (internal run, DGX Spark #2) | **6.00 bpw 96gb (internal run, DGX Spark #4)** | Δ |
 |---|---|---|---|
 | Forward KL mean (nats/token) | 0.03695 | **0.02479** | −32.9 % |
 | KL p95 / p99 / max | 0.152 / 0.517 / 7.32 | **0.098 / 0.356** / 11.57 | |
@@ -61,7 +61,7 @@ Multilingual is still the weakest domain at both bit rates. Its KL is about 3.7�
   The BF16 reference perplexity therefore differs (3.804 here vs 3.813). KL, top-k and flips are each scored against the BF16
   pass of the same run, so the 4.00-vs-6.00 comparison is still within-run vs within-run. Do not compare perplexity across the two runs at sub-0.3 % precision.
 - **KL max** is 11.57 here vs 7.32 at 4.00 bpw. This is one token: p99 and the worst row are both lower. Single-token maxima vary from run to run (the
-  Item #14 file at 4.00 bpw had a max of 12.17).
+  Internal run file at 4.00 bpw had a max of 12.17).
 - `fitq eval` picked batch size 8 automatically (16 on DGX Spark #2) and applied 20,592 tensors (20,754 at 4.00 bpw; this file omits MTP). Batch size affects throughput only.
 - As in every `fitq eval` report, the 128 host-side PLE n-gram table tensors use the original host lookup, so their quantization
   error is not in these logits.

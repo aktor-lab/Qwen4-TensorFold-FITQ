@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 model=<work>/runs/20261204-qwen4-35b-a3b-24gb-spark/out-r4096
 draft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
-staged=<work>/runs/item71-20261204
+staged=<work>/runs/20261204
 server_label=
 server_wrapper=
 stop_server() {

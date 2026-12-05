@@ -1,10 +1,10 @@
-# Qwen4-35B-A3B FITQ 1.0 (`6.00 bpw`, `--quality max` / 96 GB Tier) — Verification Receipt
+# Qwen4-35B-A3B FITQ 1.0 (`6.00 bpw`, quantizer settings kept private / 96 GB Tier) — Verification Receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**
 
 ## Summary
 
-End-to-end FITQ 1.0 `--quality max` (full multi-domain sensitivity allocation + two-sided `hout` + `convert` + `verify`) quantization of **`Qwen/Qwen4-35B-A3B`** on **DGX Spark (`DGX Spark #4`, NVIDIA GB10 `sm_121`)**, targeting the `96 GB PRO 6000 (<= 6.0 bpw)` tier (`--vision int8`, `--mtp omit`, `t5`/`t6`-dominant).
+End-to-end FITQ 1.0 quantizer settings kept private (full multi-domain sensitivity allocation + two-sided `hout` + `convert` + `verify`) quantization of **`Qwen/Qwen4-35B-A3B`** on **DGX Spark (`DGX Spark #4`, NVIDIA GB10 `sm_121`)**, targeting the `96 GB PRO 6000 (<= 6.0 bpw)` tier (quantizer settings kept private, quantizer settings kept private, `t5`/`t6`-dominant).
 
 ## Key Metrics
 
@@ -13,9 +13,9 @@ End-to-end FITQ 1.0 `--quality max` (full multi-domain sensitivity allocation + 
 | Source checkpoint | `Qwen/Qwen4-35B-A3B` @ `c06f0c19d9411aba77f8d5948f69ae825c7161cb` (33 shards, 105.84 GiB) |
 | Converter | `morrowmake/fitq` @ `98378b86789e79057f51df626c98aa53492b758d` |
 | Runtime | `torch 2.15.0+cu132`, `transformers 5.26.0.dev0` (`e5f7ee36`), `flash-linear-attention==0.6.1` |
-| Quality / calibration | `--quality max`, FITQ bundled 6-domain default corpus (`384x2048` rows) |
+| Quality / calibration | quantizer settings kept private, FITQ bundled 6-domain default corpus (`384x2048` rows) |
 | Format | FITQ `1.0` |
-| Target trunk width | `6.00 bpw` (`--vision int8`, `--mtp omit`) |
+| Target trunk width | `6.00 bpw` (quantizer settings kept private, quantizer settings kept private) |
 | On-disk size | `48.431 GB` (`48,431,239,424 B`) |
 | Text GPU VRAM weights | `25.302 GiB` |
 | File SHA-256 | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` |

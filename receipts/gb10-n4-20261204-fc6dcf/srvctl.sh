@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # srvctl.sh start NAME DRAFTER CONTEXT PARALLEL | stop NAME
-D=<work>/runs/item66-20261204; cd "$D"
+D=<work>/runs/20261204; cd "$D"
 case $1 in
 start) nohup ./guarded.sh "$2" -- ./serve.sh "$3" "$4" "$5" >/dev/null 2>&1 & sleep 3
   for i in $(seq 1 120); do sleep 3; kill -0 "$(cat "$2.pgid")" 2>/dev/null || { echo DIED; tail -20 "$2.log"; exit 1; }; curl -sf 127.0.0.1:18966/v1/models >/dev/null && { grep -E "CUDA sm_121|serving" "$2.log"; exit 0; }; done; echo TIMEOUT; exit 1;;

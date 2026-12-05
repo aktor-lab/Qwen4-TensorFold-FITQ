@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item #128 serve gate (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): TensorFold e8d655b38 (sha a7644bd6) on DGX Spark #6,
+# Internal run serve gate (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): TensorFold e8d655b38 (sha a7644bd6) on DGX Spark #6,
 # exact greedy parity plain + DFlash2 (repeat, 6-way concurrent, DFlash2==plain), speed_receipt --profile iterate
 # (8K c=1,8 decode; prefill skipped per Owner Directive). Every server under memguard 2.5/4s/1.0 via guarded.sh.
 set -uo pipefail
-source <work>/runs/item128-20261204/env.sh; cd "$D"
+source <work>/runs/20261204/env.sh; cd "$D"
 DF=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 TF=<work>/qwen4-tf-build/out-fix/native/bin/tensorfold-native
 cp -n "$M/tokenizer-compat/tokenizer.json" "$M/tokenizer-compat/chat_template.jinja" "$OUT/" 2>/dev/null || true

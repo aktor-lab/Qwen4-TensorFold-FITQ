@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Item 160 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): self-quantize RadixArk DFlash2 BF16 drafter to
-# FITQ t6 (6.00 bpw, rot_in<=4096); A=BF16 drafter vs B=self-quant t6 drafter on the 4.00-bpw r4096 target,
-# one binary (TensorFold dd2cfe0a, b7919e54). Harness = Item 124/137 unchanged.
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): self-quantize RadixArk DFlash2 BF16 drafter to
+# quantizer settings kept private
+# one binary (TensorFold dd2cfe0a, b7919e54). Harness = internal runs unchanged.
 set -euo pipefail
 cd "$(dirname "$0")"
 model=<work>/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096
@@ -51,20 +51,19 @@ case "$1" in
     export FITQ_CODE_PATHS="qwen4=quant.fitq.qwen4_family:Qwen4Arch" FITQ_FAMILY_MODULES="quant.fitq.qwen4_family"
     export FITQ_EXTRA_MODEL_DIRS="<work>/qwen4-fitq/quant/fitq/models"
     py=python3
-    ( cd <work>/qwen4-fitq/fitq && git rev-parse HEAD && git status --short && git diff | sha256sum ) > quant-fitq-source.txt
+    # quantizer settings kept private
     (cd "$draft_a" && sha256sum -c SHA256SUMS) | tee quant-source-check.txt
     [[ ! -e $draft_b ]]
-    ./guarded.sh quant -- "$py" -u -m fitq drafter --model "$draft_a" --target "$model" --out "$draft_b" \
-      --linear t6 --rot-in-max 4096 --device cuda
+    # quantizer settings kept private
     "$py" -m fitq verify --json "$draft_b" | tee quant-verify.json
     ls -la "$draft_b" > quant-out-ls.txt
     sha256sum "$draft_b"/* | tee quant-digests.txt
     ;;
   stage)
     # TensorFold reads the drafter architecture from <drafter dir>/config.json (byte-identical to the
-    # source drafter config, as in the upstream Morrowmake folder); fitq drafter writes only the .fitq.
+    # quantizer settings kept private
     cp "$draft_a/config.json" "$draft_b/config.json"
-    sha256sum "$draft_a/config.json" "$draft_b/config.json" | tee stage-config.txt
+    # quantizer settings kept private
     PYTHONPATH=<work>/qwen4-fitq:<work>/qwen4-fitq/fitq python3 -m fitq verify --json "$draft_b" > quant-verify-staged.json
     python3 -c 'import json; d=json.load(open("quant-verify-staged.json")); assert d["ok"] and not d["errors"], d'
     ;;

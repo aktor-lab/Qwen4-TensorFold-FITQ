@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Item #131 job B: TensorFold e8d655b38 greedy parity (plain + DFlash2) and 8K c=1/c=8 decode receipts (iterate profile; no prefill sweep).
+# Internal run job B: TensorFold e8d655b38 greedy parity (plain + DFlash2) and 8K c=1/c=8 decode receipts (iterate profile; no prefill sweep).
 set -u
-R=<work>/runs/20261204-item131-fitq-5p00-serve
+R=<work>/runs/20261204-fitq-5p00-serve
 P=<work>/runs/20261204-qwen4-35b-a3b-5p00-42d29304/out
 cd "$R"; chmod +x guarded.sh
 sed -i 's/qwen4-fitq-4p0/qwen4-fitq-5p00/' bin/parity.py
-# serve folder = verified pack (symlinks) + upstream tokenizer-compat tokenizer.json/chat_template.jinja (as Item #43)
+# serve folder = verified pack (symlinks) + upstream tokenizer-compat tokenizer.json/chat_template.jinja (as internal run)
 cat > serve.sh <<EOS
 #!/usr/bin/env bash
 dr=\$1; shift

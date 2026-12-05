@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n4-gb10-fitq-item99-df2-verify-graph-buckets-keep",
+  "id": "tensorfold-gb10-n4-gb10-fitq-df2-verify-graph-buckets-keep",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -16,7 +16,7 @@
   "verdict": "KEEP",
   "mechanistic_why": "Staging the varying lane splits, positions and state pointers lets SharedKey replay five fixed row shapes. The graph eliminates host launch churn, but the trace launches 1.58 extra rows per steady verify on average and shows more device kernel busy time. The cold bracket establishes a small delivery-rate gain.",
   "reusable_rule": "For Qwen4 shared TP1 verify, stage moving descriptors and use bounded row buckets. Require exact token IDs and audit padded cache accesses in the FP8 attention path before timing. Require a matched cold bracket before calling graph coverage a throughput gain.",
-  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n4-df2-verify-graph-buckets-20261204/README.md, speed/abba-summary.json and profile/key-telemetry.json",
+  "evidence_ref": "private recipe repo receipts/gb10-n4-df2-verify-graph-buckets-20261204/README.md, speed/abba-summary.json and profile/key-telemetry.json",
   "quality_impact": "192/192 mixed-width parity cases, 8/8 Nsight output sequences and 468/468 ABBA comparisons matched every integer token ID. Eight cold arms completed with zero memguard trips.",
   "tags": [
     "qwen4",

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
 image=ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 root=$PWD
-baseline=$HOME/runs/item71-20261204/baseline/native
+baseline=$HOME/runs/20261204/baseline/native
 candidate=$root/candidate/native
 model=$HOME/runs/20261204-qwen4-35b-a3b-24gb-spark/out-r4096
 draft=$HOME/qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2
@@ -36,7 +36,7 @@ trap 'exit 143' TERM
 trap 'exit 130' INT
 start_server() {
     local native=$1 drafter=$2 phase=$3
-    name=item111-$arm
+    name=run-$arm
     out=$root/evidence/$arm
     guard=$out.memguard.pid
     local -a entry=() extra=()
@@ -45,8 +45,8 @@ start_server() {
         entry=("$nsys" launch --session-new="$name" --trace=cuda,nvtx --cuda-graph-trace=node)
     fi
     docker create --name "$name" --device nvidia.com/gpu=all -p "127.0.0.1:$port:$port" \
-        --ulimit memlock=-1 -e HOME=/root -e XDG_CACHE_HOME=/item111/cache \
-        -v "$native:$native:ro" -v "$model:$model:ro" -v "$draft:$draft:ro" -v "$root:/item111" \
+        --ulimit memlock=-1 -e HOME=/root -e XDG_CACHE_HOME=/run/cache \
+        -v "$native:$native:ro" -v "$model:$model:ro" -v "$draft:$draft:ro" -v "$root:/run" \
         "${extra[@]}" "$image" "${entry[@]}" "$native/bin/tensorfold-native" serve "$model" \
         --host 0.0.0.0 --port "$port" --name qwen4-fitq-4p0 --backend cuda --no-update-check \
         --drafter "$drafter" --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0 >/dev/null
@@ -98,7 +98,7 @@ for mode in plain dflash2; do
                 replay parity parity --workloads code "${reference[@]}"
                 ;;
             profile)
-                docker exec "$name" "$nsys" start --session="$name" --output="/item111/evidence/$arm" --sample=none --cpuctxsw=none
+                docker exec "$name" "$nsys" start --session="$name" --output="/run/evidence/$arm" --sample=none --cpuctxsw=none
                 replay profile profile --workloads code --concurrency 8 --tokens 256
                 docker exec "$name" "$nsys" stop --session="$name"
                 ;;

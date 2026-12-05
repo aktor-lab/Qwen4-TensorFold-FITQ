@@ -1,7 +1,7 @@
 {
   "plain": {
     "tf_fitq_moe_dn10_l3": {
-      "item86_routed_row_coverage": 1.0,
+      "routed_row_coverage": 1.0,
       "shapes": [
         8
       ],
@@ -16,7 +16,7 @@
       "delta_pct": -1.7107528875351163
     },
     "tf_fitq_moe_gu10_l3": {
-      "item86_routed_row_coverage": 1.0,
+      "routed_row_coverage": 1.0,
       "shapes": [
         8
       ],
@@ -33,7 +33,7 @@
   },
   "dflash2": {
     "tf_fitq_moe_dn10_l3": {
-      "item86_routed_row_coverage": 0.9403936617974746,
+      "routed_row_coverage": 0.9403936617974746,
       "shapes": [
         16,
         17,
@@ -57,7 +57,7 @@
       "delta_pct": -1.592534340491869
     },
     "tf_fitq_moe_gu10_l3": {
-      "item86_routed_row_coverage": 0.9411617676464707,
+      "routed_row_coverage": 0.9411617676464707,
       "shapes": [
         16,
         17,

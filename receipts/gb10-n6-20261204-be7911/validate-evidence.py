@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Item 75 usage, backend and matched outputs, and export a manifest ledger."""
+"""Check internal run usage, backend and matched outputs, and export a manifest ledger."""
 import argparse
 import collections
 import itertools

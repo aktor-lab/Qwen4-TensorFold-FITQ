@@ -7,19 +7,18 @@ This directory holds clean user-facing runtime tools once a release is ready:
 - `start.sh` — GPU/VRAM detection, SHA-256 verified binary & weight fetch, and OpenAI-compatible server launch
 - Checksum manifests for pinned TensorFold binaries (`sm_120` `x86_64` and `sm_121` `aarch64`)
 
-## `fitq_rot_in_cap.py` — make a FITQ 1.0 file loadable by TensorFold (`rot_in <= 4096`)
+## quantizer settings kept private — make a FITQ 1.0 file loadable by TensorFold (quantizer settings kept private)
 
 FITQ 1.0 (FORMAT.md §7.2) requires engines to support input Hadamard blocks up to 4,096 and lets them refuse larger
 ones, while the converter's default picks the largest power of two dividing K. Every Qwen4-35B-A3B hyper-connection
-read-out (`*.input_mix_weight_down.weight`, K = 4 × 2048 = 8192) therefore carries `rot_in` 8192 and TensorFold
-refuses the file. For new conversions pass `--rot-in-max 4096`. For an existing file this tool re-encodes only the
+read-out (`*.input_mix_weight_down.weight`, K = 4 × 2048 = 8192) therefore carries quantizer settings kept private 8192 and TensorFold
+refuses the file. For new conversions pass quantizer settings kept private. For an existing file this tool re-encodes only the
 records above the cap, from the original BF16 weights with each record's own sign vectors (`plain8` stays `plain8`;
 trellis `packed` records become `plain8`), copies every other payload byte, and recomputes `tensor_sha256`,
 `weights_sha256` and the header signature with the fitq package's own writer helpers.
 
 ```sh
-python tools/fitq_rot_in_cap.py --src OLD/model.fitq --orig /path/to/Qwen4-35B-A3B --dst NEW/model.fitq \
-    --report NEW/rot_in_cap.json --copy-folder [--fitq-src /path/to/morrowmake/fitq]
+quantizer settings kept private
 fitq verify NEW                                   # must PASS
 tf-fitq-admit NEW/model.fitq --card-cap 100        # must be ADMITTED, 0 refused
 ```

@@ -1,4 +1,4 @@
-"""Item 134 A/B summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): median aggregate decode tok/s and accept length."""
+"""Internal run A/B summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): median aggregate decode tok/s and accept length."""
 import json, statistics, sys
 mode, arms = sys.argv[1], sys.argv[2:]
 out = {}

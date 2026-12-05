@@ -1,5 +1,5 @@
 FITQ Verification Receipt — PASS
-  File:              <work>/runs/item248-20261205/out/model.fitq
+  File:              <work>/runs/20261205/out/model.fitq
   Format:            FITQ 1.0
   On-disk size:      48.431 GB (48,431,239,424 B)
   Text GPU weights:  25.302 GiB

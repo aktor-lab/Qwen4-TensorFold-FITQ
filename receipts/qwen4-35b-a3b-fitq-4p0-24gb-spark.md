@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B FITQ 1.0 4.00 bpw (24gb/spark tier) on TensorFold, DGX Spark (`DGX Spark #6`, GB10 `sm_121`) — Item #58 receipt
+# Qwen4-35B-A3B FITQ 1.0 4.00 bpw (24gb/spark tier) on TensorFold, DGX Spark (`DGX Spark #6`, GB10 `sm_121`) — internal run receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
@@ -10,13 +10,13 @@ Raw files: [`gb10-n6-20261204-4e070a/`](gb10-n6-20261204-4e070a/).
 
 - The freshly converted 24gb/spark 4.00 bpw FITQ file (`<work>/runs/20261204-qwen4-35b-a3b-24gb-spark/out/model.fitq`,
   39.612 GB, Text GPU weights 17.087 GiB, `sha256 4f19be43…`, `weights_sha256 70a781a0…`, 0 MTP tensors, 333 vision tensors)
-  carried **80 `plain8` hyper-connection read-outs** (`*.input_mix_weight_down.weight`, shape `[256, 8192]`) with `rot_in = 8192`,
+  carried **80 `plain8` hyper-connection read-outs** (`*.input_mix_weight_down.weight`, shape `[256, 8192]`) with quantizer settings kept private,
   which `tf-fitq-admit` refuses (125 admitted, 80 refused, 1 skipped).
-- Re-encoded those 80 records at `rot_in = 4096` with `tools/fitq_rot_in_cap.py` → **`out-r4096/model.fitq`**
+- Re-encoded those 80 records at quantizer settings kept private with quantizer settings kept private → **`out-r4096/model.fitq`**
   (`sha256 60d1a7fe…`, `weights_sha256 84cc9d17…`). Mean relative weight error across the 80 re-encoded read-outs
   **fell from 1.19% to 0.95%** (max 1.28% → 1.12%). `fitq verify` PASSED (32,357 payload hashes, 193,456,752 FP16 scales finite)
   and `tf-fitq-admit --card-cap 24` ADMITTED **205/205 groups** (0 refused, 1 skipped MTP head; 17.09 GiB card-resident).
-- Served on `DGX Spark #6` (NVIDIA GB10, `sm_121`) with TensorFold `a755bf83` + `e8d655b38` (`tensorfold-lab` `item43-qwen4-load-fixes`,
+- Served on `DGX Spark #6` (NVIDIA GB10, `sm_121`) with TensorFold `a755bf83` + `e8d655b38` (`private lab engine` `qwen4-load-fixes`,
   binary `sha256 a7644bd6…`): loads in 16–35 s, **6/6 exact greedy parity** for plain and DFlash2 (repeat, 6-way concurrent, and
   DFlash2 vs plain), and these speeds:
 
@@ -35,7 +35,7 @@ Recipe: **DFlash2 for 1–4 streams** (+18–30% at c=1 8K, +1.5–5.0% at c=4 8
 
 | Item | Value |
 |---|---|
-| Engine | TensorFold `a755bf83` + `e8d655b38` (`tensorfold-lab` `item43-qwen4-load-fixes`), `tensorfold-native 1.3.7` |
+| Engine | TensorFold `a755bf83` + `e8d655b38` (`private lab engine` `qwen4-load-fixes`), `tensorfold-native 1.3.7` |
 | `tensorfold-native` sha256 | `a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147` |
 | `tf-fitq-admit` sha256 | `50b7ea647a3400dfa2d441aabf80a0686307e2702de7fbe9e976aafd274ab21f` |
 | Raw FITQ artifact | `<work>/runs/20261204-qwen4-35b-a3b-24gb-spark/out/model.fitq`, 39,611,841,216 B, sha256 `4f19be43fe4c9dec9b859a6d89188ce5c7275edfbf8b4a27415ae3469cbf8f58`, `weights_sha256` `70a781a07db3968f0f7208adbfc6cb853187060813dbf529a6491dabbc4c1245` |
@@ -49,9 +49,9 @@ Recipe: **DFlash2 for 1–4 streams** (+18–30% at c=1 8K, +1.5–5.0% at c=4 8
 
 | Gate | Result |
 |---|---|
-| `fitq_meta_audit.py` on raw `out/model.fitq` | `max_rot_in = 8192` (`n_over_4096 = 80`, all `plain8` `input_mix_weight_down.weight`), `mtp_tensors = 0`, `vision_tensors = 333` |
+| `fitq_meta_audit.py` on raw `out/model.fitq` | quantizer settings kept private (`n_over_4096 = 80`, all `plain8` `input_mix_weight_down.weight`), `mtp_tensors = 0`, `vision_tensors = 333` |
 | `tf-fitq-admit --card-cap 24` (raw) | REFUSED: 125 admitted, 80 refused (`input block 8192 is not one the kernels take`), 1 skipped MTP (`admit_raw.log`) |
-| `fitq_rot_in_cap.py` → `out-r4096/model.fitq` | PASS (77 s, 0 memguard triggers, min MemAvailable 112.43 GiB); mean rel err 1.19% → 0.95% (`rot_in_cap_report.json`) |
+| quantizer settings kept private → `out-r4096/model.fitq` | PASS (77 s, 0 memguard triggers, min MemAvailable 112.43 GiB); mean rel err 1.19% → 0.95% (quantizer settings kept private) |
 | `fitq verify` (`out-r4096/model.fitq`) | PASS: 32,357 payload hashes, 193,456,752 FP16 scales finite, 8 source files verified (`verify_r4096.log`) |
 | `tf-fitq-admit --card-cap 24` (`out-r4096`) | ADMITTED: 205/205 groups admitted, 0 refused, 1 skipped MTP; 17.09 GiB card-resident (`admit_r4096.log`) |
 | Greedy parity, 6 prompts × 128 tokens (code, prose, structured, math, multilingual, tools) | plain: repeat **6/6**, solo = 6-way concurrent **6/6**; DFlash2: repeat **6/6**, concurrent **6/6**, **= plain 6/6**. 0 empty or broken replies (`parity_plain.json`, `parity_dflash2.json`) |

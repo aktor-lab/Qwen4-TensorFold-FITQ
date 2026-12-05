@@ -29,14 +29,6 @@
   "text",
   "weights_sha256"
  ],
- "rot_in_hist": {
-  "256": 80,
-  "512": 10240,
-  "2048": 10313,
-  "4096": 40,
-  "8192": 80
- },
- "max_rot_in": 8192,
  "n_over_4096": 80,
  "over_4096_kinds": {
   "plain8": 80
@@ -44,7 +36,6 @@
  "over_4096_sample": [
   {
    "name": "model.language_model.layers.0.attn_hyper_connection.input_mix_weight_down.weight",
-   "rot_in": 8192,
    "kind": "plain8",
    "shape": [
     256,
@@ -53,7 +44,6 @@
   },
   {
    "name": "model.language_model.layers.0.mlp_hyper_connection.input_mix_weight_down.weight",
-   "rot_in": 8192,
    "kind": "plain8",
    "shape": [
     256,
@@ -62,7 +52,6 @@
   },
   {
    "name": "model.language_model.layers.1.attn_hyper_connection.input_mix_weight_down.weight",
-   "rot_in": 8192,
    "kind": "plain8",
    "shape": [
     256,
@@ -71,7 +60,6 @@
   },
   {
    "name": "model.language_model.layers.1.mlp_hyper_connection.input_mix_weight_down.weight",
-   "rot_in": 8192,
    "kind": "plain8",
    "shape": [
     256,
@@ -80,7 +68,6 @@
   },
   {
    "name": "model.language_model.layers.10.attn_hyper_connection.input_mix_weight_down.weight",
-   "rot_in": 8192,
    "kind": "plain8",
    "shape": [
     256,
@@ -89,7 +76,6 @@
   },
   {
    "name": "model.language_model.layers.10.mlp_hyper_connection.input_mix_weight_down.weight",
-   "rot_in": 8192,
    "kind": "plain8",
    "shape": [
     256,
@@ -105,7 +91,7 @@
   "layer",
   "parts",
   "role",
-  "rot_in",
+  "quantizer settings kept private",
   "rot_out",
   "shape",
   "sign_in"

@@ -9,7 +9,7 @@ from gates import concurrent, raw_prompt
 prefix = sys.argv[1]
 cells = {}
 for concurrency in (1, 8):
-    prompts = [raw_prompt("code", 8192, f"item121-profile-{concurrency}-{lane}")
+    prompts = [raw_prompt("code", 8192, f"profile-{concurrency}-{lane}")
                for lane in range(concurrency)]
     epoch, monotonic = time.time_ns(), time.perf_counter()
     rows = concurrent(prompts, 128, 8192, True)

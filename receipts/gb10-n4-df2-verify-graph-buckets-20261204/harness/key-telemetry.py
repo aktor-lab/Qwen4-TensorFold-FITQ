@@ -7,7 +7,7 @@ import re
 import sqlite3
 import sys
 
-LOG = re.compile(r"item99 graph start=(\d+) t=(\d+) kind=(\w+) op=(\w+) rows=(\d+) captured=(\d+) updated=(\d+) replayed=(\d+) eager=(\d+) mended=(\d+) off=(\d+)")
+LOG = re.compile(r"run graph start=(\d+) t=(\d+) kind=(\w+) op=(\w+) rows=(\d+) captured=(\d+) updated=(\d+) replayed=(\d+) eager=(\d+) mended=(\d+) off=(\d+)")
 COUNT_FIELDS = ("captured", "updated", "replayed", "eager", "mended", "off", "launch_calls")
 
 def analyse(path):

@@ -16,8 +16,8 @@ git apply "$root/candidate.patch"
 args=(-fatbin -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__
   -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__
   --expt-relaxed-constexpr -std=c++20 -O3 -gencode=arch=compute_121a,code=sm_121a -Xptxas=-v)
-mv "$root/fatbin/glm_mm.fatbin" "$root/evidence/item99-glm-mm.fatbin"
-"$nv/cuobjdump" --dump-resource-usage "$root/evidence/item99-glm-mm.fatbin" > "$root/evidence/item99.resources"
+mv "$root/fatbin/glm_mm.fatbin" "$root/evidence/glm-mm.fatbin"
+"$nv/cuobjdump" --dump-resource-usage "$root/evidence/glm-mm.fatbin" > "$root/evidence/run.resources"
 taskset -c 12-19 "$nv/nvcc" "${args[@]}" -I zig/kernels/cuda zig/kernels/cuda/glm_mm.cu \
   -o "$root/fatbin/glm_mm.fatbin" > "$root/evidence/glm-mm.ptxas" 2>&1
 "$nv/cuobjdump" --dump-resource-usage "$root/fatbin/glm_mm.fatbin" > "$root/evidence/glm-mm.resources"

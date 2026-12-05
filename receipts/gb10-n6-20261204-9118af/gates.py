@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #71 DGX Spark #6 benchmark and integer token-id gates."""
+"""Internal run DGX Spark #6 benchmark and integer token-id gates."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json

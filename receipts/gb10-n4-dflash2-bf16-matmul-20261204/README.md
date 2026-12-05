@@ -1,4 +1,4 @@
-# Item 121 · GB10 DFlash2 BF16 matmul tiles
+# Internal run · GB10 DFlash2 BF16 matmul tiles
 
 **REJECT.** The candidate preserved exact target token IDs and passed the SM121a resource audit. Cold end-to-end throughput declined at c1 and c8, and TTFT increased across all three concurrency levels.
 

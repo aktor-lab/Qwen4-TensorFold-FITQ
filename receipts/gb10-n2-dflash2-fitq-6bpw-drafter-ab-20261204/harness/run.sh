@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item 137 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): BF16 RadixArk DFlash2 drafter (A) vs
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): BF16 RadixArk DFlash2 drafter (A) vs
 # Morrowmake DFlash2-FITQ-6.00bpw drafter (B) on the 4.00-bpw r4096 FITQ target, one binary (dd2cfe0a).
 set -euo pipefail
 cd "$(dirname "$0")"

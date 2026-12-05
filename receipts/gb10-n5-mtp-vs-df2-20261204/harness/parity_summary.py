@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Item 170 parity summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): native MTP (m) and Morrowmake DFlash2-FITQ-6.00bpw (d)
-vs the plain target, all served by TensorFold e8d655b38 on the Item 131 5.00-bpw pack, 128 greedy IDs per request."""
+"""Internal run parity summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): native MTP (m) and Morrowmake DFlash2-FITQ-6.00bpw (d)
+vs the plain target, all served by TensorFold e8d655b38 on the internal run 5.00-bpw pack, 128 greedy IDs per request."""
 import json
 from pathlib import Path
 

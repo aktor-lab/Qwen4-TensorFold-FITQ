@@ -7,7 +7,7 @@ import time
 from gates import concurrent, raw_prompt
 
 arm = sys.argv[1]
-prompts = [raw_prompt("code", 8192, f"item99-profile-{lane}") for lane in range(8)]
+prompts = [raw_prompt("code", 8192, f"profile-{lane}") for lane in range(8)]
 start_epoch = time.time()
 start_monotonic = time.perf_counter()
 rows = concurrent(prompts, 256, 8192, True)

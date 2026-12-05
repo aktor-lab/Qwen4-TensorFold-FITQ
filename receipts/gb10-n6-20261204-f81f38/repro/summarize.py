@@ -18,7 +18,7 @@ def load(name):
 def profiles():
     result = {}
     for mode in MODES:
-        baseline_shapes = load(f"item86-{mode}-shapes.json")
+        baseline_shapes = load(f"run-{mode}-shapes.json")
         measured = [load(f"profile-{mode}-{arm}.shapes.json") for arm in ARMS]
         result[mode] = {}
         for kernel, shapes in baseline_shapes.items():
@@ -33,7 +33,7 @@ def profiles():
             a1, b1, b2, a2 = means
             before, after = min(a1, a2), (b1 + b2) / 2
             result[mode][kernel] = {
-                "item86_routed_row_coverage": covered / sum(s["routed_rows"] for s in shapes.values()),
+                "routed_row_coverage": covered / sum(s["routed_rows"] for s in shapes.values()),
                 "shapes": sorted(map(int, shared)),
                 "ns_per_routed_row": dict(zip(ARMS, means, strict=True)),
                 "before": before, "after": after, "delta_pct": 100 * (after / before - 1),

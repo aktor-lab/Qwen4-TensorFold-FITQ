@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Item #248 guarded runner (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): setsid process group + memguard
+# Internal run guarded runner (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): setsid process group + memguard
 # (2.5 GiB soft / 4s / 1.0 GiB hard) + min MemAvailable / peak PGID RSS sampler. usage: guarded.sh NAME -- CMD...
 set -u; export LC_ALL=C
-D=<work>/runs/item248-20261205; cd "$D"
+D=<work>/runs/20261205; cd "$D"
 name=$1; shift; [[ "$1" == "--" ]] && shift
 MG=$D/control/fleet/memguard.sh
 t0=$(date +%s)

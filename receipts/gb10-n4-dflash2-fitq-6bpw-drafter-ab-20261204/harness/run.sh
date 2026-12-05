@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item 134 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): Morrowmake DFlash2-FITQ-6.00bpw drafter vs BF16 DFlash2
-# on the pinned Item 99 KEEP TensorFold binary dd2cfe0a (sha256 b7919e54...), zero rebuild.
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): Morrowmake DFlash2-FITQ-6.00bpw drafter vs BF16 DFlash2
+# on the pinned internal run KEEP TensorFold binary dd2cfe0a (sha256 b7919e54...), zero rebuild.
 set -euo pipefail
 cd "$(dirname "$0")"
-model=<work>/runs/item66-20261204/serve-model
+model=<work>/runs/20261204/serve-model
 draft_a=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 draft_b=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
 exe=./tensorfold-native
@@ -55,8 +55,8 @@ case "$mode" in
     ;;
   parity)
     start_server parity-b "$draft_b"
-    ITEM134_COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-b-128.json \
-      --reference ../item99-20261204/tier2-dflash2-128.json || echo "PARITY_RC=$?"
+    COLLECT=1 python3 -u gates.py parity --mode dflash2 --cap 128 --out parity-b-128.json \
+      --reference ../20261204/tier2-dflash2-128.json || echo "PARITY_RC=$?"
     stop_server
     ;;
   iterate|qualify)

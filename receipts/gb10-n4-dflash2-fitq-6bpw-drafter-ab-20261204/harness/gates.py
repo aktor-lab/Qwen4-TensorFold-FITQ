@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 134 exact-ID parity and drafter A/B speed receipt (Item 74/99 harness; Lasse / Maxrio9 and Niklas Lenz / Nipale-ai)."""
+"""Internal run exact-ID parity and drafter A/B speed receipt (internal runs harness; Lasse / Maxrio9 and Niklas Lenz / Nipale-ai)."""
 import os
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -117,7 +117,7 @@ def parity(args):
             if diff:
                 mismatches.append({"request": key, "anchor": anchor, **diff})
         args.out.write_text(json.dumps({"cap": args.cap, "requests": len(rows), "mismatches": mismatches, "rows": rows}, indent=2) + "\n")
-        if mismatches and not os.environ.get("ITEM134_COLLECT"):
+        if mismatches and not os.environ.get("COLLECT"):
             print(json.dumps(mismatches), flush=True)
             raise SystemExit(3)
 

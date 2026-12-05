@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Item 170 (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): plain vs native FITQ packed4 MTP vs Morrowmake DFlash2-FITQ-6.00bpw
-# on DGX Spark #5 (GB10), Item 131 FITQ 5.00-bpw r4096 MTP pack, TensorFold e8d655b38 (Item 131 binary), zero rebuild.
+# Internal run (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): plain vs native FITQ packed4 MTP vs Morrowmake DFlash2-FITQ-6.00bpw
+# on DGX Spark #5 (GB10), internal run FITQ 5.00-bpw r4096 MTP pack, TensorFold e8d655b38 (internal run binary), zero rebuild.
 set -euo pipefail
 cd "$(dirname "$0")"
-model=<work>/runs/20261204-item131-fitq-5p00-serve/pack
+model=<work>/runs/20261204-fitq-5p00-serve/pack
 draft_d=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
-exe=<work>/runs/20261204-item131-fitq-5p00-serve/bin/tensorfold-native
+exe=<work>/runs/20261204-fitq-5p00-serve/bin/tensorfold-native
 [[ $(hostname -s) == spark ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
@@ -57,7 +57,7 @@ case "$mode" in
     stop_server
     for arm in m d; do
       start_server parity-$arm "$(drafter_for $arm)"
-      ITEM170_COLLECT=1 python3 -u gates.py parity --mode "$(mode_for $arm)" --cap 128 --out parity-$arm-128.json --reference parity-plain-128.json || echo "PARITY_${arm}_RC=$?"
+      COLLECT=1 python3 -u gates.py parity --mode "$(mode_for $arm)" --cap 128 --out parity-$arm-128.json --reference parity-plain-128.json || echo "PARITY_${arm}_RC=$?"
       stop_server
     done
     python3 parity_summary.py | tee parity-summary.json

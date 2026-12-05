@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 162 A->B->A summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai). A = Morrowmake DFlash2 FITQ 6.00 bpw (t6),
+"""Internal run A->B->A summary (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai). A = Morrowmake DFlash2 FITQ 6.00 bpw (t6),
 B = self-quantized RadixArk DFlash2 FITQ 4.00 bpw (t4). Delta is B vs the faster of A1/A2 per cell (conservative for B)."""
 import json
 from pathlib import Path

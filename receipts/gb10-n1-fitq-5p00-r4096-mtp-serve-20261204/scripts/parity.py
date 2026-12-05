@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #43 greedy parity (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): repeatability, solo vs concurrent and (with
+"""Internal run greedy parity (Lasse / Maxrio9 and Niklas Lenz / Nipale-ai): repeatability, solo vs concurrent and (with
 --reference) drafted vs plain, by exact reply text plus completion token count (the backend has no logprobs)."""
 import argparse
 import concurrent.futures as cf

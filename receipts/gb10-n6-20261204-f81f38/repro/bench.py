@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 68 exact-token parity and matched cold decode trials."""
+"""Internal run exact-token parity and matched cold decode trials."""
 import argparse
 import concurrent.futures
 import json
@@ -75,7 +75,7 @@ def parity(base, out, ref, tokens, padded):
         raise SystemExit(2)
 
 def exact_prompt(base, workload, nonce, target=8192):
-    # Leave room to tune in single-token increments while keeping the Item 51 filler and task.
+    # Leave room to tune in single-token increments while keeping the internal run filler and task.
     prefix = f"[Run-Nonce: {nonce}]\n" + "".join(
         _FILLER_TEMPLATE.format(idx=idx) for idx in range(1, 150))
     suffix = "\nNow complete the following task:\n" + PROMPTS[workload]
@@ -127,7 +127,7 @@ def stream(base, prompt, tokens):
 
 def speed(args):
     # Prompt preparation invokes the tokenizer only. The timing excludes it.
-    warmup = exact_prompt(args.base, "code", "item68-warm")
+    warmup = exact_prompt(args.base, "code", "warm")
     stream(args.base, warmup, 32)
     cells = []
     for workload in args.workloads.split(","):

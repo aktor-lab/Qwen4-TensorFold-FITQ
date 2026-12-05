@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n4-gb10-fitq-item74-splitk-route-fuse-reject",
+  "id": "tensorfold-gb10-n4-gb10-fitq-splitk-route-fuse-reject",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -16,7 +16,7 @@
   "verdict": "REJECT",
   "mechanistic_why": "The graph reduction confirms 40 fewer router nodes. The fused dot products run in eight-block clusters, trading global logits traffic for cluster synchronization and changing SM spread. The combined build shows no reliable speedup on GB10. The receipt measures end-to-end effects with overlapped prefill.",
   "reusable_rule": "Require a matched cold ABBA and protect eight-stream aggregate throughput before promoting cluster router fusion or split-K changes. Treat graph node count as dispatch evidence and measure actual delivery rates for promotion.",
-  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n4-20261204-8f4277/README.md and speed/abba-summary.json",
+  "evidence_ref": "private recipe repo receipts/gb10-n4-20261204-8f4277/README.md and speed/abba-summary.json",
   "quality_impact": "64/64 exact requests at 32 and 64/64 at 128 generated IDs, plain and DFlash2. 468/468 matched ABBA sample requests. Exact picks and weight bytes in all 50 router comparisons, FITQ 62/62 plus 19 expected-red controls, and Qwen4 device suite passed.",
   "tags": [
     "qwen4",

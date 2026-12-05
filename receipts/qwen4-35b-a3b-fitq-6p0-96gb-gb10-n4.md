@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B FITQ 1.0 6.00 bpw (`96gb`, `--quality max`) on TensorFold, DGX Spark (`DGX Spark #4`, GB10 `sm_121`) — Item #66 receipt
+# Qwen4-35B-A3B FITQ 1.0 6.00 bpw (`96gb`, quantizer settings kept private) on TensorFold, DGX Spark (`DGX Spark #4`, GB10 `sm_121`) — internal run receipt
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
@@ -9,10 +9,10 @@ Verify receipt: [`qwen4-35b-a3b-fitq-6p0-max-gb10-n4-verify.json`](qwen4-35b-a3b
 
 ## Summary
 
-- **No `rot_in` re-encode required:** Header audit across all **32,196 tensors** in `model.fitq` confirmed
-  **`max(rot_in) = 4096`** (`max(rot_out) = 128`, **0 tensors > 4096**).
+- **No quantizer settings kept private re-encode required:** Header audit across all **32,196 tensors** in `model.fitq` confirmed
+  **quantizer settings kept private** (`max(rot_out) = 128`, **0 tensors > 4096**).
 - **`tf-fitq-admit --card-cap 96`:** **ADMITTED** — 205/205 non-MTP groups admitted, 0 refused, 1 skipped (`mtp head`,
-  omitted by `--mtp omit`), **25.30 GiB** (`27,167,946,520 B`) card-resident vs 96.00 GiB cap.
+  omitted by quantizer settings kept private), **25.30 GiB** (`27,167,946,520 B`) card-resident vs 96.00 GiB cap.
 - **TensorFold `e8d655b38` (`sm_121`, staged from `DGX Spark #2`):** Loads in 23.5–34.9 s, **6/6 exact greedy parity**
   between plain and DFlash2 (and 6/6 repeat + 6/6 6-way concurrent), and strong DFlash2 gains at c=1/c=4 and 128K c=1.
 
@@ -47,7 +47,7 @@ and **drafts off for c=8 prose/structured** (DFlash2 retains +4.2% on c=8 code, 
 
 | Gate | Result |
 |---|---|
-| `rot_in` header audit | PASS: 32,196 tensors, `max(rot_in) = 4096`, `max(rot_out) = 128`, 0 tensors > 4096 (no re-encode needed) |
+| quantizer settings kept private header audit | PASS: 32,196 tensors, quantizer settings kept private, `max(rot_out) = 128`, 0 tensors > 4096 (no re-encode needed) |
 | `tf-fitq-admit --card-cap 96` | PASS: ADMITTED 205/205 non-MTP groups, 0 refused, 1 skipped (`mtp head`), 25.30 GiB card-resident (`admit_6p0_96gb_cap96.log`) |
 | Greedy parity, 6 prompts × 128 tokens (code, prose, structured, math, multilingual, tools) | plain: repeat **6/6**, solo = 6-way concurrent **6/6**; DFlash2: repeat **6/6**, solo = 6-way concurrent **6/6**, **= plain 6/6**; 0 empty/bad replies (`parity_plain.json`, `parity_dflash2.json`) |
 | `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard) | 0 triggers across all 4 server runs; lowest `MemAvailable` 57.58 GiB (`srv_*.summary.json`) |
