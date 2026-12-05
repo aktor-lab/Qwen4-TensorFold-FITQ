@@ -11,16 +11,16 @@
     "step_share_pct": 64.0,
     "failed_structural_attempts": 0,
     "dispatch": {
-      "agent": "antigravity",
-      "model": "AI code review",
+      "agent": "an AI coding agent",
+      "model": "an AI coding agent",
       "effort": "medium",
       "rationale": "Upstream kernel port, diff audit, or clean fusion runs cleanly on a medium-effort AI code review (saves High quota)."
     },
     "warnings": []
   },
   "dispatch": {
-    "agent": "antigravity",
-    "model": "AI code review",
+    "agent": "an AI coding agent",
+    "model": "an AI coding agent",
     "effort": "medium",
     "rationale": "Upstream kernel port, diff audit, or clean fusion runs cleanly on a medium-effort AI code review (saves High quota)."
   },

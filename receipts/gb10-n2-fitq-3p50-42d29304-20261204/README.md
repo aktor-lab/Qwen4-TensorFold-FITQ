@@ -40,7 +40,7 @@ The c=8 iterate cells (200 tokens) are dominated by the other streams' 8K prefil
 
 ## Notes / deviations
 
-- The previous worker's Claude CLI hit SIGABRT mid-run; the conversion job (`gpu_run.py` job `convert-3p50`) was never interrupted and was re-attached with `gpu_run.py wait --max-wait 480`. Stall detection was disabled on re-attach (`--stall-seconds 0`) because the sensitivity stage is CPU-bound with no log growth for long stretches.
+- The previous worker's AI coding agent hit SIGABRT mid-run; the conversion job (`gpu_run.py` job `convert-3p50`) was never interrupted and was re-attached with `gpu_run.py wait --max-wait 480`. Stall detection was disabled on re-attach (`--stall-seconds 0`) because the sensitivity stage is CPU-bound with no log growth for long stretches.
 - Quantizer settings kept private
 - The serve folder is the verified pack plus the upstream `tokenizer-compat/tokenizer.json` and `chat_template.jinja` (copied in by `serve_bench.sh`); add both to the pack folder before publishing this tier.
 - All GPU jobs ran through `the internal benchmark runner run|wait --max-wait 480`, every heavy process under `memguard.sh 2.5 / 4 s / 1.0` (`scripts/guarded.sh`).
