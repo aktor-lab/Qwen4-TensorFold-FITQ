@@ -2,7 +2,7 @@
 
 **REJECT at the isolated kernel screen.** Keep the pinned parent. Lane-first slowed both fixtures. Head-first contiguous tiles occasionally improved the kernel by about 4%, and the gain failed to repeat across both candidate arms against the faster control. No candidate reached the served exact-token or cold ABBA gates.
 
-DGX Spark #2, NVIDIA GB10 with 121 GiB visible unified memory, driver 595.99.02, CUDA 13.0.88, Nsight Compute 2025.3.1, lease epoch 9. TP1 Qwen4-35B-A3B FITQ 4.00bpw-r4096 served from TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The three CUDA source files involved in the direct chain were byte-checked against the pinned commit before compiling the `sm_121a` nv32 image with `-O3 --fmad=false -DFN_GDN_VALUE_HEADS=32`.
+DGX Spark #2, NVIDIA GB10 with 121 GiB visible unified memory, driver 595.99.02, CUDA 13.0.88, Nsight Compute 2025.3.1. TP1 Qwen4-35B-A3B FITQ 4.00bpw-r4096 served from TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The three CUDA source files involved in the direct chain were byte-checked against the pinned commit before compiling the `sm_121a` nv32 image with `-O3 --fmad=false -DFN_GDN_VALUE_HEADS=32`.
 
 ## Kernel and traffic
 

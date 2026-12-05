@@ -3,7 +3,7 @@
 set -euo pipefail
 export CUDA_HOME=/usr/local/cuda
 export PATH="/usr/local/cuda/bin:$PATH"
-export PYTHONPATH="$HOME/transformers-qwen4/site:$HOME/fla-test-0412/site:$HOME/qwen4:$HOME/fitq"
+export PYTHONPATH="$HOME/transformers-qwen4/site:$HOME/fla-test-0412/site:<lab>:$HOME/fitq"
 export FITQ_ROOT="$HOME/fitq"
 export FITQ_FLA_SITE="$HOME/fla-test-0412/site"
 PY="$HOME/venv-fitq/bin/python"

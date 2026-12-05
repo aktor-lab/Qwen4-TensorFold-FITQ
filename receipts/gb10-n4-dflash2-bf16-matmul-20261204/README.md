@@ -6,7 +6,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai) are equal collaborators.
 
 ## Workload
 
-DGX Spark #4 GB10 (121 GiB), lease epoch 5, Qwen4-35B-A3B FITQ 6.00 bpw r4096 and RadixArk BF16 DFlash2. Parent `e8d655b3858df49e6c7b95984b8ced2f38b207be`. Candidate `e858226da52c6b12982fadf211b2337ff29fca31` adds two BF16 tiles selected by `TF_FLASHNEXT_DFLASH2_SMALL_TILES=1`. All four arms ran the same candidate binary with the switch off/on/on/off. The resource audit found identical SASS for all 22 original symbols.
+DGX Spark #4 GB10 (121 GiB), Qwen4-35B-A3B FITQ 6.00 bpw r4096 and RadixArk BF16 DFlash2. Parent `e8d655b3858df49e6c7b95984b8ced2f38b207be`. Candidate `e858226da52c6b12982fadf211b2337ff29fca31` adds two BF16 tiles selected by `TF_FLASHNEXT_DFLASH2_SMALL_TILES=1`. All four arms ran the same candidate binary with the switch off/on/on/off. The resource audit found identical SASS for all 22 original symbols.
 
 Each arm was a fresh server with prompt caching disabled. Each c1/c4/c8 cell had six cold batches at 8,192 prompt tokens and 128 greedy output tokens per request. All 234 request sequences across B1/B2/A2 matched A1 exactly. Both switch settings also matched the independent plain-mode oracle at caps 32 and 128 across all 48 short/long c1/c4/c8 sequences per cap. All four ABBA guards exited cleanly, with 60.36 GiB minimum available RAM and 21.92 GiB maximum process-group RSS.
 

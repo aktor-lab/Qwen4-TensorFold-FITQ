@@ -10,7 +10,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 - Target: the internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 + packed4 MTP pack, `model.fitq` SHA-256 `33846eb9…`. The serve folder is the verified pack symlinked unchanged, plus `tokenizer.json` and `chat_template.jinja`, as in internal run.
 - A: `RadixArk/Qwen4-35B-A3B-Dflash2` BF16, `model.safetensors` SHA-256 `50dd263e…`.
 - B: `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake` at revision `df32b98cc0a3`, `.fitq` SHA-256 `d93c0dcd…`. It was copied read-only from DGX Spark #4, the internal run download, and `sha256sum -c` passed against the upstream `.sha256`.
-- Server: stock clocks (SM 2,184 MHz under load), eight slots, 16,384-token context, greedy, thinking disabled, prompt cache 0. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. All jobs ran through `tools/gpu_run.py run --lease-epoch 4 --profile iterate`. There was no prefill sweep, per owner policy. [Digests](build/load-digests.txt) · [Environment](build/run-environment.txt) · [Runner](harness/run.sh)
+- Server: stock clocks (SM 2,184 MHz under load), eight slots, 16,384-token context, greedy, thinking disabled, prompt cache 0. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. All jobs ran through `the internal benchmark runner run --profile iterate`. There was no prefill sweep, per owner policy. [Digests](build/load-digests.txt) · [Environment](build/run-environment.txt) · [Runner](harness/run.sh)
 
 ## Load
 

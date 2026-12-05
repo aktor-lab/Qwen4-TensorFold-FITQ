@@ -1,8 +1,8 @@
 # Internal run: Qwen4-35B-A3B FITQ 5.00 bpw r4096 + packed4 MTP: admit, KL and TensorFold serve gate on DGX Spark #5
 
 **Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
-**Date:** 2026-12-04. **Host:** DGX Spark #5 (NVIDIA GB10, `sm_121`, 121 GiB unified), lease epoch 3.
-**Queue card:** `tensorfold-fitq/003-fitq-inflight-tiers-admit-and-serve-gate` (5.00 bpw tier; follow-up to internal run).
+**Date:** 2026-12-04. **Host:** DGX Spark #5 (NVIDIA GB10, `sm_121`, 121 GiB unified).
+**Queue card:** internal run card (5.00 bpw tier; follow-up to internal run).
 
 ## Verdict: PASS (admit, quality, parity, serve)
 
@@ -41,7 +41,7 @@ DFlash2 averaged 1.86 tok/round over the 8K requests. At c=8 DFlash2 still regre
 - DGX Spark #5 had no TensorFold build. I copied the verified internal run `e8d655b38` binaries (`tensorfold-native`, `tf-fitq-admit`) and the DFlash2 drafter from DGX Spark #2 read-only; hashes are in `logs/binaries.sha256`. No compute ran on DGX Spark #2.
 - The internal run pack folder has no `tokenizer.json`, so the first serve attempt failed with `UnsupportedModel` (`logs/failed1/`). As in internal run, the server folder is the verified pack symlinked unchanged, plus the upstream `tokenizer-compat/tokenizer.json` and `chat_template.jinja` (`logs/serve_folder_overlay.sha256`). Recommendation: add both files to the pack folder before publishing this tier.
 - `fitq eval` needed `tiktoken`, which was installed into DGX Spark #5's `venv-fitq`.
-- All GPU jobs ran through `tools/gpu_run.py run --lease-epoch 3 --profile iterate`, and every heavy process was wrapped by `memguard.sh 2.5 / 4s / 1.0`.
+- All GPU jobs ran through `the internal benchmark runner run --profile iterate`, and every heavy process was wrapped by `memguard.sh 2.5 / 4s / 1.0`.
 
 ## Files
 

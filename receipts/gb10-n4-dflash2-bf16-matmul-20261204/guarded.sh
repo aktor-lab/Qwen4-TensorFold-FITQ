@@ -4,7 +4,7 @@
 set -u; export LC_ALL=C
 D=$(cd "$(dirname "$0")" && pwd); cd "$D"
 name=$1; shift; [[ "$1" == "--" ]] && shift
-MG="$HOME/qwen4/fleet/memguard.sh"
+MG="<lab>/fleet/memguard.sh"
 t0=$(date +%s)
 setsid "$@" > "$D/$name.log" 2>&1 < /dev/null &
 pid=$!; echo "$pid" > "$D/$name.pgid"

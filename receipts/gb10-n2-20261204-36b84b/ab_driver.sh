@@ -6,7 +6,7 @@ BIN=<work>/qwen4-tf-build/out-fix/native/bin/tensorfold-native
 MODEL=<work>/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096
 DRAFTER=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 OUT=${1:-<work>/qwen4-fitq/runs/tf-fitq-profile/ab}
-PORT=18944; MG=$HOME/qwen4/fleet/memguard.sh; SR=$HOME/qwen4/bench/speed_receipt.py
+PORT=18944; MG=<lab>/fleet/memguard.sh; SR=<lab>/bench/speed_receipt.py
 mkdir -p "$OUT"
 arm() { # label drafter envs...
   local label=$1 dr=$2; shift 2

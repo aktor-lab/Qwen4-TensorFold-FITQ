@@ -17,7 +17,7 @@ By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz
 
 Headline numbers:
 
-- **6.00 bpw is near-lossless:** forward KL **0.02479** nats/token vs BF16, **95.03 %** top-1, only **8** high-confidence flips in 65,504 predictions, PPL 3.808 vs 3.804.
+- **6.00 bpw is near-lossless (not released yet):** forward KL **0.02479** nats/token vs BF16, **95.03 %** top-1, only **8** high-confidence flips in 65,504 predictions, PPL 3.808 vs 3.804.
 - **RTX PRO 6000:** 4.00 bpw decodes at **242.4 tok/s** single-stream with DFlash2 and **363.3 tok/s** aggregate at 8 streams.
 - **DGX Spark (GB10):** 4.00 bpw + our FITQ-6 DFlash2 drafter decodes at **75.2 tok/s** single-stream, **+7.76 %** over the BF16 drafter, with bit-exact output.
 
@@ -25,15 +25,15 @@ Headline numbers:
 
 | Hugging Face repo | bpw | File size | `model.fitq` SHA-256 | Recommended for |
 |---|---:|---:|---|---|
-| `aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw` (upload pending) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | 96 GB cards, DGX Spark (max quality) |
-| `aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw` (upload pending) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw` (not released yet) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | 96 GB cards, DGX Spark (max quality) |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw` (not released yet) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
-| `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (upload pending) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (not released) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
 | [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
 
 > **Known issue (2026-12-05):** the published 4.00 bpw pack does not load yet on the pinned engine from a plain Hugging Face download (a metadata file it lists is not published). A TensorFold update is in progress; this notice goes away when it is pinned.
 
-The 6.00, 5.00 and 3.50 bpw repos are still uploading. Their SHA-256 values above are final, and the links go live once each upload is verified.
+Only the 4.00 bpw pack and the FITQ-6 drafter are released. The 6.00, 5.00 and 3.50 bpw packs are not released; their SHA-256 values above are what a release would carry.
 
 All four targets are `r4096` packs: every Hadamard input block is at most 4,096 wide, so TensorFold's admission check accepts them unchanged. "File size" counts the `.fitq` file bytes (10⁹ B). The large on-disk size relative to the bpw comes from the int8 vision tower, the int8 embedding and the host-side PLE n-gram tables. Only the text trunk is GPU-resident (see the card-resident column below).
 
@@ -98,10 +98,10 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 | Memory | Pick | Why |
 |---|---|---|
-| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; both + FITQ-6 drafter | 6.00 bpw is 25.30 GiB card-resident and admitted with `--card-cap 96`. 4.00 bpw is the measured 242.4 / 363.3 tok/s tier. Either fits 128K context with tens of GB to spare |
-| **128 GB unified** (DGX Spark GB10, 121 GiB usable) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s), or **6.00 bpw** for quality | Every tier fits at 128K. Decode is bandwidth-bound, so fewer bits decode faster (3.50 → 6.00 bpw: 57.0 → 49.5 tok/s plain) |
-| **32 GB** (RTX 5090, RTX PRO 4500) | **5.00 bpw** + FITQ-6 drafter | Admitted with `--card-cap 32` at 21.35 GiB card-resident, leaving room for KV. 6.00 bpw also admits (25.30 GiB) but leaves little KV headroom for long context |
-| **24 GB** | **3.50 bpw** (or 4.00 bpw) | 3.50 bpw is admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded on device, 17.41 GiB with the drafter). Note the weaker multilingual domain |
+| **96 GB** (RTX PRO 6000 Blackwell) | **4.00 bpw + FITQ-6 drafter** (released); 6.00 bpw for quality once released (not released yet) | 4.00 bpw is the measured 242.4 / 363.3 tok/s tier. 6.00 bpw (not released yet) is 25.30 GiB card-resident and admitted with `--card-cap 96`. Either fits 128K context with tens of GB to spare |
+| **128 GB unified** (DGX Spark GB10, 121 GiB usable) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s, released); 6.00 bpw for quality once released (not released yet) | Every tier fits at 128K. Decode is bandwidth-bound, so fewer bits decode faster (3.50 → 6.00 bpw: 57.0 → 49.5 tok/s plain) |
+| **32 GB** (RTX 5090, RTX PRO 4500) | **4.00 bpw + FITQ-6 drafter** is the released choice today; 5.00 bpw + drafter is the planned fit once released (not released yet) | 5.00 bpw is admitted with `--card-cap 32` at 21.35 GiB card-resident, leaving room for KV. 6.00 bpw (not released yet) also admits (25.30 GiB) but leaves little KV headroom for long context |
+| **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) is admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded on device, 17.41 GiB with the drafter). Note the weaker multilingual domain |
 
 The 32 GB and 24 GB rows are based on TensorFold's admission check and on the device footprint measured on larger cards. They have not yet been served on a physical 32 GB or 24 GB card.
 
@@ -134,12 +134,15 @@ Launch commands (OpenAI-compatible server on `127.0.0.1:8000`; the 4.00 bpw line
 # RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --host 127.0.0.1 --port 8000
 
+# The 6.00 bpw pack is not released yet.
 # 96 GB / DGX Spark max quality: 6.00 bpw + drafter, 8 slots x 16K
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --host 127.0.0.1 --port 8000
 
+# The 5.00 bpw pack is not released yet.
 # 32 GB: 5.00 bpw + drafter
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --host 127.0.0.1 --port 8000
 
+# The 3.50 bpw pack is not released.
 # 24 GB: 3.50 bpw, plain decode
 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.50bpw --backend cuda --drafter off --context 16384 --parallel 1 --host 127.0.0.1 --port 8000
 ```

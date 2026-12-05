@@ -8,7 +8,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 
 | | |
 |---|---|
-| Host | DGX Spark #5, GB10 `sm_121`, stock clocks, lease epoch 5. Every job ran through `tools/gpu_run.py run --profile iterate` under memguard (2.5 GiB soft floor, 4 s window, 1.0 GiB hard floor). [Environment](load/run-environment.txt) |
+| Host | DGX Spark #5, GB10 `sm_121`, stock clocks. Every job ran through `the internal benchmark runner run --profile iterate` under memguard (2.5 GiB soft floor, 4 s window, 1.0 GiB hard floor). [Environment](load/run-environment.txt) |
 | Engine | TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be`, `tensorfold-native` SHA-256 `a7644bd6…` (the internal run build), zero rebuild. [Digests](load/load-digests.txt) |
 | Target | Internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 + packed4 MTP pack, `model.fitq` `33846eb9…` |
 | A (control) | `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake`, 455,691,776 B, `d93c0dcd…`, 47 t6 linears, 0.28 GiB of FITQ matrices and kit plus 0.19 GiB of scratch on the device |

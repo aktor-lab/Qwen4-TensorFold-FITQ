@@ -95,10 +95,10 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 | Memory | Pick | Why |
 |---|---|---|
-| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; + FITQ-6 drafter | 6.00 bpw: 25.30 GiB card-resident, admitted with `--card-cap 96`. 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8 |
-| **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1) or **6.00 bpw** for quality | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
-| **32 GB** (RTX 5090, RTX PRO 4500) | **5.00 bpw** + FITQ-6 drafter | Admitted with `--card-cap 32` at 21.35 GiB card-resident |
-| **24 GB** | **3.50 bpw** (or 4.00 bpw) | 3.50 bpw admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
+| **96 GB** (RTX PRO 6000 Blackwell) | **4.00 bpw + FITQ-6 drafter** (released); 6.00 bpw for quality once released (not released yet) | 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8. 6.00 bpw (not released yet): 25.30 GiB card-resident, admitted with `--card-cap 96` |
+| **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1, released); 6.00 bpw for quality once released (not released yet) | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
+| **32 GB** (RTX 5090, RTX PRO 4500) | **4.00 bpw + FITQ-6 drafter** is the released choice today; 5.00 bpw + drafter is the planned fit once released (not released yet) | 5.00 bpw admitted with `--card-cap 32` at 21.35 GiB card-resident |
+| **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
 
 The 32 GB and 24 GB rows rest on TensorFold's admission check and the device footprint measured on larger cards; they have not yet been served on a physical 32 GB or 24 GB card.
 

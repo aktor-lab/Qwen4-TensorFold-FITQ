@@ -6,7 +6,7 @@ Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`) are equal col
 
 ## Setup
 
-DGX Spark #2 used NVIDIA GB10 with 48 SMs and 121 GiB visible unified memory, driver 595.99.02, CUDA 13.0.88, Zig 0.17.0, and fleet lease epoch 7. Both native builds used the same cached CUDA images recovered from the internal run binary where available. Each build used a freshly assembled `sm_121a` FITQ decode image with the same compiler flags. Builds ran on DGX Spark #2 CPU cores 12–19 while GPU runs were idle.
+DGX Spark #2 used NVIDIA GB10 with 48 SMs and 121 GiB visible unified memory, driver 595.99.02, CUDA 13.0.88, Zig 0.17.0. Both native builds used the same cached CUDA images recovered from the internal run binary where available. Each build used a freshly assembled `sm_121a` FITQ decode image with the same compiler flags. Builds ran on DGX Spark #2 CPU cores 12–19 while GPU runs were idle.
 
 The control was `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The two-warp candidate was `e9bba21ad9a5e344764d43d2bb9589086d9cbd50` on private branch `private lab engine:gb10-fitq-plain8`. Both ran the weights at `<work>/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096/model.fitq`, SHA-256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a`. The drafted arms used the local `RadixArk--Qwen4-35B-A3B-Dflash2` checkpoint and `PLAIN_STREAMS=12`. All arms used `PLE_HOLD=anon`, `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0` and the Spark memory guard at 2.5 GiB soft for 4 s and 1.0 GiB hard.
 
@@ -86,7 +86,7 @@ Each matched profile included the same warmup and two code batches with 8,192 in
 
 At c=8, the wide kernel's launch changed from 48 CTAs × 128 threads to 144 CTAs × 64 threads, with allocation declining from 65,552 to 32,784 B per CTA. Nsight reported 246 → 240 registers per thread. The two-warp change improved the wide kernel by 6.80–6.85% across the three profiles. The compact U1 and HP kernels kept their original tile geometry.
 
-The matched kernel summaries are in [the raw artifacts](gb10-n2-20261204-e49c4f/). The full `.nsys-rep` and `.sqlite` files remain on `gb10-n2:~/qwen4-work/run/results/profile-*/`.
+The matched kernel summaries are in [the raw artifacts](gb10-n2-20261204-e49c4f/). The full `.nsys-rep` and `.sqlite` files remain on `gb10-n2:<work>/qwen4-work/run/results/profile-*/`.
 
 ## Plain structured confirmation
 
@@ -100,6 +100,6 @@ The structured-only confirmation used the same six batches per cell and repeated
 
 The structured c=8 confirmation ran 0.07% below the faster control for summed decode. Its matched bootstrap 95% interval against that control was −1.12% to +0.77%. Active-span and wall throughput improved in that cell. Requiring no c=8 regression in summed decode leaves default promotion unqualified. The experiment branch remains available for follow-up despite the failed promotion gate.
 
-Archive decision ID `tensorfold-gb10-fitq-plain8-16-two-warp-reject`. Raw token IDs, measurements, ptxas logs, kernel CSVs and matched bootstrap results are in [the evidence directory](gb10-n2-20261204-e49c4f/). No memory guard triggered across 31 guarded launches. The scripts and full trace files are retained under `gb10-n2:~/qwen4-work/run/`.
+Archive decision ID `tensorfold-gb10-fitq-plain8-16-two-warp-reject`. Raw token IDs, measurements, ptxas logs, kernel CSVs and matched bootstrap results are in [the evidence directory](gb10-n2-20261204-e49c4f/). No memory guard triggered across 31 guarded launches. The scripts and full trace files are retained under `gb10-n2:<work>/qwen4-work/run/`.
 
-The fleet board was briefly unreadable during a concurrent private control repo update. Heartbeat timestamps moved from 16:25:18 to 16:33:25 UTC after retry. The board still showed this worker as active with lease epoch 7. The heartbeat loop then retried transient read and SSH errors.
+The fleet board was briefly unreadable during a concurrent private control repo update. Heartbeat timestamps moved from 16:25:18 to 16:33:25 UTC after retry. The board still showed this worker as active. The heartbeat loop then retried transient read and SSH errors.

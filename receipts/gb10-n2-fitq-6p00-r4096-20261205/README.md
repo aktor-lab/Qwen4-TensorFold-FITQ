@@ -1,8 +1,8 @@
 # Internal run: Qwen4-35B-A3B FITQ 6.00 bpw r4096 (`96gb` tier): admit and TensorFold serve gate on DGX Spark #6
 
 **Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
-**Date:** 2026-12-05. **Host:** DGX Spark #6 (NVIDIA GB10, `sm_121`, 121 GiB unified), lease epoch 8.
-**Queue card:** `tensorfold-fitq/003-fitq-inflight-tiers-admit-and-serve-gate` (6.00 bpw tier, the last of the three; 5.00 bpw was internal run, 3.50 bpw was internal run).
+**Date:** 2026-12-05. **Host:** DGX Spark #6 (NVIDIA GB10, `sm_121`, 121 GiB unified).
+**Queue card:** internal run card (6.00 bpw tier, the last of the three; 5.00 bpw was internal run, 3.50 bpw was internal run).
 
 ## Verdict: PASS (integrity, quantizer settings kept private, admit, parity, serve)
 
@@ -56,7 +56,7 @@ Plain c=1 falls with the extra weight bytes, as the bandwidth-bound decode model
 - **Copy path.** I copied the pack DGX Spark #4 → DGX Spark #6 directly (Site B), not through CPU host. The first rsync attempts were killed by DGX Spark #4's `spark-speicherwaechter` guard. It kills `rsync`/`scp` when the page cache crowds out free memory next to a running server. The remaining 28 GB were streamed with `dd iflag=direct` (O_DIRECT reads, so the page cache on DGX Spark #4 did not grow) into a resumed file on DGX Spark #6. The final file passed `sha256sum -c` against the DGX Spark #4 `model.fitq.sha256`.
 - **Serve folder.** The pack folder has no `tokenizer.json` or `chat_template.jinja`. As in internal runs, the upstream `tokenizer-compat` copies were added to the serve folder (`results/serve_folder_overlay.sha256`). Add both files to the pack before publishing this tier.
 - **MTP.** This pack was converted with quantizer settings kept private, so TensorFold serves it without built-in MTP drafting. DFlash2 uses the external RadixArk drafter, as in the other tiers.
-- **Runner.** Everything ran as one `tools/gpu_run.py run --lease-epoch 8 --profile iterate` job (`scripts/job.sh`). Every heavy process was wrapped by `memguard.sh 2.5 / 4s / 1.0`. Nothing ran on CPU host.
+- **Runner.** Everything ran as one `the internal benchmark runner run --profile iterate` job (`scripts/job.sh`). Every heavy process was wrapped by `memguard.sh 2.5 / 4s / 1.0`. Nothing ran on CPU host.
 
 ## Files
 

@@ -1,8 +1,8 @@
 # Internal run: Qwen4-35B-A3B FITQ 3.50 bpw (fitq 42d29304, quantizer settings kept private, r4096): convert, admit, KL and TensorFold serve gate on DGX Spark #6
 
 **Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
-**Date:** 2026-12-04 → 2026-12-05. **Host:** DGX Spark #6 (NVIDIA GB10, `sm_121`, 121 GiB unified), lease epoch 7.
-**Queue card:** `tensorfold-fitq/001-fitq-3p5-24gb-42d29304-convert-kl-serve` (fills the missing 3.50 bpw tier between 3.00 / 16 GB and 4.00 / 24 GB).
+**Date:** 2026-12-04 → 2026-12-05. **Host:** DGX Spark #6 (NVIDIA GB10, `sm_121`, 121 GiB unified).
+**Queue card:** internal run card (fills the missing 3.50 bpw tier between 3.00 / 16 GB and 4.00 / 24 GB).
 
 ## Verdict: PASS (convert, admit, quality, parity, serve) — KEEP as the 24 GB-card 3.50 bpw tier
 
@@ -43,7 +43,7 @@ The c=8 iterate cells (200 tokens) are dominated by the other streams' 8K prefil
 - The previous worker's Claude CLI hit SIGABRT mid-run; the conversion job (`gpu_run.py` job `convert-3p50`) was never interrupted and was re-attached with `gpu_run.py wait --max-wait 480`. Stall detection was disabled on re-attach (`--stall-seconds 0`) because the sensitivity stage is CPU-bound with no log growth for long stretches.
 - Quantizer settings kept private
 - The serve folder is the verified pack plus the upstream `tokenizer-compat/tokenizer.json` and `chat_template.jinja` (copied in by `serve_bench.sh`); add both to the pack folder before publishing this tier.
-- All GPU jobs ran through `tools/gpu_run.py run|wait --lease-epoch 7 --max-wait 480`, every heavy process under `memguard.sh 2.5 / 4 s / 1.0` (`scripts/guarded.sh`).
+- All GPU jobs ran through `the internal benchmark runner run|wait --max-wait 480`, every heavy process under `memguard.sh 2.5 / 4 s / 1.0` (`scripts/guarded.sh`).
 
 ## Files
 

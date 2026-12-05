@@ -6,7 +6,7 @@ Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal collab
 
 ## Setup
 
-- Host: DGX Spark #5, NVIDIA GB10 (`sm_121`), driver 580.178.04, lease epoch 6. Stock clocks: SM at 2,184 MHz at the start of every arm. Every server ran under memguard (2.5 GiB / 4 s / 1.0 GiB). All jobs ran through `tools/gpu_run.py run --lease-epoch 6 --profile iterate`.
+- Host: DGX Spark #5, NVIDIA GB10 (`sm_121`), driver 580.178.04. Stock clocks: SM at 2,184 MHz at the start of every arm. Every server ran under memguard (2.5 GiB / 4 s / 1.0 GiB). All jobs ran through `the internal benchmark runner run --profile iterate`.
 - Engine: TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be`, the internal run binary `tensorfold-native` 1.3.7, sha256 `a7644bd6…`. No rebuild and no kernel edits.
 - Target: the internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 pack, `model.fitq` sha256 `33846eb9…`. It holds 528 packed4 and 13 exact `mtp.*` tensors.
 - Arms, served in the order P1 → M1 → D1 → P2:
@@ -19,7 +19,7 @@ Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal collab
 
 ## Engine wiring (step a)
 
-`--drafter mtp` is already wired for FITQ in `e8d655b38`. The server loaded the pack in 22.3 s and allocated a 32 MiB bf16 draft KV per stream. On a streaming 8K probe it drafted 25 tokens over 25 rounds and accepted 6. There is no CLI gap. The quality gap is in acceptance (see Neon follow-up below). [Loader lines](load/load-m-drafter-lines.txt) · [Probe](load/load-m-probe.json) · [serve --help](build/serve-help.txt)
+`--drafter mtp` is already wired for FITQ in `e8d655b38`. The server loaded the pack in 22.3 s and allocated a 32 MiB bf16 draft KV per stream. On a streaming 8K probe it drafted 25 tokens over 25 rounds and accepted 6. There is no CLI gap. The quality gap is in acceptance (see review follow-up below). [Loader lines](load/load-m-drafter-lines.txt) · [Probe](load/load-m-probe.json) · [serve --help](build/serve-help.txt)
 
 ## Exact parity (step b, `fast_gate.py --quality-mode exact --parity-first --tier 1`)
 
@@ -58,7 +58,7 @@ Plain rounds take 19.4 / 35.7 / 44.8 ms at c=1/4/8. The plain workload rows in t
 
 Why MTP loses: one MTP round costs 1.36× a plain step at c=1 and 1.38–1.55× at c=4/8, but it yields only 1.22–1.30 tokens. The break-even dl is about 1.36 at c=1 and about 1.55 at c=8. DFlash2's rounds cost about as much, but they yield about 1.83–1.96 tokens. [ABA summary](speed/aba-summary.json)
 
-## Neon follow-up (engine gap, no CLI gap)
+## Review follow-up (engine gap, no CLI gap)
 
 FITQ packed4 MTP drafting is wired and exact, but acceptance is low: 18.6–24.8% per draft with about 1.2 drafts per round. The draft step also adds 7 ms per round at c=1 and 25 ms per round at c=8. Two hypotheses are worth one ticket:
 

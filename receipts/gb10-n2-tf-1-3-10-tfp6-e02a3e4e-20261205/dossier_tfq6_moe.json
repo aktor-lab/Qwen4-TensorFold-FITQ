@@ -5,24 +5,24 @@
   "gate": {
     "passed": true,
     "status": "PASS",
-    "reason": "Pre-gate passed: sufficient roofline headroom or step share for one bounded Neon hypothesis.",
+    "reason": "Pre-gate passed: sufficient roofline headroom or step share for one bounded review hypothesis.",
     "max_sol_pct": null,
     "sol_headroom_pct": null,
     "step_share_pct": 64.0,
     "failed_structural_attempts": 0,
     "dispatch": {
       "agent": "antigravity",
-      "model": "gemini-4-neon",
+      "model": "AI code review",
       "effort": "medium",
-      "rationale": "Upstream kernel port, diff audit, or clean fusion runs cleanly on Neon Medium (saves High quota)."
+      "rationale": "Upstream kernel port, diff audit, or clean fusion runs cleanly on a medium-effort AI code review (saves High quota)."
     },
     "warnings": []
   },
   "dispatch": {
     "agent": "antigravity",
-    "model": "gemini-4-neon",
+    "model": "AI code review",
     "effort": "medium",
-    "rationale": "Upstream kernel port, diff audit, or clean fusion runs cleanly on Neon Medium (saves High quota)."
+    "rationale": "Upstream kernel port, diff audit, or clean fusion runs cleanly on a medium-effort AI code review (saves High quota)."
   },
   "source_found": true,
   "callers_found": 0,

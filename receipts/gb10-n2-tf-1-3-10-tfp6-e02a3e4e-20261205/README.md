@@ -2,8 +2,8 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.  
 **Date:** 2026-12-05  
-**Queue Card:** `tensorfold-fitq/002-tensorfold-1-3-10-tfq6-qwen4-eval.json` (Item `#238`)  
-**Hardware:** NVIDIA GB10 DGX Spark (121 GiB unified LPDDR5X, `sm_121a`, stock clocks, `lease_epoch=21`)  
+**Queue Card:** internal run card (Item `#238`)  
+**Hardware:** NVIDIA GB10 DGX Spark (121 GiB unified LPDDR5X, `sm_121a`, stock clocks)  
 **Evaluated Upstream Release:** `ashhart/TensorFold@e02a3e4e1a647ae44c0b546cf9257e3ee153a85c` (v1.3.10, range `ec066317..e02a3e4e`, commits `15bac5f65`, `64c86075f`, `4e953e409`, `ff78f74ce`, `5cb7b5010`)  
 **Evaluated Checkpoint:** `TensorFold/Qwen4-35B-A3B-TFQ-Ultra-4.50bpw@76b5c11840f0abd833ff81c7cdd431837a848249` (`62.69 GiB` disk / `24.54 GiB` VRAM: 40 `moe_L00..39.tffp6` shards at 4.50 bpw routed + 6.0 bpw shared, 13 untouched BF16 non-MoE/PLE shards)  
 **Incumbent Champion:** `private lab engine @ dd2cfe0ad` serving `Qwen4-35B-A3B-fitq-4p0-r4096` (`40.01 GB` disk, SHA-256 `4067a980...`); DFlash2 champion adds self-quantized FITQ-6.00bpw drafter (`internal run`)
@@ -23,7 +23,7 @@
 
 ## Cold A -> B -> A Decode Benchmark (`--profile iterate`, `c=1/4/8`)
 
-Fresh cold processes in `A1 -> B1 -> A2` order via `tools/gpu_run.py` (`--lease-epoch 21 --profile iterate`), `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0 --no-update-check`, under `memguard.sh` (`2.5 GiB` soft / `4s` / `1.0 GiB` hard, **0 triggers** across all arms). Prompts were calibrated identically for A and B (`1068` tokens `code`, `1079` tokens `structured`, `cached_tokens == 0`, 200 output tokens, 2 reps per workload, unique per-stream nonces).
+Fresh cold processes in `A1 -> B1 -> A2` order via `the internal benchmark runner` (`--profile iterate`), `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0 --no-update-check`, under `memguard.sh` (`2.5 GiB` soft / `4s` / `1.0 GiB` hard, **0 triggers** across all arms). Prompts were calibrated identically for A and B (`1068` tokens `code`, `1079` tokens `structured`, `cached_tokens == 0`, 200 output tokens, 2 reps per workload, unique per-stream nonces).
 
 | Concurrency | Metric | Incumbent FITQ 4.00 bpw (`dd2cfe0ad`, A1/A2 avg) | Upstream 1.3.10 TFP6 (`e02a3e4e`, B1) | Delta (B vs A) |
 |---:|---|---:|---:|---:|
