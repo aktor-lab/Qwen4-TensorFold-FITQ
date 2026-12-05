@@ -2,7 +2,7 @@
   "format": "item-receipt/1",
   "item": 95,
   "date": "2026-12-04",
-  "host": "DGX Spark #4",
+  "host": "gb10-n4",
   "gpu": "NVIDIA GB10 DGX Spark 121 GiB",
   "sm": "sm_121",
   "collaborators": [
@@ -131,7 +131,7 @@
   "baseline_4p0_r4096": {
     "receipt": "receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md",
     "weights_sha256": "670a2ce523cef966828db5531e51d586b7f745fab21a567a3b632fbcec73c28b",
-    "host": "DGX Spark #2",
+    "host": "gb10-n2",
     "ids_sha256": "ac6f80788160a32977aa2988c966caca78d1e3aa372c676fc38eb413bacbeeab",
     "metrics": {
       "kl_mean": 0.03694711297544662,

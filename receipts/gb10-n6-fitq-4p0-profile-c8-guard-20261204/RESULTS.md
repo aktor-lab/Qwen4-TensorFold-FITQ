@@ -89,3 +89,5 @@ Timing evidence and CUDA API sums are in [the profile summary](evidence/profile-
 ## Immediate queue write-back
 
 Control commit `f7995f7` queued TP1 verify graph buckets, lean mixed-expert tile tuning, small BF16 QMMF dispatch, DFlash2 BF16 projection tiles, and GDN lane state traffic. The existing plain8 projection and router/split-K cards cover those paths. The queue cards target changes independently from the earlier GDN shape-gate and key-head scan bundle.
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

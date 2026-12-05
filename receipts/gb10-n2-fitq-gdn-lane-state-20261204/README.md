@@ -10,11 +10,11 @@ The Qwen4 loader selects `qwen4_moe_batch`. The active by-value `fn_gdn_lanes_ch
 
 Each c=8 in-place update reads 16 MiB and writes 16 MiB of logical state per layer. Q, K, values, gates and readout add traffic. Late speculative calls can skip the end-state write when no destination is requested, so the 32 MiB figure applies to the in-place plain path. CTA permutation changes traversal of disjoint state tiles. It leaves the state byte count and register-limited residency unchanged.
 
-Tier-0 `ptxas` and the served fatbin both report 64 registers/thread for the direct kernel. The source compile reports zero stack, spill stores and spill loads. The cubin metadata lists 1 KiB static shared memory, while the two historical trace exports list zero static and dynamic shared memory. Either value leaves registers as the occupancy limit. On 48 GB10 SMs with 48 warp slots each, the theoretical direct-kernel cap is eight 128-thread CTAs or 32 warps per SM, 66.7%. The separate pointer-table entry point compiles at 72 registers with 16-byte stack, 16-byte spill stores and 16-byte spill loads. Internal run's cited kernel time belongs to the direct by-value symbol.
+Tier-0 `ptxas` and the served fatbin both report 64 registers/thread for the direct kernel. The source compile reports zero stack, spill stores and spill loads. The cubin metadata lists 1 KiB static shared memory, while the two historical trace exports list zero static and dynamic shared memory. Either value leaves registers as the occupancy limit. On 48 GB10 SMs with 48 warp slots each, the theoretical direct-kernel cap is eight 128-thread CTAs or 32 warps per SM, 66.7%. The separate pointer-table entry point compiles at 72 registers with 16-byte stack, 16-byte spill stores and 16-byte spill loads. The earlier run's cited kernel time belongs to the direct by-value symbol.
 
 ## Plain c=8 roofline
 
-The same parent kernel appears in the earlier internal run and internal run plain trace exports. All counts below select the nv32 launch shape, and the fit uses the median at each actual lane count from four through eight. Logical state throughput includes writes that can retire into L2 and reads that can hit L2.
+The same parent kernel appears in the earlier internal runs plain trace exports. All counts below select the nv32 launch shape, and the fit uses the median at each actual lane count from four through eight. Logical state throughput includes writes that can retire into L2 and reads that can hit L2.
 
 | Trace | nv32 c=8 launches | c=8 median | c=8 logical state | Increment per lane | Marginal state rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ The [fixture](evidence/profile-chain.cc), [sweep fixture](evidence/sweep-chain.c
 
 ## Historical parent throughput
 
-Internal run's code panel measured these same-parent controls on exact 8,192-token prompts at 256 generated tokens. These rates are historical references and have no internal run candidate arm.
+The earlier run's code panel measured these same-parent controls on exact 8,192-token prompts at 256 generated tokens. These rates are historical references and have no internal run candidate arm.
 
 | Mode | Concurrency | Summed decode (tok/s) | Active span (tok/s) | Median TTFT (s) |
 | --- | ---: | ---: | ---: | ---: |

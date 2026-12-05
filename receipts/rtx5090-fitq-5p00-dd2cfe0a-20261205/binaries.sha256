@@ -1,0 +1,5 @@
+5632eedc15b6adda640a773717143108816f498f1017debd47766f4a2aa0c857  tensorfold-native (TensorFold dd2cfe0adf2ac88ab8be72b4635506692e00254e, sm_120, x86_64, CUDA 13.3, Zig 0.17.0)
+33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9  Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq
+acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e  tokenizer.json (from the 4.00 bpw HF repo, added to the 5.00 folder)
+33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0  chat_template.jinja (same source)

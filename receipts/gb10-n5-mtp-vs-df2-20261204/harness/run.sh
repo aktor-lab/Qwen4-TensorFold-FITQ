@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 model=<work>/runs/20261204-fitq-5p00-serve/pack
 draft_d=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
 exe=<work>/runs/20261204-fitq-5p00-serve/bin/tensorfold-native
-[[ $(hostname -s) == spark ]]
+[[ $(hostname -s) == gb10-n5 ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
 server_wrapper=; server_label=

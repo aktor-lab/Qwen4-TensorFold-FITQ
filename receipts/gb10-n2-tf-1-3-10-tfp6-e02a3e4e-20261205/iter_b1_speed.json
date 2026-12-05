@@ -1,6 +1,6 @@
 {
   "timestamp": "2026-12-05T04:38:45.344732+00:00",
-  "host": "spark-edf7",
+  "host": "gb10-n2",
   "engine": "tensorfold-1.3.10-e02a3e4e",
   "model": "qwen4-tfp6-ultra",
   "quant": "tfp6-ultra-4.50bpw",

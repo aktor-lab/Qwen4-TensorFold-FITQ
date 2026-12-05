@@ -1,0 +1,205 @@
+{
+  "timestamp": "2026-12-05T17:14:02.611035+00:00",
+  "host": "rtx5090",
+  "engine": "tensorfold-fitq-dd2cfe0a-sm120",
+  "model": "qwen4-fitq",
+  "quant": "fitq-5.00bpw-r4096",
+  "card": "rtx5090",
+  "drafter": "dflash2",
+  "profile": "custom",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1,
+      2
+    ],
+    "workloads": [
+      "code",
+      "prose",
+      "conv"
+    ],
+    "reps": 1,
+    "max_tokens": 256,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 25662,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8250,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.708,
+      "median_stream_tok_s": 266.47,
+      "median_agg_tok_s": 161.6,
+      "median_agg_decode_tok_s": 266.47,
+      "median_ttft_s": 0.625,
+      "median_prefill_tok_s": 13191.2,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 2,
+      "median_prompt_tokens": 8250,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.708,
+      "median_stream_tok_s": 196.33,
+      "median_agg_tok_s": 218.71,
+      "median_agg_decode_tok_s": 305.99,
+      "median_ttft_s": 0.968,
+      "median_prefill_tok_s": 9394.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 8240,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.586,
+      "median_stream_tok_s": 214.3,
+      "median_agg_tok_s": 141.19,
+      "median_agg_decode_tok_s": 214.3,
+      "median_ttft_s": 0.623,
+      "median_prefill_tok_s": 13231.4,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 2,
+      "median_prompt_tokens": 8240,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.586,
+      "median_stream_tok_s": 156.16,
+      "median_agg_tok_s": 191.98,
+      "median_agg_decode_tok_s": 255.95,
+      "median_ttft_s": 0.964,
+      "median_prefill_tok_s": 9403.2,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "conv",
+      "concurrency": 1,
+      "median_prompt_tokens": 8285,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 1.135,
+      "median_stream_tok_s": 213.7,
+      "median_agg_tok_s": 140.73,
+      "median_agg_decode_tok_s": 213.7,
+      "median_ttft_s": 0.625,
+      "median_prefill_tok_s": 13245.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "conv",
+      "concurrency": 2,
+      "median_prompt_tokens": 8285,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 1.135,
+      "median_stream_tok_s": 170.3,
+      "median_agg_tok_s": 201.88,
+      "median_agg_decode_tok_s": 274.02,
+      "median_ttft_s": 0.967,
+      "median_prefill_tok_s": 9429.9,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "hits": 3,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "code": {
+        "stream_tok_s": {
+          "c1": 266.47,
+          "c2": 196.33
+        },
+        "agg_decode_tok_s": {
+          "c1": 266.47,
+          "c2": 305.99
+        }
+      },
+      "conv": {
+        "stream_tok_s": {
+          "c1": 213.7,
+          "c2": 170.3
+        },
+        "agg_decode_tok_s": {
+          "c1": 213.7,
+          "c2": 274.02
+        }
+      },
+      "prose": {
+        "stream_tok_s": {
+          "c1": 214.3,
+          "c2": 156.16
+        },
+        "agg_decode_tok_s": {
+          "c1": 214.3,
+          "c2": 255.95
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": 214.3,
+      "code": 266.47,
+      "conv": 213.7
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "missing": [],
+      "complete": true,
+      "mean_tok_s": 231.49
+    },
+    "informational_medians": {}
+  },
+  "wall_time_budget": {
+    "gpu": "rtx5090",
+    "track": "tensorfold-fitq",
+    "profile": "custom",
+    "arms": 1,
+    "estimated_s": 51.9,
+    "est_total_minutes": 0.86,
+    "max_est_minutes": 45.0,
+    "within_budget": true,
+    "allow_long_run": true,
+    "status": "ok",
+    "refuse": false
+  }
+}

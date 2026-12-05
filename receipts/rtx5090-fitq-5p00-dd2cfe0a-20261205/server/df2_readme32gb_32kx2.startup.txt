@@ -1,0 +1,2 @@
+[tensorfold] CUDA sm_120 device 0 (NVIDIA GeForce RTX 5090): model 23.36 GiB; 2 streams at once, 0.64 GiB each at a 32768-token window (fp8 caches), of 6.3 GiB left after a 1.0 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq at http://127.0.0.1:18933/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) + copies, draft KV 67207168 bytes, bf16, per stream at maximum context; context: 32768; loaded in 29.6s)

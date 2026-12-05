@@ -9,7 +9,7 @@ draft_a=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 draft_b=<work>/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self
 exe=./tensorfold-native
 server_label=
-[[ $(hostname -s) == spark-edf7 ]]
+[[ $(hostname -s) == gb10-n2 ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
 server_wrapper=
@@ -49,7 +49,7 @@ case "$1" in
     export PATH="/usr/local/cuda/bin:$PATH" CUDA_HOME=/usr/local/cuda
     export PYTHONPATH="<work>/qwen4-fitq:<work>/qwen4-fitq/fitq"
     export FITQ_CODE_PATHS="qwen4=quant.fitq.qwen4_family:Qwen4Arch" FITQ_FAMILY_MODULES="quant.fitq.qwen4_family"
-    export FITQ_EXTRA_MODEL_DIRS="<work>/qwen4-fitq/quant/fitq/models"
+    export FITQ_EXTRA_MODEL_DIRS="<work>/models"
     py=python3
     # quantizer settings kept private
     (cd "$draft_a" && sha256sum -c SHA256SUMS) | tee quant-source-check.txt

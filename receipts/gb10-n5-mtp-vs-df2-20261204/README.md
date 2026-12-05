@@ -6,7 +6,7 @@ Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal collab
 
 ## Setup
 
-- Host: DGX Spark #5, NVIDIA GB10 (`sm_121`), driver 580.178.04. Stock clocks: SM at 2,184 MHz at the start of every arm. Every server ran under memguard (2.5 GiB / 4 s / 1.0 GiB). All jobs ran through `the internal benchmark runner run --profile iterate`.
+- Host: gb10-n5, NVIDIA GB10 (`sm_121`), driver 580.178.04. GPU clock limit 2,200 MHz (`nvidia-smi -lgc`): SM at 2,184 MHz at the start of every arm. Every server ran under memguard (2.5 GiB / 4 s / 1.0 GiB). All jobs ran through `the internal benchmark runner run --profile iterate`.
 - Engine: TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be`, the internal run binary `tensorfold-native` 1.3.7, sha256 `a7644bd6…`. No rebuild and no kernel edits.
 - Target: the internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 pack, `model.fitq` sha256 `33846eb9…`. It holds 528 packed4 and 13 exact `mtp.*` tensors.
 - Arms, served in the order P1 → M1 → D1 → P2:
@@ -15,7 +15,7 @@ Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal collab
   - **D**: `--drafter` Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98, `.fitq` sha256 `d93c0dcd…`.
 - Server settings: `--context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, greedy decoding.
 - Prompts: 8,192 calibrated input IDs, 400 output IDs, code/prose/structured × 2 reps, at c=1/4/8. No prefill sweep, per the Owner Directive.
-- Harness: Internal run's, unchanged except for an `mtp` mode. [Runner](harness/run.sh) · [Digests](load/load-digests.txt)
+- Harness: The earlier run's, unchanged except for an `mtp` mode. [Runner](harness/run.sh) · [Digests](load/load-digests.txt)
 
 ## Engine wiring (step a)
 

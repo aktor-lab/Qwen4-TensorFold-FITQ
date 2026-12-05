@@ -14,7 +14,7 @@ export GPU_WRAP="desktop-gpu --timeout 2400 --"
 # table and leaves ~2 GiB MemAvailable (memguard kills). mapped = page cache, same bytes, same for both binaries.
 export TF_FLASHNEXT_PLE_HOLD=mapped
 WS=$D/withstats/Qwen4-35B-A3B-FITQ-4.00bpw; mkdir -p $WS $D/launcher
-for f in $P/*; do ln -sf $f $WS/; done; ln -sf $D/private/fitq_stats.json $WS/fitq_stats.json; ls -l $WS > $D/withstats.listing.txt
+for f in $P/*; do ln -sf $f $WS/; done; ln -sf <work>/fitq_stats.json $WS/fitq_stats.json; ls -l $WS > $D/withstats.listing.txt
 sha256sum $P/model.fitq $DR/drafter.fitq $WS/fitq_stats.json | tee $D/pack-hashes.sha256; stat -L -c "%s %n" $P/model.fitq $DR/drafter.fitq $WS/fitq_stats.json >> $D/pack-hashes.sha256
 cd $D
 echo "== A: parity + ABBA"

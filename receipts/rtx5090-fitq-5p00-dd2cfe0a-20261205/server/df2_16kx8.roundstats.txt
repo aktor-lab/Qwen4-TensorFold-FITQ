@@ -1,0 +1,1 @@
+requests=159 tokens/round=1.347 accepted/proposed=10258/20195=0.508

@@ -39,7 +39,7 @@ Every binary in this table was built with `zig build native -Doptimize=safe -Dnv
   - `fitq_stats.json`: sha256 `21bc7975eea2e87935245713d343bee57a7145edaebf1a5de32302360af3005a`, 4,887,055 B.
 - **Drafter:** FITQ-6 DFlash2 `drafter.fitq`, sha256 `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2`, 455,691,840 B.
 - **Profile:** built-in `stable`, with no registered overrides.
-- **Server:** `--context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, stock clocks, with memguard set to 2.5 GiB soft / 4 s / 1.0 GiB hard. It had zero trips.
+- **Server:** `--context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), with memguard set to 2.5 GiB soft / 4 s / 1.0 GiB hard. It had zero trips.
 - **Workload:** 8 prompts at 64 tokens and temperature 0. They are the six `token_check.py` prompts plus two fillers, run at c=1 (one at a time) and at c=8 (all at once). The integer token IDs (`tensorfold.token_ids`) are compared.
 
 | Comparison | c=1 equal | c=8 equal | Token IDs per set |

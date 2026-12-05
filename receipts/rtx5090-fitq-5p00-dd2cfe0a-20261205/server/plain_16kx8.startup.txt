@@ -1,0 +1,4 @@
+[tensorfold] CUDA sm_120 device 0 (NVIDIA GeForce RTX 5090): model 22.85 GiB; 8 streams at once, 0.28 GiB each at a 16384-token window (fp8 caches), of 6.9 GiB left after a 1.0 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq at http://127.0.0.1:18933/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: off; context: 16384; loaded in 9.6s)
+warning: libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+http_200_requests=186

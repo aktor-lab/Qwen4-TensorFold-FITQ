@@ -6,7 +6,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 
 ## Setup
 
-- **Card:** RTX PRO 4500 box, an RTX PRO 4500 Blackwell 32 GB (`sm_120`, 82 SMs), on a host with 31 GB RAM. Stock clocks. Every GPU process ran under `desktop-gpu --timeout` (host guardrail) inside `guarded.sh` (memguard 2.5 GiB soft / 4 s / 1.0 GiB hard).
+- **Card:** RTX PRO 4500 box, an RTX PRO 4500 Blackwell 32 GB (`sm_120`, 82 SMs), on a host with 31 GB RAM. No clock or power limit configured. Every GPU process ran under `desktop-gpu --timeout` (host guardrail) inside `guarded.sh` (memguard 2.5 GiB soft / 4 s / 1.0 GiB hard).
 - **Binaries:** both built here from clean trees with Zig 0.17.0 and nvcc 13.4, using `zig build native -Doptimize=safe -Dsm=120`.
 
 | Binary | sha256 |
@@ -22,7 +22,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 - **Parity pack:** the same HF files (symlinks) plus the private `fitq_stats.json` (sha256 `21bc7975eea2e87935245713d343bee57a7145edaebf1a5de32302360af3005a`, 4,887,055 B). The file was copied from an idle host for the run and deleted afterwards. It is not in this receipt.
 - **Profile:** built-in `stable`, with no registered overrides.
 - **Host adaptation:** every server ran with `TF_FLASHNEXT_PLE_HOLD=mapped`.
-  - By default the 20.8 GB n-gram table is held in `/dev/shm`. This host's `/dev/shm` holds only 16 GB, so the default falls back to an anonymous copy. That left about 2 GiB of MemAvailable, and memguard stopped two servers in the first attempt ([`attempt1-anon/`](attempt1-anon/)).
+  - By default (`TF_FLASHNEXT_PLE_HOLD` unset, one server process) the engine copies the 20.8 GB n-gram table into anonymous memory; `/dev/shm` is used only by a multi-rank (`--tp 2`) server. The anonymous copy left about 2 GiB of MemAvailable, and memguard stopped two servers in the first attempt ([`attempt1-anon/`](attempt1-anon/)).
   - `mapped` reads the same table bytes from the page cache. It was the same for both binaries, and memguard never triggered again (min MemAvailable 19.6 GiB).
 
 ## Greedy parity vs dd2cfe0a

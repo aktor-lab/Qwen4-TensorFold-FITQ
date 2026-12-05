@@ -17,7 +17,7 @@ Note: DGX Spark #2 had no SHA-matched parent binary already staged, so this run 
 
 ## Settings
 
-The model was Qwen4-35B-A3B FITQ 4.00-bpw r4096, with `model.fitq` SHA-256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a`, the same file as internal runs and 86. The drafter was local RadixArk DFlash2 (`model.safetensors` `50dd263e…`). Every server had `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12` and `TF_FLASHNEXT_PLE_HOLD=anon` pinned, which are the internal run and internal run values. The serve flags were `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, with FP8 KV, greedy sampling and stock clocks. Every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. The harness is internal run's, changed only in its paths, model name and host check. [Runner](harness/run.sh)
+The model was Qwen4-35B-A3B FITQ 4.00-bpw r4096, with `model.fitq` SHA-256 `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a`, the same file as internal runs. The drafter was local RadixArk DFlash2 (`model.safetensors` `50dd263e…`). Every server had `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12` and `TF_FLASHNEXT_PLE_HOLD=anon` pinned, which are the internal runs values. The serve flags were `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, with FP8 KV, greedy sampling and a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. The harness is the earlier run's, changed only in its paths, model name and host check. [Runner](harness/run.sh)
 
 ## Parity (parent oracle → candidate, exact integer IDs)
 

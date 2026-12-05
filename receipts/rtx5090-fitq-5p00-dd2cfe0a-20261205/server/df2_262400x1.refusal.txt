@@ -1,0 +1,1 @@
+tensorfold: the native CUDA engine cannot load Qwen4-35B-A3B-FITQ-5.00bpw with its own glue kernels (ContextOverWindow)

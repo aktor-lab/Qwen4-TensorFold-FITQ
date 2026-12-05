@@ -8,7 +8,7 @@ draft_a=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 draft_b=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
 exe=./tensorfold-native
 server_label=
-[[ $(hostname -s) == spark-edf7 ]]
+[[ $(hostname -s) == gb10-n2 ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
 server_wrapper=

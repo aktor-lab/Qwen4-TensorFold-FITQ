@@ -10,10 +10,10 @@ echo "== admit"; bin/tf-fitq-admit "$P/model.fitq" --card-cap 32 > admit_cap32.l
 cat > kl_eval.sh <<EOS
 #!/usr/bin/env bash
 export LC_ALL=C CUDA_HOME=/usr/local/cuda PYTHONUNBUFFERED=1 PATH=/usr/local/cuda/bin:<work>/venv-fitq/bin:\$PATH
-export FITQ_ROOT=$G/fitq FITQ_CACHE_DIR=$G/fitq_cache FITQ_CODE_PATHS=qwen4=quant.fitq.qwen4_family:Qwen4Arch FITQ_FAMILY_MODULES=quant.fitq.qwen4_family FITQ_EXTRA_MODEL_DIRS=$G/control/quant/fitq/models
+export FITQ_ROOT=$G/fitq FITQ_CACHE_DIR=$G/fitq_cache FITQ_CODE_PATHS=qwen4=quant.fitq.qwen4_family:Qwen4Arch FITQ_FAMILY_MODULES=quant.fitq.qwen4_family FITQ_EXTRA_MODEL_DIRS=<work>/models
 export PYTHONPATH=<work>/transformers-qwen4/site:$G/control:$G/fitq
 cd $G/fitq
-exec python -u -m fitq eval --orig <models>/Qwen--Qwen4-35B-A3B --quant $P/model.fitq --model-settings $G/control/quant/fitq/models/qwen4_moe.json --out $R/kl_5p00_default6.json
+exec python -u -m fitq eval --orig <models>/Qwen--Qwen4-35B-A3B --quant $P/model.fitq --model-settings <work>/qwen4_moe.json --out $R/kl_5p00_default6.json
 EOS
 chmod +x kl_eval.sh
 echo "== kl"; ./guarded.sh kl_5p00 -- ./kl_eval.sh

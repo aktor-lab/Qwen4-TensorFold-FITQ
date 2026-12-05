@@ -2,7 +2,7 @@
 
 **Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
 **Date:** 2026-12-04. **Host:** DGX Spark #5 (NVIDIA GB10, `sm_121`, 121 GiB unified).
-**Queue card:** internal run card (5.00 bpw tier; follow-up to internal run).
+**Run:** internal run (5.00 bpw tier; follow-up to internal run).
 
 ## Verdict: PASS (admit, quality, parity, serve)
 
@@ -30,7 +30,7 @@ Engine: TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be` (`tensorfold-nativ
 
 DFlash2 averaged 1.86 tok/round over the 8K requests. At c=8 DFlash2 still regresses prose and structured, the same pattern as internal run (the `plain_streams=12` default). The P0 guard (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8`) applies to this tier too.
 
-**Versus the 4.00 bpw tier (internal run, DGX Spark #2, 3 reps):** plain c=1 is about 4% slower (51.4 vs 53.7, from about 13% more active weight bytes). Plain c=8 measured 91 vs 87 tok/s, though that run used a c=1,4,8 sweep on another box, so treat the c=8 comparison as indicative. DFlash2 c=1 code is on par (75.3 vs 76.5).
+**Versus the 4.00 bpw tier (DGX Spark #2, 3 reps):** plain c=1 is about 4% slower (51.4 vs 53.7, from about 13% more active weight bytes). Plain c=8 measured 91 vs 87 tok/s, though that run used a c=1,4,8 sweep on another box, so treat the c=8 comparison as indicative. DFlash2 c=1 code is on par (75.3 vs 76.5).
 
 `speed_*_8k.json` also contains the iterate-profile 200-token run. At c=8 its decode windows are dominated by the other streams' 8K prefills, and its first plain c=8 rep was cold. Those cells are therefore not comparable and are kept only for completeness; the 400-token run above is the headline.
 

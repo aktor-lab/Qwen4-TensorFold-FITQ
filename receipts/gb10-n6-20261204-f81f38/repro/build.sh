@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-[[ $(hostname -s) == DGX Spark #2 ]]
+[[ $(hostname -s) == gb10-n6 ]]
 root=$PWD
 staged=$HOME/runs/20261204
 base=e8d655b3858df49e6c7b95984b8ced2f38b207be

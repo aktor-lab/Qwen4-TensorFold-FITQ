@@ -25,7 +25,7 @@ The opt-out test isolates the drift to enabling the chunked scan. Its tensor-cor
 
 ## Reproduction
 
-- DGX Spark #6 GB10, SM121a SASS, Zig 0.17.0, installed CUDA 13.0. No GPU clock changes.
+- DGX Spark #6 GB10, SM121a SASS, Zig 0.17.0, installed CUDA 13.0. GPU clock limit 2,200 MHz (`nvidia-smi -lgc`), unchanged during the test.
 - Both arms served the [r4096 FITQ pack](../qwen4-35b-a3b-fitq-4p0-24gb-spark.md) at `out-r4096/model.fitq`. Its recorded file SHA-256 is `60d1a7fe704768de15593fba3a6843761f949cba81a42430553e36c095d24071`; the loader verified the cached payload receipt. The original `out/model.fitq` carries the 8,192-width rotations.
 - Both builds used the catalog flags and `-Dsm=121a`. The candidate embeds the parent images with `flashnext_batch` and `qwen4_moe_batch` rebuilt from its source. Binary and primary CUDA image hashes are in [binaries.sha256](evidence/binaries.sha256).
 - `serve --backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0` with `--drafter off` or the internal run local RadixArk DFlash2 directory. The harness forces greedy generation, requests integer reply IDs, and sends exactly 8,192 prompt IDs for long requests. It uses unique prompt nonces and confirms the reported token counts.

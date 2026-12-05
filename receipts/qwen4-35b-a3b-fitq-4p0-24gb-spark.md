@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Date 2026-12-04. Stock clocks. Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
+Date 2026-12-04. 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
 **0 triggers**, lowest `MemAvailable` **66.33 GiB**, highest process-group RSS **51.53 GiB** (`srv_plain`).
 Raw files: [`gb10-n6-20261204-4e070a/`](gb10-n6-20261204-4e070a/).
 
@@ -73,3 +73,5 @@ Recipe: **DFlash2 for 1–4 streams** (+18–30% at c=1 8K, +1.5–5.0% at c=4 8
 | `srv_dflash2` (8K parity + `c=1,4,8`) | 658 | 66.33 | 22.97 | 0 |
 | `srv_plain_long` (128K `c=1`) | 768 | 67.46 | 20.72 | 0 |
 | `srv_dflash2_long` (128K `c=1`) | 709 | 66.34 | 20.95 | 0 |
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

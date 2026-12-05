@@ -20,7 +20,15 @@
       "tensorfold-native.sm_120.x86_64.sha256": "6e5ec0bdb6522d41a2086145dc3adb1edeea768c33e5fcd7c3857f8847f531e8"
     },
     "binaries_note": "SHA-256 of the binaries the release gates ran: sm_121 on the DGX Spark gate (zig 0.17.0, nvcc 13.0, with -Dnvcc), sm_120 on the RTX PRO 4500 gate (zig 0.17.0, nvcc 13.4, without -Dnvcc). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
-    "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"}
+    "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"},
+    "grammar": {
+      "library": "libtfgrammar.so",
+      "needed_for": "structured output (response_format, guided_*) and tool calls with tool_choice required or a named function",
+      "xgrammar_repo": "https://github.com/mlc-ai/xgrammar",
+      "xgrammar_tag": "v0.2.8",
+      "xgrammar_commit": "97787376faee5ed8466cfad57c99855e4ce2f6aa",
+      "build": "zig build grammar -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=<120|121> -Dxgrammar=<xgrammar checkout> -p out"
+    }
   },
   "base_model": "Qwen/Qwen4-35B-A3B",
   "artifacts": [
@@ -39,7 +47,7 @@
       "bytes": 44169242560,
       "sha256": "33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9",
       "kl_vs_bf16": 0.030647, "top1": 0.9437, "top5": 0.9980,
-      "receipts": ["Internal run"]
+      "receipts": ["Internal run", "receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw",

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-[[ $(hostname -s) == DGX Spark #4 ]]
+[[ $(hostname -s) == gb10-n4 ]]
 root=$PWD
 export CUDA_VISIBLE_DEVICES=
 export NVIDIA_VISIBLE_DEVICES=void

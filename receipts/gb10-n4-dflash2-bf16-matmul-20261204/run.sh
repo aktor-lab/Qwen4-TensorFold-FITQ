@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-[[ $(hostname -s) == DGX Spark #4 ]]
+[[ $(hostname -s) == gb10-n4 ]]
 model=$HOME/runs/20261204/serve-model
 draft=$HOME/models/RadixArk--Qwen4-35B-A3B-Dflash2
 binary=$PWD/candidate/native/bin/tensorfold-native

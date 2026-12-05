@@ -2,7 +2,7 @@
 
 **Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
 **Date:** 2026-12-04 → 2026-12-05. **Host:** DGX Spark #6 (NVIDIA GB10, `sm_121`, 121 GiB unified).
-**Queue card:** internal run card (fills the missing 3.50 bpw tier between 3.00 / 16 GB and 4.00 / 24 GB).
+**Run:** internal run (fills the missing 3.50 bpw tier between 3.00 / 16 GB and 4.00 / 24 GB).
 
 ## Verdict: PASS (convert, admit, quality, parity, serve) — KEEP as the 24 GB-card 3.50 bpw tier
 
@@ -34,7 +34,7 @@ Engine: TensorFold `e8d655b38` (`tensorfold-native` sha256 `a7644bd6…`, same b
 
 DFlash2 averaged 1.724 tok/round over the 36 8K requests (accepted/proposed 2992/6039 = 0.495).
 
-**c=1 versus the 4.00 bpw tier (internal run, DGX Spark #2):** plain 56.9 vs 53.7 tok/s (+6 %, fewer active weight bytes); DFlash2 code 77.7 vs 76.5, structured 66.4 vs 62.7.
+**c=1 versus the 4.00 bpw tier (DGX Spark #2):** plain 56.9 vs 53.7 tok/s (+6 %, fewer active weight bytes); DFlash2 code 77.7 vs 76.5, structured 66.4 vs 62.7.
 
 The c=8 iterate cells (200 tokens) are dominated by the other streams' 8K prefills inside the decode window (internal run saw the same), so they are not comparable with the 400-token c=8 headline numbers of internal runs. The recipe guidance is unchanged: DFlash2 for 1–4 streams, drafts off at 8 streams.
 

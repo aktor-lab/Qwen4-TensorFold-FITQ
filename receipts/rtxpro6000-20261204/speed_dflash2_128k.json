@@ -1,6 +1,6 @@
 {
   "timestamp": "2026-12-04T16:29:23.061132+00:00",
-  "host": "RTX PRO 6000 box",
+  "host": "rtxpro6000",
   "engine": "tensorfold-fitq-e8d655b3-sm120",
   "model": "qwen4-fitq-4p0",
   "quant": "fitq-4.00bpw-r4096",

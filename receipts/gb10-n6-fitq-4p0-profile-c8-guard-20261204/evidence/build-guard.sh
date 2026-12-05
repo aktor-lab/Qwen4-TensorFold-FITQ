@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-[[ $(hostname -s) == DGX Spark #2 ]]
+[[ $(hostname -s) == gb10-n6 ]]
 exec 9>/tmp/gpu.lock
 flock -w 3600 9
 base=$HOME/runs/20261204

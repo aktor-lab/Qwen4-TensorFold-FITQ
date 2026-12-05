@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Date 2026-12-04. Stock clocks. Single GPU, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (the T400 is never
+Date 2026-12-04. No clock or power limit configured. Single GPU, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (the T400 is never
 used). Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard): **0 triggers**, lowest
 `MemAvailable` 93.85 GiB. Raw files:
 [`rtxpro6000-20261204/`](rtxpro6000-20261204/).

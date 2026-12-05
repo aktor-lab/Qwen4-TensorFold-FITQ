@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-[[ $(hostname -s) == spark-c5ed ]]
+[[ $(hostname -s) == gb10-n1 ]]
 for image in fatbin-b/*.fatbin; do
   mkdir -p fatbin-final
   [[ ${image##*/} == flashnext_attn.fatbin ]] || ln -f "$image" "fatbin-final/${image##*/}"

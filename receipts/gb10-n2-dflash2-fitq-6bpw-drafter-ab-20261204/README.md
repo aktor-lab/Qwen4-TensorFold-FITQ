@@ -14,11 +14,11 @@ No build ran. Both arms used one SHA-verified TensorFold binary and one target. 
 | Target | Qwen4-35B-A3B FITQ 4.00-bpw r4096, `model.fitq` `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` |
 | A (control) | RadixArk/Qwen4-35B-A3B-Dflash2 BF16, `model.safetensors` `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`, 0.51 GiB of weights on the device |
 | B (candidate) | Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake @ `df32b98c`, a single `.fitq` file of 455,691,776 bytes with SHA-256 `d93c0dcd9a15c504b8d37e5711d606e96b5907b4be6f27f849ba45ed42f232a1`, 47 t6 linears using 0.28 GiB of FITQ matrices and kit plus 0.19 GiB of scratch |
-| Host | DGX Spark #2 (GB10, `sm_121`, driver 595.99.02, kernel 7.0.0-1019-nvidia), stock clocks |
+| Host | DGX Spark #2 (GB10, `sm_121`, driver 595.99.02, kernel 7.0.0-1019-nvidia), 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) |
 | Serve | `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12 TF_FLASHNEXT_PLE_HOLD=anon`, `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, FP8 KV, greedy |
 | Guard | Every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. All 7 servers had **0 trips**, and minimum MemAvailable was 72.4 GiB. |
 
-The harness is internal run's `gates.py`, `prompts.py` and `guarded.sh`, unchanged. `run.sh` was reduced to one binary with two drafter arms. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
+The harness is the earlier run's `gates.py`, `prompts.py` and `guarded.sh`, unchanged. `run.sh` was reduced to one binary with two drafter arms. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
 
 ### Artifact provenance
 
@@ -30,7 +30,7 @@ The drafter loaded cleanly on the 4.00-bpw target with no pairing error. TensorF
 
 ## Step 2: parity against the plain-target oracle (exact integer IDs)
 
-The oracle was internal run's `tier2-plain-128.json`, which is the plain (no-drafter) output of the same binary and target on DGX Spark #2, SHA-256 `0693caec…`. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs at c=1, 4 and 8 with a 128-token cap. Concurrent rows were also checked against the solo rows.
+The oracle was the earlier run's `tier2-plain-128.json`, which is the plain (no-drafter) output of the same binary and target on DGX Spark #2, SHA-256 `0693caec…`. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs at c=1, 4 and 8 with a 128-token cap. Concurrent rows were also checked against the solo rows.
 
 | Drafter | Requests | IDs | Mismatches | Tokens per round | Requests with rejected drafts |
 |---|---:|---:|---:|---:|---:|

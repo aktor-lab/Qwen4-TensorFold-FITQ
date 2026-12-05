@@ -10,7 +10,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 - Target: the internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 + packed4 MTP pack, `model.fitq` SHA-256 `33846eb9…`. The serve folder is the verified pack symlinked unchanged, plus `tokenizer.json` and `chat_template.jinja`, as in internal run.
 - A: `RadixArk/Qwen4-35B-A3B-Dflash2` BF16, `model.safetensors` SHA-256 `50dd263e…`.
 - B: `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake` at revision `df32b98cc0a3`, `.fitq` SHA-256 `d93c0dcd…`. It was copied read-only from DGX Spark #4, the internal run download, and `sha256sum -c` passed against the upstream `.sha256`.
-- Server: stock clocks (SM 2,184 MHz under load), eight slots, 16,384-token context, greedy, thinking disabled, prompt cache 0. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. All jobs ran through `the internal benchmark runner run --profile iterate`. There was no prefill sweep, per owner policy. [Digests](build/load-digests.txt) · [Environment](build/run-environment.txt) · [Runner](harness/run.sh)
+- Server: 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) (SM 2,184 MHz under load), eight slots, 16,384-token context, greedy, thinking disabled, prompt cache 0. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. All jobs ran through `the internal benchmark runner run --profile iterate`. There was no prefill sweep, per owner policy. [Digests](build/load-digests.txt) · [Environment](build/run-environment.txt) · [Runner](harness/run.sh)
 
 ## Load
 
@@ -57,7 +57,7 @@ All 4 ABBA servers, plus the load server and the 3 parity servers, finished with
 
 ## Versus internal run (e8d655b3, 2 reps, not a matched pair)
 
-Internal run measured 8K DFlash2 c=1 at 75.3 / 57.9 / 66.2 tok/s (code / prose / structured) on the e8d655b3 binary with the BF16 drafter. Here, dd2cfe0a with the FITQ drafter measured 91.0 / 58.0 / 71.3, and dd2cfe0a with the BF16 drafter measured 86.2 / 54.8 / 68.2. Internal run's c=8 DFlash2 figures were 95.6 / 90.0 / 88.8; here B measured 111.2 / 99.0 / 101.6. Most of that c=8 gain comes from internal run's verify-graph buckets in dd2cfe0a, not from the drafter.
+Internal run measured 8K DFlash2 c=1 at 75.3 / 57.9 / 66.2 tok/s (code / prose / structured) on the e8d655b3 binary with the BF16 drafter. Here, dd2cfe0a with the FITQ drafter measured 91.0 / 58.0 / 71.3, and dd2cfe0a with the BF16 drafter measured 86.2 / 54.8 / 68.2. The earlier run's c=8 DFlash2 figures were 95.6 / 90.0 / 88.8; here B measured 111.2 / 99.0 / 101.6. Most of that c=8 gain comes from the earlier run's verify-graph buckets in dd2cfe0a, not from the drafter.
 
 ## Why
 

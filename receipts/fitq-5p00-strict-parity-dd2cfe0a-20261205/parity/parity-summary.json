@@ -1,0 +1,19 @@
+{
+  "DF2_vs_plain": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "internal_c4_c8_vs_solo_mismatches": {
+    "plain": [],
+    "df2": []
+  },
+  "DF2_accept": {
+    "requests": 48,
+    "mean_tokens_per_round": 1.8375451263537905,
+    "acceptance_rate": 0.5025270758122744,
+    "requests_with_rejections": 48
+  },
+  "PASS": true
+}

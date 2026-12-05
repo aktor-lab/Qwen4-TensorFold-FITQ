@@ -8,7 +8,7 @@ model=<work>/runs/20261204-fitq-5p00-serve/pack
 draft_a=<work>/runs/20261204-fitq-5p00-serve/models/RadixArk--Qwen4-35B-A3B-Dflash2
 draft_b=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
 exe=../bin/tensorfold-native
-[[ $(hostname -s) == spark ]]
+[[ $(hostname -s) == gb10-n5 ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
 server_wrapper=

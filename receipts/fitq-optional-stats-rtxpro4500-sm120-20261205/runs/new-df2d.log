@@ -51,13 +51,13 @@ info: flashnext: n-gram table warm: 20800465920 bytes read in 19749 ms
 info: flashnext: n-gram rows gathered on the host: the table is held TF_FLASHNEXT_PLE_HOLD=mapped, the model file's read-only mapping, which the card cannot map (TF_FLASHNEXT_DEVICE_NGRAM)
 info: flashnext: load: n-gram table settled, card mapping 0.9 s (load so far 22.9 s)
 info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-05T20:12:52Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000da6ab8.rec); skipped
-info: dflash2: drafter from ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
+info: dflash2: drafter from <work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
 [tensorfold] chat template: the checkpoint's
 [tensorfold] open-file limit raised: soft 65536 -> 524288
 warning: libtfgrammar.so is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
 [tensorfold] CUDA sm_120 device 0 (NVIDIA RTX PRO 4500 Blackwell): model 19.20 GiB; 8 streams at once, 0.43 GiB each at a 16384-token window (fp8 caches), of 10.8 GiB left after a 1.0 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
 [tensorfold] profile: stable; registered overrides: none
-[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18940/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 23.8s)
+[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18940/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (<work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 23.8s)
 [tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
 [tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
 [tensorfold] done chatcmpl-04af088bbdd4bf50c8a20462c5fb94fd prompt=47 cached=0 thinking=False effort=none tokens=64 sha=ea89f0259ed8 finish=length rounds=22 accepted=42/64 ttft=0.071 decode=0.344 elapsed=0.415 queued=0.000 tok/s=183.2

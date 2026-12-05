@@ -2,6 +2,8 @@
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
+**Clock note:** The baseline line in archive-decision.json says stock clocks; the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).
+
 ## Decision
 
 **Reject the combined candidate at the DGX Spark #4 throughput gate.** Both modes passed exact token-ID parity. Plain c=8 reached 43.140 tok/s against the faster control's 43.210, a 0.161% shortfall. DFlash2 c=8 reached 43.416 against 43.419, a 0.007% shortfall. Both eight-stream confidence intervals include zero change. No cell showed a statistically established speedup and the gate required the candidate to reach the faster c=8 control.
@@ -24,7 +26,7 @@ The five-profile host test used 24 output blocks and 256 K tiles. GB10 planned 4
 
 ## Workload
 
-DGX Spark #4 GB10 ran the [6.00 bpw r4096 FITQ checkpoint](../qwen4-35b-a3b-fitq-6p0-96gb-gb10-n4.md), using the existing tokenizer-compatible serve directory and local RadixArk DFlash2 drafter. The checkpoint file SHA-256 is `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01`. The baseline executable SHA-256 is `a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147`. Both arms used stock clocks, an eight-slot server, 16,384-token capacity, disabled thinking and zero prompt cache. The guard used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor.
+DGX Spark #4 GB10 ran the [6.00 bpw r4096 FITQ checkpoint](../qwen4-35b-a3b-fitq-6p0-96gb-gb10-n4.md), using the existing tokenizer-compatible serve directory and local RadixArk DFlash2 drafter. The checkpoint file SHA-256 is `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01`. The baseline executable SHA-256 is `a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147`. Both arms used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), an eight-slot server, 16,384-token capacity, disabled thinking and zero prompt cache. The guard used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor.
 
 ## ABBA protocol
 

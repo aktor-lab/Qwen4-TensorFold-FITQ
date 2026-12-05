@@ -1,6 +1,6 @@
 {
   "timestamp": "2026-12-04T11:40:14.510121+00:00",
-  "host": "spark-edf7",
+  "host": "gb10-n2",
   "engine": "tensorfold-fitq-a755+e8d655b3",
   "model": "qwen4-fitq-4p0",
   "quant": "fitq-4.00bpw-r4096",

@@ -1,7 +1,7 @@
 + date -u +%FT%TZ
 2026-12-04T20:00:22Z
 + hostname -s
-spark-edf7
+DGX Spark #2
 + cd <work>/runs/20261204
 + sha256sum tensorfold-native
 b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64  tensorfold-native

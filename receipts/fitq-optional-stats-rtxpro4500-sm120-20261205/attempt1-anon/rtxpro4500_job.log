@@ -1,6 +1,6 @@
-4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a  ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq
-47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  ./qwen4-basalt/qwen4-basalt/run/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq
-21bc7975eea2e87935245713d343bee57a7145edaebf1a5de32302360af3005a  ./qwen4-basalt/qwen4-basalt/run/withstats/Qwen4-35B-A3B-FITQ-4.00bpw/fitq_stats.json
+4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a  <work>/hf-4p00/Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  <work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq
+21bc7975eea2e87935245713d343bee57a7145edaebf1a5de32302360af3005a  <work>/withstats/Qwen4-35B-A3B-FITQ-4.00bpw/fitq_stats.json
 == A: parity + ABBA
 UP old-plain after 105s
 {"label": "old-plain", "model": "qwen4-fitq-4p0", "max_tokens": 64, "prompts": 8, "missing_ids": 0, "c8_equal_c1": 8}
@@ -48,13 +48,13 @@ ConnectionRefusedError: [Errno 111] Connection refused
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 87, in <module>
+  File "<work>/parity.py", line 87, in <module>
     a = ap.parse_args(); sys.exit({"run": run, "cmp": cmp, "speed": speed}[a.cmd](a) or 0)
                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 65, in speed
+  File "<work>/parity.py", line 65, in speed
     r = post(base + "/chat/completions", {"model": m, "messages": [{"role": "user", "content": PROMPTS[n] + f" (run {i})"}],
         "max_tokens": a.max_tokens, "temperature": 0, "stream": True, "stream_options": {"include_usage": True}})
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 21, in post
+  File "<work>/parity.py", line 21, in post
     return urllib.request.urlopen(req, timeout=timeout)
            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
   File "<work>/.local/share/mise/installs/python/3.15.2/lib/python3.15/urllib/request.py", line 187, in urlopen
@@ -80,18 +80,18 @@ UP old-plain2 after 30s
 {"name":"old-plain2","rc":75,"wall_s":51,"min_memavailable_gib":2.49,"peak_pgid_rss_gib":0.03,"memguard_triggers":0}
 UP new-df2 after 27s
 Traceback (most recent call last):
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 87, in <module>
+  File "<work>/parity.py", line 87, in <module>
     a = ap.parse_args(); sys.exit({"run": run, "cmp": cmp, "speed": speed}[a.cmd](a) or 0)
                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 43, in run
+  File "<work>/parity.py", line 43, in run
     c1 = {n: ask(base, m, PROMPTS[n], a.max_tokens) for n in names}
              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 24, in ask
+  File "<work>/parity.py", line 24, in ask
     r = json.load(post(base + "/chat/completions", {"model": model, "messages": [{"role": "user", "content": prompt}],
                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         "max_tokens": n, "temperature": 0, "return_token_ids": True}))
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 21, in post
+  File "<work>/parity.py", line 21, in post
     return urllib.request.urlopen(req, timeout=timeout)
            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
   File "<work>/.local/share/mise/installs/python/3.15.2/lib/python3.15/urllib/request.py", line 187, in urlopen
@@ -146,13 +146,13 @@ ConnectionRefusedError: [Errno 111] Connection refused
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 87, in <module>
+  File "<work>/parity.py", line 87, in <module>
     a = ap.parse_args(); sys.exit({"run": run, "cmp": cmp, "speed": speed}[a.cmd](a) or 0)
                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 65, in speed
+  File "<work>/parity.py", line 65, in speed
     r = post(base + "/chat/completions", {"model": m, "messages": [{"role": "user", "content": PROMPTS[n] + f" (run {i})"}],
         "max_tokens": a.max_tokens, "temperature": 0, "stream": True, "stream_options": {"include_usage": True}})
-  File "./qwen4-basalt/qwen4-basalt/run/parity.py", line 21, in post
+  File "<work>/parity.py", line 21, in post
     return urllib.request.urlopen(req, timeout=timeout)
            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
   File "<work>/.local/share/mise/installs/python/3.15.2/lib/python3.15/urllib/request.py", line 187, in urlopen

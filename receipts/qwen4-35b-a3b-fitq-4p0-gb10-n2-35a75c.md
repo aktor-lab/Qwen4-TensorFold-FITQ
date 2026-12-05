@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Date: 2026-12-04. Stock clocks. Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s hold / 1.0 GiB hard): **0 triggers** (115–116 GiB `MemAvailable` at launch across all 12 server launches).
+Date: 2026-12-04. 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s hold / 1.0 GiB hard): **0 triggers** (115–116 GiB `MemAvailable` at launch across all 12 server launches).
 Raw artifacts: [`gb10-n2-20261204-36b84b/`](gb10-n2-20261204-36b84b/) (`.nsys-rep` / `.sqlite` retained on `gb10-n2:<work>/qwen4-fitq/runs/tf-fitq-profile/`).
 
 ## Summary & Verdict
@@ -109,3 +109,5 @@ All 7 arms passed 8/8 exact greedy parity (`solo == conc`: 8/8, `solo == P_plain
 8. `3.6%` (7.84s, 47,040×, avg 166.6µs) — `tf_fitq_moe_gu_t3p5`
 9. `3.6%` (7.73s, 11,283×, avg 685.4µs) — `tf_fitq_moe_out`
 10. `2.7%` (5.97s, 50,400×, avg 118.4µs) — `fn_gdn_lanes_chain`
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

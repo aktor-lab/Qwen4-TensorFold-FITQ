@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Date 2026-12-04. Stock clocks. Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
+Date 2026-12-04. 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
 **0 triggers**, lowest `MemAvailable` **57.58 GiB** (`srv_dflash2_128k`).
 Raw files: [`gb10-n4-20261204-fc6dcf/`](gb10-n4-20261204-fc6dcf/).
 Verify receipt: [`qwen4-35b-a3b-fitq-6p0-max-gb10-n4-verify.json`](qwen4-35b-a3b-fitq-6p0-max-gb10-n4-verify.json).
@@ -33,7 +33,7 @@ and **drafts off for c=8 prose/structured** (DFlash2 retains +4.2% on c=8 code, 
 
 | Item | Value |
 |---|---|
-| Host / GPU | `DGX Spark #4` (NVIDIA GB10 DGX Spark 121 GiB, `sm_121`, stock clocks) |
+| Host / GPU | `DGX Spark #4` (NVIDIA GB10 DGX Spark 121 GiB, `sm_121`, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`)) |
 | Engine | TensorFold `a755bf83` + `e8d655b3858df49e6c7b95984b8ced2f38b207be` (pre-built `sm_121` binary staged from `DGX Spark #2`) |
 | `tensorfold-native` sha256 | `a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147` |
 | `tf-fitq-admit` sha256 | `50b7ea647a3400dfa2d441aabf80a0686307e2702de7fbe9e976aafd274ab21f` |
@@ -58,3 +58,5 @@ and **drafts off for c=8 prose/structured** (DFlash2 retains +4.2% on c=8 code, 
 |---|---|---|---|
 | DFlash2 8K (c=1/4/8) | 120 | 1.814 | 20,789 / 42,085 (49.4%) |
 | DFlash2 128K (c=1) | 15 | 1.908 | 1,706 / 3,591 (47.5%) |
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

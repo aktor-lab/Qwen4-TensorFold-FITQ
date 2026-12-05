@@ -4,7 +4,7 @@
 
 Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ `76055ac6` ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
 
-Verified, stock-clock server receipts only. Each row links to its full receipt with raw files.
+Verified server receipts only. All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. Each row links to its full receipt with raw files.
 
 ## 4.00 bpw r4096 (`weights_sha256 670a2ce5…`, KL 0.03695 vs BF16) · TensorFold `private lab engine @ e8d655b38`
 
@@ -30,9 +30,32 @@ Other receipts: see [`receipts/`](receipts/) (internal run GB10 profile, interna
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg decode | DFlash2 c=8 agg decode | 128K c=1 code plain / DFlash2 | Card-resident | Receipt |
 |---|---|---|---|---|---|---|---|
 | 6.00 bpw r4096 (`7f11e5a3…`) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | 25.30 GiB | [receipt](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
-| 5.00 bpw r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw r4096 (`4067a980…`) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 (E2E) | 90.6 / 85.4 / 83.5 (E2E) | 39.2 / 73.5 | 17.05 GiB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | 3.50 bpw r4096 + MTP (`b82032ef…`) | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | — | 15.12 GiB | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+
+## 5.00 bpw (`33846eb9…`), plain vs FITQ-6 DFlash2 drafter (`47406efe…`) · TensorFold `dd2cfe0a` (binary `b7919e54…`), GB10
+
+Matched cold A1 plain → B1 DFlash2 → B2 DFlash2 → A2 plain, exactly 8,192 input IDs, 400 greedy output IDs, prompt cache off, DGX Spark with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Aggregate decode tok/s, median of 4 samples per cell. Released as [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw).
+
+| Streams | Plain code / prose / structured | DFlash2 code / prose / structured | DFlash2 vs plain |
+|---:|---|---|---|
+| 1 | 52.13 / 52.11 / 52.18 | **90.84 / 57.76 / 71.14** | +74.3 % / +10.9 % / +36.3 % |
+| 4 | 85.61 / 87.25 / 85.88 | **101.20 / 88.72 / 92.10** | +18.2 % / +1.7 % / +7.2 % |
+| 8 | 100.20 / 101.68 / 99.46 | 111.72 / 98.50 / 100.84 | +11.5 % / −3.1 % / +1.4 % |
+
+Strict parity: B1, B2 and A2 equal A1 on **234/234** streams (93,600 integer output IDs); 128-ID panel DFlash2 = plain 48/48. Conversation was not speed-tested. [Receipt](receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)
+
+## 5.00 bpw (`33846eb9…`) on RTX 5090 32 GB (`sm_120`) · TensorFold `dd2cfe0a` (binary `5632eedc…`), FITQ-6 drafter (`47406efe…`)
+
+Stock clocks, power limit 450 W (default 600 W), calibrated 8K prompts (8,207–8,285 tokens), 256 greedy output tokens, 3 reps, prompt cache off, `--context 16384 --parallel 8`. Decode tok/s summed over streams at c>1. Values are code / prose / conv / structured.
+
+| Mode | c=1 decode | c=4 decode | c=8 decode | 8K prefill c=1 (code), TTFT | Peak VRAM 16K×8 | Parity | Receipt |
+|---|---|---|---|---|---|---|---|
+| Plain | 182.0 / 180.5 / 181.1 / 181.2 | 285.0 / 281.3 / 280.1 / 281.4 | **320.4 / 316.5 / 314.2 / 316.9** | 13,457 tok/s, 0.61 s | 26,932 MiB | int-ID 7/7 | [RTX 5090](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md) |
+| DFlash2 | **262.4 / 215.1 / 234.2 / 247.7** | **313.3 / 289.8 / 290.7 / 286.4** | 315.8 / 307.0 / 306.8 / 308.5 | 13,202 tok/s, 0.63 s | 28,516 MiB | int-ID = plain 7/7 | [RTX 5090](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md) |
+
+Largest context: 262,144 × 1 with the drafter (engine window cap). 258K-token prompt, 1 rep: decode 297.1 / 203.3 / 216.3 / 284.3 tok/s, prefill 12,829–12,863 tok/s, TTFT 20.1 s, peak 30,074 MiB.
 
 ## FITQ-6 DFlash2 drafter (`drafter.fitq` `47406efe…`) vs BF16 drafter · TensorFold `dd2cfe0a`, GB10
 
@@ -51,7 +74,7 @@ Matched cold ABBA, exactly 8,192 input IDs, pooled code / prose / structured, ev
 | File | Forward KL mean | Top-1 / top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Size | Receipt |
 |---|---|---|---|---|---|---|
 | 3.50 bpw r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
-| 5.00 bpw r4096 + MTP (`file 33846eb9…`) | 0.03065 | 94.37 % / 99.80 % | 0.039 % | 3.804 vs 3.812 | 44.17 GB | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`file 33846eb9…`) | 0.03065 | 94.37 % / 99.80 % | 0.039 % | 3.804 vs 3.812 | 44.17 GB | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw r4096 (`670a2ce5…`) | 0.03695 | 93.97 % / 99.71 % | 25 | 3.807 vs 3.813 | 40.01 GB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | 6.00 bpw r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [receipt](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
 

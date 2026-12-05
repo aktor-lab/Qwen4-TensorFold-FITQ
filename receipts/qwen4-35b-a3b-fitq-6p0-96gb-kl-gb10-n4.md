@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Date 2026-12-04. Stock clocks. The eval ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
+Date 2026-12-04. 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). The eval ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
 **0 triggers**, lowest `MemAvailable` **97.40 GiB**, peak process-group RSS **71.55 GiB**, wall time 292 s.
 Raw files: [`gb10-n4-20261204-8fb58f/`](gb10-n4-20261204-8fb58f/). Machine-readable summary:
 [`qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.json`](qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.json).
@@ -27,13 +27,13 @@ KL is lower in all six domains. Perplexity stays within ±0.1 % of BF16. The cos
 
 `fitq eval` (fitq `98378b86`) ran through quantizer settings kept private ([`kl_eval.sh`](gb10-n4-20261204-8fb58f/kl_eval.sh)) with the same settings as the 4.00 bpw eval:
 the bundled 6-domain held-out set, **32 rows × 2048 = 65,504 predictions**, the A8 activation route, bf16 layer execution, and
-`--model-settings quant/fitq/models/qwen4_moe.json`. The evaluated token stream is **identical**: `ids_sha256
+`--model-settings <work>/qwen4_moe.json`. The evaluated token stream is **identical**: `ids_sha256
 ac6f80788160a32977aa2988c966caca78d1e3aa372c676fc38eb413bacbeeab` matches the internal run report. Domain rows are chat 6, code 6,
 math 5, multilingual 5, structured 5 and tools 5.
 
 ## Results: BF16 vs FITQ
 
-| | 4.00 bpw r4096 (internal run, DGX Spark #2) | **6.00 bpw 96gb (internal run, DGX Spark #4)** | Δ |
+| | 4.00 bpw r4096 (DGX Spark #2) | **6.00 bpw 96gb (DGX Spark #4)** | Δ |
 |---|---|---|---|
 | Forward KL mean (nats/token) | 0.03695 | **0.02479** | −32.9 % |
 | KL p95 / p99 / max | 0.152 / 0.517 / 7.32 | **0.098 / 0.356** / 11.57 | |

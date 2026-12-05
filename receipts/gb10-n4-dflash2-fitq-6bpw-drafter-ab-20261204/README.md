@@ -10,7 +10,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 - Target: Qwen4-35B-A3B FITQ 6.00-bpw r4096 pack, `model.fitq` SHA-256 `7f11e5a3…`.
 - A: `RadixArk/Qwen4-35B-A3B-Dflash2` BF16, `model.safetensors` SHA-256 `50dd263e…`.
 - B: `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake` at revision `df32b98cc0a3`. The `.fitq` is 455,691,776 bytes with SHA-256 `d93c0dcd9a15c504b8d37e5711d606e96b5907b4be6f27f849ba45ed42f232a1`, which matches the upstream `.sha256` file. It was downloaded straight to DGX Spark #4 at about 20:45 UTC, after [receipt](../gb10-n2-dflash2-fitq-6bpw-drafter-ab-20261204/README.md) found the repo returning 401 between 19:59 and 20:00.
-- Server: stock clocks, eight slots, 16,384-token capacity, FP8 KV, greedy, thinking disabled, zero prompt cache. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. [Environment and digests](build/run-environment.txt) · [Runner](harness/run.sh)
+- Server: 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), eight slots, 16,384-token capacity, FP8 KV, greedy, thinking disabled, zero prompt cache. Every server ran under memguard with a 2.5 GiB soft floor, a 4 s window and a 1.0 GiB hard floor. [Environment and digests](build/run-environment.txt) · [Runner](harness/run.sh)
 
 ## Load
 
@@ -52,6 +52,6 @@ All 234 B1, B2 and A2 streams matched A1 exactly, a total of 29,952 greedy IDs. 
 
 ## Why
 
-Acceptance is unchanged: the per-draft acceptance rate is within 0.1 percentage points in every cell. The gain therefore comes from shorter rounds, not more accepted tokens. At c=1 the round time fell 3.6%, from 30.50 to 29.41 ms. Internal run's Nsight profile attributed 8.0% of c=1 GPU time to the BF16 drafter matmuls (`glm_mm16_16/64`). The t6 FITQ kernels read about 1.8× fewer weight bytes, which shortens that serial drafter phase. At c=8 the target verify dominates, since drafter matmuls are 4.1% of GPU time there, so the gain shrinks to +0.4% and falls inside noise.
+Acceptance is unchanged: the per-draft acceptance rate is within 0.1 percentage points in every cell. The gain therefore comes from shorter rounds, not more accepted tokens. At c=1 the round time fell 3.6%, from 30.50 to 29.41 ms. The earlier run's Nsight profile attributed 8.0% of c=1 GPU time to the BF16 drafter matmuls (`glm_mm16_16/64`). The t6 FITQ kernels read about 1.8× fewer weight bytes, which shortens that serial drafter phase. At c=8 the target verify dominates, since drafter matmuls are 4.1% of GPU time there, so the gain shrinks to +0.4% and falls inside noise.
 
-DGX Spark #4 c=8 DFlash2 reached 43.540 tok/s here, against internal run's matched best of 43.565 tok/s. Those two runs used different cold servers and are not a matched pair.
+DGX Spark #4 c=8 DFlash2 reached 43.540 tok/s here, against the earlier run's matched best of 43.565 tok/s. Those two runs used different cold servers and are not a matched pair.

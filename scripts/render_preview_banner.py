@@ -13,7 +13,7 @@ packages, no network). Text is set in the vendored OFL Space Grotesk
 Every number on the card is copied from a verified receipt in `receipts/`:
   - 242.4 tok/s  : 4.00 bpw, RTX PRO 6000, DFlash2 c=1 code (internal run)
   - 0.025 KL / 95.0% top-1 / 8 HC flips : 6.00 bpw vs BF16 (internal run)
-  - 363 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 plain c=8 (internal run, KL internal run)
+  - 363 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 plain c=8 (KL internal run)
   - 75.2 tok/s   : 4.00 bpw, DGX Spark GB10, FITQ-6 drafter c=1 (internal run)
 
 Usage:

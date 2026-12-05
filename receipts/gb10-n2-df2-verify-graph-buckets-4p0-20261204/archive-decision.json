@@ -19,5 +19,5 @@
   "evidence_ref": "private recipe repo receipts/gb10-n2-df2-verify-graph-buckets-4p0-20261204/README.md, speed/abba-summary.json, speed/abba-validation.json, speed/latency-summary.json",
   "quality_impact": "192/192 parity requests (15,360 IDs) and 468/468 ABBA comparisons (59,904 IDs) matched exactly. Zero memguard trips in 14 servers.",
   "tags": ["qwen4", "fitq", "dflash2", "cuda-graphs", "sm121", "abba", "cross-check"],
-  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Scoped to the 4.00-bpw pack on DGX Spark #2; internal run KEEP for 6.00-bpw on DGX Spark #4 stands. DGX Spark #2 had no pre-staged SHA-matched parent; internal run's DGX Spark #1 build-base (e8d655b3) was used."
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Scoped to the 4.00-bpw pack on DGX Spark #2; internal run KEEP for 6.00-bpw on DGX Spark #4 stands. DGX Spark #2 had no pre-staged SHA-matched parent; the earlier run's DGX Spark #1 build-base (e8d655b3) was used."
 }

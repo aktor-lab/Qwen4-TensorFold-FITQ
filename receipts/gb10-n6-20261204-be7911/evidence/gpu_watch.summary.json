@@ -1,5 +1,5 @@
 {
-  "host": "DGX Spark #2",
+  "host": "gb10-n2",
   "gpu_name": "NVIDIA GB10",
   "compute_cap": "12.1",
   "unified_memory": true,

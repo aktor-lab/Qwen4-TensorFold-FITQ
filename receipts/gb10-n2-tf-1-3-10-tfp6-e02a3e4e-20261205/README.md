@@ -2,8 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.  
 **Date:** 2026-12-05  
-**Queue Card:** internal run card (Item `#238`)  
-**Hardware:** NVIDIA GB10 DGX Spark (121 GiB unified LPDDR5X, `sm_121a`, stock clocks)  
+**Hardware:** NVIDIA GB10 DGX Spark (121 GiB unified LPDDR5X, `sm_121a`, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`))  
 **Evaluated Upstream Release:** `ashhart/TensorFold@e02a3e4e1a647ae44c0b546cf9257e3ee153a85c` (v1.3.10, range `ec066317..e02a3e4e`, commits `15bac5f65`, `64c86075f`, `4e953e409`, `ff78f74ce`, `5cb7b5010`)  
 **Evaluated Checkpoint:** `TensorFold/Qwen4-35B-A3B-TFQ-Ultra-4.50bpw@76b5c11840f0abd833ff81c7cdd431837a848249` (`62.69 GiB` disk / `24.54 GiB` VRAM: 40 `moe_L00..39.tffp6` shards at 4.50 bpw routed + 6.0 bpw shared, 13 untouched BF16 non-MoE/PLE shards)  
 **Incumbent Champion:** `private lab engine @ dd2cfe0ad` serving `Qwen4-35B-A3B-fitq-4p0-r4096` (`40.01 GB` disk, SHA-256 `4067a980...`); DFlash2 champion adds self-quantized FITQ-6.00bpw drafter (`internal run`)
@@ -12,7 +11,7 @@
 
 ## Verdict: **REJECT** (3.27×–11.2× slower decode than incumbent FITQ; does not supersede `private lab engine`)
 
-1. **(a) Decode `c=1 / c=4 / c=8` and KL vs BF16:** Upstream TensorFold 1.3.10 (`e02a3e4e` + `TFQ-Ultra-4.50bpw`) passes exact greedy token-ID parity (`512/512` on both `spec_0` repeat and `spec_8` concurrent `c=8`), and achieves `0.03254` mean forward KL vs BF16 (`0.03140` under internal run's uniform domain weights, PPL ratio `0.99855`, between FITQ 4.00 bpw `0.03695` and FITQ 6.00 bpw `0.02479`). However, its GB10 decode throughput is **dramatically slower** than our incumbent FITQ 4.00 bpw FlashNext stack across every concurrency level:
+1. **(a) Decode `c=1 / c=4 / c=8` and KL vs BF16:** Upstream TensorFold 1.3.10 (`e02a3e4e` + `TFQ-Ultra-4.50bpw`) passes exact greedy token-ID parity (`512/512` on both `spec_0` repeat and `spec_8` concurrent `c=8`), and achieves `0.03254` mean forward KL vs BF16 (`0.03140` under the earlier run's uniform domain weights, PPL ratio `0.99855`, between FITQ 4.00 bpw `0.03695` and FITQ 6.00 bpw `0.02479`). However, its GB10 decode throughput is **dramatically slower** than our incumbent FITQ 4.00 bpw FlashNext stack across every concurrency level:
    - **`c=1` decode:** `53.42 -> 16.34 tok/s` (**`-69.42%`**, `3.27×` slower plain; **`4.60×` slower** vs FITQ 4.00 bpw + DFlash2 6.00 bpw at `75.17 tok/s`). Confirmed at exact 8,192-token prompt as well (`15.7–17.0 tok/s`, `ttft=152.0 s`).
    - **`c=4` aggregate decode:** `102.94 -> 9.53 tok/s` (**`-90.74%`**, `10.8×` slower; per-stream `28.69 -> 5.10 tok/s`).
    - **`c=8` aggregate decode:** `136.54 -> 12.18 tok/s` (**`-91.08%`**, `11.2×` slower; per-stream `21.34 -> 4.42 tok/s`).
@@ -51,11 +50,11 @@ Evaluated on the bundled 6-domain `fitq eval` held-out set (`32 × 2048 = 65,504
 
 | Pack | Disk / VRAM | Forward KL mean | Top-1 | Top-5 | PPL Quant / BF16 (`ratio`) | HC Flips (`p >= 0.9`) |
 |---|---|---:|---:|---:|---:|---:|
-| **FITQ 4.00 bpw r4096** (internal run, DGX Spark #2) | `40.01 GB` | `0.03695` | `93.97%` | `99.71%` | `3.807 / 3.813` (`0.9983`) | `25 / 33,226` (`0.0752%`) |
+| **FITQ 4.00 bpw r4096** (DGX Spark #2) | `40.01 GB` | `0.03695` | `93.97%` | `99.71%` | `3.807 / 3.813` (`0.9983`) | `25 / 33,226` (`0.0752%`) |
 | **TFP6 Ultra 4.50 bpw** (`e02a3e4e` A8, DGX Spark #2) | `62.69 GiB` / `24.54 GiB` | **`0.03254`** (`0.03140`*)| **`94.17%`** | **`99.76%`** | `4.1637 / 4.1697` (`0.99855`) | `13 / 31,405` (`0.0414%`) |
-| **FITQ 6.00 bpw 96gb** (internal run, DGX Spark #4) | `48.43 GB` | **`0.02479`** | **`95.03%`** | **`99.87%`** | `3.808 / 3.804` (`1.0009`) | `8 / 33,181` (`0.0241%`) |
+| **FITQ 6.00 bpw 96gb** (DGX Spark #4) | `48.43 GB` | **`0.02479`** | **`95.03%`** | **`99.87%`** | `3.808 / 3.804` (`1.0009`) | `8 / 33,181` (`0.0241%`) |
 
-*\*Weighted by internal run's exact `(6, 6, 5, 5, 5, 5)/32` domain row counts (raw run used `7, 6, 5, 5, 7, 2`).*
+*\*Weighted by the earlier run's exact `(6, 6, 5, 5, 5, 5)/32` domain row counts (raw run used `7, 6, 5, 5, 7, 2`).*
 
 | Domain | FITQ 4.00 KL | **TFP6 Ultra 4.50 KL** | FITQ 6.00 KL | TFP6 Top-1 | TFP6 PPL Ratio |
 |---|---:|---:|---:|---:|---:|
@@ -110,3 +109,5 @@ TFP6 Ultra 4.50 bpw improves KL over FITQ 4.00 bpw by ~12–15% (expected from +
   - **FlashNext serving (11):** `zig/src/families/flashnext/{config,cuda_lanes_bytes,cuda_lanes_explain,cuda_lanes_load,cuda_moe_native,cuda_prompt,cuda_rank_engine,cuda_scratch_sizes,cuda_snap,replay_model,replay_prompt_chunks}.zig`
   - **Inkling2 CUDA/Metal (18):** `zig/kernels/cuda/inkling2/{dflash2,loop_math,rows}.cu`, `zig/kernels/metal/inkling2/glue_sources.zig`, `zig/src/families/inkling2/{cuda_dflash2,cuda_native,loop,loop_backend,loop_engine,loop_math_cuda,loop_round,loop_weights,ops}.zig`, `zig/src/families/inkling2/metal/{attention,backend,forward,glue,model}.zig`
   - **Native dispatch, Llama, Platform & Server (12):** `zig/src/families/llama/{model,residency}.zig`, `zig/src/native/{cuda,cuda_families,cuda_startup_phase,metal}.zig`, `zig/src/platform/{environment,environment_flashnext_test}.zig`, `zig/src/server/{cli,drafter,main,server}.zig`
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

@@ -2,7 +2,7 @@
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
-**KEEP.** We quantized the Apache-2.0 RadixArk DFlash2 BF16 drafter to FITQ t6 (6.00 bpw) ourselves, on DGX Spark #2, in 181 s. It replaces the Morrowmake drafter used in internal run, whose Hugging Face repo now returns 401. Our drafter made single-stream decode **+7.76%** faster than the BF16 drafter (paired 95% interval +3.47% to +9.01%). That matches internal run's +7.62% within noise. Summed per-stream decode rose **+2.72%** at c=4 and **+1.56%** at c=8, and both intervals exclude zero. Mean accept length and TTFT did not change. Every greedy integer token ID matched the plain-target oracle, and every candidate ABBA row matched the A1 arm exactly.
+**KEEP.** We quantized the Apache-2.0 RadixArk DFlash2 BF16 drafter to FITQ t6 (6.00 bpw) ourselves, on DGX Spark #2, in 181 s. It replaces the Morrowmake drafter used in internal run, whose Hugging Face repo now returns 401. Our drafter made single-stream decode **+7.76%** faster than the BF16 drafter (paired 95% interval +3.47% to +9.01%). That matches the earlier run's +7.62% within noise. Summed per-stream decode rose **+2.72%** at c=4 and **+1.56%** at c=8, and both intervals exclude zero. Mean accept length and TTFT did not change. Every greedy integer token ID matched the plain-target oracle, and every candidate ABBA row matched the A1 arm exactly.
 
 ## Setup
 
@@ -14,11 +14,11 @@ No engine build ran. Both arms used one SHA-verified TensorFold binary and one t
 | Target | Qwen4-35B-A3B FITQ 4.00-bpw r4096, `model.fitq` `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` |
 | A (control) | RadixArk/Qwen4-35B-A3B-Dflash2 BF16, `model.safetensors` `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`, 0.51 GiB of weights on the device |
 | B (candidate) | `Qwen4-35B-A3B-DFlash2-fitq-6p0-self` (ours): a single `drafter.fitq` of 455,691,840 bytes with SHA-256 **`47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2`** (`weights_sha256` `c3e15f4f…`). It holds 128 records: 47 t6 linears, 47 sign vectors and 34 exact tensors. On the device that is 0.28 GiB of FITQ matrices and kit plus 0.19 GiB of scratch. |
-| Host | DGX Spark #2 (GB10, `sm_121`, driver 595.99.02, kernel 7.0.0-1019-nvidia), stock clocks |
+| Host | DGX Spark #2 (GB10, `sm_121`, driver 595.99.02, kernel 7.0.0-1019-nvidia), 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) |
 | Serve | `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=12 TF_FLASHNEXT_PLE_HOLD=anon`, `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`, FP8 KV, greedy |
 | Guard | The quant job and every server ran under `memguard.sh` with a 2.5 GiB soft floor held for 4 s and a 1.0 GiB hard floor. All 8 guarded processes had **0 trips**, and minimum MemAvailable was 72.2 GiB. |
 
-The harness is internal runs's `gates.py`, `prompts.py`, `guarded.sh` and `summarize137.py`, unchanged. `run.sh` gained `quant` and `stage` steps, and drafter B now points at our own output. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
+The harness is the earlier runs' `gates.py`, `prompts.py`, `guarded.sh` and `summarize137.py`, unchanged. `run.sh` gained `quant` and `stage` steps, and drafter B now points at our own output. [Harness](harness/) · [Digests](load/load-digests.txt) · [Environment](load/run-environment.txt)
 
 ## Step 1: quantize (quantizer settings kept private, t6, quantizer settings kept private)
 
@@ -43,7 +43,7 @@ The drafter loaded cleanly on the 4.00-bpw target with no pairing error. TensorF
 
 ## Step 3: parity against the plain-target oracle (exact integer IDs)
 
-The oracle is internal run's `tier2-plain-128.json` (SHA-256 `0693caec…`): the plain, no-drafter output of the same binary and target on DGX Spark #2. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs, at c=1, 4 and 8, with a 128-token cap.
+The oracle is the earlier run's `tier2-plain-128.json` (SHA-256 `0693caec…`): the plain, no-drafter output of the same binary and target on DGX Spark #2. Each drafter served 8 short prompts and 8 prompts of exactly 8,192 IDs, at c=1, 4 and 8, with a 128-token cap.
 
 | Drafter | Requests | IDs | Mismatches |
 |---|---:|---:|---:|

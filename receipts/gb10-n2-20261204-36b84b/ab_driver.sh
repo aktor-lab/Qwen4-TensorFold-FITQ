@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Internal run A/B driver: zero code change; env-knob arms, bracketed order A B M S B A + plain ref.
 set -uo pipefail
-[[ "$(hostname -s)" == CPU host ]] && { echo refuse; exit 2; }
+[[ "$(hostname -s)" == cpuhost ]] && { echo refuse; exit 2; }
 BIN=<work>/qwen4-tf-build/out-fix/native/bin/tensorfold-native
 MODEL=<work>/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096
 DRAFTER=<models>/RadixArk--Qwen4-35B-A3B-Dflash2

@@ -1,0 +1,177 @@
+{
+  "timestamp": "2026-12-05T16:43:26.425921+00:00",
+  "host": "rtx5090",
+  "engine": "tensorfold-fitq-dd2cfe0a-sm120",
+  "model": "qwen4-fitq",
+  "quant": "fitq-5.00bpw-r4096",
+  "card": "rtx5090",
+  "drafter": "dflash2",
+  "profile": "custom",
+  "sweep": {
+    "contexts": [
+      258048
+    ],
+    "concurrency": [
+      1
+    ],
+    "workloads": [
+      "code",
+      "prose",
+      "conv",
+      "structured"
+    ],
+    "reps": 1,
+    "max_tokens": 256,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 26604,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 258048,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 258110,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.024,
+      "median_stream_tok_s": 297.14,
+      "median_agg_tok_s": 12.23,
+      "median_agg_decode_tok_s": 297.14,
+      "median_ttft_s": 20.067,
+      "median_prefill_tok_s": 12862.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 258048,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 258100,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.02,
+      "median_stream_tok_s": 203.25,
+      "median_agg_tok_s": 11.98,
+      "median_agg_decode_tok_s": 203.25,
+      "median_ttft_s": 20.119,
+      "median_prefill_tok_s": 12828.7,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 258048,
+      "workload": "conv",
+      "concurrency": 1,
+      "median_prompt_tokens": 258145,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.038,
+      "median_stream_tok_s": 216.34,
+      "median_agg_tok_s": 12.02,
+      "median_agg_decode_tok_s": 216.34,
+      "median_ttft_s": 20.121,
+      "median_prefill_tok_s": 12829.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 258048,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 258067,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.007,
+      "median_stream_tok_s": 284.25,
+      "median_agg_tok_s": 12.19,
+      "median_agg_decode_tok_s": 284.25,
+      "median_ttft_s": 20.106,
+      "median_prefill_tok_s": 12835.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "hits": 0,
+    "misses": 4,
+    "invalidated": 0,
+    "probe_calls": 8
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "code": {
+        "stream_tok_s": {
+          "c1": 297.14
+        },
+        "agg_decode_tok_s": {
+          "c1": 297.14
+        }
+      },
+      "conv": {
+        "stream_tok_s": {
+          "c1": 216.34
+        },
+        "agg_decode_tok_s": {
+          "c1": 216.34
+        }
+      },
+      "prose": {
+        "stream_tok_s": {
+          "c1": 203.25
+        },
+        "agg_decode_tok_s": {
+          "c1": 203.25
+        }
+      },
+      "structured": {
+        "stream_tok_s": {
+          "c1": 284.25
+        },
+        "agg_decode_tok_s": {
+          "c1": 284.25
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": 203.25,
+      "code": 297.14,
+      "conv": 216.34
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "missing": [],
+      "complete": true,
+      "mean_tok_s": 238.91
+    },
+    "informational_medians": {
+      "structured": 284.25
+    }
+  },
+  "wall_time_budget": {
+    "gpu": "rtx5090",
+    "track": "tensorfold-fitq",
+    "profile": "custom",
+    "arms": 1,
+    "estimated_s": 138.3,
+    "est_total_minutes": 2.31,
+    "max_est_minutes": 45.0,
+    "within_budget": true,
+    "allow_long_run": true,
+    "status": "ok",
+    "refuse": false
+  }
+}

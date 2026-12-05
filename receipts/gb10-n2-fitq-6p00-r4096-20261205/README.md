@@ -2,7 +2,7 @@
 
 **Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
 **Date:** 2026-12-05. **Host:** DGX Spark #6 (NVIDIA GB10, `sm_121`, 121 GiB unified).
-**Queue card:** internal run card (6.00 bpw tier, the last of the three; 5.00 bpw was internal run, 3.50 bpw was internal run).
+**Run:** internal run (6.00 bpw tier, the last of the three; 5.00 bpw was internal run, 3.50 bpw was internal run).
 
 ## Verdict: PASS (integrity, quantizer settings kept private, admit, parity, serve)
 
@@ -12,7 +12,7 @@
 | `fitq verify` (42d29304) | **PASS**: 32,196 tensors, all payload hashes OK, 192,770,672 FP16 scales finite; text GPU weights 25.302 GiB; weights sha256 `020ee0c7…` (same as internal run) |
 | quantizer settings kept private| quantizer settings kept private, `n_over_4096=0`; no MTP tensors (the pack was converted with quantizer settings kept private); 333 vision tensors |
 | `tf-fitq-admit --card-cap 96` | **ADMITTED: 205 groups, 0 refused, 1 skipped** (the MTP head is absent, so it is skipped), card-resident 25.30 GiB (27,167,946,520 B). It also admits under `--card-cap 32` with the same result |
-| Quality vs BF16 (internal run, DGX Spark #4, not re-run here) | KL 0.02479 nats/tok, top-1 95.03% |
+| Quality vs BF16 (DGX Spark #4, not re-run here) | KL 0.02479 nats/tok, top-1 95.03% |
 | Greedy parity, plain (6 prompts × 128 tok) | repeat 6/6, solo == c=6 concurrent 6/6, 0 empty or bad replies |
 | Greedy parity, DFlash2 | repeat 6/6, concurrent 6/6, **== plain 6/6** |
 | memguard 2.5 GiB / 4 s / 1.0 GiB | 0 triggers in every run (lowest MemAvailable 59.3 GiB while serving) |
@@ -62,3 +62,5 @@ Plain c=1 falls with the extra weight bytes, as the bandwidth-bound decode model
 
 - `results/`: verify, sha and admit output, quantizer settings kept private, parity JSONs, speed receipts (8K and 128K, plain and DFlash2), DFlash2 round statistics, server startup lines, binary hashes and memguard summaries.
 - `scripts/`: `job.sh`, `guarded.sh`, `serve.sh`, `parity.py`, `roundstats.py`, `speed_receipt.py`.
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

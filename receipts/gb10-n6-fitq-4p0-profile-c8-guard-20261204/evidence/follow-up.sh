@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-[[ $(hostname -s) == DGX Spark #2 ]]
+[[ $(hostname -s) == gb10-n6 ]]
 export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
 image=ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 home=<work>

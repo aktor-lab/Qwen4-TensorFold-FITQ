@@ -13,7 +13,7 @@ draft_a=<models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
 draft_b=$R/drafter-fitq-4p00
 G=<work>/runs/20261204-fitq-42d29304-gate42
 MG=<lab>/fleet/memguard.sh
-[[ $(hostname -s) == spark ]]
+[[ $(hostname -s) == gb10-n5 ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
 server_wrapper=

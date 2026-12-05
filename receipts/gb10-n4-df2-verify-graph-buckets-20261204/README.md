@@ -44,7 +44,7 @@ The per-key receipt records timestamps, action, replay rows and launch calls for
 
 ## Benchmark settings
 
-DGX Spark #4 used the existing Qwen4-35B-A3B 6.00-bpw r4096 FITQ pack with SHA-256 `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` and local RadixArk DFlash2. The server used stock clocks, eight slots, a 16,384-token capacity, FP8 KV, greedy sampling, disabled thinking and zero prompt cache. Every server ran under memguard with a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor. [Environment and model digests](build/run-environment.txt) · [Reproduction runner](harness/run.sh)
+DGX Spark #4 used the existing Qwen4-35B-A3B 6.00-bpw r4096 FITQ pack with SHA-256 `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` and local RadixArk DFlash2. The server used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), eight slots, a 16,384-token capacity, FP8 KV, greedy sampling, disabled thinking and zero prompt cache. Every server ran under memguard with a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor. [Environment and model digests](build/run-environment.txt) · [Reproduction runner](harness/run.sh)
 
 Each mode used four cold server processes in A1, B1, B2, A2 order. The workload panel used code, prose and structured output, with two matched samples each at c=1, c=4 and c=8. Every request in the timed panel used exactly 8,192 input IDs and 128 output IDs, with distinct per-stream nonces. The benchmark gates use aggregate continuation tokens per interval from the first output of any stream to the last output of any stream, matching the internal run metric. Later requests can prefill during that interval. The paired bootstrap compares the pooled B median with the faster A median.
 

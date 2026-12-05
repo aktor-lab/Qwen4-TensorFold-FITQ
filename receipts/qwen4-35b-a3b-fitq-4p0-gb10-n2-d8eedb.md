@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Date 2026-12-04. Stock clocks. Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
+Date 2026-12-04. 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s / 1.0 GiB hard):
 **0 triggers**, lowest `MemAvailable` **67.84 GiB**, highest process-group RSS 78.5 GiB (the BF16-vs-FITQ eval).
 Raw files: [`gb10-n2-20261204-e47d8d/`](gb10-n2-20261204-e47d8d/).
 
@@ -86,3 +86,5 @@ records; quantizer settings kept private).
   prose c=8 cell (`void_speed_plain_8k_timeout.log`). The full rerun is the receipt; its numbers match the first run within 0.5 %.
 - The Flash Next constants still bound by the CUDA pass (`private lab engine` `docs/qwen4-moe-cuda-port.md`) did not
   affect any route exercised here; review them before enabling other routes (TP2, Living Weights, captured kernels).
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

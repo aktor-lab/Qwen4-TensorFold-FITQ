@@ -8,7 +8,7 @@ Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborator
 
 | | |
 |---|---|
-| Host | DGX Spark #5, GB10 `sm_121`, stock clocks. Every job ran through `the internal benchmark runner run --profile iterate` under memguard (2.5 GiB soft floor, 4 s window, 1.0 GiB hard floor). [Environment](load/run-environment.txt) |
+| Host | DGX Spark #5, GB10 `sm_121`, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Every job ran through `the internal benchmark runner run --profile iterate` under memguard (2.5 GiB soft floor, 4 s window, 1.0 GiB hard floor). [Environment](load/run-environment.txt) |
 | Engine | TensorFold `e8d655b3858df49e6c7b95984b8ced2f38b207be`, `tensorfold-native` SHA-256 `a7644bd6…` (the internal run build), zero rebuild. [Digests](load/load-digests.txt) |
 | Target | Internal run Qwen4-35B-A3B FITQ 5.00-bpw r4096 + packed4 MTP pack, `model.fitq` `33846eb9…` |
 | A (control) | `Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake`, 455,691,776 B, `d93c0dcd…`, 47 t6 linears, 0.28 GiB of FITQ matrices and kit plus 0.19 GiB of scratch on the device |
@@ -71,3 +71,5 @@ The t4 drafter reads about 0.07 GiB fewer bytes per drafter pass. At GB10's ~242
 ## Files
 
 `harness/` holds the runner (`run.sh quant|load|parity|aba`), the internal run `gates.py`/`guarded.sh`/`prompts.py` (port 19162), the parity-to-fast_gate adapter, the metrics dl extractor and the summaries. `quant/`, `load/`, `parity/` and `speed/` hold the raw logs, JSONs, `/metrics` scrapes and memguard records.
+
+**Clock note:** the `"clocks": "stock"` field in this receipt's JSON files predates the clock-limit check and is wrong: the DGX Spark ran with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`).

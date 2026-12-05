@@ -6,7 +6,7 @@ draft=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 baseline=${BASELINE:-./baseline-native}
 candidate=${BINARY:-./tensorfold-native}
 server_label=
-[[ $(hostname -s) == DGX Spark #4 ]]
+[[ $(hostname -s) == gb10-n4 ]]
 exec 9>/tmp/gpu.lock
 flock -w 180 9
 server_wrapper=
