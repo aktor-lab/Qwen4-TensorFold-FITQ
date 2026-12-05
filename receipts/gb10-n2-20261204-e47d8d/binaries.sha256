@@ -1,0 +1,3 @@
+72c1faf82c3f4b7a5ce5adf87d19cca20803f2efcd2f4bf31bbc30ac31287876  <work>/qwen4-tf-build/out/native/bin/tensorfold-native
+23373219be2543b215c07fc22621deaf8c0461ee2f70396cf115383461de94a6  <work>/qwen4-tf-build/out/bin/tf-cuda-test
+a7644bd682ab1d46c96eafa4c569e85ffc5fe63fa2ae573276f240b3bb118147  <work>/qwen4-tf-build/out-fix/native/bin/tensorfold-native

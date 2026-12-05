@@ -1,0 +1,13 @@
+# Reproduction
+
+Equal collaborators **Lasse (Maxrio9 / @lasse_ai)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
+
+- Spark 2 is a GB10, compute capability 12.1, with 121.6 GiB unified memory. The run held fleet lease 5 and an exclusive host GPU lock.
+- TensorFold was built from Maxrio9/tensorfold-lab `e8d655b3858df49e6c7b95984b8ced2f38b207be`. The Item 75 base binary SHA-256 is `9a344b7445f6cb6f6fb9821a73a74931ac0d678c20789e7b561ca0b3ee643875`.
+- Model is the verified Qwen4-35B-A3B 4.00 bpw r4096 Item 58 pack, file SHA-256 `60d1a7fe704768de15593fba3a6843761f949cba81a42430553e36c095d24071`, weights SHA-256 `84cc9d179bc05c27b452bfa625091d7753c52ffa5cd08b1b95c5389e00b72019`. DFlash2 uses RadixArk/Qwen4-35B-A3B-Dflash2 BF16.
+- Rootless Docker CDI `--device nvidia.com/gpu=all` and host `memguard.sh` were active throughout each server run. The guard used a 2.5 GiB soft floor for 4 s and 1.0 GiB hard floor. The container used Ubuntu 24.04 image digest `sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391`. The CPU host and GPU were left at stock settings.
+- Serve with `--backend cuda --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0`. Use the per-request `max_tokens` and `ignore_eos` settings in the harness. The TensorFold CLI exposes `--prompt-cache-gib 0` for the disabled-cache setting and applies the output cap per request. It has no separate `--answer-room` flag. The server logs report no prompt cache and zero cached tokens in the matched batches.
+- The speed runner uses aligned, calibrated chat workloads and per-stream nonces. Each primary cell has three repeats for each of code, prose and structured-text prompts, with 256 completion tokens and temperature 0. No grammar constraint is enabled. Prompt lengths are verified per request within 2% of 8,192. The runtime logs show the exact usage for each request.
+- `median_agg_decode_tok_s` is the median across repeats of total generated tokens after subtracting one per stream, divided by the span from the earliest streamed reply token to the latest. With staggered prompt completion this span can contain prefill for other streams. E2E starts before sending the batch and ends when all complete. The sum of per-stream decode rates uses each stream's own window. These measures answer different questions and are reported separately.
+- DFlash2 acceptance is target-kept drafts divided by verified draft tokens, summed over finished requests. NVML reports per-process CUDA memory in MiB on the unified-memory device. Device-wide dedicated VRAM counters return N/A. Host MemAvailable includes additional unified-memory effects such as the mapped PLE table and page cache.
+- Raw work directory on Spark 2 is `<work>/runs/item86-20261204`.

@@ -1,2 +1,0 @@
-62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  /home/lasse/qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2/config.json
-62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  /home/lasse/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self/config.json

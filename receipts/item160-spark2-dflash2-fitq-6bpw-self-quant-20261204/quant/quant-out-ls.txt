@@ -1,5 +1,0 @@
-total 445028
-drwxrwxr-x 2 lasse lasse      4096 Dec  4 22:11 .
-drwxrwxr-x 5 lasse lasse      4096 Dec  4 22:11 ..
--rw-rw-r-- 1 lasse lasse 455691840 Dec  4 22:11 drafter.fitq
--rw-rw-r-- 1 lasse lasse        79 Dec  4 22:11 drafter.fitq.sha256

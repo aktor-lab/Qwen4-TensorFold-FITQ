@@ -1,0 +1,21 @@
+{
+  "id": "tensorfold-gb10-n2-fitq-4p0-item86-plain-streams-8-reject",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-4.00bpw-24gb-spark-r4096",
+  "bottleneck_class": "concurrency_scaling",
+  "lever": "speculative_decoding",
+  "knob": "e8d655b3858df49e6c7b95984b8ced2f38b207be with DFlash2, TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 instead of 12, default PLE mode. Three matched code, prose and structured-text repeats at calibrated 8K, 256 tokens, Spark 2 lease 5.",
+  "baseline": "Default DFlash2 c=1/4/8 pooled median aggregate decode 67.16/67.64/69.93 tok/s. Plain c=8 70.82 tok/s.",
+  "candidate": "Guard c=1/4/8 67.36/68.57/70.33 tok/s. At c=8 code 70.74 compared with 72.40 default and 70.82 plain.",
+  "delta": "Matched c=8 median +0.47% against default with exploratory 95% resample interval -2.39% to +0.75%, and -0.70% against plain. At c=1 and c=4 matched changes were +0.10% and +0.71% against default. No guard trips.",
+  "verdict": "REJECT",
+  "mechanistic_why": "The existing threshold suppresses proposals only when enough lanes draft together. It still ingests kept taps into the drafter cache, and the extra work does not pay for itself across the c=8 panel once draft positions become scarce.",
+  "reusable_rule": "Keep the default threshold for mixed low-concurrency traffic, and test the actual drafter ingest bypass independently before treating an eight-stream threshold as a full plain decode replacement.",
+  "evidence_ref": "Spark 2 <work>/runs/item86-20261204/speed-summary.json plus Maxrio9/qwen4-fitq-recipes receipts/gb10-n6-fitq-4p0-profile-c8-guard-20261204/evidence/speed-summary.json. Equal collaborators Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).",
+  "quality_impact": "135/135 matched 256-token requests exact against default and 135/135 against plain."
+}

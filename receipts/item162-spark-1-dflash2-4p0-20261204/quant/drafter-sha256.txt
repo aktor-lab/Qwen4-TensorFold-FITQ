@@ -1,2 +1,0 @@
-c48f755a74aa6d367507761b68855b6eda64cd0666c589e46433498e7a0ad1c6  /home/lasse/runs/20261204-item162-fitq-df2-4p0-ab/drafter-fitq-4p00/drafter.fitq
-2bdf740050a2574d9e0aa7fd3dac01d1cb2cfdc47720743e44dcffab35ac586a  /home/lasse/runs/20261204-item162-fitq-df2-4p0-ab/drafter-fitq-4p00/drafter.fitq.sha256

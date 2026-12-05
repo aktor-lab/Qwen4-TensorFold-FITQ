@@ -1,0 +1,31 @@
+{
+  "id": "tensorfold-gb10-n2-gb10-fitq4p0-item124-df2-verify-graph-buckets-cross-reject",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-4.00bpw-r4096",
+  "bottleneck_class": "launch_overhead",
+  "lever": "cuda_graphs",
+  "knob": "Item 99 TensorFold dd2cfe0adf2ac88ab8be72b4635506692e00254e (binary b7919e54) vs parent e8d655b3858df49e6c7b95984b8ced2f38b207be (binary 91e292f3): TP1 shared DFlash2 verify SharedKey graph replay with staged descriptors and row buckets up to 32; cross-checked on the 4.00-bpw r4096 pack on DGX Spark #2.",
+  "baseline": "DGX Spark #2 cold 8,192-ID prompts, 128 output IDs, PLAIN_STREAMS=12, PLE_HOLD=anon. Pooled A active-span tok/s plain c=1/4/8 53.162/43.091/41.409; DFlash2 69.528/44.213/41.102. Summed per-stream DFlash2 69.528/102.565/146.048.",
+  "candidate": "Pooled B plain 53.373/43.036/41.394; DFlash2 68.959/44.545/41.064. Summed per-stream DFlash2 68.959/104.610/145.448. TTFT within 0.6% in every cell.",
+  "delta": "DFlash2 c=8 -0.20% vs faster control (95% -1.58% to +0.43%); c=4 +0.73% (+0.02% to +0.88%); c=1 -0.89% (-2.18% to -0.67%). Plain within -0.29% to +0.17%. Item 99 c=8 gain not reproduced.",
+  "verdict": "REJECT",
+  "mechanistic_why": "Graph replay removes host launch churn but pads verify rows to fixed buckets. On the lighter 4.00-bpw pack on GB10, the extra padded rows offset the launch savings at c=8 and cost a little at c=1. Only the c=4 shapes show a net gain.",
+  "reusable_rule": "Do not carry a verify-graph bucket KEEP across checkpoints or cards from a sub-1% single-card win; re-run the matched cold ABBA per pack. Padded-row graph buckets help most when per-row compute is large compared with launch cost.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n2-df2-verify-graph-buckets-4p0-20261204/README.md, speed/abba-summary.json, speed/abba-validation.json, speed/latency-summary.json",
+  "quality_impact": "192/192 parity requests (15,360 IDs) and 468/468 ABBA comparisons (59,904 IDs) matched exactly. Zero memguard trips in 14 servers.",
+  "tags": [
+    "qwen4",
+    "fitq",
+    "dflash2",
+    "cuda-graphs",
+    "sm121",
+    "abba",
+    "cross-check"
+  ],
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Scoped to the 4.00-bpw pack on DGX Spark #2; Item 99 KEEP for 6.00-bpw on DGX Spark #4 stands. DGX Spark #2 had no pre-staged SHA-matched parent; Item 99's DGX Spark #1 build-base (e8d655b3) was used."
+}

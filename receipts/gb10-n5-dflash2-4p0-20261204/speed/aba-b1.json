@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-04T21:38:07.269615+00:00",
+  "host": "spark",
+  "engine": "tensorfold-fitq-e8d655b3",
+  "model": "qwen4-fitq-5p00",
+  "quant": "fitq-5.00bpw-r4096-mtp",
+  "card": "gb10-n5-gb10",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1,
+      8
+    ],
+    "workloads": [
+      "code",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 0,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8250,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.708,
+      "median_stream_tok_s": 73.49,
+      "median_agg_tok_s": 38.18,
+      "median_agg_decode_tok_s": 73.49,
+      "median_ttft_s": 2.53,
+      "median_prefill_tok_s": 3261.1,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8250,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.708,
+      "median_stream_tok_s": 20.69,
+      "median_agg_tok_s": 59.08,
+      "median_agg_decode_tok_s": 65.67,
+      "median_ttft_s": 17.152,
+      "median_prefill_tok_s": 481.4,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8207,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.183,
+      "median_stream_tok_s": 80.51,
+      "median_agg_tok_s": 39.75,
+      "median_agg_decode_tok_s": 80.51,
+      "median_ttft_s": 2.528,
+      "median_prefill_tok_s": 3247.0,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8207,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.183,
+      "median_stream_tok_s": 19.52,
+      "median_agg_tok_s": 57.21,
+      "median_agg_decode_tok_s": 63.23,
+      "median_ttft_s": 17.079,
+      "median_prefill_tok_s": 481.0,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "<work>/runs/20261204-item162-fitq-df2-4p0-ab/cal-cache.json",
+    "hits": 2,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  }
+}

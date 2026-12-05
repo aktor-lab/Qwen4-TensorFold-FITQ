@@ -1,0 +1,5 @@
+total 445028
+drwxrwxr-x 2 user user      4096 Dec  4 22:11 .
+drwxrwxr-x 5 user user      4096 Dec  4 22:11 ..
+-rw-rw-r-- 1 user user 455691840 Dec  4 22:11 drafter.fitq
+-rw-rw-r-- 1 user user        79 Dec  4 22:11 drafter.fitq.sha256

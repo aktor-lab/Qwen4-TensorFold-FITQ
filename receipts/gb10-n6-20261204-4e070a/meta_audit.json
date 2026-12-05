@@ -1,0 +1,113 @@
+{
+ "file": "<work>/runs/20261204-qwen4-35b-a3b-24gb-spark/out/model.fitq",
+ "size": 39611841216,
+ "signature_ok": true,
+ "header_len": 15284208,
+ "n_tensors": 32357,
+ "weights_sha256": "70a781a07db3968f0f7208adbfc6cb853187060813dbf529a6491dabbc4c1245",
+ "meta_keys": [
+  "activation_route",
+  "code",
+  "converter",
+  "coverage",
+  "experts_per_token",
+  "hout",
+  "model",
+  "model_sums",
+  "names",
+  "num_experts",
+  "partial",
+  "recipe",
+  "rotation",
+  "seeds",
+  "signature",
+  "signature_inputs",
+  "signature_sha256",
+  "snapshot",
+  "source_files",
+  "tensor_sha256",
+  "text",
+  "weights_sha256"
+ ],
+ "rot_in_hist": {
+  "256": 80,
+  "512": 10240,
+  "2048": 10313,
+  "4096": 40,
+  "8192": 80
+ },
+ "max_rot_in": 8192,
+ "n_over_4096": 80,
+ "over_4096_kinds": {
+  "plain8": 80
+ },
+ "over_4096_sample": [
+  {
+   "name": "model.language_model.layers.0.attn_hyper_connection.input_mix_weight_down.weight",
+   "rot_in": 8192,
+   "kind": "plain8",
+   "shape": [
+    256,
+    8192
+   ]
+  },
+  {
+   "name": "model.language_model.layers.0.mlp_hyper_connection.input_mix_weight_down.weight",
+   "rot_in": 8192,
+   "kind": "plain8",
+   "shape": [
+    256,
+    8192
+   ]
+  },
+  {
+   "name": "model.language_model.layers.1.attn_hyper_connection.input_mix_weight_down.weight",
+   "rot_in": 8192,
+   "kind": "plain8",
+   "shape": [
+    256,
+    8192
+   ]
+  },
+  {
+   "name": "model.language_model.layers.1.mlp_hyper_connection.input_mix_weight_down.weight",
+   "rot_in": 8192,
+   "kind": "plain8",
+   "shape": [
+    256,
+    8192
+   ]
+  },
+  {
+   "name": "model.language_model.layers.10.attn_hyper_connection.input_mix_weight_down.weight",
+   "rot_in": 8192,
+   "kind": "plain8",
+   "shape": [
+    256,
+    8192
+   ]
+  },
+  {
+   "name": "model.language_model.layers.10.mlp_hyper_connection.input_mix_weight_down.weight",
+   "rot_in": 8192,
+   "kind": "plain8",
+   "shape": [
+    256,
+    8192
+   ]
+  }
+ ],
+ "mtp_tensors": 0,
+ "mtp_sample": [],
+ "vision_tensors": 333,
+ "plain8_record_keys": [
+  "kind",
+  "layer",
+  "parts",
+  "role",
+  "rot_in",
+  "rot_out",
+  "shape",
+  "sign_in"
+ ]
+}

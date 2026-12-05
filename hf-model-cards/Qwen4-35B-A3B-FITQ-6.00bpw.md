@@ -36,7 +36,7 @@ The highest-quality tier: forward KL **0.02479** nats/token vs BF16, **95.03 %**
 | Card-resident (text trunk) | 25.30 GiB (admitted with `--card-cap 96` and `--card-cap 32`) |
 | MTP | omitted (`--mtp omit`); use the DFlash2 drafter |
 | Companion files | `config.json`, `tokenizer.json`, `chat_template.jinja`, `tokenizer_config.json` |
-| Gates | `fitq verify` PASS (32,196 tensors, all payload hashes OK), `max_rot_in=4096`, TensorFold admit 205 groups / 0 refused, greedy parity plain = DFlash2 6/6, solo = c=6 concurrent 6/6 ([#248](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md)) |
+| Gates | `fitq verify` PASS (32,196 tensors, all payload hashes OK), `max_rot_in=4096`, TensorFold admit 205 groups / 0 refused, greedy parity plain = DFlash2 6/6, solo = c=6 concurrent 6/6 ([#248](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md)) |
 
 ## Accuracy vs BF16 (all tiers)
 
@@ -44,10 +44,10 @@ The highest-quality tier: forward KL **0.02479** nats/token vs BF16, **95.03 %**
 
 | Tier | Size | Forward KL | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | Receipt |
 |---|---:|---:|---:|---:|---:|---|---:|---|
-| **6.00 bpw** | **48.43 GB** | **0.02479** | **95.03 %** | **99.87 %** | **8 (0.024 %)** | **3.808 vs 3.804** | **25.30 GiB** | [#95](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-spark4-item95.md), [#248](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
-| 5.00 bpw + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | [#131](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
-| 4.00 bpw | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | [#43](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
-| 3.50 bpw + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | [#128](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+| **6.00 bpw** | **48.43 GB** | **0.02479** | **95.03 %** | **99.87 %** | **8 (0.024 %)** | **3.808 vs 3.804** | **25.30 GiB** | [#95](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [#248](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
+| 5.00 bpw + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | [#131](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 4.00 bpw | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | [#43](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| 3.50 bpw + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | [#128](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
 
 Multilingual is the weakest domain at every tier (KL 0.069 / 0.082 / 0.105 / 0.143 at 6.00 / 5.00 / 4.00 / 3.50 bpw; 3.50 bpw multilingual top-1 83.6 %). Perplexity stays within ±0.3 % of BF16 for every tier.
 
@@ -55,7 +55,7 @@ Multilingual is the weakest domain at every tier (KL 0.069 / 0.082 / 0.105 / 0.1
 
 Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 output tokens unless noted. Cells are **code / prose / structured** tok/s. "DFlash2" in the first two tables is the RadixArk BF16 drafter.
 
-### RTX PRO 6000 Blackwell 96 GB (`sm_120`), 4.00 bpw ([Item #82](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-thinkstation-sm120-item82.md))
+### RTX PRO 6000 Blackwell 96 GB (`sm_120`), 4.00 bpw ([Item #82](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-rtxpro6000-sm120.md))
 
 | Mode | c=1 decode | c=4 aggregate | c=8 aggregate | 128K c=1 decode | Peak VRAM (8K×8 / 128K×1) |
 |---|---|---|---|---|---|
@@ -68,10 +68,10 @@ The other tiers and the FITQ-6 drafter have not been measured on the PRO 6000 ye
 
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg | DFlash2 c=8 agg | 128K c=1 code plain / DFlash2 |
 |---|---|---|---|---|---|
-| 6.00 bpw ([#248](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md)) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 |
-| 5.00 bpw ([#131](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md)) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured |
-| 4.00 bpw ([#43](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md)) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 |
-| 3.50 bpw ([#128](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md)) ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured |
+| 6.00 bpw ([#248](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md)) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 |
+| 5.00 bpw ([#131](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md)) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured |
+| 4.00 bpw ([#43](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md)) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 |
+| 3.50 bpw ([#128](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md)) ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured |
 
 ¹ End-to-end aggregate including prefill. ² 200 output tokens; c=8 cells at that length are prefill-dominated and omitted.
 
@@ -81,7 +81,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 | Target | BF16 drafter c=1 | **FITQ-6 drafter c=1** | Δ c=1 (95 % CI) | Δ c=4 / c=8 |
 |---|---:|---:|---|---|
-| 4.00 bpw ([#160](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/item160-spark2-dflash2-fitq-6bpw-self-quant-20261204/README.md), 128 out) | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % |
+| 4.00 bpw ([#160](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md), 128 out) | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % |
 | 5.00 bpw (Item #150, 400 out) † | 68.25 | 71.37 | +4.58 % (+4.16 to +6.83) | +0.82 % / +0.84 % |
 | 6.00 bpw (Item #134, 128 out) † | 66.57 | 69.66 | +4.54 % (+3.43 to +5.45) | +1.16 % / +0.41 % |
 

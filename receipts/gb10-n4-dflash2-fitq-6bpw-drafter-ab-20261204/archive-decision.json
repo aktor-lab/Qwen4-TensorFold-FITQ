@@ -1,0 +1,30 @@
+{
+  "id": "tensorfold-gb10-n4-gb10-fitq6p0-item134-dflash2-fitq6-drafter-keep",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-6.00bpw-96gb-r4096 target; DFlash2 drafter BF16 vs FITQ-6.00bpw (Morrowmake)",
+  "bottleneck_class": "speculative_verify",
+  "lever": "precision_quant",
+  "knob": "--drafter Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98 (.fitq sha256 d93c0dcd..., 47 t6 linears) vs RadixArk/Qwen4-35B-A3B-Dflash2 BF16 on TensorFold dd2cfe0a (binary b7919e54), zero rebuild.",
+  "baseline": "DGX Spark #4 matched cold ABBA, 8,192-ID prompts, 128 output IDs, prompt cache 0. BF16 drafter pooled A DFlash2 c=1/4/8 66.569/44.927/43.339 tok/s; 30.50/93.78/121.43 ms per round; 1.868/1.785/1.817 tokens per round.",
+  "candidate": "FITQ-6.00bpw drafter pooled B 69.659/45.852/43.540 tok/s; 29.41/91.72/118.07 ms per round; 1.877/1.786/1.823 tokens per round. Drafter device weights 0.28 GiB vs 0.51 GiB.",
+  "delta": "c=1 +4.540% vs faster control (paired 95% +3.427% to +5.450%); c=4 +1.164% (-0.105% to +2.088%); c=8 +0.409% (-0.109% to +0.875%). Iterate A/B agreed: +5.00%/+0.08%/+0.40%.",
+  "verdict": "KEEP",
+  "mechanistic_why": "Acceptance is unchanged (per-draft rate within 0.1 pp at every concurrency), so the gain comes from shorter rounds. The t6 FITQ drafter reads about 1.8x fewer weight bytes than the BF16 glm_mm16 path, which shortens the serial drafter phase. That phase is about 8% of GPU time at c=1 and 4% at c=8, which is why the gain is largest at c=1.",
+  "reusable_rule": "For DFlash2 on GB10, quantize the drafter to FITQ 6.00 bpw when TensorFold loads it natively. It is lossless under target verification and mainly speeds up low-concurrency decode. Gate on exact greedy IDs and an unchanged acceptance rate, not on drafter KL.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n4-dflash2-fitq-6bpw-drafter-ab-20261204/README.md, speed/abba-summary.json, parity/parity-summary.json",
+  "quality_impact": "48/48 parity requests (6,144 IDs) matched both the plain target and the BF16-drafter reference at c=1/4/8. 234/234 ABBA streams (29,952 IDs) matched A1 exactly. Zero memguard trips in 8 servers.",
+  "tags": [
+    "qwen4",
+    "fitq",
+    "dflash2",
+    "drafter-quant",
+    "sm121",
+    "abba"
+  ],
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). The artifact is downloadable again at revision df32b98 with SHA d93c0dcd, which supersedes the Item 137 blocked note for 6.00-bpw on DGX Spark #4. Scoped to the 6.00-bpw target on DGX Spark #4; the 4.00-bpw target on DGX Spark #2 is untested."
+}

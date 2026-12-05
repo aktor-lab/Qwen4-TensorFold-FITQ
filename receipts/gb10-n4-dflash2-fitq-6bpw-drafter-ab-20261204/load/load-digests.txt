@@ -1,0 +1,3 @@
+b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64  ./tensorfold-native
+d93c0dcd9a15c504b8d37e5711d606e96b5907b4be6f27f849ba45ed42f232a1  <models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq
+50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d  <models>/RadixArk--Qwen4-35B-A3B-Dflash2/model.safetensors

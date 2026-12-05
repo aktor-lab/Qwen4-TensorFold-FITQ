@@ -1,0 +1,25 @@
+=== srv_plain ===
+[tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 18.69 GiB; 8 streams at once, 0.28 GiB each at a 16384-token window (fp8 caches), of 15.3 GiB left after a 12.2 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18943/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: off; context: 16384; loaded in 34.8s)
+=== srv_dflash2 ===
+info: dflash2: drafter from <models>/RadixArk--Qwen4-35B-A3B-Dflash2 (Apache-2.0), bf16 linears: 0.51 GiB of weights and 0.20 GiB of scratch on the device
+[tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 19.41 GiB; 8 streams at once, 0.43 GiB each at a 16384-token window (fp8 caches), of 21.4 GiB left after a 12.2 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18943/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (<models>/RadixArk--Qwen4-35B-A3B-Dflash2) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 16.0s)
+info: dflash2: 1024 block passes, 0 contexts restarted
+info: dflash2: 2048 block passes, 0 contexts restarted
+info: dflash2: 3072 block passes, 0 contexts restarted
+info: dflash2: 4096 block passes, 0 contexts restarted
+info: dflash2: 5120 block passes, 0 contexts restarted
+info: dflash2: 6144 block passes, 0 contexts restarted
+=== srv_plain_long ===
+[tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 22.67 GiB; 1 stream at once, 1.79 GiB each at a 132096-token window (fp8 caches), of 16.6 GiB left after a 12.2 GiB reserve; prompts in passes of up to 8192 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18943/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: off; context: 132096; loaded in 17.3s)
+=== srv_dflash2_long ===
+info: dflash2: drafter from <models>/RadixArk--Qwen4-35B-A3B-Dflash2 (Apache-2.0), bf16 linears: 0.51 GiB of weights and 0.33 GiB of scratch on the device
+[tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 23.52 GiB; 1 stream at once, 1.95 GiB each at a 132096-token window (fp8 caches), of 17.4 GiB left after a 12.2 GiB reserve; prompts in passes of up to 8192 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:18943/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (<models>/RadixArk--Qwen4-35B-A3B-Dflash2) + copies, draft KV 270630912 bytes, bf16, per stream at maximum context; context: 132096; loaded in 17.5s)
+info: dflash2: 1024 block passes, 0 contexts restarted
+=== roundstats srv_dflash2 ===
+requests=120 tokens/round=1.821 accepted/proposed=21010/41789=0.503
+=== roundstats srv_dflash2_long ===
+requests=15 tokens/round=1.992 accepted/proposed=1782/3800=0.469

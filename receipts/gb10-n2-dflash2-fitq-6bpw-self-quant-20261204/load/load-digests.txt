@@ -1,0 +1,5 @@
+b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64  ./tensorfold-native
+4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a  <work>/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096/model.fitq
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  <work>/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self/drafter.fitq
+50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d  <models>/RadixArk--Qwen4-35B-A3B-Dflash2/model.safetensors
+0693caecdaaa7992824bbf3a4d0bc6607e38f5e9cbd6f3c03f8776223d1cd7a2  oracle-plain-128.json

@@ -1,0 +1,11 @@
+FITQ Verification Receipt — PASS
+  File:              <work>/runs/item248-20261205/out/model.fitq
+  Format:            FITQ 1.0
+  On-disk size:      48.431 GB (48,431,239,424 B)
+  Text GPU weights:  25.302 GiB
+  SHA-256:           7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01 (verified)
+  Weights SHA-256:   020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485
+  Tensors checked:   32,196 (32,196 payload hashes, 192,770,672 FP16 scales finite)
+  Storage kinds:     exact:1004, int8row:240, packed:16128, plain8:4463, signs:10361
+  Trellis codes:     t3:66, t3p5:462, t4:1024, t5:4791, t6:9785
+  Native TP compat:  TP=1

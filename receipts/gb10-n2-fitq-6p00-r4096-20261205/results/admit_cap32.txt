@@ -1,0 +1,5 @@
+<work>/runs/item248-20261205/out/model.fitq: 32196 records
+SKIPPED mtp head: the file holds no MTP record (served with drafts off)
+card-resident: 25.30 GiB (27167946520 B), cap 32.00 GiB
+ADMITTED: 205 groups admitted, 0 refused, 1 skipped
+cap32_rc=0

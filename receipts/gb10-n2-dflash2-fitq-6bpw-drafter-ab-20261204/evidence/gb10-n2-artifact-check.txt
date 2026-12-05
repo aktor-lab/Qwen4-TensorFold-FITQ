@@ -1,0 +1,32 @@
++ date -u +%FT%TZ
+2026-12-04T20:00:22Z
++ hostname -s
+spark-edf7
++ cd <work>/runs/item124-20261204
++ sha256sum tensorfold-native
+b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64  tensorfold-native
++ cd <models>/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
++ ls -la
+total 24
+drwxrwxr-x 2 user user 4096 Dec  4 20:59 .
+drwxrwxr-x 5 user user 4096 Dec  4 20:48 ..
+-rw-rw-r-- 1 user user 2072 Dec  4 20:48 config.json
+-rw-rw-r-- 1 user user 1606 Dec  4 20:48 .gitattributes
+-rw-rw-r-- 1 user user  117 Dec  4 20:48 Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq.sha256
+-rw-rw-r-- 1 user user 2747 Dec  4 20:48 README.md
++ sha256sum config.json README.md .gitattributes Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq.sha256
+62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  config.json
+596d1cea15c6c75256e7f8c32961b78ee03a7ba9a1aa63ffabc957e895c72b72  README.md
+0c5ed3fd5e2132d4a47999b3f22dd04745aadf8b3ec6a21967051e6054a67065  .gitattributes
+293e54a49e53e7cf4c5a09a1362db40a55f288bf8dbc10ef1e4fb4b0937fa165  Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq.sha256
++ cat Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq.sha256
+d93c0dcd9a15c504b8d37e5711d606e96b5907b4be6f27f849ba45ed42f232a1  Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq
++ curl -sS -w ' http=%{http_code}\n' https://huggingface.co/api/models/Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake
+{"error":"Invalid username or password."} http=401
++ curl -sS -o /dev/null -w 'resolve http=%{http_code}\n' https://huggingface.co/Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake/resolve/df32b98cc0a3007228182621002bb3c18d40536d/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake.fitq
+resolve http=401
++ python3 -c 'import json,sys; print("Morrowmake repos matching Qwen4:", [m["id"] for m in json.load(sys.stdin) if "Qwen4" in m["id"]])'
++ curl -sS 'https://huggingface.co/api/models?author=Morrowmake&limit=100'
+Morrowmake repos matching Qwen4: []
++ curl -sS 'https://huggingface.co/api/models?search=Qwen4-35B-A3B-DFlash2-FITQ'
+[]

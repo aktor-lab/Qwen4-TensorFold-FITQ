@@ -1,0 +1,30 @@
+{
+  "id": "tensorfold-gb10-n4-gb10-fitq-item99-df2-verify-graph-buckets-keep",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-6.00bpw-96gb-r4096",
+  "bottleneck_class": "launch_overhead",
+  "lever": "cuda_graphs",
+  "knob": "TensorFold dd2cfe0adf2ac88ab8be72b4635506692e00254e against pinned parent e8d655b3858df49e6c7b95984b8ced2f38b207be. Stage per-lane Qwen4 TP1 DFlash2 verify descriptors and bucket total rows up to 32. Mask padded rows in FP8 attention and scatter only real lane logits.",
+  "baseline": "DGX Spark #4 cold 8,192-ID prompts and 128 generated IDs. Plain c=1/4/8 pooled medians 48.198/43.887/43.260 tok/s. DFlash2 66.433/44.935/43.334. The faster DFlash2 c=8 control was 43.386 tok/s. In the separate c=8 steady trace, graph-attributed kernel time was 19.93% and kernel API launch calls were 152,257.",
+  "candidate": "Plain c=1/4/8 pooled medians 48.411/43.965/43.179 tok/s. DFlash2 66.583/45.391/43.565. The c=8 trace measured 95.82% graph-attributed kernel time, 36,646 kernel API launch calls and 85 SharedKey replays in 93 passes.",
+  "delta": "DFlash2 c=8 +0.413% versus the faster control with a paired 95% interval of +0.017% to +0.832%. New matched DGX Spark #4 workload best at 43.565 tok/s. DFlash2 c=1/c=4 +0.183%/+1.015% versus their faster controls. Graph attribution +75.89 percentage points and CUDA kernel API launch calls -75.93%.",
+  "verdict": "KEEP",
+  "mechanistic_why": "Staging the varying lane splits, positions and state pointers lets SharedKey replay five fixed row shapes. The graph eliminates host launch churn, but the trace launches 1.58 extra rows per steady verify on average and shows more device kernel busy time. The cold bracket establishes a small delivery-rate gain.",
+  "reusable_rule": "For Qwen4 shared TP1 verify, stage moving descriptors and use bounded row buckets. Require exact token IDs and audit padded cache accesses in the FP8 attention path before timing. Require a matched cold bracket before calling graph coverage a throughput gain.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/gb10-n4-df2-verify-graph-buckets-20261204/README.md, speed/abba-summary.json and profile/key-telemetry.json",
+  "quality_impact": "192/192 mixed-width parity cases, 8/8 Nsight output sequences and 468/468 ABBA comparisons matched every integer token ID. Eight cold arms completed with zero memguard trips.",
+  "tags": [
+    "qwen4",
+    "fitq",
+    "dflash2",
+    "cuda-graphs",
+    "sm121",
+    "abba"
+  ],
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). KEEP uses the matched DGX Spark #4 workload best criterion. CUDA resource audit covers sm_121a and sm_120a. Runtime measurements are from DGX Spark #4."
+}

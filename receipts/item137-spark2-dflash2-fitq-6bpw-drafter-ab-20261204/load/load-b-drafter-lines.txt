@@ -1,6 +1,0 @@
-info: fitq: 33166 records, 39991897344 payload bytes: payload verified 2026-12-04T09:39:10Z (record /home/lasse/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000006e63b5.rec); skipped
-info: fitq: payload record /home/lasse/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-00000000000000000000000000744f92.rec: none yet; full check
-info: fitq: 128 records, 455648512 payload bytes checked in 0.1 s on 6 threads
-info: fitq: payload record /home/lasse/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-00000000000000000000000000744f92.rec written
-info: dflash2: drafter from /home/lasse/qwen4-fitq/models/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
-[tensorfold] serving qwen4-fitq-4p0 at http://127.0.0.1:19099/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (/home/lasse/qwen4-fitq/models/Morrowmake--Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 27.9s)

@@ -28,4 +28,4 @@ Needs one CUDA GPU (Hadamard rotations in FP64), about 3 GB host RAM and about 1
 output is deterministic (a rerun reproduced the 4.00 bpw result byte for byte). With nothing above the cap it writes
 a report and exits without creating a file. On the 4.00 bpw checkpoint it re-encoded 83 records and lowered their
 mean relative weight error from 1.19 % to 0.95 %; held-out KL against BF16 is unchanged (see
-`receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md`).
+`receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md`).

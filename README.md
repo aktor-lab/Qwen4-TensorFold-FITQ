@@ -23,15 +23,17 @@ Headline numbers:
 
 | Hugging Face repo | bpw | File size | `model.fitq` SHA-256 | Recommended for |
 |---|---:|---:|---|---|
-| [`aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | 96 GB cards, DGX Spark (max quality) |
-| [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw` (upload pending) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | 96 GB cards, DGX Spark (max quality) |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw` (upload pending) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
-| [`aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (upload pending) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
 | [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
+
+The 6.00, 5.00 and 3.50 bpw repos are still uploading. Their SHA-256 values above are final, and the links go live once each upload is verified.
 
 All four targets are `r4096` packs: every Hadamard input block is at most 4,096 wide, so TensorFold's admission check accepts them unchanged. "File size" counts the `.fitq` file bytes (10⁹ B). The large on-disk size relative to the bpw comes from the int8 vision tower, the int8 embedding and the host-side PLE n-gram tables. Only the text trunk is GPU-resident (see the card-resident column below).
 
-The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35B-A3B-Dflash2` BF16 drafter (47 t6 linears + 34 exact tensors, no calibration data). See [Item #160](receipts/item160-spark2-dflash2-fitq-6bpw-self-quant-20261204/README.md).
+The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35B-A3B-Dflash2` BF16 drafter (47 t6 linears + 34 exact tensors, no calibration data). See [Item #160](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md).
 
 ## Accuracy vs BF16
 
@@ -39,10 +41,10 @@ The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35
 
 | Tier | Size | Forward KL (nats/tok) | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | MTP head | Receipt |
 |---|---:|---:|---:|---:|---:|---|---:|---|---|
-| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [#95](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-spark4-item95.md), [#248](receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
-| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [#131](receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
-| **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [#43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
-| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [#128](receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [#95](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [#248](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
+| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [#131](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [#43](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [#128](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
 
 - 5.00 bpw cuts mean KL by about 17 % against 4.00 bpw; 6.00 bpw cuts it by 33 % and has a third of the high-confidence flips.
 - **Multilingual is the weakest domain at every tier.** KL is 0.069 at 6.00, 0.082 at 5.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**. The other five domains sit between 0.009 and 0.046 at every tier.
@@ -54,7 +56,7 @@ The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35
 
 Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 output tokens unless noted. Cells are **code / prose / structured**. "DFlash2" in the first two tables uses the RadixArk BF16 drafter; the FITQ-6 drafter table follows.
 
-### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw ([Item #82](receipts/qwen4-35b-a3b-fitq-4p0-thinkstation-sm120-item82.md))
+### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw ([Item #82](receipts/qwen4-35b-a3b-fitq-4p0-rtxpro6000-sm120.md))
 
 | Mode | c=1 decode tok/s | c=4 aggregate | c=8 aggregate | 128K c=1 decode | Peak VRAM (8K×8 / 128K×1) |
 |---|---|---|---|---|---|
@@ -67,10 +69,10 @@ Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 outpu
 
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg | DFlash2 c=8 agg | 128K c=1 plain / DFlash2 (code) | Receipt |
 |---|---|---|---|---|---|---|
-| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [#248](receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
-| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [#131](receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
-| 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [#43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
-| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [#128](receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [#248](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
+| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [#131](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [#43](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [#128](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
 
 ¹ End-to-end aggregate including prefill (the Item #43 harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
 
@@ -80,7 +82,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 | Target tier | BF16 drafter c=1 | **FITQ-6 drafter c=1** | Δ c=1 (95 % CI) | Δ c=4 / c=8 | Output tokens | Receipt |
 |---|---:|---:|---|---|---:|---|
-| 4.00 bpw | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % | 128 | [#160](receipts/item160-spark2-dflash2-fitq-6bpw-self-quant-20261204/README.md) |
+| 4.00 bpw | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % | 128 | [#160](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md) |
 | 5.00 bpw | 68.25 | 71.37 | +4.58 % (+4.16 to +6.83) † | +0.82 % / +0.84 % | 400 | Item #150 |
 | 6.00 bpw | 66.57 | 69.66 | +4.54 % (+3.43 to +5.45) † | +1.16 % / +0.41 % | 128 | Item #134 |
 

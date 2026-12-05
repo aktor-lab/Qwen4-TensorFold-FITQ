@@ -1,0 +1,32 @@
+{
+  "id": "tensorfold-gb10-n2-gb10-fitq4p0-item160-dflash2-self-quant-fitq6-drafter-keep",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-4.00bpw-r4096 target; DFlash2 drafter self-quantized FITQ-6.00bpw (t6, rot_in<=4096) vs BF16",
+  "bottleneck_class": "memory_bandwidth",
+  "lever": "precision_quant",
+  "knob": "--drafter Qwen4-35B-A3B-DFlash2-fitq-6p0-self (our own `fitq drafter --linear t6 --rot-in-max 4096 --device cuda` of RadixArk/Qwen4-35B-A3B-Dflash2 BF16 with Morrowmake/fitq 98378b8 + local Qwen4 patch; drafter.fitq sha256 47406efe...; 47 t6 linears, 0.28 GiB) vs the BF16 drafter (0.51 GiB); same TensorFold dd2cfe0a binary (b7919e54), PLAIN_STREAMS=12, PLE_HOLD=anon.",
+  "baseline": "BF16 drafter, DGX Spark #2 cold ABBA, 8,192-ID prompts x 128 IDs: active-span 69.58/44.40/41.14 tok/s at c=1/4/8; summed per-stream 69.58/103.97/146.33; tokens/round 1.878/1.767/1.753; TTFT 2.899/8.355/19.79 s.",
+  "candidate": "Self-quantized FITQ 6.00-bpw drafter: active-span 75.17/44.96/41.41; summed per-stream 75.17/107.51/149.39; tokens/round 1.878/1.760/1.750; TTFT 2.894/8.306/19.70 s.",
+  "delta": "c=1 +7.76% (95% +3.47..+9.01%); c=4 active +0.90% (+0.39..+1.45%), summed +2.72% (+1.85..+4.01%); c=8 active +0.46% (-0.16..+0.84%), summed +1.56% (+0.30..+2.12%). Accept length and TTFT unchanged. Reproduces Item 137 (third-party Morrowmake t6 drafter, +7.62% c=1) within noise.",
+  "verdict": "KEEP",
+  "mechanistic_why": "The DFlash2 drafter is weight-read bound on GB10 LPDDR5X; t6 FITQ cuts its resident weights from 0.51 to 0.28 GiB, saving ~1.75 ms per c=1 round (27.97 -> 26.22 ms median of arm medians) with identical acceptance (712 accepted over 818 rounds in both arms). At c>=4 the target verify dominates the round, so the saving shrinks to 1.5-3% of per-stream decode.",
+  "reusable_rule": "A DFlash2 drafter can be self-quantized to t6 FITQ in ~3 min on one GB10 with `fitq drafter --linear t6 --rot-in-max 4096` (H=I, no calibration) and matches a third-party t6 pack in size, acceptance and speed; copy the source config.json into the drafter folder or TensorFold fails with FileNotFound.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes@40181bc receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md, quant/quant-verify-staged.json, speed/abba-summary.json, parity/parity-b-128.json",
+  "quality_impact": "fitq verify ok (128 records, 102,144 scales, 0 errors/warnings). 96/96 parity requests (12,288 IDs) matched the plain-target oracle exactly at c=1/4/8; 234/234 ABBA rows (29,952 IDs) matched A1. Zero memguard trips in 7 servers plus the quant job.",
+  "tags": [
+    "qwen4",
+    "fitq",
+    "dflash2",
+    "drafter-quant",
+    "self-quant",
+    "sm121",
+    "abba",
+    "DGX Spark #2"
+  ],
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Replaces the withdrawn (HTTP 401) Morrowmake HF drafter with a self-made artifact derived only from Apache-2.0 RadixArk weights. The queue card named fitq 42d29304; that commit does not exist locally or upstream (upstream main is c3dcb3e), so the staged 98378b8 + Qwen4 patch (diff in quant/) was used. Scoped to the 4.00-bpw r4096 target on DGX Spark #2."
+}

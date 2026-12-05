@@ -4,9 +4,9 @@
   "target_tiers": [
     "24gb",
     "32gb",
-    "spark1",
-    "spark2",
-    "spark4"
+    "DGX Spark #1",
+    "DGX Spark #2",
+    "DGX Spark #4"
   ],
   "collaborators": [
     "Lasse (Maxrio9)",
@@ -69,7 +69,7 @@
     "engine": "Maxrio9/tensorfold-lab item43-qwen4-load-fixes @ e8d655b3858df49e6c7b95984b8ced2f38b207be (a755bf83 + detectNorms geometry fix)",
     "verify": "fitq verify PASS (33,166 payload hashes); tf-fitq-admit ADMITTED 212/212 groups",
     "serving_spark_gb10": {
-      "receipt": "receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md",
+      "receipt": "receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md",
       "streams_1_to_4": "--drafter <RadixArk/Qwen4-35B-A3B-Dflash2 dir> (8K c1 62.7-76.5 tok/s, 128K c1 63.9-73.5 tok/s, lossless)",
       "streams_8": "--drafter off (8K c8 86.9-87.4 tok/s aggregate)",
       "mtp": "rejected (-15% at c4/c8, 21% acceptance)",
