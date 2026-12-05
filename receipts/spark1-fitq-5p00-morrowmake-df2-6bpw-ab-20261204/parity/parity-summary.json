@@ -1,0 +1,38 @@
+{
+  "B_vs_plain": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "B_vs_A": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "A_vs_plain": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "internal_mismatches": {
+    "plain": [],
+    "a": [],
+    "b": []
+  },
+  "A_accept": {
+    "requests": 48,
+    "mean_tokens_per_round": 1.8347852207870232,
+    "acceptance_rate": 0.5032596885186527,
+    "requests_with_rejections": 48
+  },
+  "B_accept": {
+    "requests": 48,
+    "mean_tokens_per_round": 1.844759891271519,
+    "acceptance_rate": 0.5088229943605603,
+    "requests_with_rejections": 48
+  },
+  "PASS": true
+}

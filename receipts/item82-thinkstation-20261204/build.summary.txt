@@ -1,0 +1,45 @@
+start 2026-12-04T15:53:13+00:00
+NATIVE_OK
+CUDATEST_OK
+ADMIT_OK
+end 2026-12-04T16:12:52+00:00
+ int, float, int, int, fn_attn::Pg) [with NB=1, ONE=false, FUSE=true, PAGED=false, KV8=false]" at line 462
+
+./zig/kernels/cuda/flashnext_attn.cu(407): warning #128-D: loop is not reachable
+      for (int h = 0; h < 2; ++h) {
+      ^
+          detected during instantiation of "void attn_chunks<NB,ONE,FUSE,PAGED,KV8>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, float *, float *, float *, const int *, const int *, const int *, int, int, int, int, int, float, int, int, fn_attn::Pg) [with NB=1, ONE=true, FUSE=true, PAGED=false, KV8=true]" at line 493
+
+./zig/kernels/cuda/flashnext_attn.cu(407): warning #128-D: loop is not reachable
+      for (int h = 0; h < 2; ++h) {
+      ^
+          detected during instantiation of "void attn_chunks<NB,ONE,FUSE,PAGED,KV8>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, float *, float *, float *, const int *, const int *, const int *, int, int, int, int, int, float, int, int, fn_attn::Pg) [with NB=1, ONE=true, FUSE=true, PAGED=true, KV8=false]" at line 513
+
+
+native
++- install tensorfold-native
+   +- compile exe tensorfold-native safe native
+      +- run /usr/local/cuda/bin/nvcc (fitq_fuse.fatbin) w
+./zig/kernels/cuda/fitq_rot.cuh(66): warning #128-D: loop is not reachable
+      for (int h = 1; h < BS; h <<= 1) {
+      ^
+          detected during:
+            instantiation of "void tf_fitq::fwht_cta<E,BS>(float (&)[E], int, int, int, float *) [with E=64, BS=2048]" at line 142
+            instantiation of "void tf_fitq::rot_row<E,BS>(size_t, int, int, const uint16_t *, int, int, const uint32_t *, const int *, int, int8_t *, int, float *, int *) [with E=64, BS=2048]" at line 19 of ./zig/kernels/cuda/fitq_fuse.cu
+            instantiation of "void <unnamed>::norm_feed<E,BS>(__nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float, int, const int *, float *, int, const uint32_t *, int8_t *, int, float *, int *) [with E=64, BS=2048]" at line 81 of ./zig/kernels/cuda/fitq_fuse.cu
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./zig/kernels/cuda/fitq_rot.cuh(66): warning #128-D: loop is not reachable
+      for (int h = 1; h < BS; h <<= 1) {
+      ^
+          detected during:
+            instantiation of "void tf_fitq::fwht_cta<E,BS>(float (&)[E], int, int, int, float *) [with E=128, BS=4096]" at line 142
+            instantiation of "void tf_fitq::rot_row<E,BS>(size_t, int, int, const uint16_t *, int, int, const uint32_t *, const int *, int, int8_t *, int, float *, int *) [with E=128, BS=4096]" at line 19 of ./zig/kernels/cuda/fitq_fuse.cu
+            instantiation of "void <unnamed>::norm_feed<E,BS>(__nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float, int, const int *, float *, int, const uint32_t *, int8_t *, int, float *, int *) [with E=128, BS=4096]" at line 81 of ./zig/kernels/cuda/fitq_fuse.cu
+
+
+NATIVE_OK
+CUDATEST_OK
+ADMIT_OK
+end 2026-12-04T16:12:52+00:00

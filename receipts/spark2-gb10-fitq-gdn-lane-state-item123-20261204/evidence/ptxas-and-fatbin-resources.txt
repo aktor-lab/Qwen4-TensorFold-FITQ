@@ -1,0 +1,69 @@
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_p_h8' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_p_h8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 62 registers, used 0 barriers
+ptxas info    : Compile time = 10.465 ms
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_h8' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_h8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers
+ptxas info    : Compile time = 10.679 ms
+--
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_p' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_p
+    16 bytes stack frame, 16 bytes spill stores, 16 bytes spill loads
+ptxas info    : Used 72 registers, used 0 barriers, 16 bytes cumulative stack size
+ptxas info    : Compile time = 22.628 ms
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers
+ptxas info    : Compile time = 21.568 ms
+ Function fn_gdn_lanes_chain_p:
+  REG:72 STACK:16 SHARED:1024 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function fn_gdn_lanes_chain:
+  REG:64 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:2104 TEXTURE:0 SURFACE:0 SAMPLER:0
+head-tile
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_p_h8' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_p_h8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers
+ptxas info    : Compile time = 11.043 ms
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_h8' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_h8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers
+ptxas info    : Compile time = 10.736 ms
+--
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_p' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_p
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 0 barriers
+ptxas info    : Compile time = 22.853 ms
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 75 registers, used 0 barriers
+ptxas info    : Compile time = 21.643 ms
+lane-first
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_p_h8' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_p_h8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers
+ptxas info    : Compile time = 11.087 ms
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_h8' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_h8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers
+ptxas info    : Compile time = 10.712 ms
+--
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain_p' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain_p
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 0 barriers
+ptxas info    : Compile time = 22.914 ms
+ptxas info    : Compiling entry function 'fn_gdn_lanes_chain' for 'sm_121a'
+ptxas info    : Function properties for fn_gdn_lanes_chain
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers
+ptxas info    : Compile time = 21.351 ms

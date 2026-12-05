@@ -1,0 +1,787 @@
+{
+  "tests": {
+    "solo_equals_concurrent": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "garbage_count": 0,
+  "solo": [
+    {
+      "text": "# Iterative Fibonacci Function in Python\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Return the n-th Fibonacci number using an iterative approach.\n\n",
+      "ids": [
+        2,
+        13310,
+        1340,
+        76938,
+        5534,
+        303,
+        12654,
+        271,
+        71093,
+        12305,
+        198,
+        727,
+        73111,
+        1393,
+        1590,
+        198,
+        262,
+        4071,
+        198,
+        262,
+        3301,
+        279,
+        307,
+        7324,
+        76938,
+        1324,
+        1608,
+        449,
+        83876,
+        5313,
+        13,
+        271
+      ],
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 32,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "The sky appears blue because of a phenomenon called Rayleigh scattering. When sunlight reaches Earth's atmosphere, it is a mixture of all colors, each traveling in waves",
+      "ids": [
+        760,
+        12515,
+        7701,
+        6105,
+        1521,
+        314,
+        264,
+        24057,
+        2512,
+        12870,
+        60845,
+        69377,
+        13,
+        3095,
+        37728,
+        23716,
+        8964,
+        579,
+        16078,
+        11,
+        424,
+        369,
+        264,
+        20340,
+        314,
+        660,
+        7736,
+        11,
+        1754,
+        20331,
+        303,
+        16382
+      ],
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 32,
+        "total_tokens": 66,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "```json\n{\n  \"name\": \"Elara Voss\",\n  \"age\": 34,\n  \"city\": \"Portland\"",
+      "ids": [
+        71093,
+        2164,
+        198,
+        90,
+        198,
+        220,
+        328,
+        591,
+        763,
+        328,
+        6374,
+        4897,
+        629,
+        3536,
+        487,
+        198,
+        220,
+        328,
+        416,
+        763,
+        220,
+        18,
+        19,
+        11,
+        198,
+        220,
+        328,
+        8656,
+        763,
+        328,
+        91708,
+        1
+      ],
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 32,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "# Count Lines in All `.py` Files Recursively\n\nHere's a bash one-liner to count lines in all `.py` files recursively:\n\n```",
+      "ids": [
+        2,
+        4356,
+        36965,
+        303,
+        1942,
+        71570,
+        3181,
+        63,
+        16867,
+        3931,
+        76991,
+        271,
+        8160,
+        579,
+        264,
+        26156,
+        799,
+        2759,
+        10140,
+        310,
+        1698,
+        4965,
+        303,
+        660,
+        71570,
+        3181,
+        63,
+        3425,
+        51070,
+        25,
+        271,
+        71093
+      ],
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 32,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "A disgraced security consultant assembles a team of specialists to infiltrate a fortress-like private vault hidden beneath a Swiss bank. Each member carries a personal grudge",
+      "ids": [
+        32,
+        42717,
+        4289,
+        4610,
+        29659,
+        430,
+        39350,
+        264,
+        2015,
+        314,
+        33180,
+        310,
+        40861,
+        344,
+        264,
+        67473,
+        12317,
+        843,
+        33439,
+        7920,
+        23221,
+        264,
+        28721,
+        5883,
+        13,
+        8618,
+        4314,
+        22651,
+        264,
+        4204,
+        1046,
+        18964
+      ],
+      "usage": {
+        "prompt_tokens": 37,
+        "completion_tokens": 32,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "2, 3, 5, 7, 11, 13, 17, 19, 23, ",
+      "ids": [
+        17,
+        11,
+        220,
+        18,
+        11,
+        220,
+        20,
+        11,
+        220,
+        22,
+        11,
+        220,
+        16,
+        16,
+        11,
+        220,
+        16,
+        18,
+        11,
+        220,
+        16,
+        22,
+        11,
+        220,
+        16,
+        24,
+        11,
+        220,
+        17,
+        18,
+        11,
+        220
+      ],
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 32,
+        "total_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "# SQL Query: Top 5 Customers by Total Order Amount\n\n## Basic Query\n\n```sql\nSELECT \n    c.customer_id,\n    c.first_name",
+      "ids": [
+        2,
+        7622,
+        11033,
+        25,
+        6694,
+        220,
+        20,
+        38277,
+        539,
+        10342,
+        6991,
+        24962,
+        271,
+        550,
+        14204,
+        11033,
+        271,
+        71093,
+        3427,
+        198,
+        4703,
+        695,
+        262,
+        272,
+        30737,
+        816,
+        11,
+        198,
+        262,
+        272,
+        7155,
+        1224
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 32,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "# The Water Cycle \ud83c\udf0d\ud83d\udca7\n\nThe water cycle is how water moves around our Earth, over and over again, forever. It's like nature",
+      "ids": [
+        2,
+        561,
+        9664,
+        39928,
+        10838,
+        234,
+        235,
+        88995,
+        100,
+        271,
+        760,
+        2919,
+        10458,
+        369,
+        1204,
+        2919,
+        10480,
+        2094,
+        1004,
+        8964,
+        11,
+        888,
+        321,
+        888,
+        1495,
+        11,
+        15222,
+        13,
+        1049,
+        579,
+        1040,
+        6775
+      ],
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 32,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "conc": [
+    {
+      "text": "# Iterative Fibonacci Function in Python\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Return the n-th Fibonacci number using an iterative approach.\n\n",
+      "ids": [
+        2,
+        13310,
+        1340,
+        76938,
+        5534,
+        303,
+        12654,
+        271,
+        71093,
+        12305,
+        198,
+        727,
+        73111,
+        1393,
+        1590,
+        198,
+        262,
+        4071,
+        198,
+        262,
+        3301,
+        279,
+        307,
+        7324,
+        76938,
+        1324,
+        1608,
+        449,
+        83876,
+        5313,
+        13,
+        271
+      ],
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 32,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "The sky appears blue because of a phenomenon called Rayleigh scattering. When sunlight reaches Earth's atmosphere, it is a mixture of all colors, each traveling in waves",
+      "ids": [
+        760,
+        12515,
+        7701,
+        6105,
+        1521,
+        314,
+        264,
+        24057,
+        2512,
+        12870,
+        60845,
+        69377,
+        13,
+        3095,
+        37728,
+        23716,
+        8964,
+        579,
+        16078,
+        11,
+        424,
+        369,
+        264,
+        20340,
+        314,
+        660,
+        7736,
+        11,
+        1754,
+        20331,
+        303,
+        16382
+      ],
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 32,
+        "total_tokens": 66,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "```json\n{\n  \"name\": \"Elara Voss\",\n  \"age\": 34,\n  \"city\": \"Portland\"",
+      "ids": [
+        71093,
+        2164,
+        198,
+        90,
+        198,
+        220,
+        328,
+        591,
+        763,
+        328,
+        6374,
+        4897,
+        629,
+        3536,
+        487,
+        198,
+        220,
+        328,
+        416,
+        763,
+        220,
+        18,
+        19,
+        11,
+        198,
+        220,
+        328,
+        8656,
+        763,
+        328,
+        91708,
+        1
+      ],
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 32,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "# Count Lines in All `.py` Files Recursively\n\nHere's a bash one-liner to count lines in all `.py` files recursively:\n\n```",
+      "ids": [
+        2,
+        4356,
+        36965,
+        303,
+        1942,
+        71570,
+        3181,
+        63,
+        16867,
+        3931,
+        76991,
+        271,
+        8160,
+        579,
+        264,
+        26156,
+        799,
+        2759,
+        10140,
+        310,
+        1698,
+        4965,
+        303,
+        660,
+        71570,
+        3181,
+        63,
+        3425,
+        51070,
+        25,
+        271,
+        71093
+      ],
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 32,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "A disgraced security consultant assembles a team of specialists to infiltrate a fortress-like private vault hidden beneath a Swiss bank. Each member carries a personal grudge",
+      "ids": [
+        32,
+        42717,
+        4289,
+        4610,
+        29659,
+        430,
+        39350,
+        264,
+        2015,
+        314,
+        33180,
+        310,
+        40861,
+        344,
+        264,
+        67473,
+        12317,
+        843,
+        33439,
+        7920,
+        23221,
+        264,
+        28721,
+        5883,
+        13,
+        8618,
+        4314,
+        22651,
+        264,
+        4204,
+        1046,
+        18964
+      ],
+      "usage": {
+        "prompt_tokens": 37,
+        "completion_tokens": 32,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "2, 3, 5, 7, 11, 13, 17, 19, 23, ",
+      "ids": [
+        17,
+        11,
+        220,
+        18,
+        11,
+        220,
+        20,
+        11,
+        220,
+        22,
+        11,
+        220,
+        16,
+        16,
+        11,
+        220,
+        16,
+        18,
+        11,
+        220,
+        16,
+        22,
+        11,
+        220,
+        16,
+        24,
+        11,
+        220,
+        17,
+        18,
+        11,
+        220
+      ],
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 32,
+        "total_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "# SQL Query: Top 5 Customers by Total Order Amount\n\n## Basic Query\n\n```sql\nSELECT \n    c.customer_id,\n    c.first_name",
+      "ids": [
+        2,
+        7622,
+        11033,
+        25,
+        6694,
+        220,
+        20,
+        38277,
+        539,
+        10342,
+        6991,
+        24962,
+        271,
+        550,
+        14204,
+        11033,
+        271,
+        71093,
+        3427,
+        198,
+        4703,
+        695,
+        262,
+        272,
+        30737,
+        816,
+        11,
+        198,
+        262,
+        272,
+        7155,
+        1224
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 32,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "text": "# The Water Cycle \ud83c\udf0d\ud83d\udca7\n\nThe water cycle is how water moves around our Earth, over and over again, forever. It's like nature",
+      "ids": [
+        2,
+        561,
+        9664,
+        39928,
+        10838,
+        234,
+        235,
+        88995,
+        100,
+        271,
+        760,
+        2919,
+        10458,
+        369,
+        1204,
+        2919,
+        10480,
+        2094,
+        1004,
+        8964,
+        11,
+        888,
+        321,
+        888,
+        1495,
+        11,
+        15222,
+        13,
+        1049,
+        579,
+        1040,
+        6775
+      ],
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 32,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+ptxas info    : 32768 bytes gmem
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1f_dn_sc_w6o2' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1f_dn_sc_w6o2
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 1 barriers, 24 bytes cumulative stack size, 48 bytes smem
+ptxas info    : Compile time = 322.339 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1f_dn_w6o2' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1f_dn_w6o2
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 1 barriers, 24 bytes cumulative stack size, 48 bytes smem
+ptxas info    : Compile time = 314.889 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1f_dn_w4o3' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1f_dn_w4o3
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 1 barriers, 24 bytes cumulative stack size, 32 bytes smem
+ptxas info    : Compile time = 325.850 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1f_gu_w8p1' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1f_gu_w8p1
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 217 registers, used 1 barriers, 24 bytes cumulative stack size, 64 bytes smem
+ptxas info    : Compile time = 368.690 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1f_gu_w6o2' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1f_gu_w6o2
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 24 bytes cumulative stack size, 48 bytes smem
+ptxas info    : Compile time = 337.204 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w8p1_dn' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w8p1_dn
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 223 registers, used 1 barriers, 24 bytes cumulative stack size, 4096 bytes smem
+ptxas info    : Compile time = 308.340 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w8p1_gu' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w8p1_gu
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 217 registers, used 1 barriers, 24 bytes cumulative stack size, 4096 bytes smem
+ptxas info    : Compile time = 306.962 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w4o3_dn' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w4o3_dn
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 24 bytes cumulative stack size, 2048 bytes smem
+ptxas info    : Compile time = 304.341 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w4o3_gu' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w4o3_gu
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 1 barriers, 24 bytes cumulative stack size, 2048 bytes smem
+ptxas info    : Compile time = 280.429 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w6o2_dn' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w6o2_dn
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 156 registers, used 1 barriers, 24 bytes cumulative stack size, 3072 bytes smem
+ptxas info    : Compile time = 304.472 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w6o2_gu' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w6o2_gu
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 1 barriers, 24 bytes cumulative stack size, 3072 bytes smem
+ptxas info    : Compile time = 280.804 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w4p2_dn' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w4p2_dn
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 223 registers, used 1 barriers, 24 bytes cumulative stack size, 2048 bytes smem
+ptxas info    : Compile time = 305.040 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_u1_w4p2_gu' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_u1_w4p2_gu
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 217 registers, used 1 barriers, 24 bytes cumulative stack size, 2048 bytes smem
+ptxas info    : Compile time = 305.895 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_pre_tables_split' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_pre_tables_split
+    48 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 48 bytes cumulative stack size, 128 bytes smem
+ptxas info    : Compile time = 11.570 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_pre_tables' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_pre_tables
+    48 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 48 bytes cumulative stack size, 128 bytes smem
+ptxas info    : Compile time = 7.205 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_mix_tables' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_mix_tables
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 7.498 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_mix_selfplan' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_mix_selfplan
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 8832 bytes smem
+ptxas info    : Compile time = 16.833 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dnmf10_f128_sc' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dnmf10_f128_sc
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 253 registers, used 1 barriers, 24 bytes cumulative stack size, 8032 bytes smem
+ptxas info    : Compile time = 1501.144 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dnmf10_f128_p' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dnmf10_f128_p
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 24 bytes cumulative stack size, 8032 bytes smem
+ptxas info    : Compile time = 1090.531 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dnm10_l3' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dnm10_l3
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 24 bytes cumulative stack size, 8000 bytes smem
+ptxas info    : Compile time = 556.284 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_gum10_l3' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_gum10_l3
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 165 registers, used 1 barriers, 24 bytes cumulative stack size, 9024 bytes smem
+ptxas info    : Compile time = 564.557 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dn10_l3' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dn10_l3
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 24 bytes cumulative stack size, 144 bytes smem
+ptxas info    : Compile time = 330.197 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_gu10_l3' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_gu10_l3
+    32 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 32 bytes cumulative stack size, 208 bytes smem
+ptxas info    : Compile time = 318.804 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_mix_plan' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_mix_plan
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 5.868 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dnvm10' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dnvm10
+    40 bytes stack frame, 28 bytes spill stores, 28 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 40 bytes cumulative stack size, 9808 bytes smem
+ptxas info    : Compile time = 621.436 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_guvm10' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_guvm10
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 24 bytes cumulative stack size, 9808 bytes smem
+ptxas info    : Compile time = 616.041 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dnmf10_f128' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dnmf10_f128
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 24 bytes cumulative stack size, 8032 bytes smem
+ptxas info    : Compile time = 942.735 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_gum810_f512' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_gum810_f512
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 250 registers, used 1 barriers, 24 bytes cumulative stack size, 9088 bytes smem
+ptxas info    : Compile time = 1272.761 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_gumf10_f512' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_gumf10_f512
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 253 registers, used 1 barriers, 24 bytes cumulative stack size, 9056 bytes smem
+ptxas info    : Compile time = 1522.809 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_dnm10' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_dnm10
+    40 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 40 bytes cumulative stack size, 8000 bytes smem
+ptxas info    : Compile time = 614.527 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_gum10_p' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_gum10_p
+    24 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 24 bytes cumulative stack size, 9024 bytes smem
+ptxas info    : Compile time = 697.249 ms
+ptxas info    : Compiling entry function 'tf_fitq_moe_gum10' for 'sm_121a'
+ptxas info    : Function properties for tf_fitq_moe_gum10
+    32 bytes stack frame, 12 bytes spill stores, 12 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 32 bytes cumulative stack size, 9024 bytes smem
+ptxas info    : Compile time = 633.399 ms

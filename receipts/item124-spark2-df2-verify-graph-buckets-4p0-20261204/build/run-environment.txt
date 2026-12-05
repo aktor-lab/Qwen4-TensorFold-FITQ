@@ -1,0 +1,8 @@
+b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64  tensorfold-native
+91e292f387ac721e9efadbc610c30df567dddb805855b57b0191620b751dad44  baseline-native
+name, driver_version, compute_cap
+NVIDIA GB10, 595.99.02, 12.1
+Linux 7.0.0-1019-nvidia aarch64
+4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a  model.fitq
+50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d  model.safetensors
+62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  config.json

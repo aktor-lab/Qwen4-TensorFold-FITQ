@@ -1,0 +1,4 @@
+87fc96fbef21305168ab680fcbf3f972070e3d3fe9a36ff4986f2bdfc4232beb  base-out/native/bin/tensorfold-native
+74038d5529f2b122278f2dd35494f8063efabbd0d111fe559e50de827a33590b  cand-out/native/bin/tensorfold-native
+f0a82aae43d2c1aa9b604542924746371f9a71bf55a320085345a98823646dac  static/base/fitq_dec.fatbin
+33d86fa3445fe1eaf6b69ce2e3d54a1836495a987ec682dad01ff0387e266a90  static/cand/fitq_dec.fatbin

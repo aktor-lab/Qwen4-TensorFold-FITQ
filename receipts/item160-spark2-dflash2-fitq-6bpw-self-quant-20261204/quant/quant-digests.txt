@@ -1,0 +1,2 @@
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  /home/lasse/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self/drafter.fitq
+bfb53418e824aca78f03d75f9e293f67e1a85726d1a9f2a567924fd8d1b3dc85  /home/lasse/qwen4-fitq/out/Qwen4-35B-A3B-DFlash2-fitq-6p0-self/drafter.fitq.sha256

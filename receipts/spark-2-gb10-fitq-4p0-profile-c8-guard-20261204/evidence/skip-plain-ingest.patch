@@ -1,0 +1,52 @@
+diff --git a/zig/src/families/flashnext/cuda_lanes_dflash.zig b/zig/src/families/flashnext/cuda_lanes_dflash.zig
+index 46d7db09f..51c4b84be 100644
+--- a/zig/src/families/flashnext/cuda_lanes_dflash.zig
++++ b/zig/src/families/flashnext/cuda_lanes_dflash.zig
+@@ -114,6 +114,11 @@ pub fn draft(self: anytype, requests: []const be.DraftRequest) !void {
+         }
+         if (r.position != fed + 1) return error.PositionMismatch;
+         l.chain.n = 0;
++        if (plain and dr.skip_plain_ingest and self.ranks == null) {
++            // Keep the target state. Restart drafting from the first position after the skipped taps.
++            dr.restart(&l.slot.?, fed);
++            continue;
++        }
+         // at most its depth, the cache's room and 7 (adaptive MoE cap per stream)
+         const room = l.seq.cap - fed - 1;
+         const base_k = @min(@min(r.depth, mtp.depthFor(r.stream.sampling, self.depth, rule.greedy)), @min(room, df.BLOCK - 1));
+diff --git a/zig/src/families/flashnext/dflash.zig b/zig/src/families/flashnext/dflash.zig
+index c9da9169d..45ce03712 100644
+--- a/zig/src/families/flashnext/dflash.zig
++++ b/zig/src/families/flashnext/dflash.zig
+@@ -221,6 +221,7 @@ pub const Drafter = struct {
+     log: u64 = 0,
+     tip: bool = false, // TF_FLASHNEXT_DFLASH2_KERNELS=0: the tip's kernels and launches (A/B runs; mk.tip the same: bf1
+     plain: Plain = .{}, // TF_FLASHNEXT_DFLASH2_PLAIN_*: where a round's streams draft none
++    skip_plain_ingest: bool = false,
+     asks: u64 = 0, // the lanes' draft calls (TF_FLASHNEXT_DEPTH_LOG=2 counts them)
+     plain_asks: u64 = 0, // and those the plain rule made plain
+     mma: bool = false, // TF_FLASHNEXT_DFLASH2_ATTN_MMA (default on): the block's attention past 512 keys on tensor core
+diff --git a/zig/src/families/flashnext/dflash_load.zig b/zig/src/families/flashnext/dflash_load.zig
+index c83f6124a..478562092 100644
+--- a/zig/src/families/flashnext/dflash_load.zig
++++ b/zig/src/families/flashnext/dflash_load.zig
+@@ -345,6 +345,7 @@ pub fn load(gpa: std.mem.Allocator, io: std.Io, d: *const cuda.Driver, ctx: *con
+     dr.gh = try gpa.alloc(f32, df.MAX_M * df.RANK);
+     dr.log = log_rounds;
+     dr.plain = .{ .streams = plain_streams, .context = plain_context };
++    dr.skip_plain_ingest = qwen and try @import("sys").environment.read(bool, "TF_FLASHNEXT_DFLASH2_SKIP_PLAIN_INGEST", false);
+     if (coded) {
+         std.log.info("dflash2: drafter from {s} (Apache-2.0), FITQ linears ({d} plain8, {d} {s}): {d:.2} GiB of FITQ matrices and kit, {d:.2} GiB of exact tensors and {d:.2} GiB of scratch on the device", .{ dir, l.plain8, l.packed_n, l.code_name, gib(kitBytes(dr.kit.?)), gib(l.at), gib(dr.scratch.len) });
+     } else std.log.info("dflash2: drafter from {s} (Apache-2.0), bf16 linears: {d:.2} GiB of weights and {d:.2} GiB of scratch on the device", .{ dir, gib(l.at), gib(dr.scratch.len) });
+diff --git a/zig/src/platform/environment.zig b/zig/src/platform/environment.zig
+index 9b6f90ad3..ecbc3bf8e 100644
+--- a/zig/src/platform/environment.zig
++++ b/zig/src/platform/environment.zig
+@@ -238,6 +238,7 @@ const stock_rules = [_]Rule{
+     .{ .name = "TF_FLASHNEXT_DFLASH2_LOG", .scope = .flashnext, .kind = .size, .forms = "a whole count of DFlash2 block passes whose drafts are logged (default 0)" },
+     .{ .name = "TF_FLASHNEXT_DFLASH2_PLAIN_CONTEXT", .scope = .flashnext, .kind = .size, .forms = "a whole token count from 0 to the native size maximum (default 2048; 0 never makes a DFlash2 round plain)" },
+     .{ .name = "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS", .scope = .flashnext, .kind = .size, .forms = "a whole stream count from 0 to the native size maximum (default 12; 0 never makes a DFlash2 round plain)" },
++    .{ .name = "TF_FLASHNEXT_DFLASH2_SKIP_PLAIN_INGEST", .scope = .flashnext, .kind = .flag, .forms = "0 or 1 (default 0; skip drafter state ingest in Qwen4 MoE single-GPU plain rounds)" },
+     .{ .name = "TF_FLASHNEXT_FITQ_CHUNK", .scope = .flashnext, .kind = .flag, .forms = "0 or 1 (default 1)" },
+     .{ .name = "TF_FLASHNEXT_GDN_CHUNK", .scope = .flashnext, .kind = .flag, .forms = "0 or 1 (1: 32-row tensor-core chunked prompt DeltaNet; 0: sequential recurrence; default 1)" },
+     .{ .name = "TF_FLASHNEXT_GDN_NORM_SHIFT", .scope = .flashnext, .kind = .flag, .forms = "0 or 1 (default 1)" },

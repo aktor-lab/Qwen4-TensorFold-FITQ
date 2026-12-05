@@ -1,0 +1,19 @@
+{
+  "id": "tf-fitq-gb10-self-quant-dflash2-6bpw-drafter",
+  "queue": "tensorfold-fitq",
+  "priority": 2,
+  "commit": "dd2cfe0adf2ac88ab8be72b4635506692e00254e",
+  "title": "P2 Self-quantize RadixArk DFlash2 BF16 drafter to 6.00-bpw FITQ & verify parity/ABBA on GB10",
+  "status": "queued",
+  "tier": 2,
+  "created_at": "2026-12-04T20:34:19+00:00",
+  "gate_required": true,
+  "parent_commit": "dd2cfe0adf2ac88ab8be72b4635506692e00254e",
+  "target_gpus": [
+    "spark2",
+    "spark4",
+    "spark-1",
+    "spark-2"
+  ],
+  "notes": "Unblocks Track 2 public release after Morrowmake HF drafter returned HTTP 401 (Item #137 KEEP: +7.62% c=1 69.78->75.29 tok/s, exact parity, receipt 69c78d8). Quantize local RadixArk--Qwen4-35B-A3B-Dflash2 BF16 checkpoint (~0.51 GiB) to 6.00-bpw FITQ using Morrowmake/fitq 42d29304 (rot_in<=4096, fitq verify PASS), confirm TensorFold dd2cfe0a (b7919e54, zero rebuild) loads cleanly, verify 100% exact greedy token-ID parity (c=1/4/8) vs plain target and cold ABBA vs BF16 drafter under memguard.sh, sanitize & push receipt to Maxrio9/qwen4-fitq-recipes, and record/validate in archive.py. Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
+}

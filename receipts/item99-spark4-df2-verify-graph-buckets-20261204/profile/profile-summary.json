@@ -1,0 +1,1457 @@
+{
+  "profile-a-c8": {
+    "arm": "profile-a-c8",
+    "prompt_tokens": [
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192
+    ],
+    "steady_draft_width_histogram": {
+      "8": 93
+    },
+    "steady_verify_rows_histogram": {
+      "24": 3,
+      "25": 3,
+      "20": 16,
+      "27": 2,
+      "19": 16,
+      "18": 12,
+      "21": 14,
+      "22": 8,
+      "23": 7,
+      "16": 5,
+      "17": 3,
+      "26": 3,
+      "32": 1
+    },
+    "steady_verify_width_histogram": {
+      "8": 93
+    },
+    "stages": {
+      "timed_prefill_to_first_stream": {
+        "duration_ns": 2988985971,
+        "kernel_busy_ns": 2819567193,
+        "device_busy_ns": 2833507673,
+        "kernel_sum_ns": 2844698041,
+        "graph_kernel_sum_ns": 0,
+        "kernel_count": 14867,
+        "kernel_groups_ns": {
+          "FITQ matmul, dequant and rotation": 1469260352,
+          "Other CUDA kernels": 783870841,
+          "GDN and recurrent state": 280567936,
+          "Attention and KV": 275922400,
+          "MoE routing": 21936096,
+          "PLE and embeddings": 8971040,
+          "DFlash2-specific kernels": 4169376
+        },
+        "top_kernels": [
+          {
+            "kernel": "tf_fitq_dec_plain8_16",
+            "count": 5760,
+            "sum_ns": 702152672
+          },
+          {
+            "kernel": "qmmf_kernel",
+            "count": 1674,
+            "sum_ns": 295533120
+          },
+          {
+            "kernel": "fn_attn_fused8",
+            "count": 120,
+            "sum_ns": 241201536
+          },
+          {
+            "kernel": "tf_fitq_pre4_t6",
+            "count": 192,
+            "sum_ns": 223841280
+          },
+          {
+            "kernel": "fn_hc_writeback_moe",
+            "count": 235,
+            "sum_ns": 175523200
+          },
+          {
+            "kernel": "fn_gdn_chain_tpr_short",
+            "count": 210,
+            "sum_ns": 170578752
+          },
+          {
+            "kernel": "tf_fitq_pre4_plain8",
+            "count": 102,
+            "sum_ns": 117157312
+          },
+          {
+            "kernel": "tf_fitq_moe_out",
+            "count": 162,
+            "sum_ns": 111171968
+          },
+          {
+            "kernel": "fn_hc_dense_mix_lut_smem_opt",
+            "count": 475,
+            "sum_ns": 109423584
+          },
+          {
+            "kernel": "fn_hc_normalize_rows",
+            "count": 475,
+            "sum_ns": 89193984
+          },
+          {
+            "kernel": "fn_gdn_front",
+            "count": 210,
+            "sum_ns": 68226528
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_out",
+            "count": 55,
+            "sum_ns": 61339072
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_rf",
+            "count": 49,
+            "sum_ns": 58859776
+          },
+          {
+            "kernel": "fn_hc_writeback_bf16",
+            "count": 235,
+            "sum_ns": 56530112
+          },
+          {
+            "kernel": "tf_fitq_moe_act_512_8",
+            "count": 235,
+            "sum_ns": 54663712
+          },
+          {
+            "kernel": "fn_gdn_norm",
+            "count": 180,
+            "sum_ns": 41762656
+          },
+          {
+            "kernel": "tf_fitq_pre4_t5",
+            "count": 30,
+            "sum_ns": 32459136
+          },
+          {
+            "kernel": "tf_qmmf_shared64",
+            "count": 235,
+            "sum_ns": 30432864
+          },
+          {
+            "kernel": "tf_fitq_rot_2048_16",
+            "count": 476,
+            "sum_ns": 30083680
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_l3_w3_rf",
+            "count": 24,
+            "sum_ns": 24231584
+          },
+          {
+            "kernel": "tf_fitq_rot_4096_32",
+            "count": 240,
+            "sum_ns": 24190656
+          },
+          {
+            "kernel": "tf_route_logits_wide",
+            "count": 235,
+            "sum_ns": 20469504
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_l3_w3_out",
+            "count": 18,
+            "sum_ns": 18562080
+          },
+          {
+            "kernel": "fn_hc_reduce_act",
+            "count": 476,
+            "sum_ns": 12413920
+          },
+          {
+            "kernel": "fn_attn_prep8",
+            "count": 70,
+            "sum_ns": 12081920
+          },
+          {
+            "kernel": "fn_attn_gate",
+            "count": 60,
+            "sum_ns": 9972384
+          },
+          {
+            "kernel": "fn_qsa_select_fast",
+            "count": 360,
+            "sum_ns": 8921312
+          },
+          {
+            "kernel": "tf_fitq_moe_table",
+            "count": 162,
+            "sum_ns": 7378080
+          },
+          {
+            "kernel": "fn_ple_conv",
+            "count": 7,
+            "sum_ns": 4420832
+          },
+          {
+            "kernel": "df_tap",
+            "count": 30,
+            "sum_ns": 4028576
+          }
+        ],
+        "transfers": {
+          "memcpy": {
+            "count": 31,
+            "sum_ns": 419936
+          },
+          "memset": {
+            "count": 30,
+            "sum_ns": 13520544
+          }
+        },
+        "cuda_apis": {
+          "cuLaunchKernel": [
+            14940,
+            1656910848
+          ],
+          "cuStreamSynchronize": [
+            6,
+            1196627952
+          ],
+          "cuMemcpyDtoDAsync_v2": [
+            8,
+            1111344
+          ],
+          "cuMemsetD8Async": [
+            30,
+            330432
+          ],
+          "cuLaunchKernelEx": [
+            44,
+            202272
+          ],
+          "cuMemcpyHtoDAsync_v2": [
+            27,
+            126944
+          ],
+          "cuGraphInstantiateWithFlags": [
+            1,
+            57545
+          ],
+          "cuMemcpyDtoH_v2": [
+            1,
+            26000
+          ],
+          "cuEventSynchronize": [
+            6,
+            10704
+          ]
+        }
+      },
+      "decode_any_stream": {
+        "duration_ns": 28169255396,
+        "kernel_busy_ns": 27034294724,
+        "device_busy_ns": 27097428580,
+        "kernel_sum_ns": 28400098180,
+        "graph_kernel_sum_ns": 2879003229,
+        "kernel_count": 399872,
+        "kernel_groups_ns": {
+          "FITQ matmul, dequant and rotation": 15358366464,
+          "Other CUDA kernels": 7716654919,
+          "GDN and recurrent state": 2651122144,
+          "Attention and KV": 2169360608,
+          "MoE routing": 262688384,
+          "DFlash2-specific kernels": 171805693,
+          "PLE and embeddings": 70099968
+        },
+        "top_kernels": [
+          {
+            "kernel": "tf_fitq_dec_plain8_16",
+            "count": 35200,
+            "sum_ns": 4324927840
+          },
+          {
+            "kernel": "qmmf_kernel",
+            "count": 60028,
+            "sum_ns": 3402999776
+          },
+          {
+            "kernel": "fn_attn_fused8",
+            "count": 730,
+            "sum_ns": 1625116192
+          },
+          {
+            "kernel": "tf_fitq_pre4_t6",
+            "count": 1184,
+            "sum_ns": 1361140480
+          },
+          {
+            "kernel": "fn_hc_writeback_moe",
+            "count": 8450,
+            "sum_ns": 1092999744
+          },
+          {
+            "kernel": "tf_fitq_moe_guv_t6",
+            "count": 2121,
+            "sum_ns": 1086986528
+          },
+          {
+            "kernel": "fn_gdn_chain_tpr_short",
+            "count": 1230,
+            "sum_ns": 1045313888
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_4c",
+            "count": 8228,
+            "sum_ns": 984037888
+          },
+          {
+            "kernel": "tf_fitq_moe_gu10_l3",
+            "count": 2275,
+            "sum_ns": 764133760
+          },
+          {
+            "kernel": "fn_hc_dense_mix_lut_smem_opt",
+            "count": 11111,
+            "sum_ns": 709579296
+          },
+          {
+            "kernel": "tf_fitq_pre4_plain8",
+            "count": 623,
+            "sum_ns": 699789120
+          },
+          {
+            "kernel": "tf_fitq_moe_out",
+            "count": 999,
+            "sum_ns": 683793856
+          },
+          {
+            "kernel": "fn_hc_normalize_rows",
+            "count": 11111,
+            "sum_ns": 574860544
+          },
+          {
+            "kernel": "fn_gdn_lanes_chain",
+            "count": 4650,
+            "sum_ns": 502103008
+          },
+          {
+            "kernel": "fn_gdn_front",
+            "count": 17790,
+            "sum_ns": 459178624
+          },
+          {
+            "kernel": "tf_fitq_moe_gu_t6",
+            "count": 1554,
+            "sum_ns": 448605664
+          },
+          {
+            "kernel": "tf_fitq_moe_dnvp_plain8",
+            "count": 1414,
+            "sum_ns": 445362528
+          },
+          {
+            "kernel": "tf_fitq_moe_dnv_t6",
+            "count": 1717,
+            "sum_ns": 400810304
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_out",
+            "count": 340,
+            "sum_ns": 378727264
+          },
+          {
+            "kernel": "fn_hc_writeback_bf16",
+            "count": 8450,
+            "sum_ns": 365052768
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_rf",
+            "count": 303,
+            "sum_ns": 360989760
+          },
+          {
+            "kernel": "tf_fitq_moe_act_512_8",
+            "count": 8450,
+            "sum_ns": 357429568
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_hp_1",
+            "count": 1758,
+            "sum_ns": 350336800
+          },
+          {
+            "kernel": "tf_fitq_rot_2048_16",
+            "count": 17294,
+            "sum_ns": 310254656
+          },
+          {
+            "kernel": "glm_mm16_64",
+            "count": 2540,
+            "sum_ns": 309958304
+          },
+          {
+            "kernel": "fn_gdn_rows",
+            "count": 15960,
+            "sum_ns": 298315232
+          },
+          {
+            "kernel": "fn_gdn_norm",
+            "count": 1710,
+            "sum_ns": 256684736
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_p3_2",
+            "count": 1330,
+            "sum_ns": 249120064
+          },
+          {
+            "kernel": "tf_fitq_moe_guvp_plain8",
+            "count": 303,
+            "sum_ns": 242657952
+          },
+          {
+            "kernel": "tf_fitq_moe_dn10_l3",
+            "count": 1568,
+            "sum_ns": 235788352
+          }
+        ],
+        "transfers": {
+          "memcpy": {
+            "count": 24154,
+            "sum_ns": 60910816
+          },
+          "memset": {
+            "count": 336,
+            "sum_ns": 2223200
+          }
+        },
+        "cuda_apis": {
+          "cuStreamSynchronize": [
+            399,
+            15246617216
+          ],
+          "cuLaunchKernel": [
+            319658,
+            10744667616
+          ],
+          "cuEventSynchronize": [
+            394,
+            1235570352
+          ],
+          "cuGraphLaunch": [
+            920,
+            140438256
+          ],
+          "cuGraphExecUpdate_v2": [
+            348,
+            135956944
+          ],
+          "cuGraphInstantiateWithFlags": [
+            79,
+            124950007
+          ],
+          "cuMemcpyDtoDAsync_v2": [
+            15815,
+            123509184
+          ],
+          "cuLaunchKernelEx": [
+            35280,
+            109580096
+          ],
+          "cuGraphDestroy": [
+            427,
+            21397856
+          ],
+          "cuGraphUpload": [
+            79,
+            7642928
+          ],
+          "cuMemcpyHtoDAsync_v2": [
+            2074,
+            6098448
+          ],
+          "cuMemcpyDtoH_v2": [
+            182,
+            3227408
+          ],
+          "cuMemcpyDtoHAsync_v2": [
+            364,
+            1413856
+          ],
+          "cuMemsetD8Async": [
+            206,
+            1214032
+          ]
+        }
+      },
+      "decode_all_streams": {
+        "duration_ns": 6423790161,
+        "kernel_busy_ns": 5938082416,
+        "device_busy_ns": 5977518832,
+        "kernel_sum_ns": 6633912131,
+        "graph_kernel_sum_ns": 1321842527,
+        "kernel_count": 174313,
+        "kernel_groups_ns": {
+          "FITQ matmul, dequant and rotation": 3872355379,
+          "Other CUDA kernels": 1674389329,
+          "GDN and recurrent state": 685036864,
+          "Attention and KV": 216540832,
+          "DFlash2-specific kernels": 100611711,
+          "MoE routing": 75349408,
+          "PLE and embeddings": 9628608
+        },
+        "top_kernels": [
+          {
+            "kernel": "tf_fitq_moe_guv_t6",
+            "count": 1848,
+            "sum_ns": 951228960
+          },
+          {
+            "kernel": "qmmf_kernel",
+            "count": 26419,
+            "sum_ns": 923339155
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_4c",
+            "count": 7151,
+            "sum_ns": 814056992
+          },
+          {
+            "kernel": "tf_fitq_moe_gu10_l3",
+            "count": 1209,
+            "sum_ns": 487958816
+          },
+          {
+            "kernel": "tf_fitq_moe_dnvp_plain8",
+            "count": 1232,
+            "sum_ns": 390236544
+          },
+          {
+            "kernel": "fn_gdn_lanes_chain",
+            "count": 2791,
+            "sum_ns": 380745984
+          },
+          {
+            "kernel": "tf_fitq_moe_dnv_t6",
+            "count": 1496,
+            "sum_ns": 350059392
+          },
+          {
+            "kernel": "glm_mm16_64",
+            "count": 1860,
+            "sum_ns": 228330432
+          },
+          {
+            "kernel": "fn_gdn_rows",
+            "count": 11640,
+            "sum_ns": 218320096
+          },
+          {
+            "kernel": "tf_fitq_moe_guvp_plain8",
+            "count": 265,
+            "sum_ns": 212864403
+          },
+          {
+            "kernel": "tf_qmmf_shared32",
+            "count": 3520,
+            "sum_ns": 195382592
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_8p",
+            "count": 72,
+            "sum_ns": 165494880
+          },
+          {
+            "kernel": "fn_attn_chunks_pairs8_lanes",
+            "count": 930,
+            "sum_ns": 147264704
+          },
+          {
+            "kernel": "tf_fitq_moe_dn10_l3",
+            "count": 593,
+            "sum_ns": 112104768
+          },
+          {
+            "kernel": "tf_fitq_moe_guv_t5",
+            "count": 264,
+            "sum_ns": 91670816
+          },
+          {
+            "kernel": "tf_fitq_rot_2048_16",
+            "count": 7629,
+            "sum_ns": 69297056
+          },
+          {
+            "kernel": "tf_route_logits",
+            "count": 3521,
+            "sum_ns": 61000704
+          },
+          {
+            "kernel": "df_attn_mma",
+            "count": 470,
+            "sum_ns": 60205600
+          },
+          {
+            "kernel": "fn_shared_swiglu",
+            "count": 3720,
+            "sum_ns": 54912320
+          },
+          {
+            "kernel": "tf_plan_kernel_wm",
+            "count": 3721,
+            "sum_ns": 47872576
+          },
+          {
+            "kernel": "tf_fitq_moe_gu_t6",
+            "count": 105,
+            "sum_ns": 46698880
+          },
+          {
+            "kernel": "tf_fitq_moe_dnv_t5",
+            "count": 264,
+            "sum_ns": 43161920
+          },
+          {
+            "kernel": "fn_hc_dense_mix_lut_smem_opt",
+            "count": 7130,
+            "sum_ns": 36001472
+          },
+          {
+            "kernel": "fn_gdn_lanes_norm",
+            "count": 2791,
+            "sum_ns": 35413952
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_p3_2",
+            "count": 205,
+            "sum_ns": 32970336
+          },
+          {
+            "kernel": "fn_gdn_front",
+            "count": 11640,
+            "sum_ns": 30481952
+          },
+          {
+            "kernel": "fn_hc_normalize_rows",
+            "count": 7130,
+            "sum_ns": 30029088
+          },
+          {
+            "kernel": "tf_fitq_rot_4096_32",
+            "count": 3721,
+            "sum_ns": 27992704
+          },
+          {
+            "kernel": "glm_mm16_16",
+            "count": 578,
+            "sum_ns": 23044352
+          },
+          {
+            "kernel": "fn_qsa_scores_lanes",
+            "count": 420,
+            "sum_ns": 23001792
+          }
+        ],
+        "transfers": {
+          "memcpy": {
+            "count": 16009,
+            "sum_ns": 39197568
+          },
+          "memset": {
+            "count": 187,
+            "sum_ns": 238848
+          }
+        },
+        "cuda_apis": {
+          "cuStreamSynchronize": [
+            190,
+            4813463104
+          ],
+          "cuEventSynchronize": [
+            188,
+            710553006
+          ],
+          "cuLaunchKernel": [
+            133136,
+            351970160
+          ],
+          "cuGraphExecUpdate_v2": [
+            262,
+            104429248
+          ],
+          "cuMemcpyDtoDAsync_v2": [
+            11208,
+            93963552
+          ],
+          "cuGraphLaunch": [
+            579,
+            76022192
+          ],
+          "cuLaunchKernelEx": [
+            19121,
+            64405904
+          ],
+          "cuGraphInstantiateWithFlags": [
+            30,
+            44479424
+          ],
+          "cuGraphDestroy": [
+            292,
+            10089488
+          ],
+          "cuMemcpyHtoDAsync_v2": [
+            1027,
+            2989024
+          ],
+          "cuGraphUpload": [
+            30,
+            2692432
+          ],
+          "cuMemcpyDtoH_v2": [
+            93,
+            1640320
+          ],
+          "cuMemcpyDtoHAsync_v2": [
+            186,
+            654864
+          ],
+          "cuMemsetD8Async": [
+            94,
+            613456
+          ]
+        }
+      }
+    }
+  },
+  "profile-b-c8": {
+    "arm": "profile-b-c8",
+    "prompt_tokens": [
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192
+    ],
+    "steady_draft_width_histogram": {
+      "8": 92
+    },
+    "steady_verify_rows_histogram": {
+      "21": 12,
+      "18": 19,
+      "24": 7,
+      "20": 9,
+      "19": 12,
+      "23": 9,
+      "17": 6,
+      "16": 4,
+      "25": 4,
+      "22": 2,
+      "29": 2,
+      "27": 2,
+      "26": 3,
+      "31": 1
+    },
+    "steady_verify_width_histogram": {
+      "8": 92
+    },
+    "stages": {
+      "timed_prefill_to_first_stream": {
+        "duration_ns": 3001612817,
+        "kernel_busy_ns": 2820713024,
+        "device_busy_ns": 2834899296,
+        "kernel_sum_ns": 2845487552,
+        "graph_kernel_sum_ns": 0,
+        "kernel_count": 14870,
+        "kernel_groups_ns": {
+          "FITQ matmul, dequant and rotation": 1465532000,
+          "Other CUDA kernels": 789218368,
+          "GDN and recurrent state": 278595968,
+          "Attention and KV": 276168768,
+          "MoE routing": 22469760,
+          "PLE and embeddings": 9298272,
+          "DFlash2-specific kernels": 4204416
+        },
+        "top_kernels": [
+          {
+            "kernel": "tf_fitq_dec_plain8_16",
+            "count": 5760,
+            "sum_ns": 701414208
+          },
+          {
+            "kernel": "qmmf_kernel",
+            "count": 1674,
+            "sum_ns": 295525696
+          },
+          {
+            "kernel": "fn_attn_fused8",
+            "count": 120,
+            "sum_ns": 241432864
+          },
+          {
+            "kernel": "tf_fitq_pre4_t6",
+            "count": 192,
+            "sum_ns": 223834176
+          },
+          {
+            "kernel": "fn_hc_writeback_moe",
+            "count": 235,
+            "sum_ns": 178142432
+          },
+          {
+            "kernel": "fn_gdn_chain_tpr_short",
+            "count": 210,
+            "sum_ns": 170150304
+          },
+          {
+            "kernel": "tf_fitq_pre4_plain8",
+            "count": 102,
+            "sum_ns": 116596832
+          },
+          {
+            "kernel": "fn_hc_dense_mix_lut_smem_opt",
+            "count": 475,
+            "sum_ns": 109755936
+          },
+          {
+            "kernel": "tf_fitq_moe_out",
+            "count": 162,
+            "sum_ns": 109731904
+          },
+          {
+            "kernel": "fn_hc_normalize_rows",
+            "count": 475,
+            "sum_ns": 89182592
+          },
+          {
+            "kernel": "fn_gdn_front",
+            "count": 210,
+            "sum_ns": 66677056
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_out",
+            "count": 55,
+            "sum_ns": 60797056
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_rf",
+            "count": 49,
+            "sum_ns": 58549952
+          },
+          {
+            "kernel": "fn_hc_writeback_bf16",
+            "count": 235,
+            "sum_ns": 58066304
+          },
+          {
+            "kernel": "tf_fitq_moe_act_512_8",
+            "count": 235,
+            "sum_ns": 54059360
+          },
+          {
+            "kernel": "fn_gdn_norm",
+            "count": 180,
+            "sum_ns": 41768608
+          },
+          {
+            "kernel": "tf_fitq_pre4_t5",
+            "count": 30,
+            "sum_ns": 33038976
+          },
+          {
+            "kernel": "tf_qmmf_shared64",
+            "count": 235,
+            "sum_ns": 31076800
+          },
+          {
+            "kernel": "tf_fitq_rot_2048_16",
+            "count": 476,
+            "sum_ns": 29763072
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_l3_w3_rf",
+            "count": 24,
+            "sum_ns": 24431936
+          },
+          {
+            "kernel": "tf_fitq_rot_4096_32",
+            "count": 240,
+            "sum_ns": 24265664
+          },
+          {
+            "kernel": "tf_route_logits_wide",
+            "count": 235,
+            "sum_ns": 20953984
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_l3_w3_out",
+            "count": 18,
+            "sum_ns": 18449472
+          },
+          {
+            "kernel": "fn_hc_reduce_act",
+            "count": 476,
+            "sum_ns": 12421312
+          },
+          {
+            "kernel": "fn_attn_prep8",
+            "count": 70,
+            "sum_ns": 11841952
+          },
+          {
+            "kernel": "fn_attn_gate",
+            "count": 60,
+            "sum_ns": 10326752
+          },
+          {
+            "kernel": "fn_qsa_select_fast",
+            "count": 360,
+            "sum_ns": 8824960
+          },
+          {
+            "kernel": "tf_fitq_moe_table",
+            "count": 162,
+            "sum_ns": 7412128
+          },
+          {
+            "kernel": "fn_ple_conv",
+            "count": 7,
+            "sum_ns": 4522528
+          },
+          {
+            "kernel": "df_tap",
+            "count": 30,
+            "sum_ns": 4055456
+          }
+        ],
+        "transfers": {
+          "memcpy": {
+            "count": 36,
+            "sum_ns": 405984
+          },
+          "memset": {
+            "count": 30,
+            "sum_ns": 13780288
+          }
+        },
+        "cuda_apis": {
+          "cuLaunchKernel": [
+            14940,
+            1655675104
+          ],
+          "cuStreamSynchronize": [
+            6,
+            1198429216
+          ],
+          "cuMemcpyDtoDAsync_v2": [
+            8,
+            1132528
+          ],
+          "cuMemsetD8Async": [
+            30,
+            546304
+          ],
+          "cuLaunchKernelEx": [
+            44,
+            163440
+          ],
+          "cuMemcpyHtoDAsync_v2": [
+            27,
+            134160
+          ],
+          "cuGraphInstantiateWithFlags": [
+            1,
+            128875
+          ],
+          "cuMemcpyDtoH_v2": [
+            1,
+            31728
+          ],
+          "cuEventSynchronize": [
+            6,
+            12416
+          ]
+        }
+      },
+      "decode_any_stream": {
+        "duration_ns": 28103731620,
+        "kernel_busy_ns": 27193783612,
+        "device_busy_ns": 27255345852,
+        "kernel_sum_ns": 28315279548,
+        "graph_kernel_sum_ns": 9890811196,
+        "kernel_count": 390617,
+        "kernel_groups_ns": {
+          "FITQ matmul, dequant and rotation": 15452484928,
+          "Other CUDA kernels": 7470738688,
+          "GDN and recurrent state": 2703034336,
+          "Attention and KV": 2185836256,
+          "MoE routing": 258658880,
+          "DFlash2-specific kernels": 173292860,
+          "PLE and embeddings": 71233600
+        },
+        "top_kernels": [
+          {
+            "kernel": "tf_fitq_dec_plain8_16",
+            "count": 35200,
+            "sum_ns": 4318328704
+          },
+          {
+            "kernel": "qmmf_kernel",
+            "count": 58608,
+            "sum_ns": 3339801216
+          },
+          {
+            "kernel": "fn_attn_fused8",
+            "count": 730,
+            "sum_ns": 1624430624
+          },
+          {
+            "kernel": "tf_fitq_pre4_t6",
+            "count": 1184,
+            "sum_ns": 1359913856
+          },
+          {
+            "kernel": "tf_fitq_moe_guv_t6",
+            "count": 2142,
+            "sum_ns": 1189273088
+          },
+          {
+            "kernel": "fn_hc_writeback_moe",
+            "count": 8250,
+            "sum_ns": 1112750144
+          },
+          {
+            "kernel": "fn_gdn_chain_tpr_short",
+            "count": 1230,
+            "sum_ns": 1044334432
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_4c",
+            "count": 8314,
+            "sum_ns": 1003778720
+          },
+          {
+            "kernel": "tf_fitq_moe_gu10_l3",
+            "count": 2210,
+            "sum_ns": 798185760
+          },
+          {
+            "kernel": "fn_hc_dense_mix_lut_smem_opt",
+            "count": 11192,
+            "sum_ns": 709586112
+          },
+          {
+            "kernel": "tf_fitq_pre4_plain8",
+            "count": 623,
+            "sum_ns": 699111104
+          },
+          {
+            "kernel": "tf_fitq_moe_out",
+            "count": 999,
+            "sum_ns": 670675968
+          },
+          {
+            "kernel": "fn_hc_normalize_rows",
+            "count": 11192,
+            "sum_ns": 578029760
+          },
+          {
+            "kernel": "fn_gdn_lanes_chain_p",
+            "count": 4650,
+            "sum_ns": 520529472
+          },
+          {
+            "kernel": "tf_fitq_moe_dnvp_plain8",
+            "count": 1428,
+            "sum_ns": 486585728
+          },
+          {
+            "kernel": "fn_gdn_front",
+            "count": 17580,
+            "sum_ns": 455968864
+          },
+          {
+            "kernel": "tf_fitq_moe_dnv_t6",
+            "count": 1734,
+            "sum_ns": 442643104
+          },
+          {
+            "kernel": "tf_fitq_moe_gu_t6",
+            "count": 1428,
+            "sum_ns": 422819296
+          },
+          {
+            "kernel": "fn_hc_writeback_bf16",
+            "count": 8250,
+            "sum_ns": 376507552
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_out",
+            "count": 340,
+            "sum_ns": 374381664
+          },
+          {
+            "kernel": "tf_fitq_pre4_mix_t6_w3_rf",
+            "count": 303,
+            "sum_ns": 360582464
+          },
+          {
+            "kernel": "tf_fitq_moe_act_512_8",
+            "count": 8250,
+            "sum_ns": 356341088
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_hp_1",
+            "count": 1633,
+            "sum_ns": 326133888
+          },
+          {
+            "kernel": "glm_mm16_64",
+            "count": 2560,
+            "sum_ns": 313910336
+          },
+          {
+            "kernel": "fn_gdn_rows",
+            "count": 15900,
+            "sum_ns": 305100128
+          },
+          {
+            "kernel": "tf_fitq_rot_2048_16",
+            "count": 16884,
+            "sum_ns": 283384640
+          },
+          {
+            "kernel": "fn_gdn_norm",
+            "count": 1560,
+            "sum_ns": 257282144
+          },
+          {
+            "kernel": "tf_fitq_moe_guvp_plain8",
+            "count": 306,
+            "sum_ns": 254945600
+          },
+          {
+            "kernel": "tf_fitq_moe_dn10_l3",
+            "count": 1496,
+            "sum_ns": 239810816
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_p3_2",
+            "count": 1202,
+            "sum_ns": 219018624
+          }
+        ],
+        "transfers": {
+          "memcpy": {
+            "count": 21841,
+            "sum_ns": 59377408
+          },
+          "memset": {
+            "count": 314,
+            "sum_ns": 2184960
+          }
+        },
+        "cuda_apis": {
+          "cuStreamSynchronize": [
+            394,
+            15833657008
+          ],
+          "cuLaunchKernel": [
+            167425,
+            10284559136
+          ],
+          "cuEventSynchronize": [
+            384,
+            1232502448
+          ],
+          "cuGraphLaunch": [
+            1024,
+            229881184
+          ],
+          "cuGraphInstantiateWithFlags": [
+            83,
+            134341413
+          ],
+          "cuGraphExecUpdate_v2": [
+            342,
+            123595600
+          ],
+          "cuMemcpyDtoDAsync_v2": [
+            13652,
+            35930496
+          ],
+          "cuLaunchKernelEx": [
+            8318,
+            18957904
+          ],
+          "cuGraphDestroy": [
+            425,
+            16724272
+          ],
+          "cuGraphUpload": [
+            83,
+            8777008
+          ],
+          "cuMemcpyHtoDAsync_v2": [
+            2179,
+            6139664
+          ],
+          "cuMemcpyDtoH_v2": [
+            177,
+            3657488
+          ],
+          "cuMemcpyDtoHAsync_v2": [
+            354,
+            1294016
+          ],
+          "cuMemsetD8Async": [
+            73,
+            555360
+          ]
+        }
+      },
+      "decode_all_streams": {
+        "duration_ns": 6439837413,
+        "kernel_busy_ns": 6110215939,
+        "device_busy_ns": 6148914499,
+        "kernel_sum_ns": 6660666567,
+        "graph_kernel_sum_ns": 6382194182,
+        "kernel_count": 171149,
+        "kernel_groups_ns": {
+          "FITQ matmul, dequant and rotation": 4015615780,
+          "Other CUDA kernels": 1519013893,
+          "GDN and recurrent state": 715136032,
+          "Attention and KV": 226510912,
+          "DFlash2-specific kernels": 101821662,
+          "MoE routing": 72172096,
+          "PLE and embeddings": 10396192
+        },
+        "top_kernels": [
+          {
+            "kernel": "tf_fitq_moe_guv_t6",
+            "count": 1848,
+            "sum_ns": 1027104512
+          },
+          {
+            "kernel": "qmmf_kernel",
+            "count": 26131,
+            "sum_ns": 889828288
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_4c",
+            "count": 7152,
+            "sum_ns": 820771808
+          },
+          {
+            "kernel": "tf_fitq_moe_gu10_l3",
+            "count": 1196,
+            "sum_ns": 517633600
+          },
+          {
+            "kernel": "tf_fitq_moe_dnvp_plain8",
+            "count": 1232,
+            "sum_ns": 421200160
+          },
+          {
+            "kernel": "fn_gdn_lanes_chain_p",
+            "count": 2760,
+            "sum_ns": 386762144
+          },
+          {
+            "kernel": "tf_fitq_moe_dnv_t6",
+            "count": 1496,
+            "sum_ns": 381701184
+          },
+          {
+            "kernel": "glm_mm16_64",
+            "count": 1840,
+            "sum_ns": 227280768
+          },
+          {
+            "kernel": "fn_gdn_rows",
+            "count": 11520,
+            "sum_ns": 222217088
+          },
+          {
+            "kernel": "tf_fitq_moe_guvp_plain8",
+            "count": 264,
+            "sum_ns": 220850464
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_8p",
+            "count": 68,
+            "sum_ns": 154903200
+          },
+          {
+            "kernel": "fn_attn_chunks_pairs8_lanes",
+            "count": 920,
+            "sum_ns": 146819104
+          },
+          {
+            "kernel": "tf_fitq_moe_dn10_l3",
+            "count": 580,
+            "sum_ns": 116632768
+          },
+          {
+            "kernel": "tf_qmmf_shared32",
+            "count": 3520,
+            "sum_ns": 114408320
+          },
+          {
+            "kernel": "tf_fitq_moe_guv_t5",
+            "count": 264,
+            "sum_ns": 99798752
+          },
+          {
+            "kernel": "df_attn_mma",
+            "count": 465,
+            "sum_ns": 61947072
+          },
+          {
+            "kernel": "tf_route_logits",
+            "count": 3520,
+            "sum_ns": 60315808
+          },
+          {
+            "kernel": "tf_fitq_rot_2048_16",
+            "count": 7546,
+            "sum_ns": 51481764
+          },
+          {
+            "kernel": "fn_qsa_scores_lanes",
+            "count": 920,
+            "sum_ns": 50256096
+          },
+          {
+            "kernel": "tf_fitq_moe_dnv_t5",
+            "count": 264,
+            "sum_ns": 47798848
+          },
+          {
+            "kernel": "tf_plan_kernel_wm",
+            "count": 3680,
+            "sum_ns": 45029280
+          },
+          {
+            "kernel": "fn_gdn_lanes_front_p",
+            "count": 2760,
+            "sum_ns": 38991040
+          },
+          {
+            "kernel": "tf_fitq_moe_gu_t6",
+            "count": 84,
+            "sum_ns": 35689600
+          },
+          {
+            "kernel": "fn_gdn_lanes_norm_p",
+            "count": 2760,
+            "sum_ns": 35178848
+          },
+          {
+            "kernel": "fn_hc_dense_mix_lut_smem_opt",
+            "count": 7129,
+            "sum_ns": 34722688
+          },
+          {
+            "kernel": "fn_gdn_front",
+            "count": 11520,
+            "sum_ns": 31986912
+          },
+          {
+            "kernel": "fn_hc_normalize_rows",
+            "count": 7129,
+            "sum_ns": 29251072
+          },
+          {
+            "kernel": "tf_fitq_rot_4096_32",
+            "count": 3680,
+            "sum_ns": 28352096
+          },
+          {
+            "kernel": "tf_fitq_dec_plain8_p3_2",
+            "count": 164,
+            "sum_ns": 26411808
+          },
+          {
+            "kernel": "fn_shared_swiglu",
+            "count": 3680,
+            "sum_ns": 25902368
+          }
+        ],
+        "transfers": {
+          "memcpy": {
+            "count": 14480,
+            "sum_ns": 38495744
+          },
+          "memset": {
+            "count": 168,
+            "sum_ns": 202816
+          }
+        },
+        "cuda_apis": {
+          "cuStreamSynchronize": [
+            188,
+            5283327888
+          ],
+          "cuEventSynchronize": [
+            186,
+            721792864
+          ],
+          "cuGraphLaunch": [
+            655,
+            137358037
+          ],
+          "cuGraphExecUpdate_v2": [
+            260,
+            93839776
+          ],
+          "cuLaunchKernel": [
+            34801,
+            50073152
+          ],
+          "cuGraphInstantiateWithFlags": [
+            31,
+            39705152
+          ],
+          "cuMemcpyDtoDAsync_v2": [
+            9670,
+            19211568
+          ],
+          "cuGraphDestroy": [
+            291,
+            6743408
+          ],
+          "cuLaunchKernelEx": [
+            1845,
+            4252368
+          ],
+          "cuMemcpyHtoDAsync_v2": [
+            1109,
+            2863088
+          ],
+          "cuGraphUpload": [
+            31,
+            2507152
+          ],
+          "cuMemcpyDtoH_v2": [
+            92,
+            1867040
+          ],
+          "cuMemcpyDtoHAsync_v2": [
+            186,
+            625888
+          ],
+          "cuMemsetD8Async": [
+            8,
+            56240
+          ]
+        }
+      }
+    }
+  }
+}

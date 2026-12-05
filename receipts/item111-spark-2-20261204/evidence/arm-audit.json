@@ -1,0 +1,200 @@
+{
+  "parity-dflash2-a1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 70.3326530456543,
+    "requests": 13,
+    "accepted_drafts": 742,
+    "attempted_drafts": 1315
+  },
+  "parity-dflash2-a2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 70.38162994384766,
+    "requests": 13,
+    "accepted_drafts": 741,
+    "attempted_drafts": 1316
+  },
+  "parity-dflash2-b1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 70.45035171508789,
+    "requests": 13,
+    "accepted_drafts": 743,
+    "attempted_drafts": 1313
+  },
+  "parity-plain-a1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.81310272216797,
+    "requests": 13,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "parity-plain-a2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.87567520141602,
+    "requests": 13,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "parity-plain-b1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.86572647094727,
+    "requests": 13,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "profile-dflash2-a1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 69.2833137512207,
+    "requests": 8,
+    "accepted_drafts": 989,
+    "attempted_drafts": 1633
+  },
+  "profile-dflash2-a2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 69.0831413269043,
+    "requests": 8,
+    "accepted_drafts": 991,
+    "attempted_drafts": 1633
+  },
+  "profile-dflash2-b1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 69.1030387878418,
+    "requests": 8,
+    "accepted_drafts": 991,
+    "attempted_drafts": 1637
+  },
+  "profile-dflash2-b2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 68.93613815307617,
+    "requests": 8,
+    "accepted_drafts": 991,
+    "attempted_drafts": 1629
+  },
+  "profile-plain-a1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 71.67289733886719,
+    "requests": 8,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "profile-plain-a2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 71.79743576049805,
+    "requests": 8,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "profile-plain-b1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 71.63351440429688,
+    "requests": 8,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "profile-plain-b2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 71.62655258178711,
+    "requests": 8,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "speed-dflash2-a1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 68.22761535644531,
+    "requests": 78,
+    "accepted_drafts": 4304,
+    "attempted_drafts": 7843
+  },
+  "speed-dflash2-a2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 68.21306610107422,
+    "requests": 78,
+    "accepted_drafts": 4301,
+    "attempted_drafts": 7869
+  },
+  "speed-dflash2-b1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 68.19244766235352,
+    "requests": 78,
+    "accepted_drafts": 4303,
+    "attempted_drafts": 7858
+  },
+  "speed-dflash2-b2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 68.1656379699707,
+    "requests": 78,
+    "accepted_drafts": 4294,
+    "attempted_drafts": 7863
+  },
+  "speed-plain-a1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.07991409301758,
+    "requests": 78,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "speed-plain-a2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.08211898803711,
+    "requests": 78,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "speed-plain-b1": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.0920639038086,
+    "requests": 78,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  },
+  "speed-plain-b2": {
+    "guard_fires": 0,
+    "oom_killed": false,
+    "main_exit_code": 0,
+    "min_available_gib": 72.07463073730469,
+    "requests": 78,
+    "accepted_drafts": 0,
+    "attempted_drafts": 0
+  }
+}

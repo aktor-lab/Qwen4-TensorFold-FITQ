@@ -1,0 +1,107 @@
+{
+  "requests": 624,
+  "matched_a1_requests": 468,
+  "integer_ids_compared": 59904,
+  "arms": {
+    "abba-plain-a1": {
+      "name": "abba-plain-a1-server",
+      "rc": 0,
+      "wall_s": 306,
+      "min_memavailable_gib": 64.72,
+      "peak_pgid_rss_gib": 20.72,
+      "memguard_triggers": 0
+    },
+    "abba-plain-b1": {
+      "name": "abba-plain-b1-server",
+      "rc": 0,
+      "wall_s": 306,
+      "min_memavailable_gib": 64.7,
+      "peak_pgid_rss_gib": 20.72,
+      "memguard_triggers": 0
+    },
+    "abba-plain-b2": {
+      "name": "abba-plain-b2-server",
+      "rc": 0,
+      "wall_s": 307,
+      "min_memavailable_gib": 64.72,
+      "peak_pgid_rss_gib": 20.72,
+      "memguard_triggers": 0
+    },
+    "abba-plain-a2": {
+      "name": "abba-plain-a2-server",
+      "rc": 0,
+      "wall_s": 305,
+      "min_memavailable_gib": 64.72,
+      "peak_pgid_rss_gib": 20.72,
+      "memguard_triggers": 0
+    },
+    "abba-dflash2-a1": {
+      "name": "abba-dflash2-a1-server",
+      "rc": 0,
+      "wall_s": 302,
+      "min_memavailable_gib": 60.71,
+      "peak_pgid_rss_gib": 21.86,
+      "memguard_triggers": 0
+    },
+    "abba-dflash2-b1": {
+      "name": "abba-dflash2-b1-server",
+      "rc": 0,
+      "wall_s": 302,
+      "min_memavailable_gib": 62.7,
+      "peak_pgid_rss_gib": 20.98,
+      "memguard_triggers": 0
+    },
+    "abba-dflash2-b2": {
+      "name": "abba-dflash2-b2-server",
+      "rc": 0,
+      "wall_s": 300,
+      "min_memavailable_gib": 62.71,
+      "peak_pgid_rss_gib": 20.98,
+      "memguard_triggers": 0
+    },
+    "abba-dflash2-a2": {
+      "name": "abba-dflash2-a2-server",
+      "rc": 0,
+      "wall_s": 303,
+      "min_memavailable_gib": 60.7,
+      "peak_pgid_rss_gib": 21.79,
+      "memguard_triggers": 0
+    }
+  },
+  "sum_of_per_stream_rates_tok_s": {
+    "plain": {
+      "1": {
+        "pooled_a": 48.197829255052696,
+        "pooled_b": 48.41083996446136,
+        "faster_a": 48.2818954463945
+      },
+      "4": {
+        "pooled_a": 82.86869180695699,
+        "pooled_b": 83.18874185314664,
+        "faster_a": 83.07218599935771
+      },
+      "8": {
+        "pooled_a": 121.75481998637227,
+        "pooled_b": 121.71349086628086,
+        "faster_a": 121.88061198885026
+      }
+    },
+    "dflash2": {
+      "1": {
+        "pooled_a": 66.43291252306079,
+        "pooled_b": 66.58322992854173,
+        "faster_a": 66.46175923073591
+      },
+      "4": {
+        "pooled_a": 93.52892774126451,
+        "pooled_b": 94.26434640542561,
+        "faster_a": 93.52892774126451
+      },
+      "8": {
+        "pooled_a": 136.4790037766188,
+        "pooled_b": 137.53936919682184,
+        "faster_a": 136.4790037766188
+      }
+    }
+  }
+}

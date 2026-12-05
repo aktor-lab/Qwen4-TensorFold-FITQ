@@ -1,0 +1,9 @@
+2026-12-04 19:34:33 memguard: watching pid:4044195, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 116 GiB now)
+2026-12-04 19:38:05 memguard: watching pid:4081843, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 116 GiB now)
+2026-12-04 19:38:08 memguard: watching pid:4082147, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 116 GiB now)
+2026-12-04 19:37:42 memguard: watching pid:4077444, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 116 GiB now)
+2026-12-04 19:37:46 memguard: watching pid:4078250, floor 2.5 GiB for 4s, hard 1.0 GiB (MemAvailable 116 GiB now)
+==PROF== Trying to shutdown target application
+==ERROR== Failed to profile "fn_gdn_lanes_chain" in process 4044527
+==PROF== Trying to shutdown target application
+==ERROR== An error occurred while trying to profile.

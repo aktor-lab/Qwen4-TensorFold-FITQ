@@ -1,0 +1,22 @@
+{
+  "id": "tensorfold-spark2-qwen4-moe-gdn-decode-no-khead-item75",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-4.00bpw-24gb-spark-r4096",
+  "bottleneck_class": "launch_overhead",
+  "lever": "kernel_tiling_layout",
+  "knob": "Cold plain and DFlash2 ABBA on Spark-2, e8d655b3858df49e6c7b95984b8ced2f38b207be versus 7ac5f40e347ce280e35fd011b92681df42261d78 with TF_FLASHNEXT_GDN_KHEAD=0, retaining fused GDN norm-shift, batched lanes, staged rollback and TPR.",
+  "baseline": "plain 8K c=1 decode 53.464 tok/s, plain 8K c=8 decode 131.314 tok/s, plain 32K c=1 prefill 2924.352 tok/s, dflash2 8K c=1 decode 64.175 tok/s, dflash2 8K c=8 decode 145.142 tok/s, dflash2 32K c=1 prefill 2913.303 tok/s",
+  "candidate": "plain 8K c=1 decode 53.007 tok/s, plain 8K c=8 decode 131.408 tok/s, plain 32K c=1 prefill 2915.076 tok/s, dflash2 8K c=1 decode 64.565 tok/s, dflash2 8K c=8 decode 143.573 tok/s, dflash2 32K c=1 prefill 2910.812 tok/s",
+  "delta": "plain 8K c=1 decode -0.85%, plain 8K c=8 decode +0.07%, plain 32K c=1 prefill -0.32%, dflash2 8K c=1 decode +0.61%, dflash2 8K c=8 decode -1.08%, dflash2 32K c=1 prefill -0.09%",
+  "verdict": "REJECT",
+  "mechanistic_why": "The fused GDN and staged lane/rollback paths preserve greedy outputs with the chunked scan disabled, but their savings did not translate into a reproducible net throughput gain in this matched workload. DFlash2 draft attempts and acceptances were nearly unchanged between arms, so changed draft acceptance does not explain the aggregate c=8 throughput loss.",
+  "reusable_rule": "Retain the qualified parent for Qwen4 MoE FITQ on GB10. Require a new cold ABBA showing a reproducible primary-metric improvement with no c=8 loss before promoting this GDN dispatch bundle.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/item75-spark-2-20261204/README.md and evidence/abba-summary.json",
+  "quality_impact": "24/24 exact 128-token chat comparisons against the parent. All 60 matched workloads retained identical IDs across the four arms in each mode, including 8K c=8.",
+  "notes": "Primary deltas range from -1.08% to +0.61%; none has a positive matched 95% lower confidence bound. DFlash2 c=8 CI was -2.49% to -0.09%. Minimum MemAvailable was 69.26 GiB, with zero memguard triggers and unchanged swap. No clean default commit or sm_120 promotion was warranted. Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
+}

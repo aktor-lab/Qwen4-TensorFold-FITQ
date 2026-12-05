@@ -1,0 +1,104 @@
+{
+ "a": {
+  "cells": {
+   "c1": {
+    "median_agg_decode_tok_s": 66.581,
+    "samples_tok_s": [
+     73.24,
+     74.41,
+     50.373,
+     51.216,
+     66.694,
+     66.467
+    ],
+    "median_request_ms_per_round": 30.521,
+    "mean_accepted_per_round": 0.868,
+    "mean_tokens_per_round": 1.868,
+    "acceptance_rate": 0.4944
+   },
+   "c4": {
+    "median_agg_decode_tok_s": 45.39,
+    "samples_tok_s": [
+     47.803,
+     45.558,
+     43.223,
+     43.878,
+     45.223,
+     45.928
+    ],
+    "median_request_ms_per_round": 89.483,
+    "mean_accepted_per_round": 0.7835,
+    "mean_tokens_per_round": 1.7835,
+    "acceptance_rate": 0.5413
+   },
+   "c8": {
+    "median_agg_decode_tok_s": 43.2,
+    "samples_tok_s": [
+     44.093,
+     44.436,
+     42.393,
+     42.275,
+     43.236,
+     43.164
+    ],
+    "median_request_ms_per_round": 118.797,
+    "mean_accepted_per_round": 0.8189,
+    "mean_tokens_per_round": 1.8189,
+    "acceptance_rate": 0.5553
+   }
+  },
+  "memguard_triggers": 0,
+  "min_memavailable_gib": 62.65
+ },
+ "b": {
+  "cells": {
+   "c1": {
+    "median_agg_decode_tok_s": 69.907,
+    "samples_tok_s": [
+     76.32,
+     77.156,
+     52.541,
+     53.75,
+     69.505,
+     70.308
+    ],
+    "median_request_ms_per_round": 29.303,
+    "mean_accepted_per_round": 0.8771,
+    "mean_tokens_per_round": 1.8771,
+    "acceptance_rate": 0.4938
+   },
+   "c4": {
+    "median_agg_decode_tok_s": 45.426,
+    "samples_tok_s": [
+     47.585,
+     45.721,
+     43.505,
+     44.556,
+     45.54,
+     45.313
+    ],
+    "median_request_ms_per_round": 92.699,
+    "mean_accepted_per_round": 0.7882,
+    "mean_tokens_per_round": 1.7882,
+    "acceptance_rate": 0.539
+   },
+   "c8": {
+    "median_agg_decode_tok_s": 43.374,
+    "samples_tok_s": [
+     43.752,
+     44.729,
+     42.707,
+     42.509,
+     43.435,
+     43.313
+    ],
+    "median_request_ms_per_round": 118.085,
+    "mean_accepted_per_round": 0.8237,
+    "mean_tokens_per_round": 1.8237,
+    "acceptance_rate": 0.5541
+   }
+  },
+  "memguard_triggers": 0,
+  "min_memavailable_gib": 62.69
+ }
+}

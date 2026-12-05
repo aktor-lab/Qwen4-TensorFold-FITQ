@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-04T13:40:58.185791+00:00",
+  "host": "spark-edf7",
+  "engine": "tensorfold-fitq",
+  "model": "qwen4-fitq-4p0",
+  "quant": "fitq-4.00bpw-r4096",
+  "card": "spark2-gb10",
+  "drafter": "dflash2_c8_default",
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 0,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8250,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.708,
+      "median_stream_tok_s": 22.83,
+      "median_agg_tok_s": 64.55,
+      "median_agg_decode_tok_s": 71.79,
+      "median_ttft_s": 19.94,
+      "median_prefill_tok_s": 414.1,
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 8,
+      "median_prompt_tokens": 8240,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.586,
+      "median_stream_tok_s": 20.02,
+      "median_agg_tok_s": 61.74,
+      "median_agg_decode_tok_s": 68.26,
+      "median_ttft_s": 19.882,
+      "median_prefill_tok_s": 414.8,
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8207,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.183,
+      "median_stream_tok_s": 20.2,
+      "median_agg_tok_s": 61.98,
+      "median_agg_decode_tok_s": 68.52,
+      "median_ttft_s": 19.892,
+      "median_prefill_tok_s": 412.9,
+      "valid": true,
+      "ceiling_pct": null
+    }
+  ]
+}

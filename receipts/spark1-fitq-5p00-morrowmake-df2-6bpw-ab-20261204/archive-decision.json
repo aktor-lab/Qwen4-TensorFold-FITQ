@@ -1,0 +1,23 @@
+{
+  "id": "tensorfold-spark1-gb10-fitq5p0-item150-dflash2-fitq6-drafter-keep",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-5.00bpw-r4096-mtp target; DFlash2 drafter BF16 vs FITQ-6.00bpw (Morrowmake)",
+  "bottleneck_class": "speculative_verify",
+  "lever": "precision_quant",
+  "knob": "--drafter Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98 (.fitq sha256 d93c0dcd..., 47 t6 linears) vs RadixArk/Qwen4-35B-A3B-Dflash2 BF16 on TensorFold dd2cfe0a (binary b7919e54), zero rebuild; spark-1 Item 131 5.00-bpw pack.",
+  "baseline": "spark-1 matched cold ABBA, 8,192-ID calibrated prompts, 400 output IDs, prompt cache 0, code/prose/structured x2. BF16 drafter pooled A DFlash2 c=1/4/8 68.246/91.877/100.574 tok/s; 29.32/59.30/79.85 ms per round; 1.932/1.823/1.827 tokens per round.",
+  "candidate": "FITQ-6.00bpw drafter pooled B 71.372/92.864/101.656 tok/s; 28.13/58.61/78.06 ms per round; 1.956/1.824/1.827 tokens per round. Drafter device weights 0.28 GiB (47 t6 linears).",
+  "delta": "c=1 +4.58% vs faster control (paired 95% +4.16% to +6.83%); c=4 +0.82% (-0.33% to +2.92%); c=8 +0.84% (-1.48% to +1.30%). c=1 by workload code/prose/structured +5.53/+5.83/+4.54%.",
+  "verdict": "KEEP",
+  "mechanistic_why": "Acceptance is unchanged (per-draft rate within 1.1 pp at c=1, 0.2 pp at c=4/8), so the gain comes from 4.1% shorter c=1 rounds. The t6 FITQ drafter reads about 1.8x fewer weight bytes than the BF16 glm_mm16 path, which shortens the serial drafter phase (about 8% of GPU time at c=1, 4% at c=8). Batched verify dominates at c>=4.",
+  "reusable_rule": "Item 134's drafter rule transfers across GB10 boxes and target tiers (6.00 -> 5.00 bpw): the FITQ 6.00-bpw DFlash2 drafter gives about +4.5% c=1 decode and is neutral at c>=4. Ship it as the default DFlash2 drafter for FITQ targets on GB10, gated on exact greedy IDs vs the plain target and an unchanged acceptance rate.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/spark1-fitq-5p00-morrowmake-df2-6bpw-ab-20261204/README.md, speed/abba-summary.json, parity/parity-summary.json",
+  "quality_impact": "none: 48/48 parity requests (6,144 IDs) matched both the plain target and the BF16-drafter output at c=1/4/8 from the same binary; 234/234 ABBA streams (93,600 IDs) matched A1 exactly. Zero memguard trips in 8 servers.",
+  "tags": ["qwen4", "fitq", "dflash2", "drafter-quant", "sm121", "abba", "spark-1", "item150"],
+  "notes": "Not a >=+5% breakthrough (c=1 +4.58%, CI upper bound +6.83%). Independent replication of Item 134 (Spark4, 6.00-bpw target, c=1 +4.54%). Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
+}

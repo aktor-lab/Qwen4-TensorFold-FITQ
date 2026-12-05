@@ -1,0 +1,300 @@
+{
+ "summary": {
+  "label": "plain",
+  "max_tokens": 128,
+  "prompts": 6,
+  "repeat_equal": 6,
+  "concurrent_equal": 6,
+  "vs_reference_equal": null,
+  "empty_or_bad": 0,
+  "gate_repeat_finite": true
+ },
+ "rows": [
+  {
+   "prompt": "code",
+   "tokens": 128,
+   "finish": "length",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"Merge two sorted lists into a single sorted l"
+  },
+  {
+   "prompt": "prose",
+   "tokens": 128,
+   "finish": "length",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge, a special fluid ca"
+  },
+  {
+   "prompt": "structured",
+   "tokens": 87,
+   "finish": "stop",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"p"
+  },
+  {
+   "prompt": "math",
+   "tokens": 128,
+   "finish": "length",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "## Finding the Trip Duration\n\n**Step 1: Hours difference**\nFrom 9:40 to 13:05 \u2192 13:05 \u2212 9:40\n\n**Step 2: Subtract hours**"
+  },
+  {
+   "prompt": "multilingual",
+   "tokens": 104,
+   "finish": "stop",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "**German:** Die Sitzung wird wegen des Feiertags auf den Donnerstagvormittag\u2026 \u2014 no, on the **Donnerstag-Nachmittag** ver"
+  },
+  {
+   "prompt": "tools",
+   "tokens": 108,
+   "finish": "stop",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "```bash\npython -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Notes:**\n\n- `python -m venv myenv` \u2014 "
+  }
+ ],
+ "solo": {
+  "code": {
+   "text": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"Merge two sorted lists into a single sorted list.\n\n    Takes two already-sorted lists and combines them into one\n    sorted list using an efficient two-pointer approach.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>>",
+   "tokens": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"Merge two sorted lists into a single sorted list.\n\n    Takes two already-sorted lists and combines them into one\n    sorted list using an efficient two-pointer approach.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>>",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 47,
+    "completion_tokens": 128,
+    "total_tokens": 175,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 3.091
+  },
+  "prose": {
+   "text": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge, a special fluid called refrigerant circulates through a coil and evaporates into a gas, and this phase change absorbs heat from the food and air around it\u2014basically stealing warmth to fuel its transformation. A compressor then squeezes that gas tightly, which raises its temperature above the warmth of the room outside your kitchen. Now that the refrigerant is hotter than the surrounding air, it flows through coils on the back or bottom of the fridge and releases its captured heat into the room, condensing back into a liquid. That liquid then",
+   "tokens": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge, a special fluid called refrigerant circulates through a coil and evaporates into a gas, and this phase change absorbs heat from the food and air around it\u2014basically stealing warmth to fuel its transformation. A compressor then squeezes that gas tightly, which raises its temperature above the warmth of the room outside your kitchen. Now that the refrigerant is hotter than the surrounding air, it flows through coils on the back or bottom of the fridge and releases its captured heat into the room, condensing back into a liquid. That liquid then",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 128,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.801
+  },
+  "structured": {
+   "text": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "tokens": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "n_tokens": 87,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 87,
+    "total_tokens": 130,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 1.773
+  },
+  "math": {
+   "text": "## Finding the Trip Duration\n\n**Step 1: Hours difference**\nFrom 9:40 to 13:05 \u2192 13:05 \u2212 9:40\n\n**Step 2: Subtract hours**\n13 \u2212 9 = 4 hours, but we need to account for the minutes (05 \u2212 40 is negative), so borrow 1 hour:\n\n\u2192 12:65 \u2212 9:40\n\n**Step 3: Subtract minutes**\n65 \u2212 40 = 25 minutes\n\n**Step 4: Subtract hours",
+   "tokens": "## Finding the Trip Duration\n\n**Step 1: Hours difference**\nFrom 9:40 to 13:05 \u2192 13:05 \u2212 9:40\n\n**Step 2: Subtract hours**\n13 \u2212 9 = 4 hours, but we need to account for the minutes (05 \u2212 40 is negative), so borrow 1 hour:\n\n\u2192 12:65 \u2212 9:40\n\n**Step 3: Subtract minutes**\n65 \u2212 40 = 25 minutes\n\n**Step 4: Subtract hours",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 128,
+    "total_tokens": 183,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.606
+  },
+  "multilingual": {
+   "text": "**German:** Die Sitzung wird wegen des Feiertags auf den Donnerstagvormittag\u2026 \u2014 no, on the **Donnerstag-Nachmittag** verschoben.\n\nClean version:\n\n**German:** \u201eDie Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verschoben.\"\nBetter: \u201eWegen des Feiertags wird die Sitzung auf den Donnerstag-Nachmittag verlegt.\"\n\n**French:** \u201eLa r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.\"",
+   "tokens": "**German:** Die Sitzung wird wegen des Feiertags auf den Donnerstagvormittag\u2026 \u2014 no, on the **Donnerstag-Nachmittag** verschoben.\n\nClean version:\n\n**German:** \u201eDie Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verschoben.\"\nBetter: \u201eWegen des Feiertags wird die Sitzung auf den Donnerstag-Nachmittag verlegt.\"\n\n**French:** \u201eLa r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.\"",
+   "n_tokens": 104,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 42,
+    "completion_tokens": 104,
+    "total_tokens": 146,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.117
+  },
+  "tools": {
+   "text": "```bash\npython -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Notes:**\n\n- `python -m venv myenv` \u2014 Creates a virtual environment named `myenv` in the current directory.\n- `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS). On Windows, use `myenv\\Scripts\\activate`.\n- `pip install requests` \u2014 Installs the `requests` package inside the activated environment.",
+   "tokens": "```bash\npython -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Notes:**\n\n- `python -m venv myenv` \u2014 Creates a virtual environment named `myenv` in the current directory.\n- `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS). On Windows, use `myenv\\Scripts\\activate`.\n- `pip install requests` \u2014 Installs the `requests` package inside the activated environment.",
+   "n_tokens": 108,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 108,
+    "total_tokens": 152,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.199
+  }
+ },
+ "concurrent": {
+  "code": {
+   "text": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"Merge two sorted lists into a single sorted list.\n\n    Takes two already-sorted lists and combines them into one\n    sorted list using an efficient two-pointer approach.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>>",
+   "tokens": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"Merge two sorted lists into a single sorted list.\n\n    Takes two already-sorted lists and combines them into one\n    sorted list using an efficient two-pointer approach.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>>",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 47,
+    "completion_tokens": 128,
+    "total_tokens": 175,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 4.662
+  },
+  "prose": {
+   "text": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge, a special fluid called refrigerant circulates through a coil and evaporates into a gas, and this phase change absorbs heat from the food and air around it\u2014basically stealing warmth to fuel its transformation. A compressor then squeezes that gas tightly, which raises its temperature above the warmth of the room outside your kitchen. Now that the refrigerant is hotter than the surrounding air, it flows through coils on the back or bottom of the fridge and releases its captured heat into the room, condensing back into a liquid. That liquid then",
+   "tokens": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge, a special fluid called refrigerant circulates through a coil and evaporates into a gas, and this phase change absorbs heat from the food and air around it\u2014basically stealing warmth to fuel its transformation. A compressor then squeezes that gas tightly, which raises its temperature above the warmth of the room outside your kitchen. Now that the refrigerant is hotter than the surrounding air, it flows through coils on the back or bottom of the fridge and releases its captured heat into the room, condensing back into a liquid. That liquid then",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 128,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 4.662
+  },
+  "structured": {
+   "text": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "tokens": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "n_tokens": 87,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 87,
+    "total_tokens": 130,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 3.382
+  },
+  "math": {
+   "text": "## Finding the Trip Duration\n\n**Step 1: Hours difference**\nFrom 9:40 to 13:05 \u2192 13:05 \u2212 9:40\n\n**Step 2: Subtract hours**\n13 \u2212 9 = 4 hours, but we need to account for the minutes (05 \u2212 40 is negative), so borrow 1 hour:\n\n\u2192 12:65 \u2212 9:40\n\n**Step 3: Subtract minutes**\n65 \u2212 40 = 25 minutes\n\n**Step 4: Subtract hours",
+   "tokens": "## Finding the Trip Duration\n\n**Step 1: Hours difference**\nFrom 9:40 to 13:05 \u2192 13:05 \u2212 9:40\n\n**Step 2: Subtract hours**\n13 \u2212 9 = 4 hours, but we need to account for the minutes (05 \u2212 40 is negative), so borrow 1 hour:\n\n\u2192 12:65 \u2212 9:40\n\n**Step 3: Subtract minutes**\n65 \u2212 40 = 25 minutes\n\n**Step 4: Subtract hours",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 128,
+    "total_tokens": 183,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 4.661
+  },
+  "multilingual": {
+   "text": "**German:** Die Sitzung wird wegen des Feiertags auf den Donnerstagvormittag\u2026 \u2014 no, on the **Donnerstag-Nachmittag** verschoben.\n\nClean version:\n\n**German:** \u201eDie Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verschoben.\"\nBetter: \u201eWegen des Feiertags wird die Sitzung auf den Donnerstag-Nachmittag verlegt.\"\n\n**French:** \u201eLa r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.\"",
+   "tokens": "**German:** Die Sitzung wird wegen des Feiertags auf den Donnerstagvormittag\u2026 \u2014 no, on the **Donnerstag-Nachmittag** verschoben.\n\nClean version:\n\n**German:** \u201eDie Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verschoben.\"\nBetter: \u201eWegen des Feiertags wird die Sitzung auf den Donnerstag-Nachmittag verlegt.\"\n\n**French:** \u201eLa r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.\"",
+   "n_tokens": 104,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 42,
+    "completion_tokens": 104,
+    "total_tokens": 146,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 3.973
+  },
+  "tools": {
+   "text": "```bash\npython -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Notes:**\n\n- `python -m venv myenv` \u2014 Creates a virtual environment named `myenv` in the current directory.\n- `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS). On Windows, use `myenv\\Scripts\\activate`.\n- `pip install requests` \u2014 Installs the `requests` package inside the activated environment.",
+   "tokens": "```bash\npython -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Notes:**\n\n- `python -m venv myenv` \u2014 Creates a virtual environment named `myenv` in the current directory.\n- `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS). On Windows, use `myenv\\Scripts\\activate`.\n- `pip install requests` \u2014 Installs the `requests` package inside the activated environment.",
+   "n_tokens": 108,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 108,
+    "total_tokens": 152,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 4.105
+  }
+ }
+}

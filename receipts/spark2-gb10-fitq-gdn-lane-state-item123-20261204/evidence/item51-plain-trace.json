@@ -1,0 +1,99 @@
+{
+  "per_lane_count": {
+    "2": {
+      "launches": 2340,
+      "mean_us": 21.173155128205128,
+      "median_us": 20.416,
+      "duration_p10_us": 18.112,
+      "duration_p90_us": 25.12,
+      "state_read_plus_write_bytes_if_in_place": 8388608,
+      "logical_state_GBps_at_median": 410.88401253918494,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    },
+    "3": {
+      "launches": 1800,
+      "mean_us": 38.76944,
+      "median_us": 40.864,
+      "duration_p10_us": 27.488,
+      "duration_p90_us": 46.656,
+      "state_read_plus_write_bytes_if_in_place": 12582912,
+      "logical_state_GBps_at_median": 307.92169146436964,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    },
+    "4": {
+      "launches": 720,
+      "mean_us": 58.91528888888889,
+      "median_us": 62.816,
+      "duration_p10_us": 42.56,
+      "duration_p90_us": 68.832,
+      "state_read_plus_write_bytes_if_in_place": 16777216,
+      "logical_state_GBps_at_median": 267.0850738665308,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    },
+    "5": {
+      "launches": 1800,
+      "mean_us": 75.46952888888889,
+      "median_us": 79.52,
+      "duration_p10_us": 58.5952,
+      "duration_p90_us": 85.76,
+      "state_read_plus_write_bytes_if_in_place": 20971520,
+      "logical_state_GBps_at_median": 263.7263581488934,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    },
+    "6": {
+      "launches": 2340,
+      "mean_us": 95.05025641025641,
+      "median_us": 98.47999999999999,
+      "duration_p10_us": 79.1072,
+      "duration_p90_us": 104.76480000000001,
+      "state_read_plus_write_bytes_if_in_place": 25165824,
+      "logical_state_GBps_at_median": 255.54248578391557,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    },
+    "7": {
+      "launches": 1980,
+      "mean_us": 114.13748686868686,
+      "median_us": 116.832,
+      "duration_p10_us": 99.456,
+      "duration_p90_us": 123.70880000000002,
+      "state_read_plus_write_bytes_if_in_place": 29360128,
+      "logical_state_GBps_at_median": 251.3021090112298,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    },
+    "8": {
+      "launches": 39420,
+      "mean_us": 132.43130337392188,
+      "median_us": 135.136,
+      "duration_p10_us": 119.35999999999999,
+      "duration_p90_us": 140.384,
+      "state_read_plus_write_bytes_if_in_place": 33554432,
+      "logical_state_GBps_at_median": 248.3012076722709,
+      "registers_per_thread": 64,
+      "static_shared_bytes_reported_by_nsys": 0,
+      "dynamic_shared_bytes_reported_by_nsys": 0,
+      "local_bytes_per_thread": 0
+    }
+  },
+  "linear_fit_lanes_4_to_8": {
+    "median_us_added_per_lane": 18.1952,
+    "logical_state_GBps": 230.517059444249
+  }
+}

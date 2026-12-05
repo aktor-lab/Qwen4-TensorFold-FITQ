@@ -1,0 +1,23 @@
+{
+  "id": "tensorfold-spark2-gb10-fitq4p0-item137-dflash2-fitq6-drafter-keep",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-4.00bpw-r4096 target; DFlash2 drafter FITQ-6.00bpw (t6) vs BF16",
+  "bottleneck_class": "memory_bandwidth",
+  "lever": "precision_quant",
+  "knob": "--drafter Morrowmake/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw-Morrowmake@df32b98 (.fitq sha256 d93c0dcd...; 47 t6 linears, 0.28 GiB) vs RadixArk/Qwen4-35B-A3B-Dflash2 BF16 (0.51 GiB); same TensorFold dd2cfe0a binary (b7919e54), PLAIN_STREAMS=12, PLE_HOLD=anon.",
+  "baseline": "BF16 drafter, Spark2 cold ABBA, 8,192-ID prompts x 128 IDs: active-span 69.78/44.55/41.17 tok/s at c=1/4/8; summed per-stream 69.78/104.45/146.93; tokens/round 1.878/1.767/1.752; TTFT 2.900/8.302/19.78 s.",
+  "candidate": "FITQ 6.00-bpw drafter: active-span 75.29/44.88/41.42; summed per-stream 75.29/108.00/150.24; tokens/round 1.878/1.760/1.750; TTFT 2.894/8.306/19.73 s.",
+  "delta": "c=1 +7.62% (95% +4.05..+8.92%); c=4 active +0.75% (-0.15..+1.35%), summed +3.40% (+1.09..+3.86%); c=8 active +0.22% (-0.65..+0.96%), summed +1.96% (+0.25..+2.65%). Accept length and TTFT unchanged.",
+  "verdict": "KEEP",
+  "mechanistic_why": "The DFlash2 drafter is weight-read bound on GB10 LPDDR5X; t6 FITQ cuts its resident weights from 0.51 to 0.28 GiB, saving ~1.6 ms per c=1 round (27.9 -> 26.3 ms) with identical acceptance. At c>=4 the target verify dominates the round, so the saving shrinks to 2-3% of per-stream decode.",
+  "reusable_rule": "Quantize DFlash2 drafters to ~6 bpw FITQ on bandwidth-bound unified-memory cards: acceptance is unchanged and c=1 gains scale with drafter-bytes / round-bytes. Expect gains to fade as concurrency grows and target verify dominates.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/item137-spark2-dflash2-fitq-6bpw-drafter-ab-20261204/README.md, speed/abba-summary.json, parity/parity-b-128.json",
+  "quality_impact": "96/96 parity requests (12,288 IDs) matched the plain-target oracle exactly at c=1/4/8; 234/234 ABBA rows (29,952 IDs) matched A1. Zero memguard trips in 7 servers.",
+  "tags": ["qwen4", "fitq", "dflash2", "drafter-quant", "sm121", "abba", "spark2"],
+  "notes": "Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Upstream HF repo withdrawn (401) mid-run; SHA-verified copy taken from Spark4 Item 134 staging. Re-confirm licence before redistribution. Scoped to the 4.00-bpw r4096 target on Spark2."
+}

@@ -1,0 +1,114 @@
+{
+  "file": "/home/lasse/runs/20261204-item162-fitq-df2-4p0-ab/drafter-fitq-4p00/drafter.fitq",
+  "bytes": 388713920,
+  "records": 128,
+  "max_rot_in": 2048,
+  "n_rot_in_over_4096": 0,
+  "kinds": {
+    "signs": 47,
+    "t4": 47,
+    "exact": 34
+  },
+  "drafter_meta": {
+    "effort": "1x",
+    "linear": "t4",
+    "linear_re": "(^|\\.)(fc\\d*|[a-z_]*proj[a-z_]*|w[123]|dense)\\.weight$",
+    "source": {
+      "config": {
+        "architectures": [
+          "DFlash2DraftModel"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "attention_sink_bias": false,
+        "block_size": 8,
+        "bos_token_id": null,
+        "dflash_config": {
+          "attention_mode": "gqa",
+          "attention_sink_bias": false,
+          "attention_value_scale": null,
+          "block_size": 8,
+          "conv_group_size": 16,
+          "conv_kernel_size": 2,
+          "final_logit_softcapping": null,
+          "mask_token": "<|MASK|>",
+          "mask_token_id": 248077,
+          "num_target_layers": null,
+          "output_multiplier": 1.0,
+          "projector_type": null,
+          "selector_rank": 256,
+          "selector_top_k": 16,
+          "target_layer_ids": [
+            19,
+            23,
+            27,
+            31,
+            35
+          ]
+        },
+        "draft_vocab_size": 248320,
+        "dtype": "bfloat16",
+        "eos_token_id": null,
+        "has_embed_tokens": false,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 2048,
+        "initializer_range": 0.02,
+        "intermediate_size": 6144,
+        "is_causal": true,
+        "is_neox_style": true,
+        "layer_types": [
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention",
+          "sliding_attention"
+        ],
+        "max_position_embeddings": 1048576,
+        "max_window_layers": 5,
+        "model_type": "qwen3",
+        "num_attention_heads": 16,
+        "num_hidden_layers": 5,
+        "num_key_value_heads": 2,
+        "num_target_layers": null,
+        "pad_token_id": null,
+        "partial_rotary_factor": 1.0,
+        "rms_norm_eps": 1e-06,
+        "rope_is_neox_style": true,
+        "rope_parameters": {
+          "partial_rotary_factor": 1.0,
+          "rope_theta": 10000000,
+          "rope_type": "default",
+          "use_fope": false
+        },
+        "rope_scaling": {
+          "partial_rotary_factor": 1.0,
+          "rope_theta": 10000000,
+          "rope_type": "default",
+          "use_fope": false
+        },
+        "rope_theta": 10000000,
+        "sliding_window": 2048,
+        "specforge_artifact": {
+          "converter_version": 1,
+          "format": "sglang",
+          "sglang_commit": "c19e9c7d19a873498c4fee1d789596c1a2b6e6f0",
+          "version": 1
+        },
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "use_gemma_norm": false,
+        "use_sliding_window": true,
+        "vocab_size": 248320
+      },
+      "config_sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f",
+      "headers_sha256": "b0dcea0266992112e6e602f5d68e9528044e85008a99ee81bbffe5325901633d",
+      "prefix": ""
+    },
+    "statistics": null,
+    "target": {
+      "config_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "model_type": "qwen4_moe"
+    }
+  }
+}

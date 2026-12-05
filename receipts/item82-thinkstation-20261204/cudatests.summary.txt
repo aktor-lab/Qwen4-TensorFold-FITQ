@@ -1,0 +1,10 @@
+RESULT driver CUDA 13000, device NVIDIA RTX PRO 6000 Blackwell Workstation Edition, sm_120, 188 SMs, 97247 MiB total, 96688 MiB free, kernels embedded true
+rc_info=0
+SUMMARY fitq 62 kernels: 62 pass gates 1-4, 0 fail; 19 controls: 19 red as planted, 0 missed
+rc_fitq-contract=0 wall=109.7s
+rc_qwen4=0 wall=0.4s
+rc_route-rows=0 wall=0.4s
+rc_experts-rows=0 wall=0.3s
+rc_act-rows=0 wall=5.7s
+rc_block=0 wall=1.2s
+rc_absorb-batch=0 wall=0.6s

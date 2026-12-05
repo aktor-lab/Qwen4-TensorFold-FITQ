@@ -1,0 +1,148 @@
+{
+  "sm_121a": {
+    "fn_gdn_lanes_front_p": {
+      "registers": 34,
+      "stack_bytes": 0,
+      "static_smem_bytes": 3072,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_gdn_lanes_chain_p": {
+      "registers": 64,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_gdn_lanes_norm_p": {
+      "registers": 36,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1552,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_ple_conv_lanes": {
+      "registers": 25,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_ple_shift_lanes": {
+      "registers": 40,
+      "stack_bytes": 32,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    }
+  },
+  "sm_120a": {
+    "fn_gdn_lanes_front_p": {
+      "registers": 34,
+      "stack_bytes": 0,
+      "static_smem_bytes": 3072,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_gdn_lanes_chain_p": {
+      "registers": 64,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_gdn_lanes_norm_p": {
+      "registers": 36,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1552,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_ple_conv_lanes": {
+      "registers": 25,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_ple_shift_lanes": {
+      "registers": 40,
+      "stack_bytes": 32,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    }
+  },
+  "sm_121a_attention": {
+    "fn_attn_prep8_lanes": {
+      "registers": 38,
+      "stack_bytes": 32,
+      "static_smem_bytes": 1152,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_qsa_pool_lanes": {
+      "registers": 40,
+      "stack_bytes": 32,
+      "static_smem_bytes": 2176,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_qsa_scores_lanes": {
+      "registers": 218,
+      "stack_bytes": 0,
+      "static_smem_bytes": 17408,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_qsa_scores_lanes1": {
+      "registers": 88,
+      "stack_bytes": 0,
+      "static_smem_bytes": 3072,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_qsa_scores_lanes2": {
+      "registers": 106,
+      "stack_bytes": 0,
+      "static_smem_bytes": 5120,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_qsa_scores_lanes4": {
+      "registers": 149,
+      "stack_bytes": 0,
+      "static_smem_bytes": 9216,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_attn_chunks_lanes": {
+      "registers": 72,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1792,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_attn_chunks_pairs8_lanes": {
+      "registers": 104,
+      "stack_bytes": 16,
+      "static_smem_bytes": 2048,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_attn_merge_lanes": {
+      "registers": 32,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    },
+    "fn_attn_merge_gate_lanes": {
+      "registers": 40,
+      "stack_bytes": 0,
+      "static_smem_bytes": 1024,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0
+    }
+  }
+}

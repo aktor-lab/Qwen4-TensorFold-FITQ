@@ -1,0 +1,41 @@
+{
+  "MTP_vs_plain": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "DF2_vs_plain": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "MTP_vs_DF2": {
+    "equal": 48,
+    "of": 48,
+    "ids": 6144,
+    "mismatched": []
+  },
+  "internal_mismatches": {
+    "plain": [],
+    "m": [],
+    "d": []
+  },
+  "MTP_accept": {
+    "requests": 48,
+    "mean_tokens_per_round": 1.2551965424984566,
+    "acceptance_rate": 0.23065476190476192,
+    "drafted_per_round": 1.106400493928792,
+    "requests_with_rejections": 48
+  },
+  "DF2_accept": {
+    "requests": 48,
+    "mean_tokens_per_round": 1.844759891271519,
+    "acceptance_rate": 0.5101221958781689,
+    "drafted_per_round": 1.6559951676230746,
+    "requests_with_rejections": 48
+  },
+  "MTP_PASS": true,
+  "DF2_PASS": true
+}

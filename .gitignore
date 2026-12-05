@@ -1,0 +1,23 @@
+# Model weights and binaries
+*.safetensors
+*.fitq
+*.basalt
+*.bin
+*.pt
+*.pth
+*.gguf
+*.tar.gz
+*.tar.zst
+
+# Logs and scratch outputs
+*.log
+scratch/
+tmp/
+logs/
+
+# Python / environment artifacts
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store

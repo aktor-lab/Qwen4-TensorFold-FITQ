@@ -1,0 +1,2 @@
+info: fitq: 33166 records, 39991897344 payload bytes: payload verified 2026-12-04T09:39:10Z (record /home/lasse/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000006e63b5.rec); skipped
+tensorfold: the native CUDA engine cannot load /home/lasse/qwen4-fitq/out/Qwen4-35B-A3B-fitq-4p0-r4096 with its own glue kernels (FileNotFound)

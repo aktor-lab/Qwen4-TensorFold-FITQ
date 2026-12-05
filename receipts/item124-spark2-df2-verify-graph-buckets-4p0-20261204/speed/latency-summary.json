@@ -1,0 +1,78 @@
+{
+  "plain": {
+    "1": {
+      "a": {
+        "median_ttft_s": 2.8754170704632998,
+        "median_active_span_s": 2.38892454712186,
+        "median_active_span_agg_tok_s": 53.16199796828781
+      },
+      "b": {
+        "median_ttft_s": 2.8878381740069017,
+        "median_active_span_s": 2.3794776770519093,
+        "median_active_span_agg_tok_s": 53.373332171342604
+      }
+    },
+    "4": {
+      "a": {
+        "median_ttft_s": 8.177314377506264,
+        "median_active_span_s": 11.78907338611316,
+        "median_active_span_agg_tok_s": 43.090778406177634
+      },
+      "b": {
+        "median_ttft_s": 8.185723825590685,
+        "median_active_span_s": 11.804110609926283,
+        "median_active_span_agg_tok_s": 43.035855867252884
+      }
+    },
+    "8": {
+      "a": {
+        "median_ttft_s": 19.46008670295123,
+        "median_active_span_s": 24.535924582043663,
+        "median_active_span_agg_tok_s": 41.408672486312454
+      },
+      "b": {
+        "median_ttft_s": 19.3519921033876,
+        "median_active_span_s": 24.544660720042884,
+        "median_active_span_agg_tok_s": 41.39394113278438
+      }
+    }
+  },
+  "dflash2": {
+    "1": {
+      "a": {
+        "median_ttft_s": 2.908626631833613,
+        "median_active_span_s": 1.8277733130380511,
+        "median_active_span_agg_tok_s": 69.52849748773136
+      },
+      "b": {
+        "median_ttft_s": 2.894858276587911,
+        "median_active_span_s": 1.8427859614603221,
+        "median_active_span_agg_tok_s": 68.95941005405632
+      }
+    },
+    "4": {
+      "a": {
+        "median_ttft_s": 8.323872682638466,
+        "median_active_span_s": 11.489965062122792,
+        "median_active_span_agg_tok_s": 44.212550583459006
+      },
+      "b": {
+        "median_ttft_s": 8.337261020438746,
+        "median_active_span_s": 11.404142605955712,
+        "median_active_span_agg_tok_s": 44.54527993791102
+      }
+    },
+    "8": {
+      "a": {
+        "median_ttft_s": 19.790911532007158,
+        "median_active_span_s": 24.718795045046136,
+        "median_active_span_agg_tok_s": 41.102363392930656
+      },
+      "b": {
+        "median_ttft_s": 19.804695839527994,
+        "median_active_span_s": 24.741610612371005,
+        "median_active_span_agg_tok_s": 41.06447272243378
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "plain": {
+    "a1:b1": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "a1:b2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "a1:a2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "b1:b2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "b1:a2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "b2:a2": {
+      "requests": 60,
+      "mismatches": []
+    }
+  },
+  "dflash2": {
+    "a1:b1": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "a1:b2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "a1:a2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "b1:b2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "b1:a2": {
+      "requests": 60,
+      "mismatches": []
+    },
+    "b2:a2": {
+      "requests": 60,
+      "mismatches": []
+    }
+  }
+}

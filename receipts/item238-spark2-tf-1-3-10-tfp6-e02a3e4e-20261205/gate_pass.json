@@ -1,0 +1,54 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T04:42:19.967709+00:00",
+  "candidate": "e02a3e4e1a647ae44c0b546cf9257e3ee153a85c",
+  "track": "tensorfold",
+  "arch": "sm_121",
+  "tier": 2,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "FAIL",
+  "failed_stage": "stage1_perf",
+  "unlocks_abba_sweep": false,
+  "elapsed_s": 0.0053,
+  "stage1_perf": {
+    "passed": false,
+    "max_regression_pct": 2.0,
+    "cells": {
+      "8k_c1_tok_s": {
+        "champion": 53.43,
+        "candidate": 16.34,
+        "min_allowed": 52.3614,
+        "delta_pct": -69.418,
+        "passed": false
+      },
+      "8k_c8_tok_s": {
+        "champion": 136.54,
+        "candidate": 12.18,
+        "min_allowed": 133.8092,
+        "delta_pct": -91.08,
+        "passed": false
+      }
+    }
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 512
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 512
+      }
+    }
+  }
+}

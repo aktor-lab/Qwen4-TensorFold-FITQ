@@ -1,0 +1,20 @@
+{
+  "tf_fitq_moe_dn10_l3": {
+    "8": {
+      "grid_x": 1216,
+      "calls": 6351,
+      "routed_rows": 406464,
+      "total_ns": 664309152,
+      "ns_per_routed_row": 1634.361596598961
+    }
+  },
+  "tf_fitq_moe_gu10_l3": {
+    "8": {
+      "grid_x": 608,
+      "calls": 6351,
+      "routed_rows": 406464,
+      "total_ns": 1189774592,
+      "ns_per_routed_row": 2927.1339946465123
+    }
+  }
+}

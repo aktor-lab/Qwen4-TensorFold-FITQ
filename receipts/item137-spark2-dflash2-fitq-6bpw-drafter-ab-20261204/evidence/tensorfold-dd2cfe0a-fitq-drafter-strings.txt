@@ -1,0 +1,22 @@
+llama dflash2:  does not pair with served FITQ target: meta.drafter.target.weights_sha256: ; the target's is meta.drafter.target.config_sha256: meta.drafter.target.weights_sha256: not 64 lowercase hex digits'; the target's is ''
+dflash2: drafter from  (Apache-2.0), bf16 linears:  GiB of weights and  GiB of scratch on the device
+ is a FITQ drafter, but the served target is not a FITQ file: nothing to pair it with
+meta.sizes: not in a 1.0 headermeta.signature: not 64 lowercase hex digitsFITQ file refused: meta.weights_sha256: does not match the records
+FITQ file refused: meta.weights_sha256: not 64 lowercase hex digits
+meta.weights_sha256: not 64 lowercase hex digitsmeta.weights_sha256: does not match the recordsmeta.weights_sha256: missing integrity keyFITQ file refused: meta.weights_sha256: missing integrity key
+FITQ file refused: meta.weights_sha256: missing integrity key
+FITQ file refused: meta.weights_sha256: not 64 lowercase hex digits
+FITQ file refused: meta.weights_sha256: does not match the records
+--drafter: drafter model.fitq is a partial layer file, not a complete drafter
+DrafterTargetNotFitq
+DrafterFitqPartial
+dflash2: {s} is a FITQ drafter, but the served target is not a FITQ file: nothing to pair it with
+dflash2: drafter from {s} (Apache-2.0), bf16 linears: {d:.2} GiB of weights and {d:.2} GiB of scratch on the device
+dflash2: drafter from {s} (Apache-2.0), FITQ linears ({d} plain8, {d} {s}): {d:.2} GiB of FITQ matrices and kit, {d:.2} GiB of exact tensors and {d:.2} GiB of scratch on the device
+dflash2: drafter from {s} (Apache-2.0), linears at {d} bits, {d:.2} GiB on the device
+--drafter: FITQ drafter does not pair with the served FITQ target's weights_sha256
+error.DrafterTargetNotFitq
+error.DrafterFitqPartial
+weights_sha256
+error.DrafterFitqPartial
+error.DrafterTargetNotFitq

@@ -1,0 +1,50 @@
+{
+  "plain": {
+    "32": {
+      "requests": 48,
+      "integer_ids": 1536,
+      "exact_by_concurrency": {
+        "c1": 16,
+        "c4": 16,
+        "c8": 16
+      },
+      "requests_with_rejected_drafts": 0,
+      "distinct_drafted_accepted_pairs": 0
+    },
+    "128": {
+      "requests": 48,
+      "integer_ids": 6144,
+      "exact_by_concurrency": {
+        "c1": 16,
+        "c4": 16,
+        "c8": 16
+      },
+      "requests_with_rejected_drafts": 0,
+      "distinct_drafted_accepted_pairs": 0
+    }
+  },
+  "dflash2": {
+    "32": {
+      "requests": 48,
+      "integer_ids": 1536,
+      "exact_by_concurrency": {
+        "c1": 16,
+        "c4": 16,
+        "c8": 16
+      },
+      "requests_with_rejected_drafts": 48,
+      "distinct_drafted_accepted_pairs": 34
+    },
+    "128": {
+      "requests": 48,
+      "integer_ids": 6144,
+      "exact_by_concurrency": {
+        "c1": 16,
+        "c4": 16,
+        "c8": 16
+      },
+      "requests_with_rejected_drafts": 48,
+      "distinct_drafted_accepted_pairs": 41
+    }
+  }
+}

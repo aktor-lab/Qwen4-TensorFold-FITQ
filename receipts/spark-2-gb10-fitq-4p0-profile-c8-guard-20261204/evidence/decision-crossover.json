@@ -1,0 +1,21 @@
+{
+  "id": "tensorfold-spark2-fitq-4p0-item86-dflash2-crossover",
+  "date": "2026-12-04",
+  "hardware": "spark-gb10",
+  "sm_arch": "sm_121",
+  "engine": "tensorfold",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "moe-hybrid-gdn",
+  "quant": "FITQ-4.00bpw-24gb-spark-r4096",
+  "bottleneck_class": "concurrency_scaling",
+  "lever": "speculative_decoding",
+  "knob": "DFlash2 default versus --drafter off on TensorFold e8d655b38, calibrated 8K, 256 output tokens, c=1..8, Spark 2 lease 5. c5..7 repeated in reverse cold order.",
+  "baseline": "Plain pooled aggregate decode for c1 through c8: 53.36/62.45/64.70/66.79/68.41/68.99/69.90/70.82 tok/s.",
+  "candidate": "DFlash2 pooled aggregate decode for c1 through c8: 67.16/67.49/67.59/67.64/68.32/68.59/69.54/69.93 tok/s.",
+  "delta": "First pooled loss at c5, -0.12%. Pooled plain lead at c5, c6, c7, c8. Prose first loss at c5; c8 DFlash2 changes for code/prose/structured +2.23%/-1.90%/-1.26%.",
+  "verdict": "CONDITIONAL",
+  "mechanistic_why": "At c8 the draft verifier handles 16\u201327 rows for eight active requests, and graph-attributed kernel coverage fell to 24.1% versus the plain round graph's 99.4%. This overhead near saturation offsets the saved target rounds for some workloads, while code retained a throughput lead.",
+  "reusable_rule": "Enable DFlash2 for c1\u20134 on this GB10 FITQ pack and measure the actual workload mix from c5 upward before choosing a fixed threshold. Use both E2E and common decode-window rates when prefill is staggered.",
+  "evidence_ref": "Maxrio9/qwen4-fitq-recipes receipts/spark-2-gb10-fitq-4p0-profile-c8-guard-20261204/evidence/crossover-all.json and profile-summary.json. Equal collaborators Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).",
+  "quality_impact": "252/252 256-token greedy results matched exactly."
+}

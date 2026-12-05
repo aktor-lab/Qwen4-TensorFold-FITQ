@@ -1,0 +1,6 @@
+98378b86789e79057f51df626c98aa53492b758d
+ M fitq/convert/arch.py
+ M fitq/convert/hout.py
+ M fitq/convert/runtime/build.py
+ M fitq/convert/settings.py
+7a1109459e772845ee3cfe509f2d5d3e1fb16bbb3d9635dc2da1d30f8fdff74f  -

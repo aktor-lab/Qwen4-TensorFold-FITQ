@@ -1,0 +1,90 @@
+Generating SQLite file /home/lasse/qwen4-fitq/runs/tf-fitq-profile-item51/nsys_plain_c1.sqlite from /home/lasse/qwen4-fitq/runs/tf-fitq-profile-item51/nsys_plain_c1.nsys-rep
+Processing [/home/lasse/qwen4-fitq/runs/tf-fitq-profile-item51/nsys_plain_c1.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-armv8/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+17.2,11906163456,173475,68633.3,45536.0,24384,605664,52239.3,tf_fitq_dec_plain8_16
+16.2,11227611416,186917,60067.4,10848.0,10080,2617472,194395.5,tf_fitq_dec_plain8_u1
+6.5,4511265783,168740,26735.0,25376.0,4640,212768,12300.2,"void tf_qmmf::qmmf_kernel<(int)4, (int)16, (int)32, (int)1, (int)4, (int)4, (bool)0, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+6.0,4186005651,183840,22769.8,13856.0,12832,237568,13019.7,tf_fitq_dec_narrow_plain8_1
+5.3,3639201984,61280,59386.5,58752.0,42656,258656,5155.7,tf_fitq_moe_u1_w6o2_gu
+4.6,3208690043,186114,17240.5,896.0,736,424864,25501.8,fn_copy_cols
+3.7,2590823392,930,2785831.6,3248928.0,407168,4167520,938703.7,fn_attn_fused8
+3.3,2266600992,582,3894503.4,4044464.0,2842400,5693024,487671.3,tf_fitq_pre8_t4
+2.8,1939854237,62034,31270.8,2368.0,2176,4580864,332904.0,fn_hc_writeback_moe
+2.8,1922513471,124074,15494.9,8192.0,7968,1435264,81769.7,tf_fitq_rot_4096_128
+2.5,1763358656,61280,28775.4,28224.0,23584,173408,2920.7,tf_fitq_moe_u1_w4o3_dn
+2.4,1683676064,360,4676878.0,4899616.0,3734752,5951456,519223.3,fn_gdn_chain_tpr_short
+2.4,1652955520,474,3487247.9,3661712.0,2775936,4298976,386427.2,tf_fitq_moe_out
+1.8,1264621664,348,3633970.3,3651008.0,2873120,5512896,445005.6,tf_fitq_pre8_t3p5
+1.8,1215437184,1354,897664.1,1328160.0,4512,1618848,588412.4,fn_hc_dense_mix_lut_smem_opt
+1.5,1066836416,1354,787914.6,1162432.0,3840,1361472,517982.3,fn_hc_normalize_rows
+1.4,998761563,124265,8037.4,7552.0,7136,164480,2886.4,"void tf_qmmf::qmmf_kernel<(int)4, (int)16, (int)32, (int)1, (int)4, (int)4, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+1.4,996928991,127170,7839.3,5152.0,2784,2026112,47255.5,tf_fitq_rot_2048_16
+1.2,850016831,15340,55411.8,60160.0,30464,197408,16476.9,"void tf_qmmf::qmmf_kernel<(int)4, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+1.1,782473626,46530,16816.5,1984.0,1760,3113408,167855.2,fn_gdn_front
+1.1,767922366,62034,12379.1,1920.0,1728,2084032,119537.5,fn_hc_writeback_bf16
+1.1,767523744,62034,12372.6,3360.0,2592,1670720,102322.0,tf_fitq_moe_act_512_8
+1.0,696798976,954,730397.2,746944.0,617056,916672,52231.6,"void tf_qmmf::qmmf_kernel<(int)4, (int)64, (int)64, (int)1, (int)4, (int)4, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+1.0,666560256,61360,10863.1,10336.0,9312,146592,2192.4,tf_qmmf_shared16_half
+0.9,603452731,62040,9726.8,5024.0,4736,780832,52505.0,tf_fitq_rot_4096_32
+0.8,519793982,46530,11171.2,1600.0,1536,1569856,107896.4,fn_gdn_norm
+0.7,472225440,1068,442158.7,382896.0,284896,1614176,208464.2,"void tf_qmmf::qmmf_kernel<(int)4, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.7,455000318,46170,9854.9,9504.0,9248,109696,2647.0,fn_gdn_rows
+0.6,430243645,61360,7011.8,6816.0,6432,75616,1293.9,tf_route_logits_slice
+0.6,419319200,15340,27335.0,26848.0,4512,105888,4098.4,fn_attn_chunks_pairs8
+0.6,388035261,125619,3089.0,2080.0,1664,330656,11441.2,fn_hc_reduce_act
+0.4,289187742,124074,2330.8,2144.0,1984,118400,1924.4,tf_fitq_rot_256_8
+0.4,284105887,19020,14937.2,12128.0,960,81600,8845.2,fn_qsa_select_fast
+0.4,282119739,124265,2270.3,2240.0,2048,48768,387.6,fn_hc_dense_mix8
+0.4,257749472,634,406544.9,505520.0,11744,986624,239631.4,tf_qmmf_shared64
+0.4,243256825,124265,1957.6,1856.0,1696,90208,981.9,fn_hc_normalize_cols
+0.3,176484192,15510,11378.7,3104.0,3040,1499680,93246.0,fn_attn_prep8
+0.2,165726138,62034,2671.5,2464.0,2368,132576,2083.7,tf_route_topk_warp
+0.2,143107648,474,301914.9,299200.0,248096,679392,53651.0,tf_route_logits_wide
+0.2,126806776,124074,1022.0,864.0,672,110144,1850.1,tf_bf16_to_f32_kernel
+0.2,118970758,62034,1917.8,1152.0,832,176288,6790.8,fn_shared_swiglu
+0.2,111766400,120,931386.7,975392.0,743744,1158752,102391.3,fn_attn_gate
+0.1,98006427,48081,2038.4,1856.0,1632,136704,1074.2,fn_shift_window
+0.1,94216156,15300,6157.9,5984.0,5824,80096,1433.8,fn_qsa_scores_r1
+0.1,85289440,474,179935.5,185344.0,140416,306944,26319.6,tf_fitq_moe_table
+0.1,84224992,20480,4112.5,3872.0,2080,134848,1948.7,tf_fitq_repack
+0.1,73972800,1532,48285.1,47648.0,46432,111744,3635.4,fn_round_argmax
+0.1,73558752,18,4086597.3,4172240.0,3287104,5496064,564872.4,tf_fitq_pre8_t5
+0.1,66923136,360,185897.6,192768.0,144448,360768,22208.4,"void tf_qmmf::qmmf_kernel<(int)4, (int)64, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.1,62450975,15390,4057.9,4032.0,1984,241504,2161.7,fn_attn_merge_gate
+0.1,60479520,140,431996.6,453024.0,213536,621568,99356.1,tf_fitq_moe_guv_t3p5
+0.1,55954143,1551,36076.2,20512.0,19552,2418656,169755.8,fn_ple_gate
+0.1,52193056,1551,33651.2,4384.0,4288,4895232,327844.1,fn_ple_conv
+0.1,45474592,185,245808.6,250464.0,115232,458880,63041.5,tf_fitq_moe_dnv_t4
+0.1,41723936,2710,15396.3,14336.0,10272,65344,4273.4,fn_qsa_scores_tc
+0.0,32153728,484,66433.3,21952.0,16000,233088,65187.4,tf_fitq_dec_plain8_8p
+0.0,31136928,60,518948.8,530800.0,274496,739168,114881.5,tf_fitq_moe_guv_t4
+0.0,30348288,3102,9783.5,1184.0,1088,1694656,106047.4,fn_hc_writeback0
+0.0,30165408,1551,19449.0,10688.0,8160,1117920,91675.7,fn_ngram_rows
+0.0,29049695,1545,18802.4,18464.0,18112,40768,1842.9,"void tf_qmmf::qmmf_kernel<(int)4, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)0, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.0,26655262,15510,1718.6,928.0,864,31936,1503.9,fn_qsa_pool
+0.0,20071968,480,41816.6,29648.0,22816,177856,21864.4,tf_fitq_dec_plain8_8
+0.0,16143616,273,59134.1,11072.0,5056,4834912,293605.2,tf_fitq_repack_u8
+0.0,16075136,480,33489.9,18432.0,16832,114336,23642.8,"void tf_qmmf::qmmf_kernel<(int)4, (int)64, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.0,13514880,56,241337.1,246544.0,192288,293216,25734.1,tf_fitq_moe_gu_t3p5
+0.0,12433120,1551,8016.2,2144.0,1984,697408,57544.3,tf_embed_rows_int8row_copies
+0.0,11769600,242,48634.7,13424.0,12352,188896,49737.4,tf_fitq_dec_plain8_p3_2
+0.0,9997216,241,41482.2,24384.0,13984,150208,36434.3,tf_fitq_dec_plain8_4c
+0.0,9899424,74,133776.0,133664.0,105088,172224,17151.3,tf_fitq_moe_dn_t4
+0.0,8807584,474,18581.4,18816.0,14816,69280,3310.9,"tf_experts::plan_offsets(int, int, int, int *, int *, int *)"
+0.0,8523488,320,26635.9,24608.0,24352,82144,7624.9,"void tf_qmmf::qmmf_kernel<(int)4, (int)64, (int)64, (int)1, (int)4, (int)4, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.0,7938016,50,158760.3,170592.0,4800,450944,89922.7,fn_attn_chunks_one8
+0.0,6888608,24,287025.3,270896.0,219104,396192,52446.4,tf_fitq_moe_gu_t4
+0.0,6490176,240,27042.4,15952.0,14400,92800,15850.5,tf_fitq_dec_narrow_plain8_2
+0.0,3727456,10,372745.6,394224.0,192128,437888,78469.2,tf_fitq_moe_dnv_t5
+0.0,3697696,200,18488.5,15072.0,14656,102176,12410.1,tf_route_logits
+0.0,3103008,474,6546.4,6400.0,5888,18976,877.1,"tf_experts::plan_rank(const int *, int, int, int *, int *)"
+0.0,2700416,120,22503.5,14240.0,9024,76608,15876.4,"void tf_qmmf::qmmf_kernel<(int)4, (int)32, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.0,2452928,474,5175.0,5024.0,3424,21792,1462.6,"tf_experts::plan_scatter(const int *, int, int, const int *, const int *, int *)"
+0.0,1309888,80,16373.6,15488.0,15296,50656,4436.6,"void tf_qmmf::qmmf_kernel<(int)4, (int)32, (int)64, (int)1, (int)4, (int)4, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, float, void *, float *, int, int, int, int, int, int, int)"
+0.0,1134496,280,4051.8,3616.0,2720,31456,2629.0,tf_plan_kernel_wm
+0.0,957056,5,191411.2,199712.0,113280,227968,45741.9,tf_fitq_moe_dnv_t3p5
+0.0,840608,4,210152.0,213536.0,181152,232384,25231.0,tf_fitq_moe_dn_t5
+0.0,447520,40,11188.0,10800.0,10400,17600,1474.1,tf_qmmf_shared32
+0.0,422080,20,21104.0,20032.0,19840,31168,3229.3,"void qsa_tile::scores<(int)8, (int)4>(const __nv_bfloat16 *, const __nv_bfloat16 *, const int *, float *, int, int, int, int)"
+0.0,243616,2,121808.0,121808.0,119744,123872,2918.9,tf_fitq_moe_dn_t3p5
+

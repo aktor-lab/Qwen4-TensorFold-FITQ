@@ -1,0 +1,312 @@
+{
+ "summary": {
+  "label": "dflash2",
+  "max_tokens": 128,
+  "prompts": 6,
+  "repeat_equal": 6,
+  "concurrent_equal": 6,
+  "vs_reference_equal": 6,
+  "empty_or_bad": 0,
+  "gate_repeat_finite": true
+ },
+ "rows": [
+  {
+   "prompt": "code",
+   "tokens": 128,
+   "finish": "length",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"\n    Merge two sorted lists into a single sor",
+   "vs_reference_equal": true,
+   "vs_reference_first_diff": null
+  },
+  {
+   "prompt": "prose",
+   "tokens": 128,
+   "finish": "length",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge walls, a special li",
+   "vs_reference_equal": true,
+   "vs_reference_first_diff": null
+  },
+  {
+   "prompt": "structured",
+   "tokens": 87,
+   "finish": "stop",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"p",
+   "vs_reference_equal": true,
+   "vs_reference_first_diff": null
+  },
+  {
+   "prompt": "math",
+   "tokens": 85,
+   "finish": "stop",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "**Step 1:** From 9:40 to 13:00 \u2192 3 hours 20 minutes = 200 minutes.\n\n**Step 2:** From 13:00 to 13:05 \u2192 5 minutes.\n\n**Tota",
+   "vs_reference_equal": true,
+   "vs_reference_first_diff": null
+  },
+  {
+   "prompt": "multilingual",
+   "tokens": 41,
+   "finish": "stop",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "**German:** Die Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verlegt.\n\n**French:** La r\u00e9union est report\u00e9e",
+   "vs_reference_equal": true,
+   "vs_reference_first_diff": null
+  },
+  {
+   "prompt": "tools",
+   "tokens": 128,
+   "finish": "length",
+   "empty_or_replacement_chars": false,
+   "repeat_equal": true,
+   "repeat_first_diff": null,
+   "concurrent_equal": true,
+   "concurrent_first_diff": null,
+   "text_head": "```bash\npython3 -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Explanation of each command:**\n\n1. `",
+   "vs_reference_equal": true,
+   "vs_reference_first_diff": null
+  }
+ ],
+ "solo": {
+  "code": {
+   "text": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"\n    Merge two sorted lists into a single sorted list.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>> merge_sorted_lists([1, 3, 5, 7], [2, 4, ",
+   "tokens": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"\n    Merge two sorted lists into a single sorted list.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>> merge_sorted_lists([1, 3, 5, 7], [2, 4, ",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 47,
+    "completion_tokens": 128,
+    "total_tokens": 175,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 1.094
+  },
+  "prose": {
+   "text": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge walls, a special liquid called refrigerant circulates through a loop of coils. First, this refrigerant is very cold, so as it flows through coils inside the fridge, it absorbs heat from your food and drinks, evaporating into a gas\u2014just like sweat cooling your skin as it evaporates. That gas is then compressed by a pump, which squeezes it into a smaller space and makes it extremely hot (same reason a bike pump gets warm). This hot gas then flows through coils on the back or bottom of the fridge,",
+   "tokens": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge walls, a special liquid called refrigerant circulates through a loop of coils. First, this refrigerant is very cold, so as it flows through coils inside the fridge, it absorbs heat from your food and drinks, evaporating into a gas\u2014just like sweat cooling your skin as it evaporates. That gas is then compressed by a pump, which squeezes it into a smaller space and makes it extremely hot (same reason a bike pump gets warm). This hot gas then flows through coils on the back or bottom of the fridge,",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 128,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.277
+  },
+  "structured": {
+   "text": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "tokens": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "n_tokens": 87,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 87,
+    "total_tokens": 130,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 0.735
+  },
+  "math": {
+   "text": "**Step 1:** From 9:40 to 13:00 \u2192 3 hours 20 minutes = 200 minutes.\n\n**Step 2:** From 13:00 to 13:05 \u2192 5 minutes.\n\n**Total:** 200 + 5 = **205 minutes** (3 hours 25 minutes).",
+   "tokens": "**Step 1:** From 9:40 to 13:00 \u2192 3 hours 20 minutes = 200 minutes.\n\n**Step 2:** From 13:00 to 13:05 \u2192 5 minutes.\n\n**Total:** 200 + 5 = **205 minutes** (3 hours 25 minutes).",
+   "n_tokens": 85,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 85,
+    "total_tokens": 140,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 0.726
+  },
+  "multilingual": {
+   "text": "**German:** Die Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verlegt.\n\n**French:** La r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.",
+   "tokens": "**German:** Die Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verlegt.\n\n**French:** La r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.",
+   "n_tokens": 41,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 42,
+    "completion_tokens": 41,
+    "total_tokens": 83,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 0.701
+  },
+  "tools": {
+   "text": "```bash\npython3 -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Explanation of each command:**\n\n1. `python3 -m venv myenv` \u2014 Creates a new virtual environment named `myenv` in the current directory.\n2. `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS).\n3. `pip install requests` \u2014 Installs the `requests` library within the activated virtual environment.\n\n> **Note:** If you're on **Windows**, the activation command would be:\n> ```\n>",
+   "tokens": "```bash\npython3 -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Explanation of each command:**\n\n1. `python3 -m venv myenv` \u2014 Creates a new virtual environment named `myenv` in the current directory.\n2. `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS).\n3. `pip install requests` \u2014 Installs the `requests` library within the activated virtual environment.\n\n> **Note:** If you're on **Windows**, the activation command would be:\n> ```\n>",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 128,
+    "total_tokens": 172,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 1.31
+  }
+ },
+ "concurrent": {
+  "code": {
+   "text": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"\n    Merge two sorted lists into a single sorted list.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>> merge_sorted_lists([1, 3, 5, 7], [2, 4, ",
+   "tokens": "```python\ndef merge_sorted_lists(list1: list, list2: list) -> list:\n    \"\"\"\n    Merge two sorted lists into a single sorted list.\n\n    Args:\n        list1: A sorted list of comparable elements.\n        list2: A sorted list of comparable elements.\n\n    Returns:\n        A new sorted list containing all elements from both input lists.\n\n    Raises:\n        TypeError: If the input lists contain non-comparable elements.\n\n    Examples:\n        >>> merge_sorted_lists([1, 3, 5, 7], [2, 4, ",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 47,
+    "completion_tokens": 128,
+    "total_tokens": 175,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.444
+  },
+  "prose": {
+   "text": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge walls, a special liquid called refrigerant circulates through a loop of coils. First, this refrigerant is very cold, so as it flows through coils inside the fridge, it absorbs heat from your food and drinks, evaporating into a gas\u2014just like sweat cooling your skin as it evaporates. That gas is then compressed by a pump, which squeezes it into a smaller space and makes it extremely hot (same reason a bike pump gets warm). This hot gas then flows through coils on the back or bottom of the fridge,",
+   "tokens": "Think of your fridge as a heat pump that works against the natural flow of warmth. Inside the fridge walls, a special liquid called refrigerant circulates through a loop of coils. First, this refrigerant is very cold, so as it flows through coils inside the fridge, it absorbs heat from your food and drinks, evaporating into a gas\u2014just like sweat cooling your skin as it evaporates. That gas is then compressed by a pump, which squeezes it into a smaller space and makes it extremely hot (same reason a bike pump gets warm). This hot gas then flows through coils on the back or bottom of the fridge,",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 128,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 3.682
+  },
+  "structured": {
+   "text": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "tokens": "```json\n[\n  {\"city\": \"Paris\", \"country\": \"France\", \"population\": 2148000},\n  {\"city\": \"Berlin\", \"country\": \"Germany\", \"population\": 3645000},\n  {\"city\": \"Madrid\", \"country\": \"Spain\", \"population\": 3223000}\n]\n```",
+   "n_tokens": 87,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 43,
+    "completion_tokens": 87,
+    "total_tokens": 130,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 2.099
+  },
+  "math": {
+   "text": "**Step 1:** From 9:40 to 13:00 \u2192 3 hours 20 minutes = 200 minutes.\n\n**Step 2:** From 13:00 to 13:05 \u2192 5 minutes.\n\n**Total:** 200 + 5 = **205 minutes** (3 hours 25 minutes).",
+   "tokens": "**Step 1:** From 9:40 to 13:00 \u2192 3 hours 20 minutes = 200 minutes.\n\n**Step 2:** From 13:00 to 13:05 \u2192 5 minutes.\n\n**Total:** 200 + 5 = **205 minutes** (3 hours 25 minutes).",
+   "n_tokens": 85,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 85,
+    "total_tokens": 140,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 1.574
+  },
+  "multilingual": {
+   "text": "**German:** Die Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verlegt.\n\n**French:** La r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.",
+   "tokens": "**German:** Die Sitzung wird wegen des Feiertags auf Donnerstag nachmittag verlegt.\n\n**French:** La r\u00e9union est report\u00e9e au jeudi apr\u00e8s-midi en raison du jour f\u00e9ri\u00e9.",
+   "n_tokens": 41,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 42,
+    "completion_tokens": 41,
+    "total_tokens": 83,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 1.817
+  },
+  "tools": {
+   "text": "```bash\npython3 -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Explanation of each command:**\n\n1. `python3 -m venv myenv` \u2014 Creates a new virtual environment named `myenv` in the current directory.\n2. `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS).\n3. `pip install requests` \u2014 Installs the `requests` library within the activated virtual environment.\n\n> **Note:** If you're on **Windows**, the activation command would be:\n> ```\n>",
+   "tokens": "```bash\npython3 -m venv myenv\nsource myenv/bin/activate\npip install requests\n```\n\n**Explanation of each command:**\n\n1. `python3 -m venv myenv` \u2014 Creates a new virtual environment named `myenv` in the current directory.\n2. `source myenv/bin/activate` \u2014 Activates the virtual environment (on Linux/macOS).\n3. `pip install requests` \u2014 Installs the `requests` library within the activated virtual environment.\n\n> **Note:** If you're on **Windows**, the activation command would be:\n> ```\n>",
+   "n_tokens": 128,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 44,
+    "completion_tokens": 128,
+    "total_tokens": 172,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "wall_s": 3.009
+  }
+ }
+}

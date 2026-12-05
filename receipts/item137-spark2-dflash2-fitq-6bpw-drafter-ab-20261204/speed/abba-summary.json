@@ -1,0 +1,128 @@
+{
+  "1": {
+    "per_arm": {
+      "A": {
+        "median_active_span_tok_s": 69.77658405104887,
+        "median_summed_decode_tok_s": 69.77658405104887,
+        "median_ttft_s": 2.900380344945006,
+        "mean_accept_length_tokens_per_round": 1.8777506112469438,
+        "accepted_drafts_per_round": 0.8704156479217604,
+        "draft_acceptance_rate": 0.48501362397820164,
+        "rounds": 818,
+        "drafted": 1468,
+        "accepted": 712
+      },
+      "B": {
+        "median_active_span_tok_s": 75.28961668977624,
+        "median_summed_decode_tok_s": 75.28961668977624,
+        "median_ttft_s": 2.8941547259455547,
+        "mean_accept_length_tokens_per_round": 1.8777506112469438,
+        "accepted_drafts_per_round": 0.8704156479217604,
+        "draft_acceptance_rate": 0.48567530695770805,
+        "rounds": 818,
+        "drafted": 1466,
+        "accepted": 712
+      }
+    },
+    "arm_median_active_span_tok_s": [
+      69.31622593250319,
+      75.48765916411871,
+      75.02615626889161,
+      69.95833975693327
+    ],
+    "active_B_vs_faster_A": 1.0762064530314215,
+    "active_paired_bootstrap_95pct": [
+      1.0404512974057745,
+      1.0892419973242382
+    ],
+    "summed_B_vs_faster_A": 1.0762064530314215,
+    "summed_paired_bootstrap_95pct": [
+      1.0404512974057745,
+      1.0892419973242382
+    ]
+  },
+  "4": {
+    "per_arm": {
+      "A": {
+        "median_active_span_tok_s": 44.54628924217458,
+        "median_summed_decode_tok_s": 104.44798915683388,
+        "median_ttft_s": 8.302159281913191,
+        "mean_accept_length_tokens_per_round": 1.7665324899367452,
+        "accepted_drafts_per_round": 0.7567567567567568,
+        "draft_acceptance_rate": 0.5384615384615384,
+        "rounds": 3478,
+        "drafted": 4888,
+        "accepted": 2632
+      },
+      "B": {
+        "median_active_span_tok_s": 44.87846586101138,
+        "median_summed_decode_tok_s": 108.00283010893742,
+        "median_ttft_s": 8.306307849125005,
+        "mean_accept_length_tokens_per_round": 1.760458452722063,
+        "accepted_drafts_per_round": 0.7507163323782235,
+        "draft_acceptance_rate": 0.5376564744510568,
+        "rounds": 3490,
+        "drafted": 4873,
+        "accepted": 2620
+      }
+    },
+    "arm_median_active_span_tok_s": [
+      44.504521809891955,
+      44.72413872942887,
+      45.21659607020902,
+      44.54628924217458
+    ],
+    "active_B_vs_faster_A": 1.0074568864093467,
+    "active_paired_bootstrap_95pct": [
+      0.9984519327358542,
+      1.0135196311851975
+    ],
+    "summed_B_vs_faster_A": 1.0340345561537405,
+    "summed_paired_bootstrap_95pct": [
+      1.0109088096493304,
+      1.038552989585388
+    ]
+  },
+  "8": {
+    "per_arm": {
+      "A": {
+        "median_active_span_tok_s": 41.174063218877535,
+        "median_summed_decode_tok_s": 146.9327228154517,
+        "median_ttft_s": 19.782260318053886,
+        "mean_accept_length_tokens_per_round": 1.7519247219846021,
+        "accepted_drafts_per_round": 0.7430852580553179,
+        "draft_acceptance_rate": 0.5295133597480443,
+        "rounds": 7014,
+        "drafted": 9843,
+        "accepted": 5212
+      },
+      "B": {
+        "median_active_span_tok_s": 41.424016537185494,
+        "median_summed_decode_tok_s": 150.2373982703561,
+        "median_ttft_s": 19.727614723029546,
+        "mean_accept_length_tokens_per_round": 1.7504273504273504,
+        "accepted_drafts_per_round": 0.7413105413105413,
+        "draft_acceptance_rate": 0.5285395084298192,
+        "rounds": 7020,
+        "drafted": 9846,
+        "accepted": 5204
+      }
+    },
+    "arm_median_active_span_tok_s": [
+      41.332330295329584,
+      41.34819498119411,
+      41.539113292531354,
+      41.148665554572474
+    ],
+    "active_B_vs_faster_A": 1.0022182693596222,
+    "active_paired_bootstrap_95pct": [
+      0.993504385047569,
+      1.009625048640631
+    ],
+    "summed_B_vs_faster_A": 1.0196052896925862,
+    "summed_paired_bootstrap_95pct": [
+      1.0024720650508705,
+      1.0265430217750047
+    ]
+  }
+}

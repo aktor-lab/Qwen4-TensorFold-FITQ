@@ -1,0 +1,3 @@
+7.0.0-1019-nvidia
+NVIDIA GB10, 595.99.02
+b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64  tensorfold-native

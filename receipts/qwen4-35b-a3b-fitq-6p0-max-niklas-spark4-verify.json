@@ -1,0 +1,84 @@
+{
+  "schema": "qwen4-fitq-verify-receipt/1",
+  "date": "2026-12-04",
+  "collaborators": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "source_checkpoint": {
+    "revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+    "shards": 33,
+    "total_gib": 105.84
+  },
+  "environment": {
+    "host": "niklas-spark-4 (DGX Spark, aarch64)",
+    "gpu": "NVIDIA GB10 (sm_121)",
+    "cuda_toolkit": "13.0",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.26.0.dev0 (e5f7ee364564d7ab48ae13507bbbb7bd4326fbda)",
+    "fla_side_install": "einops + fla-core==0.6.1 + flash-linear-attention==0.6.1",
+    "fitq_repo": "https://github.com/morrowmake/fitq.git",
+    "fitq_commit": "98378b86789e79057f51df626c98aa53492b758d",
+    "sm121_extensions": {
+      "hx_pmvit": "a681ecb19c6d",
+      "hx_pmfast32": "37c302d38bdd",
+      "hx_pmsplit": "463a08587c90"
+    }
+  },
+  "quantization_run": {
+    "tier": "96gb (<= 6.0 bpw PRO 6000 hero)",
+    "bpw_target": 6.0,
+    "vision": "int8",
+    "mtp": "omit",
+    "quality": "max",
+    "calibration_corpus": "fitq bundled 6-domain default corpus (384x2048 rows)",
+    "convert_time_sec": 19581.3,
+    "weights_packed": 33471000000,
+    "truncation_reruns": 0,
+    "memguard": {
+      "soft_floor_gib": 2.5,
+      "hold_sec": 4,
+      "hard_floor_gib": 1.0,
+      "kills": 0
+    }
+  },
+  "fitq_verify": {
+    "ok": true,
+    "snapshot": "1.0",
+    "is_drafter": false,
+    "file_bytes": 48431239424,
+    "disk_gb": 48.431,
+    "text_gpu_vram_gib": 25.302,
+    "file_sha256": "7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01",
+    "weights_sha256": "020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485",
+    "sha256_sidecar": "verified",
+    "tensors_total": 32196,
+    "payloads_verified": 32196,
+    "scales_verified": 192770672,
+    "kinds": {
+      "exact": 1004,
+      "int8row": 240,
+      "packed": 16128,
+      "plain8": 4463,
+      "signs": 10361
+    },
+    "codes": {
+      "t3": 66,
+      "t3p5": 462,
+      "t4": 1024,
+      "t5": 4791,
+      "t6": 9785
+    },
+    "native_tp": [
+      1
+    ],
+    "folder_checks": {
+      "config.json": "ok",
+      "tokenizer": "ok (tokenizer_config.json, tiktoken.model)",
+      "source_files": "verified (8 files)"
+    },
+    "warnings": [],
+    "errors": []
+  }
+}

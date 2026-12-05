@@ -1,23 +1,163 @@
-# Qwen4 TensorFold FITQ — Verified Serving Recipes & Receipts
+![Qwen4-35B-A3B TensorFold FITQ](assets/preview-banner.png)
 
-Curated, verified FITQ / Trellis serving recipes, launch configurations, and reproducible benchmark receipts for Qwen4 on [TensorFold](https://github.com/Maxrio9/TensorFold) (`qwen4-fitq` branch, upstream [`ashhart/TensorFold`](https://github.com/ashhart/TensorFold)).
+# Qwen4-35B-A3B · FITQ on TensorFold
 
-## Collaborators
+**Verified FITQ (trellis) quantizations of `Qwen/Qwen4-35B-A3B` for NVIDIA Blackwell, served by TensorFold with an optional FITQ-6 DFlash2 speculative drafter.**
 
-Co-authored equally by **Lasse ([`Maxrio9`](https://github.com/Maxrio9))** and **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / [`@niklaslenz_ai`](https://x.com/niklaslenz_ai))**.
+By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
-## Release & Verification Policy
+| | |
+|---|---|
+| **Recipes (this repo)** | [`aktor-lab/Qwen4-TensorFold-FITQ`](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ) |
+| **Engine** | [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), branch `qwen4-fitq` @ [`dd2cfe0a`](https://github.com/aktor-lab/TensorFold/commit/dd2cfe0adf2ac88ab8be72b4635506692e00254e) (pin in [`ENGINE_PIN.json`](ENGINE_PIN.json)) |
+| **Weights** | [`huggingface.co/aktor-lab`](https://huggingface.co/aktor-lab) |
+| **Receipts** | [`RESULTS.md`](RESULTS.md) and [`receipts/`](receipts/): every number below links back to a stock-clock server receipt |
 
-This public repository contains **only** curated, verified milestone releases promoted from private lab development:
+Headline numbers:
 
-1. **Greedy Parity Gate:** Exact greedy token parity verified across baseline (`--spec 0`) and speculative (`--spec 8`) decoding modes before promotion.
-2. **Stock-Clock ABBA Receipts:** All published throughput, latency, and VRAM figures are backed by stock-clock ABBA benchmark receipts; unverified exploratory runs are never published here.
-3. **Clean Separation:** Launch recipes, pinned engine commits, and verified receipts only — no calibration datasets, private quantizer internals, or lab environment details.
+- **6.00 bpw is near-lossless:** forward KL **0.02479** nats/token vs BF16, **95.03 %** top-1, only **8** high-confidence flips in 65,504 predictions, PPL 3.808 vs 3.804.
+- **RTX PRO 6000:** 4.00 bpw decodes at **242.4 tok/s** single-stream with DFlash2 and **363.3 tok/s** aggregate at 8 streams.
+- **DGX Spark (GB10):** 4.00 bpw + our FITQ-6 DFlash2 drafter decodes at **75.2 tok/s** single-stream, **+7.76 %** over the BF16 drafter, with bit-exact output.
 
-## Status
+## Models
 
-Standing by for Day-0 Qwen4 weights and verified milestone promotion.
+| Hugging Face repo | bpw | File size | `model.fitq` SHA-256 | Recommended for |
+|---|---:|---:|---|---|
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | 96 GB cards, DGX Spark (max quality) |
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
+| [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
 
-## License
+All four targets are `r4096` packs: every Hadamard input block is at most 4,096 wide, so TensorFold's admission check accepts them unchanged. "File size" counts the `.fitq` file bytes (10⁹ B). The large on-disk size relative to the bpw comes from the int8 vision tower, the int8 embedding and the host-side PLE n-gram tables. Only the text trunk is GPU-resident (see the card-resident column below).
 
-Apache-2.0 — see [LICENSE](LICENSE).
+The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35B-A3B-Dflash2` BF16 drafter (47 t6 linears + 34 exact tensors, no calibration data). See [Item #160](receipts/item160-spark2-dflash2-fitq-6bpw-self-quant-20261204/README.md).
+
+## Accuracy vs BF16
+
+`fitq eval` against the local BF16 checkpoint, identical token IDs on both sides. **Corpus: v1**, the FITQ built-in 6-domain held-out set (chat, code, math, multilingual, structured, tools), 32 rows × 2,048 = **65,504 predictions**, A8 activation route, bf16 layer execution. The 4.00 and 6.00 bpw evals share the byte-identical token stream (`ids_sha256 ac6f8078…`); the 5.00 and 3.50 bpw evals used the same default set and settings. No tier below was scored on any other corpus, so the rows are directly comparable.
+
+| Tier | Size | Forward KL (nats/tok) | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | MTP head | Receipt |
+|---|---:|---:|---:|---:|---:|---|---:|---|---|
+| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [#95](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-spark4-item95.md), [#248](receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
+| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [#131](receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [#43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
+| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [#128](receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+
+- 5.00 bpw cuts mean KL by about 17 % against 4.00 bpw; 6.00 bpw cuts it by 33 % and has a third of the high-confidence flips.
+- **Multilingual is the weakest domain at every tier.** KL is 0.069 at 6.00, 0.082 at 5.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**. The other five domains sit between 0.009 and 0.046 at every tier.
+- Perplexity stays within ±0.3 % of BF16 for all tiers. BF16 reference PPL differs slightly between hosts (3.804–3.813) because of a PyTorch fallback kernel on some hosts; compare KL and top-k, which are scored within each run.
+- `weights_sha256` (FITQ payload digest): 6.00 `020ee0c7…`, 4.00 `670a2ce5…`, 3.50 `a944210c…`.
+- The built-in MTP heads (4.00, 5.00, 3.50) serve exactly but are slower than plain decode on this engine (Items #43, #170), so use the DFlash2 drafter instead.
+
+## Speed
+
+Stock clocks, greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 output tokens unless noted. Cells are **code / prose / structured**. "DFlash2" in the first two tables uses the RadixArk BF16 drafter; the FITQ-6 drafter table follows.
+
+### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw ([Item #82](receipts/qwen4-35b-a3b-fitq-4p0-thinkstation-sm120-item82.md))
+
+| Mode | c=1 decode tok/s | c=4 aggregate | c=8 aggregate | 128K c=1 decode | Peak VRAM (8K×8 / 128K×1) |
+|---|---|---|---|---|---|
+| Plain | 149.6 / 148.7 / 148.5 | 296.8 / 295.9 / 296.4 | **361.8 / 362.7 / 363.3** | 144.7 / 144.8 / 144.6 | 22.2 GB / 25.8 GB |
+| DFlash2 | **242.4 / 191.6 / 205.0** | 310.4 / 302.3 / 295.4 | 355.9 / 338.0 / 335.1 | **232.8 / 195.5 / 229.0** | 26.0 GB / 27.2 GB |
+
+128K prefill runs at 11,722 tok/s (11.2 s TTFT). DFlash2 output matches plain greedy token-for-token (7/7 integer-ID parity). The FITQ-6 drafter has not been measured on the PRO 6000 yet; on GB10 it is 4.5–7.8 % faster than the BF16 drafter at c=1.
+
+### NVIDIA DGX Spark GB10, 121 GiB unified (`sm_121`), all tiers
+
+| Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg | DFlash2 c=8 agg | 128K c=1 plain / DFlash2 (code) | Receipt |
+|---|---|---|---|---|---|---|
+| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [#248](receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
+| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [#131](receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [#43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
+| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [#128](receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+
+¹ End-to-end aggregate including prefill (the Item #43 harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
+
+### FITQ-6 DFlash2 drafter vs BF16 drafter on DGX Spark (pinned engine `dd2cfe0a`)
+
+Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code / prose / structured. Every greedy integer token ID matched the plain target.
+
+| Target tier | BF16 drafter c=1 | **FITQ-6 drafter c=1** | Δ c=1 (95 % CI) | Δ c=4 / c=8 | Output tokens | Receipt |
+|---|---:|---:|---|---|---:|---|
+| 4.00 bpw | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % | 128 | [#160](receipts/item160-spark2-dflash2-fitq-6bpw-self-quant-20261204/README.md) |
+| 5.00 bpw | 68.25 | 71.37 | +4.58 % (+4.16 to +6.83) † | +0.82 % / +0.84 % | 400 | Item #150 |
+| 6.00 bpw | 66.57 | 69.66 | +4.54 % (+3.43 to +5.45) † | +1.16 % / +0.41 % | 128 | Item #134 |
+
+† Measured with an earlier, independently produced t6 build of the same RadixArk drafter (same 47 t6 linears, same payload size). On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target, which is within noise. The drafter uses 0.28 GiB of FITQ weights plus 0.19 GiB of scratch, against 0.51 GiB of BF16 weights; acceptance is unchanged and the gain comes from shorter drafter rounds.
+
+**Serving recipe (both cards):** DFlash2 on for 1–4 concurrent streams, drafts off at 8 streams. Set `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8` to have the engine fall back to plain decode automatically at 8 or more active streams.
+
+## Which file for which card
+
+| Memory | Pick | Why |
+|---|---|---|
+| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; both + FITQ-6 drafter | 6.00 bpw is 25.30 GiB card-resident and admitted with `--card-cap 96`. 4.00 bpw is the measured 242.4 / 363.3 tok/s tier. Either fits 128K context with tens of GB to spare |
+| **128 GB unified** (DGX Spark GB10, 121 GiB usable) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s), or **6.00 bpw** for quality | Every tier fits at 128K. Decode is bandwidth-bound, so fewer bits decode faster (3.50 → 6.00 bpw: 57.0 → 49.5 tok/s plain) |
+| **32 GB** (RTX 5090, RTX PRO 4500) | **5.00 bpw** + FITQ-6 drafter | Admitted with `--card-cap 32` at 21.35 GiB card-resident, leaving room for KV. 6.00 bpw also admits (25.30 GiB) but leaves little KV headroom for long context |
+| **24 GB** | **3.50 bpw** (or 4.00 bpw) | 3.50 bpw is admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded on device, 17.41 GiB with the drafter). Note the weaker multilingual domain |
+
+The 32 GB and 24 GB rows are based on TensorFold's admission check and on the device footprint measured on larger cards. They have not yet been served on a physical 32 GB or 24 GB card.
+
+### Companion files (required)
+
+TensorFold loads a model **folder**, not a bare `.fitq` file:
+
+- **Target folder:** `model.fitq`, `config.json`, **`tokenizer.json`**, **`chat_template.jinja`** and **`tokenizer_config.json`**. Without `tokenizer.json` the server refuses the folder with `UnsupportedModel`. All five files ship in each Hugging Face repo; keep them together.
+- **Drafter folder:** `drafter.fitq` **and the sibling `config.json`** in the same directory. TensorFold reads the drafter architecture from `<dir>/config.json`; without it the load fails with `FileNotFound`.
+
+Verify downloads with `sha256sum -c` against the `.sha256` files in each repo (values in the Models table above).
+
+## Quick start
+
+```sh
+# 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Use -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
+git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout dd2cfe0adf2ac88ab8be72b4635506692e00254e
+zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out
+
+# 2. Weights + drafter
+hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --local-dir Qwen4-35B-A3B-FITQ-4.00bpw
+hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
+```
+
+One-line launches (OpenAI-compatible server on `127.0.0.1:8000`):
+
+```sh
+# RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --host 127.0.0.1 --port 8000
+
+# 96 GB / DGX Spark max quality: 6.00 bpw + drafter, 8 slots x 16K
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --host 127.0.0.1 --port 8000
+
+# 32 GB: 5.00 bpw + drafter
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --host 127.0.0.1 --port 8000
+
+# 24 GB: 3.50 bpw, plain decode
+./out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.50bpw --backend cuda --drafter off --context 16384 --parallel 1 --host 127.0.0.1 --port 8000
+```
+
+Add `--no-thinking` to disable the reasoning preamble. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
+
+## Engine notes
+
+- The receipts above were measured on TensorFold `e8d655b3` (Items #43, #82, #128, #131, #248) and on the pinned `dd2cfe0a` (drafter A/B rows). `dd2cfe0a` is `e8d655b3` plus DFlash2 verify-graph buckets; it reproduced all 192 parity requests (15,360 greedy integer token IDs) of its parent on both GB10 hosts.
+- Exact parity: on every tier, DFlash2 output equals plain greedy output, and c=6/c=8 concurrent output equals solo output.
+- All runs used stock clocks and a memory guard (2.5 GiB soft / 1.0 GiB hard floor), with zero guard trips.
+
+## Repository layout
+
+- [`RESULTS.md`](RESULTS.md): consolidated result tables.
+- [`receipts/`](receipts/): per-item server receipts with raw JSON, harness scripts and logs.
+- [`ENGINE_PIN.json`](ENGINE_PIN.json): pinned engine commit, binary and artifact digests.
+- [`hf-model-cards/`](hf-model-cards/): the Hugging Face model cards for the five `aktor-lab` repos.
+- [`assets/`](assets/): preview banner (rendered by [`scripts/render_preview_banner.py`](scripts/render_preview_banner.py)) and the vendored OFL Space Grotesk fonts.
+- [`configs/`](configs/): per-card launch presets.
+
+## Credits & license
+
+**Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** are equal co-authors of these quantizations, recipes, receipts and the TensorFold Qwen4 FITQ engine work.
+
+- Recipes, model cards and quantized weights: **Apache-2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).
+- Base model: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B). Drafter source: [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (Apache-2.0).
+- Engine: [TensorFold](https://github.com/ashhart/TensorFold) (Apache-2.0), with the Qwen4 FITQ branch at [`aktor-lab/TensorFold@qwen4-fitq`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq).
+- Banner typeface: [Space Grotesk](https://github.com/floriankarsten/space-grotesk), SIL OFL 1.1 ([`assets/fonts/SpaceGrotesk-OFL.txt`](assets/fonts/SpaceGrotesk-OFL.txt)).

@@ -1,0 +1,620 @@
+{
+  "output_cap": 32,
+  "requests": 9,
+  "mismatches": [
+    {
+      "request": "long-c8:1",
+      "index": 22,
+      "reference": 5617,
+      "candidate": 440
+    },
+    {
+      "request": "long-c8:2",
+      "index": 22,
+      "reference": 440,
+      "candidate": 5617
+    },
+    {
+      "request": "long-c8:3",
+      "index": 27,
+      "reference": 50,
+      "candidate": 4350
+    },
+    {
+      "request": "long-c8:4",
+      "index": 27,
+      "reference": 1289,
+      "candidate": 50
+    },
+    {
+      "request": "long-c8:6",
+      "index": 31,
+      "reference": 11125,
+      "candidate": 2790
+    },
+    {
+      "request": "long-c8:7",
+      "index": 29,
+      "reference": 4380,
+      "candidate": 10234
+    }
+  ],
+  "rows": {
+    "long-solo": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 52.056019578342855,
+        "seconds": 0.595512301,
+        "prefill_seconds": 2.833281409,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 2.833870896,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "40c2ee7773a8",
+        "token_sha256": "40c2ee7773a87171c95e7acae4cf98c362052825d2d018732984e731a74ca211",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          50921,
+          13,
+          271,
+          4350,
+          279,
+          6951,
+          369,
+          2400
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:0": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 8.875361550163731,
+        "seconds": 3.492815456,
+        "prefill_seconds": 20.786816281,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 20.788222839,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "40c2ee7773a8",
+        "token_sha256": "40c2ee7773a87171c95e7acae4cf98c362052825d2d018732984e731a74ca211",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          50921,
+          13,
+          271,
+          4350,
+          279,
+          6951,
+          369,
+          2400
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:1": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 3.1269211027829495,
+        "seconds": 9.913905398,
+        "prefill_seconds": 14.00426099,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 14.006427868,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "40c2ee7773a8",
+        "token_sha256": "40c2ee7773a87171c95e7acae4cf98c362052825d2d018732984e731a74ca211",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          50921,
+          13,
+          271,
+          4350,
+          279,
+          6951,
+          369,
+          2400
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:2": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 5.468799047877993,
+        "seconds": 5.668520589,
+        "prefill_seconds": 18.483921883,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 18.486022713,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "26fffb0c8e80",
+        "token_sha256": "26fffb0c8e8051cfb8a0fea0da9a95d77a198deb62252c34b4d7bb60e6d4dccd",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          5617,
+          383,
+          14856,
+          2211,
+          576,
+          440,
+          198,
+          10234,
+          5792,
+          55968
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:3": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 23.42796680133163,
+        "seconds": 1.32320488,
+        "prefill_seconds": 23.059396671,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 23.060516462,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "40c2ee7773a8",
+        "token_sha256": "40c2ee7773a87171c95e7acae4cf98c362052825d2d018732984e731a74ca211",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          50921,
+          13,
+          271,
+          4350,
+          279,
+          6951,
+          369,
+          2400
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:4": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 33.091945171181514,
+        "seconds": 0.936783856,
+        "prefill_seconds": 22.932729818,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 23.470268409,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "4f06114549ce",
+        "token_sha256": "4f06114549ce144da530432044ab25bbbdc851b5d0b9b200ac09d415acde1adb",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          50921,
+          13,
+          271,
+          50,
+          65637,
+          2790,
+          25,
+          198
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:5": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 6.767915546330943,
+        "seconds": 4.580435407,
+        "prefill_seconds": 19.637064688,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 19.638514766,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "40c2ee7773a8",
+        "token_sha256": "40c2ee7773a87171c95e7acae4cf98c362052825d2d018732984e731a74ca211",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          50921,
+          13,
+          271,
+          4350,
+          279,
+          6951,
+          369,
+          2400
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:6": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 1.815488315421274,
+        "seconds": 17.075295796,
+        "prefill_seconds": 3.163431121,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 3.168128588,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "af9db8f5ccec",
+        "token_sha256": "af9db8f5cceca29e79f63f53ca0131688ab697ea3ce9b0212f4cf85b48e48826",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          440,
+          21500,
+          2113,
+          22578,
+          50921,
+          13,
+          271,
+          50,
+          65637,
+          2790
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    },
+    "long-c8:7": {
+      "usage": {
+        "prompt_tokens": 8192,
+        "completion_tokens": 32,
+        "total_tokens": 8224,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "meta": {
+        "enable_thinking": false,
+        "reasoning_effort": "none",
+        "engine": "lanes",
+        "tokens_per_second": 2.1195128271625108,
+        "seconds": 14.626002543,
+        "prefill_seconds": 9.013769143,
+        "prefill_widths": [],
+        "prefill_raised": [],
+        "time_to_first_token": 9.018628258,
+        "sampling": "greedy",
+        "drafts": false,
+        "token_sha": "26fffb0c8e80",
+        "token_sha256": "26fffb0c8e8051cfb8a0fea0da9a95d77a198deb62252c34b4d7bb60e6d4dccd",
+        "token_ids": [
+          2,
+          417,
+          12705,
+          41926,
+          12,
+          28990,
+          18182,
+          271,
+          550,
+          29806,
+          271,
+          71093,
+          12305,
+          198,
+          12237,
+          198,
+          33,
+          12705,
+          16359,
+          14429,
+          11424,
+          6951,
+          5617,
+          383,
+          14856,
+          2211,
+          576,
+          440,
+          198,
+          10234,
+          5792,
+          55968
+        ],
+        "min_rows": 1
+      },
+      "finish": "length"
+    }
+  }
+}

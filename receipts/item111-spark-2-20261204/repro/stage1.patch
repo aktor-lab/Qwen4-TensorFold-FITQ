@@ -1,0 +1,54 @@
+diff --git a/zig/kernels/cuda/fitq_grouped_core.cuh b/zig/kernels/cuda/fitq_grouped_core.cuh
+index 5dd29792a..829b018de 100644
+--- a/zig/kernels/cuda/fitq_grouped_core.cuh
++++ b/zig/kernels/cuda/fitq_grouped_core.cuh
+@@ -122,7 +122,8 @@ struct GxNoPre {
+ };
+ 
+ // One warp over block blk, k-tiles kt0, kt0+kstep, ... < kt1, token slots r0 .. r0+7 of nt.
+-template <class Dec, bool XS = false, class Pre = GxNoPre, bool XLATE = false, bool PIPE = false>
++template <class Dec, bool XS = false, class Pre = GxNoPre, bool XLATE = false, bool PIPE = false,
++          bool ONE_STAGE = false>
+ FQ_DEV void gx_warp(const Seg& s, int r0, int nt, int blk, int kt0, int kt1, int kstep, int lane, int* red, Pre pre = {}) {
+     static_assert(XS || !XLATE, "XLATE reads the shared-memory rows");
+     constexpr int W = Dec::WORDS, WCH = W / 4;
+@@ -145,8 +146,9 @@ FQ_DEV void gx_warp(const Seg& s, int r0, int nt, int blk, int kt0, int kt1, int
+     const int8_t* xp = u4          ? l.xp
+                        : slot < nt ? s.xq + size_t(s.tok_in ? s.tok_in[slot] : slot) * s.ldx + 16 * t
+                                    : fq_zero_x + 16 * t;
+-    uint32_t wd[(W <= 32 || PIPE) ? 2 : 1][W];
+-    uint4 bq[(W <= 32 || PIPE) ? 2 : 1];
++    constexpr bool TWO_STAGES = !ONE_STAGE && (W <= 32 || PIPE);
++    uint32_t wd[TWO_STAGES ? 2 : 1][W];
++    uint4 bq[TWO_STAGES ? 2 : 1];
+     const uint4* base = reinterpret_cast<const uint4*>(s.w) + size_t(blk) * s.kt * WCH * 32 + lane;
+     auto loadw = [&](int kt, uint32_t (&w)[W]) {
+         const uint4* p = base + size_t(kt) * WCH * 32;
+@@ -183,7 +185,7 @@ FQ_DEV void gx_warp(const Seg& s, int r0, int nt, int blk, int kt0, int kt1, int
+         pre();
+         if (kt0 < kt1) loadx(kt0, bq[0]);
+     }
+-    if constexpr (W <= 32 || PIPE) {
++    if constexpr (TWO_STAGES) {
+         if (!XS && kt0 < kt1) load(kt0, wd[0], bq[0]);
+ #pragma unroll 1
+         for (int kt = kt0; kt < kt1; kt += 2 * kstep) {
+diff --git a/zig/kernels/cuda/fitq_mix_plan.cuh b/zig/kernels/cuda/fitq_mix_plan.cuh
+index 965ef8000..e68f08c26 100644
+--- a/zig/kernels/cuda/fitq_mix_plan.cuh
++++ b/zig/kernels/cuda/fitq_mix_plan.cuh
+@@ -61,8 +61,13 @@ __device__ __forceinline__ void lean_u1_body(const tf_fitq::MoePlan& p, const tf
+     using namespace tf_fitq;
+     constexpr int NW = GX_WARPS, PL = 8 * RSTR;
+     const int tid = threadIdx.x, w = tid >> 5, lane = tid & 31;
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ == 1210
++    constexpr bool ONE_STAGE = true;
++#else
++    constexpr bool ONE_STAGE = false;
++#endif
+     for (int r0 = 0; r0 < cnt; r0 += 8) {
+-        gx_warp<Dec>(s, r0, cnt, blk, w, s.kt, NW, lane, red + w * PL);
++        gx_warp<Dec, false, GxNoPre, false, false, ONE_STAGE>(s, r0, cnt, blk, w, s.kt, NW, lane, red + w * PL);
+         __syncthreads();
+         const int nr = min(8, cnt - r0);
+         for (int n = w; n < nr; n += NW) {

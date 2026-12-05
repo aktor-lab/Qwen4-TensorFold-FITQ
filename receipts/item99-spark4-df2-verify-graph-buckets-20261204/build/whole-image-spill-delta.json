@@ -1,0 +1,29 @@
+{
+  "qwen4_moe_batch": {
+    "functions": 60,
+    "inherited_spilling_functions": [
+      "fn_gdn_fused_h8",
+      "fn_gdn_fused",
+      "fn_gdn_rows_late"
+    ],
+    "changed_stack_stores_loads": {
+      "fn_gdn_lanes_chain_p": {
+        "parent": [
+          16,
+          16,
+          16
+        ],
+        "candidate": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "flashnext_attn": {
+    "functions": 43,
+    "inherited_spilling_functions": [],
+    "changed_stack_stores_loads": {}
+  }
+}

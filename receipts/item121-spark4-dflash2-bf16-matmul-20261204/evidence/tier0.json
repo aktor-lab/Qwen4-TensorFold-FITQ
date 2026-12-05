@@ -1,0 +1,54 @@
+{
+  "glm_mm16_16": {
+    "rows": 16,
+    "columns": 64,
+    "threads": 128,
+    "stages": 3,
+    "registers": 52,
+    "stack_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "static_smem_bytes": 1024,
+    "dynamic_smem_bytes": 31104,
+    "passed": true
+  },
+  "glm_mm16_16_two_stage": {
+    "rows": 16,
+    "columns": 64,
+    "threads": 128,
+    "stages": 2,
+    "registers": 55,
+    "stack_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "static_smem_bytes": 1024,
+    "dynamic_smem_bytes": 20736,
+    "passed": true
+  },
+  "glm_mm16_64": {
+    "rows": 64,
+    "columns": 64,
+    "threads": 256,
+    "stages": 3,
+    "registers": 64,
+    "stack_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "static_smem_bytes": 1024,
+    "dynamic_smem_bytes": 49536,
+    "passed": true
+  },
+  "glm_mm16_64_narrow": {
+    "rows": 64,
+    "columns": 32,
+    "threads": 128,
+    "stages": 3,
+    "registers": 64,
+    "stack_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "static_smem_bytes": 1024,
+    "dynamic_smem_bytes": 37056,
+    "passed": true
+  }
+}

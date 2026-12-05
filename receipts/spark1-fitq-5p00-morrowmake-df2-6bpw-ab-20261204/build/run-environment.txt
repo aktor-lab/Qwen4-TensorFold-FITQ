@@ -1,0 +1,3 @@
+name, driver_version, compute_cap
+NVIDIA GB10, 580.178.04, 12.1
+Linux 7.0.0-1019-nvidia aarch64

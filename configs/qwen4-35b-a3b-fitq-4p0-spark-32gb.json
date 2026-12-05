@@ -1,0 +1,84 @@
+{
+  "schema": "qwen4-fitq-recipe/1",
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "target_tiers": [
+    "24gb",
+    "32gb",
+    "spark1",
+    "spark2",
+    "spark4"
+  ],
+  "collaborators": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "converter": {
+    "repo": "https://github.com/morrowmake/fitq.git",
+    "commit": "98378b86789e79057f51df626c98aa53492b758d",
+    "transformers_commit": "c7dbc44b01662fbf53f9e39bd0ab1902f3e4a20c",
+    "calibration_corpus": "fitq bundled 6-domain default corpus (code/tools/math/multilingual/chat/structured, 384x2048 rows)",
+    "args": {
+      "bpw": 4.0,
+      "vision": "int8",
+      "mtp": "keep",
+      "quality": "standard",
+      "threads": 6
+    }
+  },
+  "quant_policy": {
+    "trunk_avg_bpw": 4.0,
+    "total_avg_bpw": 5.61,
+    "shared_expert": "plain8 (promoted to exact by --protect auto for tiny tensors)",
+    "attention_and_linear_attn": "plain8 (tiny k/v/indexer promoted to exact by --protect auto)",
+    "mixer_and_ple_proj": "plain8",
+    "experts": "mixed t3p5 / t4 / t5 (zero t2)",
+    "embedding": "int8row",
+    "ple_ngram_table": "int8row (128 host-side shards)",
+    "lm_head": "plain8 (LDLQ on head Hessian)",
+    "vision": "int8row",
+    "mtp": "keep (packed4 + exact norms/routers)",
+    "widthmap_file": "configs/qwen4-35b-a3b-fitq-4p0-spark-32gb.widthmap.json",
+    "widthmap_sha256": "bbb7363234744557aef55c370c826b6f2bb2594c9fc3edfb329358de5ca5c9c8"
+  },
+  "artifacts": {
+    "format": "FITQ 1.0",
+    "file": "model.fitq",
+    "file_bytes": 40002314240,
+    "disk_gb": 40.0023,
+    "text_gpu_vram_gib": 17.0497,
+    "file_sha256": "2bc15c846721d44bbd33d7afda0baca96ff30602d22834a7285c2c49a62bb0a8",
+    "weights_sha256": "532eb895bf3bb38fc7623d5f5e8ab064149090a69969ef2c4f1fdb43695e1f5a",
+    "native_tp": [
+      1
+    ]
+  },
+  "tensorfold_artifact": {
+    "status": "adopted TensorFold-compatible 4.00 bpw artifact (Item #43, 2026-12-04)",
+    "derived_from_weights_sha256": "532eb895bf3bb38fc7623d5f5e8ab064149090a69969ef2c4f1fdb43695e1f5a",
+    "postprocess": "tools/fitq_rot_in_cap.py --cap 4096 (83 HC read-outs *.input_mix_weight_down K=8192: 80 plain8 re-encoded as plain8, 3 MTP t4 re-encoded as plain8, from BF16 with the record's own sign vectors; every other payload byte identical)",
+    "file": "model.fitq",
+    "file_bytes": 40005459712,
+    "file_sha256": "4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a",
+    "weights_sha256": "670a2ce523cef966828db5531e51d586b7f745fab21a567a3b632fbcec73c28b",
+    "text_gpu_vram_gib": 17.0497,
+    "folder_extra_files": [
+      "tokenizer.json",
+      "chat_template.jinja"
+    ],
+    "folder_extra_files_source": "Qwen/Qwen4-35B-A3B tokenizer-compat/ (TensorFold reads tokenizer.json; tokenizer_config.json must stay the converter's copy, its sha256 is pinned in meta.source_files)",
+    "engine": "Maxrio9/tensorfold-lab item43-qwen4-load-fixes @ e8d655b3858df49e6c7b95984b8ced2f38b207be (a755bf83 + detectNorms geometry fix)",
+    "verify": "fitq verify PASS (33,166 payload hashes); tf-fitq-admit ADMITTED 212/212 groups",
+    "serving_spark_gb10": {
+      "receipt": "receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md",
+      "streams_1_to_4": "--drafter <RadixArk/Qwen4-35B-A3B-Dflash2 dir> (8K c1 62.7-76.5 tok/s, 128K c1 63.9-73.5 tok/s, lossless)",
+      "streams_8": "--drafter off (8K c8 86.9-87.4 tok/s aggregate)",
+      "mtp": "rejected (-15% at c4/c8, 21% acceptance)",
+      "context": "131,072-token prompts fit at c1 with 60 GiB to spare (22.7-23.5 GiB model + 1.8-2.0 GiB fp8 KV)"
+    }
+  },
+  "converter_future_runs": {
+    "rot_in_max": 4096,
+    "cli": "--rot-in-max 4096",
+    "why": "FITQ 1.0 spec 7.2: engines MUST support rot_in <= 4096 and MAY refuse larger; the converter default (largest power of two dividing K) gives rot_in 8192 for every Qwen4-35B-A3B HC read-out (K = 4 x 2048), which TensorFold refuses. Pass --rot-in-max 4096, or post-process an existing file with tools/fitq_rot_in_cap.py."
+  }
+}

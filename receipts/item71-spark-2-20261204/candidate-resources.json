@@ -1,0 +1,162 @@
+{
+  "fn_gdn_chain_tpr": {
+    "block_threads": 512,
+    "dynamic_smem_bytes": 82432,
+    "registers": 97,
+    "registers_per_cta": 53248,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_chain_tpr_short": {
+    "block_threads": 512,
+    "dynamic_smem_bytes": 82432,
+    "registers": 107,
+    "registers_per_cta": 57344,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_chunk_gram_qwen4_moe": {
+    "block_threads": 192,
+    "dynamic_smem_bytes": 53760,
+    "registers": 76,
+    "registers_per_cta": 15360,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_chunk_scan_khead_v8_k2_qwen4_moe": {
+    "block_threads": 128,
+    "dynamic_smem_bytes": 79360,
+    "registers": 180,
+    "registers_per_cta": 23552,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_chain": {
+    "block_threads": 128,
+    "dynamic_smem_bytes": 0,
+    "registers": 66,
+    "registers_per_cta": 9216,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_chain_p": {
+    "block_threads": 128,
+    "dynamic_smem_bytes": 0,
+    "registers": 64,
+    "registers_per_cta": 8192,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_front": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 34,
+    "registers_per_cta": 10240,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 1024
+  },
+  "fn_gdn_lanes_front_p": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 32,
+    "registers_per_cta": 8192,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 1024
+  },
+  "fn_gdn_lanes_keep": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 38,
+    "registers_per_cta": 10240,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_keep_p": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 28,
+    "registers_per_cta": 8192,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_norm": {
+    "block_threads": 128,
+    "dynamic_smem_bytes": 0,
+    "registers": 28,
+    "registers_per_cta": 4096,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 528
+  },
+  "fn_gdn_lanes_norm_p": {
+    "block_threads": 128,
+    "dynamic_smem_bytes": 0,
+    "registers": 36,
+    "registers_per_cta": 5120,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 528
+  },
+  "fn_gdn_lanes_roll_p": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 40,
+    "registers_per_cta": 10240,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_shift": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 24,
+    "registers_per_cta": 6144,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_lanes_shift_p": {
+    "block_threads": 256,
+    "dynamic_smem_bytes": 0,
+    "registers": 24,
+    "registers_per_cta": 6144,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 0
+  },
+  "fn_gdn_norm_shift": {
+    "block_threads": 128,
+    "dynamic_smem_bytes": 0,
+    "registers": 34,
+    "registers_per_cta": 5120,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "stack_bytes": 0,
+    "static_smem_bytes": 528
+  }
+}

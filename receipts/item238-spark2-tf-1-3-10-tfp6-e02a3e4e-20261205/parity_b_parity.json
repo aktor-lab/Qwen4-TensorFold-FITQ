@@ -1,0 +1,127 @@
+{
+  "cap": 64,
+  "long_ctx": 1024,
+  "prompts": 8,
+  "total_tokens_per_pass": 512,
+  "repeat_exact_match": true,
+  "conc8_exact_match": true,
+  "mismatches_repeat": [],
+  "mismatches_conc8": [],
+  "sample_color_reply": "**Red** is one of the primary colors.<|im_end|>\n<|endoftext|># 10.1.2 \u989c\u8272\u7a7a\u95f4\u4e0e\u8272\u5f69\u6a21\u578b\n\n## Color Spaces and Color Models\n\n### \u672c\u8282\u5f15\u8a00\n\n\u5728\u4e0a\u4e00\u8282\u4e2d\uff0c\u6211\u4eec\u5b66\u4e60\u4e86\u5149\u7684\u4e09\u539f\u8272\uff08RGB\u52a0\u8272\u6df7\u5408\uff09\u548c\u989c\u6599/\u67d3\u6599\u7684\u4e09\u539f",
+  "solo1": [
+    {
+      "name": "short-0",
+      "text_preview": "**Red** is one of the primary colors.<|im_end|>\n<|endoftext|># 10.1.2 \u989c\u8272\u7a7a\u95f4\u4e0e\u8272\u5f69\u6a21\u578b\n\n## Color Spaces and Color Models\n\n### \u672c\u8282\u5f15\u8a00\n\n\u5728\u4e0a\u4e00\u8282\u4e2d\uff0c\u6211\u4eec\u5b66\u4e60\u4e86\u5149\u7684\u4e09\u539f\u8272\uff08RGB\u52a0\u8272\u6df7\u5408\uff09\u548c\u989c\u6599/\u67d3\u6599\u7684\u4e09\u539f",
+      "prompt_tokens": 30,
+      "completion_tokens": 64,
+      "wall_s": 4.2788
+    },
+    {
+      "name": "short-1",
+      "text_preview": "# GCD Using Euclid's Algorithm\n\n## Function Implementation\n\n```python\ndef gcd(a, b):\n    \"\"\"\n    Compute the Greatest Common Divisor (GCD) of two integers\n    u",
+      "prompt_tokens": 42,
+      "completion_tokens": 64,
+      "wall_s": 4.5243
+    },
+    {
+      "name": "short-2",
+      "text_preview": "A hash function converts a key into an integer that directly maps to a specific index (slot) in an underlying array, allowing the table to compute the exact sto",
+      "prompt_tokens": 41,
+      "completion_tokens": 64,
+      "wall_s": 4.5371
+    },
+    {
+      "name": "short-3",
+      "text_preview": "```json\n[53, 59, 61, 67, 71]\n```<|im_end|>\n<|endoftext|># 100\u9053Python\u57fa\u7840\u7ec3\u4e60\u9898\n\n## \u9898\u76ee\u90e8\u5206\n\n### \u4e00\u3001\u57fa\u7840\u8bed\u6cd5\uff081-20\uff09\n\n1. \u7f16\u5199\u7a0b\u5e8f\u6253\u5370 \"Hello",
+      "prompt_tokens": 37,
+      "completion_tokens": 64,
+      "wall_s": 4.4816
+    },
+    {
+      "name": "long8k-0",
+      "text_preview": "# Bounded Producer-Consumer Queue in Python\n\n## Implementation\n\n```python\n\"\"\"\nbounded_queue.py \u2014 A thread-safe bounded producer-consumer queue.\n\nSynchronization",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 23.7927
+    },
+    {
+      "name": "long8k-1",
+      "text_preview": "```json\n[\n  {\n    \"id\": 1,\n    \"title\": \"Deep-Sea Coral Genomics in the Pacific Trench\",\n    \"principal_investigator\": \"Dr. Lena Morales\",\n    \"institution\": \"M",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 23.9461
+    },
+    {
+      "name": "long8k-2",
+      "text_preview": "## Radix Sort: Technical Explanation\n\n### Core Concept\n\nRadix sort is a non-comparison sorting algorithm that processes elements digit by digit (or byte by byte",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 23.8515
+    },
+    {
+      "name": "long8k-3",
+      "text_preview": "# Row-Major vs. Column-Major Matrix Storage: Key Tradeoffs\n\n## The Core Issue: Memory Layout\n\nMatrices are 2D structures, but memory is 1D. The choice of storag",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 23.4827
+    }
+  ],
+  "conc8": [
+    {
+      "name": "short-0",
+      "text_preview": "**Red** is one of the primary colors.<|im_end|>\n<|endoftext|># 10.1.2 \u989c\u8272\u7a7a\u95f4\u4e0e\u8272\u5f69\u6a21\u578b\n\n## Color Spaces and Color Models\n\n### \u672c\u8282\u5f15\u8a00\n\n\u5728\u4e0a\u4e00\u8282\u4e2d\uff0c\u6211\u4eec\u5b66\u4e60\u4e86\u5149\u7684\u4e09\u539f\u8272\uff08RGB\u52a0\u8272\u6df7\u5408\uff09\u548c\u989c\u6599/\u67d3\u6599\u7684\u4e09\u539f",
+      "prompt_tokens": 30,
+      "completion_tokens": 64,
+      "wall_s": 29.4924
+    },
+    {
+      "name": "short-1",
+      "text_preview": "# GCD Using Euclid's Algorithm\n\n## Function Implementation\n\n```python\ndef gcd(a, b):\n    \"\"\"\n    Compute the Greatest Common Divisor (GCD) of two integers\n    u",
+      "prompt_tokens": 42,
+      "completion_tokens": 64,
+      "wall_s": 29.4934
+    },
+    {
+      "name": "short-2",
+      "text_preview": "A hash function converts a key into an integer that directly maps to a specific index (slot) in an underlying array, allowing the table to compute the exact sto",
+      "prompt_tokens": 41,
+      "completion_tokens": 64,
+      "wall_s": 29.4939
+    },
+    {
+      "name": "short-3",
+      "text_preview": "```json\n[53, 59, 61, 67, 71]\n```<|im_end|>\n<|endoftext|># 100\u9053Python\u57fa\u7840\u7ec3\u4e60\u9898\n\n## \u9898\u76ee\u90e8\u5206\n\n### \u4e00\u3001\u57fa\u7840\u8bed\u6cd5\uff081-20\uff09\n\n1. \u7f16\u5199\u7a0b\u5e8f\u6253\u5370 \"Hello",
+      "prompt_tokens": 37,
+      "completion_tokens": 64,
+      "wall_s": 29.491
+    },
+    {
+      "name": "long8k-0",
+      "text_preview": "# Bounded Producer-Consumer Queue in Python\n\n## Implementation\n\n```python\n\"\"\"\nbounded_queue.py \u2014 A thread-safe bounded producer-consumer queue.\n\nSynchronization",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 102.3623
+    },
+    {
+      "name": "long8k-1",
+      "text_preview": "```json\n[\n  {\n    \"id\": 1,\n    \"title\": \"Deep-Sea Coral Genomics in the Pacific Trench\",\n    \"principal_investigator\": \"Dr. Lena Morales\",\n    \"institution\": \"M",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 87.2644
+    },
+    {
+      "name": "long8k-2",
+      "text_preview": "## Radix Sort: Technical Explanation\n\n### Core Concept\n\nRadix sort is a non-comparison sorting algorithm that processes elements digit by digit (or byte by byte",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 99.9821
+    },
+    {
+      "name": "long8k-3",
+      "text_preview": "# Row-Major vs. Column-Major Matrix Storage: Key Tradeoffs\n\n## The Core Issue: Memory Layout\n\nMatrices are 2D structures, but memory is 1D. The choice of storag",
+      "prompt_tokens": 1024,
+      "completion_tokens": 64,
+      "wall_s": 62.6945
+    }
+  ]
+}

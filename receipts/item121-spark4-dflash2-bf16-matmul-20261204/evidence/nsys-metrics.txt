@@ -1,0 +1,3 @@
+GPU Metrics: None of the installed GPUs are supported:
+	Blackwell GB20B | NVIDIA GB10 PCI[000f:01:00.0] - Insufficient privilege, see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+See the user guide: https://docs.nvidia.com/nsight-systems/UserGuide/index.html#gpu-metrics

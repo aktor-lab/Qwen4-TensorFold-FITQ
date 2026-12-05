@@ -1,0 +1,32 @@
+{
+  "requests": 48,
+  "integer_ids": 6144,
+  "exact_vs": {
+    "plain": {
+      "c1": 16,
+      "c4": 16,
+      "c8": 16
+    },
+    "dflash2": {
+      "c1": 16,
+      "c4": 16,
+      "c8": 16
+    }
+  },
+  "fitq_drafter": {
+    "rounds": 3289,
+    "drafted": 5282,
+    "accepted": 2821,
+    "tok_per_round": 1.8577075098814229,
+    "acc_rate": 0.534078000757289
+  },
+  "bf16_drafter": {
+    "rounds": 3276,
+    "drafted": 5279,
+    "accepted": 2834,
+    "tok_per_round": 1.8650793650793651,
+    "acc_rate": 0.5368440992612237
+  },
+  "rejected_draft_requests": 48,
+  "distinct_pairs": 41
+}

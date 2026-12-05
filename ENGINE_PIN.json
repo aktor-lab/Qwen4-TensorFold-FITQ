@@ -1,0 +1,71 @@
+{
+  "schema": "qwen4-fitq-engine-pin/1",
+  "collaborators": [
+    "Lasse (Maxrio9 / @lasse_ai)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "license": "Apache-2.0",
+  "recipes_repo": "https://github.com/aktor-lab/Qwen4-TensorFold-FITQ",
+  "huggingface_org": "https://huggingface.co/aktor-lab",
+  "engine": {
+    "repo": "https://github.com/aktor-lab/TensorFold",
+    "branch": "qwen4-fitq",
+    "commit": "dd2cfe0adf2ac88ab8be72b4635506692e00254e",
+    "parent_commit": "e8d655b3858df49e6c7b95984b8ced2f38b207be",
+    "parent_parity": "192/192 requests, 15,360 greedy integer token IDs (Items #99, #124)",
+    "build": "zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=<120|121>",
+    "toolchain": {"zig": "0.17.0", "cuda": "13.x"},
+    "binaries": {
+      "tensorfold-native.sm_121.aarch64.sha256": "b7919e54876f50305e60a854b32a85e0e54edb849309524da7e8b52cd7b31e64"
+    },
+    "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"}
+  },
+  "base_model": "Qwen/Qwen4-35B-A3B",
+  "artifacts": [
+    {
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw",
+      "file": "model.fitq",
+      "bytes": 48431239424,
+      "sha256": "7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01",
+      "weights_sha256": "020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485",
+      "kl_vs_bf16": 0.02479, "top1": 0.9503, "top5": 0.9987, "hc_flips": 8,
+      "receipts": ["Item #95", "Item #248"]
+    },
+    {
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw",
+      "file": "model.fitq",
+      "bytes": 44169242560,
+      "sha256": "33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9",
+      "kl_vs_bf16": 0.030647, "top1": 0.9437, "top5": 0.9980,
+      "receipts": ["Item #40", "Item #131"]
+    },
+    {
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw",
+      "file": "model.fitq",
+      "bytes": 40005459712,
+      "sha256": "4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a",
+      "weights_sha256_prefix": "670a2ce5",
+      "kl_vs_bf16": 0.03695, "top1": 0.9397, "top5": 0.9971, "hc_flips": 25,
+      "receipts": ["Item #43", "Item #82"]
+    },
+    {
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw",
+      "file": "model.fitq",
+      "bytes": 37932645504,
+      "sha256": "b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba",
+      "weights_sha256": "a944210c315f319dabe068d7b6d80094049fdb3068baeb55ed62b91841467df0",
+      "kl_vs_bf16": 0.05186, "top1": 0.9276, "top5": 0.9958, "hc_flips": 44,
+      "receipts": ["Item #128"]
+    },
+    {
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw",
+      "file": "drafter.fitq",
+      "bytes": 455691840,
+      "sha256": "47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2",
+      "source": "RadixArk/Qwen4-35B-A3B-Dflash2 (Apache-2.0), model.safetensors sha256 50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+      "requires_sibling": ["config.json"],
+      "receipts": ["Item #160"]
+    }
+  ],
+  "companion_files": ["config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
+}

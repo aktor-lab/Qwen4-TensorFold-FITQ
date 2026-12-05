@@ -1,0 +1,9 @@
+Qwen4 FITQ / Trellis Recipes (TensorFold)
+Copyright 2026 Maxrio9
+
+This repository targets the TensorFold inference engine and Morrowmake FITQ patch series:
+
+- TensorFold (Apache-2.0): https://github.com/ashhart/TensorFold
+- Morrowmake FITQ Patch Series 0001-0010 (Apache-2.0):
+  https://github.com/Morrowmake/Qwen3.8-Flash-Next-2x170HX-TensorFold
+  Pinned commit: c92e82da43702c7cf35d626323fe0342b22f79fc

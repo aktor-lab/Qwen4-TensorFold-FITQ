@@ -1,0 +1,195 @@
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=16, BM=64, WM=2, STAGES=3, WN=2]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=16, BM=16, WM=1, STAGES=2, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=16, BM=64, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=16, BM=32, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=16, BM=16, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=8, BM=128, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=8, BM=64, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=8, BM=32, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=8, BM=16, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=6, BM=128, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=6, BM=64, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=6, BM=32, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=6, BM=16, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=4, BM=128, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=4, BM=64, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=4, BM=32, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=4, BM=16, WM=1, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+zig/kernels/cuda/glm_mm.cu(86): warning #177-D: member "<unnamed>::Tile<BITS, BM, WM, STAGES, WN>::SMEM [with BITS=16, BM=128, WM=2, STAGES=3, WN=4]" was declared but never referenced
+      static constexpr int SMEM = STAGES * STAGE;
+                           ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'glm_mm_tile16' for 'sm_121a'
+ptxas info    : Function properties for glm_mm_tile16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 48.498 ms
+ptxas info    : Compiling entry function 'glm_mm_tile8' for 'sm_121a'
+ptxas info    : Function properties for glm_mm_tile8
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 9.399 ms
+ptxas info    : Compiling entry function 'glm_mm_tile6' for 'sm_121a'
+ptxas info    : Function properties for glm_mm_tile6
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 9.012 ms
+ptxas info    : Compiling entry function 'glm_mm_tile4' for 'sm_121a'
+ptxas info    : Function properties for glm_mm_tile4
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 64 bytes cumulative stack size
+ptxas info    : Compile time = 8.268 ms
+ptxas info    : Compiling entry function 'glm_mm16_64_narrow' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_64_narrow
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 16.391 ms
+ptxas info    : Compiling entry function 'glm_mm16_16_two_stage' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_16_two_stage
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 55 registers, used 1 barriers
+ptxas info    : Compile time = 9.678 ms
+ptxas info    : Compiling entry function 'glm_mm16_128' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_128
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 1 barriers
+ptxas info    : Compile time = 23.047 ms
+ptxas info    : Compiling entry function 'glm_mm16_64' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_64
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 14.873 ms
+ptxas info    : Compiling entry function 'glm_mm16_32' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_32
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 14.742 ms
+ptxas info    : Compiling entry function 'glm_mm16_16' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 52 registers, used 1 barriers
+ptxas info    : Compile time = 9.963 ms
+ptxas info    : Compiling entry function 'glm_mm8_128' for 'sm_121a'
+ptxas info    : Function properties for glm_mm8_128
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 106 registers, used 1 barriers
+ptxas info    : Compile time = 25.584 ms
+ptxas info    : Compiling entry function 'glm_mm8_64' for 'sm_121a'
+ptxas info    : Function properties for glm_mm8_64
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers
+ptxas info    : Compile time = 16.557 ms
+ptxas info    : Compiling entry function 'glm_mm8_32' for 'sm_121a'
+ptxas info    : Function properties for glm_mm8_32
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 68 registers, used 1 barriers
+ptxas info    : Compile time = 17.638 ms
+ptxas info    : Compiling entry function 'glm_mm8_16' for 'sm_121a'
+ptxas info    : Function properties for glm_mm8_16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 1 barriers
+ptxas info    : Compile time = 12.227 ms
+ptxas info    : Compiling entry function 'glm_mm6_128' for 'sm_121a'
+ptxas info    : Function properties for glm_mm6_128
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 106 registers, used 1 barriers
+ptxas info    : Compile time = 26.351 ms
+ptxas info    : Compiling entry function 'glm_mm6_64' for 'sm_121a'
+ptxas info    : Function properties for glm_mm6_64
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 17.210 ms
+ptxas info    : Compiling entry function 'glm_mm6_32' for 'sm_121a'
+ptxas info    : Function properties for glm_mm6_32
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 70 registers, used 1 barriers
+ptxas info    : Compile time = 17.964 ms
+ptxas info    : Compiling entry function 'glm_mm6_16' for 'sm_121a'
+ptxas info    : Function properties for glm_mm6_16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 1 barriers
+ptxas info    : Compile time = 13.158 ms
+ptxas info    : Compiling entry function 'glm_mm4_128' for 'sm_121a'
+ptxas info    : Function properties for glm_mm4_128
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 106 registers, used 1 barriers
+ptxas info    : Compile time = 25.318 ms
+ptxas info    : Compiling entry function 'glm_mm4_64' for 'sm_121a'
+ptxas info    : Function properties for glm_mm4_64
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 61 registers, used 1 barriers
+ptxas info    : Compile time = 16.599 ms
+ptxas info    : Compiling entry function 'glm_mm4_32' for 'sm_121a'
+ptxas info    : Function properties for glm_mm4_32
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 65 registers, used 1 barriers
+ptxas info    : Compile time = 16.753 ms
+ptxas info    : Compiling entry function 'glm_mm4_16' for 'sm_121a'
+ptxas info    : Function properties for glm_mm4_16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 50 registers, used 1 barriers
+ptxas info    : Compile time = 12.279 ms
+ptxas info    : Compiling entry function 'glm_mm16_rows' for 'sm_121a'
+ptxas info    : Function properties for glm_mm16_rows
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 99 registers, used 1 barriers
+ptxas info    : Compile time = 23.073 ms
+ptxas info    : Compiling entry function 'glm_mm_reduce' for 'sm_121a'
+ptxas info    : Function properties for glm_mm_reduce
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 4.038 ms

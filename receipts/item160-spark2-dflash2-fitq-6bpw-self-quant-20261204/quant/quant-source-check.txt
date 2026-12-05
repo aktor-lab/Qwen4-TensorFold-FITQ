@@ -1,0 +1,2 @@
+model.safetensors: OK
+config.json: OK

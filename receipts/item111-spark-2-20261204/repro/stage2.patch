@@ -1,0 +1,19 @@
+diff --git a/zig/kernels/cuda/fitq_mix_plan.cuh b/zig/kernels/cuda/fitq_mix_plan.cuh
+index 965ef8000..2e17e4f13 100644
+--- a/zig/kernels/cuda/fitq_mix_plan.cuh
++++ b/zig/kernels/cuda/fitq_mix_plan.cuh
+@@ -61,8 +61,13 @@ __device__ __forceinline__ void lean_u1_body(const tf_fitq::MoePlan& p, const tf
+     using namespace tf_fitq;
+     constexpr int NW = GX_WARPS, PL = 8 * RSTR;
+     const int tid = threadIdx.x, w = tid >> 5, lane = tid & 31;
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ == 1210
++    constexpr bool PIPE = true;
++#else
++    constexpr bool PIPE = false;
++#endif
+     for (int r0 = 0; r0 < cnt; r0 += 8) {
+-        gx_warp<Dec>(s, r0, cnt, blk, w, s.kt, NW, lane, red + w * PL);
++        gx_warp<Dec, false, GxNoPre, false, PIPE>(s, r0, cnt, blk, w, s.kt, NW, lane, red + w * PL);
+         __syncthreads();
+         const int nr = min(8, cnt - r0);
+         for (int n = w; n < nr; n += NW) {

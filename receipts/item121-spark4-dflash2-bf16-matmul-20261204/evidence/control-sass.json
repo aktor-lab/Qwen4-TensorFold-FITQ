@@ -1,0 +1,9 @@
+{
+  "original_functions": 22,
+  "identical": 22,
+  "changed": [],
+  "added": [
+    "glm_mm16_16_two_stage",
+    "glm_mm16_64_narrow"
+  ]
+}

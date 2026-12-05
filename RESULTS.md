@@ -1,0 +1,58 @@
+# Qwen4-35B-A3B FITQ on TensorFold — Results
+
+**Collaborators:** **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
+
+Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ `dd2cfe0a` ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
+
+Verified, stock-clock server receipts only. Each row links to its full receipt with raw files.
+
+## 4.00 bpw r4096 (`weights_sha256 670a2ce5…`, KL 0.03695 vs BF16) · TensorFold `tensorfold-lab@e8d655b38`
+
+Greedy, 400 output tokens, `--calibrate-prompts`, prompt cache off. Values are code / prose / structured.
+
+| Card | Mode | 8K c=1 decode tok/s | 8K c=4 agg decode | 8K c=8 agg decode | 128K c=1 decode | 128K prefill tok/s | Peak VRAM | Parity | Receipt |
+|---|---|---|---|---|---|---|---|---|---|
+| RTX PRO 6000 (`sm_120`, thinkstation) | plain | 149.6 / 148.7 / 148.5 | 296.8 / 295.9 / 296.4 | **361.8 / 362.7 / 363.3** | 144.7 / 144.8 / 144.6 | 11,722–11,735 | 22.2 GB (8K×8) / 25.8 GB (128K) | int-ID 7/7 | [Item #82](receipts/qwen4-35b-a3b-fitq-4p0-thinkstation-sm120-item82.md) |
+| RTX PRO 6000 (`sm_120`, thinkstation) | DFlash2 | **242.4 / 191.6 / 205.0** | 310.4 / 302.3 / 295.4 | 355.9 / 338.0 / 335.1 | **232.8 / 195.5 / 229.0** | 11,696–11,718 | 26.0 GB (8K×8) / 27.2 GB (128K) | int-ID = plain 7/7 | [Item #82](receipts/qwen4-35b-a3b-fitq-4p0-thinkstation-sm120-item82.md) |
+| DGX Spark GB10 (`sm_121`, spark2) | plain | 53.6 / 53.7 / 53.8 | — | 87.4 / 86.9 / 86.9 (E2E agg) | 39.2 / 41.3 / 50.1 | 2,806–2,821 | 22.67 + 1.79 GiB (128K) | text 6/6 | [Item #43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
+| DGX Spark GB10 (`sm_121`, spark2) | DFlash2 | 76.5 / 65.7 / 62.7 | — | 90.6 / 85.4 / 83.5 (E2E agg) | 73.5 / 63.9 / 67.8 | — | 23.52 + 1.95 GiB (128K) | text = plain 6/6 | [Item #43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
+
+GB10 c=4/c=8 figures are the harness's end-to-end aggregate, which includes prefill. The Item #43 receipt predates `median_agg_decode_tok_s`.
+
+**Serving recipe:** DFlash2 for 1–4 streams, drafts off at 8 streams. This holds on both `sm_120` and `sm_121`.
+
+Other receipts: see [`receipts/`](receipts/) (Item #51 GB10 profile, Item #58 24 GB/Spark tier, Item #66 6.00 bpw on spark4).
+
+## All tiers on DGX Spark GB10 (`sm_121`) · TensorFold `e8d655b38`, RadixArk BF16 DFlash2 drafter
+
+8K calibrated prompts, greedy, 400 output tokens (3.50 bpw: 200), prompt cache off. Values are code / prose / structured.
+
+| Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg decode | DFlash2 c=8 agg decode | 128K c=1 code plain / DFlash2 | Card-resident | Receipt |
+|---|---|---|---|---|---|---|---|
+| 6.00 bpw r4096 (`7f11e5a3…`) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | 25.30 GiB | [Item #248](receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
+| 5.00 bpw r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [Item #131](receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 4.00 bpw r4096 (`4067a980…`) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 (E2E) | 90.6 / 85.4 / 83.5 (E2E) | 39.2 / 73.5 | 17.05 GiB | [Item #43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
+| 3.50 bpw r4096 + MTP (`b82032ef…`) | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | — | 15.12 GiB | [Item #128](receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+
+## FITQ-6 DFlash2 drafter (`drafter.fitq` `47406efe…`) vs BF16 drafter · TensorFold `dd2cfe0a`, GB10
+
+Matched cold ABBA, exactly 8,192 input IDs, pooled code / prose / structured, every greedy integer ID equal to the plain target.
+
+| Target | BF16 c=1 | FITQ-6 c=1 | Δ c=1 (95 % CI) | Δ c=4 / c=8 | Output tokens | Receipt |
+|---|---:|---:|---|---|---:|---|
+| 4.00 bpw | 69.58 | **75.17** | **+7.76 %** (+3.47 to +9.01) | +2.72 % / +1.56 % | 128 | [Item #160](receipts/item160-spark2-dflash2-fitq-6bpw-self-quant-20261204/README.md) |
+| 5.00 bpw | 68.25 | 71.37 | +4.58 % (+4.16 to +6.83) † | +0.82 % / +0.84 % | 400 | Item #150 |
+| 6.00 bpw | 66.57 | 69.66 | +4.54 % (+3.43 to +5.45) † | +1.16 % / +0.41 % | 128 | Item #134 |
+
+† Measured with an earlier, independently produced t6 build of the same RadixArk drafter; on the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target. The released drafter needs its sibling `config.json` beside `drafter.fitq`.
+
+## Quality vs BF16 (`fitq eval`, corpus v1: built-in held-out 6-domain set, 32 × 2048, A8, identical token IDs)
+
+| File | Forward KL mean | Top-1 / top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Size | Receipt |
+|---|---|---|---|---|---|---|
+| 3.50 bpw r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [Item #128](receipts/spark2-gb10-fitq-3p50-42d29304-item128-20261204/README.md) |
+| 5.00 bpw r4096 + MTP (`file 33846eb9…`) | 0.03065 | 94.37 % / 99.80 % | 0.039 % | 3.804 vs 3.812 | 44.17 GB | [Item #131](receipts/spark1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 4.00 bpw r4096 (`670a2ce5…`) | 0.03695 | 93.97 % / 99.71 % | 25 | 3.807 vs 3.813 | 40.01 GB | [Item #43](receipts/qwen4-35b-a3b-fitq-4p0-spark2-item43.md) |
+| 6.00 bpw r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [Item #95](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-spark4-item95.md), [Item #248](receipts/spark2-gb10-fitq-6p00-r4096-item248-20261205/README.md) |
+
+Multilingual is the weakest domain at every tier (KL 0.069 / 0.082 / 0.105 / 0.143 at 6.00 / 5.00 / 4.00 / 3.50 bpw; 3.50 bpw multilingual top-1 83.6 %).

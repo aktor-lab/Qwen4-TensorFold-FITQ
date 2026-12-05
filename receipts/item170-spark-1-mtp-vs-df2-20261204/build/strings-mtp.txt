@@ -1,0 +1,120 @@
+0 or 1 (0 disables MTP drafting; default 1)
+0 or 1 (0 serves GLM's MTP eh_proj on the scalar kernel)
+0 or 1 (1 enables plain-round guard alongside MTP; unset or blank is 1)
+0 or 1 (1 fuses the 27B MTP absorb and picks drafts on the GPU; unset or blank is 0)
+0 or 1 (1 quantizes an 8-bit/64 GLM lm_head into an in-memory 4-bit/64 MTP draft head at load)
+0 or 1 (default 0; 1 keeps only MTP KV/indexer caches during prefill)
+0 or 1 (default 0; opt in to sampled MTP tree drafting)
+[15]cuda_mtp_weights.validateDenseBf16.Tensor
+[16]cuda_mtp_batch.Chain
+[16]cuda_mtp_batch.RingRow
+[16]cuda_mtp_batch.Seg
+[16]*cuda_mtp_draft.Chain
+[16]*cuda_mtp_draft.Draft
+[16]cuda_mtp_draw.Spec
+[16]cuda_mtp.Part
+[16]cuda_mtp.Span
+[16]cuda_mtp.Stop
+[1]cuda_mtp_draw.Spec
+[32]*cuda_mtp_draft.Draft
+4 or 16 (MTP weight bits; unset or blank defaults to 4)
+[512]cuda_mtp.Part
+[64]cuda_mtp_draw.Spec
+ and the MTP head's
+*array_list.Aligned(*cuda_mtp_types.Ctx,null)
+array_list.Aligned(*cuda_mtp_types.Ctx,null)
+array_list.Aligned(*cuda_mtp_types.Ctx,null).addOne
+array_list.Aligned(*cuda_mtp_types.Ctx,null).addOneAssumeCapacity
+array_list.Aligned(*cuda_mtp_types.Ctx,null).append
+array_list.Aligned(*cuda_mtp_types.Ctx,null).appendAssumeCapacity
+array_list.Aligned(*cuda_mtp_types.Ctx,null).deinit
+array_list.Aligned(*cuda_mtp_types.Ctx,null).empty
+array_list.Aligned(*cuda_mtp_types.Ctx,null).pop
+audio_decoder_mtp.layers.
+audio_decoder_mtp_shared.layers.
+/.cache/tensorfold/spilled/.cache/tensorfold/learnedwarning: this vector was derived at , not at : it is applied at the residual stream--glp: only the Metal engine steers: this server runs the  engine--glp:  checkpoints are not steered: only Qwen3.8-27B takes a control vector--glp: the vector steers layer  of a model with  layers: its deepest layer is the vector is for revision ; the model is revision the vector is for ; the model is the vector's directions are  wide; the model is glp on: replies are steered by the control vector in "; alpha: ; layers: ); base: ; tensor digest:  @ note:  cannot be locked, so `tensorfold slide rollback` cannot tell that this server has it open cannot be locked, so a rollback could rewrite it while --slide teaches it: teach a copy on a disk that locks (APFS, ext4, Btrfs, XFS) is held by a --slide server or a `tensorfold slide rollback`, either of which may be rewriting its files: stop that server or let the rollback finish, then serve it--slide rewrites the files in , and another TensorFold process has that folder open: stop it, or teach a copy (from ~/.tensorfold/device.json; `tensorfold device --rescan` checks again) does not run on this machine: this machine cannot run this build's engines: , found in the local cache (--drafter mtp drafts with the model's own head, --drafter off drafts nothing) not used (): drafting with the model's own head, if it has one
+cannot determine the remaining CUDA memory before loading the MTP drafter; refusing the allocation
+checkpoint is not FITQ: no record model.llm.layers..mlp.experts..down.gain_weight.forget_weight.down_weight.controllers._weight_outer_scale_denominator_weight_amax_weight_scale_weightlayer_.tffpw.mlp.gate.bias.mlp_sconv.weight.attn_sconv.weight.q_input_norm.weight.v_input_norm.weight.attn.v_sconv.weight_proj.attn.v_sconv.weight.attn.v_sconv.static_w.attn_norm.weight.k_input_norm.weight.attn.k_sconv.weight_proj.attn.k_sconv.weight.attn.k_sconv.static_w.attn.rel_logits_proj.proj.attn.rel_l2_clip.scale.attn.q_l2_clip.scale.attn.attn_sink_proj.weight.attn.gate_attn.weight.attn.wo_ud.weight.attn.wr_du.weight.attn.wv_dv.weight.attn.wk_dv.weight.attn.wq_du.weightmodel.llm.attn_res.mlp_queries.model.llm.middle_cycle_cross_pass_kv_queriesmodel.llm.middle_cycle_cross_pass_queriesmodel.llm.attn_res.output_querymodel.llm.unembed.weightmodel.llm.norm.weightmodel.llm.embed_norm.weightmodel.llm.embed.weight.mlp.experts.w13_weightvision_config: a whole mlp_ratio of at most 1024, heads that divide the width and text_hidden_size equal to hidden_sizeInkling 2 Mini config refused: mtp_config's target_layer_ids names a layer the backbone does not havemtp_config's local_layer_ids names a layer the head does not havemtp_config: a draft head of the backbone's width, with rnn_hidden Markov head and listed layerseos_token_id is not a token of the -token vocabularyloop_config requires the inkling2_loop model and architectureinkling2_loop requires text_config.loop_configloop_config makes  layer visits: the plan tables hold loop_config core_start and core_end must be multiples of the -layer attention-residual block, leaving its first and last blocks outside the looploop_config core range .. must start after layer 0, be nonempty and fit inside the config.json's  is not a non-negative whole numberlocal_layer_ids names a global, repeated or missing layer: the engine runs the every-local_layer_ids must list the  sliding layers (every th layer is global)scoring_func must be "sigmoid"n_shared_experts must be 0: Inkling 2 has routed experts onlyintermediate_size  is not a multiple of 32, the quantized experts' group sizehidden_size num_experts_per_tok  is past n_routed_experts unpadded_vocab_size  is past vocab_size sconv_kernel_size must be : the checkpoint's published short convolutionsd_rel , the attention kernels' widthn_layers_per_attn_res_block  layers into more than the residual mixes'  blocks is past num_hidden_layers  layers: the plan tables hold  is not a positive numberhead_dim  query heads do not split over num_key_value_heads is not a positive whole numbernum_attention_heads is not an objectconfig.json has no quantization_config: the loader reads ModelOpt NVFP4 experts (MXFP8 layers follow from their tensors)quantization_config: EXL3 format must be kortexa-inkling2-exl3-v1quantization_config: kortexa-inkling2-exl3-v1 is admitted for Inkling 2 Small onlyquantization_config is not an object must be : the engine runs no other layoutnot an Inkling 2 checkpoint: Small or Mini model_type and architectures must matchconfig.json is not an objectconfig.json is not JSONGLM CUDA prompt cache budget 
+closeMtp
+, cluster ) kernel , grid , shared drama3: routed experts held ; routed experts NVFP4 in  layers; compact routers in drama3: weights on the device:  bytes at audio_decoder_mtp.heads.drama3: backbone layer  loaded ( GB on the device)
+?config.Mtp
+config.Mtp
+config.parseMtp
+--config  supplied  option; the strength must be above 0: pass --glp-alphacannot read '': glp.alpha_default is not a floating-point strengthglp.content_sha256 is not textthe file's content digest does not match its vectorsthe file's tensors point past its end's direction holds a value that is not finitethe file names  layers and holds the file's layer id  does not match its tensor's the file's layer id list is not a number listthe file names more layers than it holdsthe file holds two directions for layer the file holds no direction tensors points past the file is not one dimensional is not fp32the file holds direction.0; layer 0 is not steerablethe file's hook point is ; this reader applies at glp.rank ; this reader implements rank 1 is not textglp.rank is not an integerthe file carries : per-direction and per-layer scales are not implementedthe file carries glp keys but no glp.spec_versionglp.spec_version ; this reader implements version 1glp.spec_version is not an unsigned integerthe file's mode is not one this reader applies; it applies add vectors onlythe file's mode is project; this reader applies add vectors onlythe file's  is not text; this reader applies add vectors onlythe file is too short to be a control vectorthe file ends before its metadata is completethe container's alignment is a tensor has  dimensionsan array holds  itemsan array holds an unknown metadata typethe container's metadata nests arrays deeper than the container holds an unknown metadata typethe container's counts are out of rangeGGUF version ; this container reader implements version 3not a GGUF container--spill-gib writes evicted states to the conversation store, which --learn's shared prefixes do not use: use --prompt-cache-disk DIR without --learn-dir, add --learn-conversations, or serve without --learnat most 64 --cors-origin entries are allowedat most 64 --allowed-host and 64 --allowed-origin entries are allowedargument --name-priority: takes ID=background, not 'argument --idle-unload: expected a seconds count from 0 (off) under --vision-image-share needs --vision--vision-pdf needs --vision--vision-urls needs --visioninvalid redraw configuration: invalid silence guard configuration: --cfg-batched and --cfg-force-guided need --cfg-gamma or --cfg-allow-request-gammathe following arguments are required: modelargument --unix-socket: not allowed with argument --listen-fd: not allowed with argument --listen-fd: expected a descriptor number from 0: 'argument --glp-alpha: expected a finite strength above 0: 'argument --silence-redraw-controls: expected comma-separated UTF-8 names without square brackets, or an empty list: 'argument --silence-redraws: expected 0 to 255 redraws: 'argument --vision-image-tokens: expected 16 to 262144 tokens: 'argument --vision-video-tokens: expected 64 to 262144 tokens: 'argument --vision-max-videos: expected 1 to 16 videos: 'argument --vision-max-images: expected 1 to 64 images: 'argument --compact-keep: expected a token count from 0: 'argument --compact-at: expected auto or a fraction in (0, 1]: 'argument argument --decode-share: expected a share from 0 to under 1: 'argument --prompt-cache-disk: directory must not be empty: expected GiB from 0 (off) to below 2^34: ' --trusted-proxy entries are allowedargument --trusted-proxy: expected an IPv4 or IPv6 address without a port: ' through : expected 0 through argument --max-frames: expected 1 through 8190: ': invalid int value: 'argument --profile: unknown profile '': stable is the only served profileargument --profile: fast is not planned: a speed mode that changes output tokens is not shipped, so the arithmetic class has no profile to joinargument --profile: fast-exact is not yet qualified: it needs solo, concurrent 1/2/4/8 and resumed runs equal to stable, and a measurement where no served cell for its family gets slowerinvalid --default-voice: --cfg-gamma must be 0 (off) or 1 (unguided) through 5,argument --recall-gib: at least 1/128 GiB (two 4 MiB chunks): 'argument --policy: expected key=value: 'argument --checkpoint-slots: a count from 0: 'argument --mtp-confidence: a probability in [0, 1]: 'argument --mtp-drafts: a count from 0 to 64: 'argument --embedding-residency: auto, device, or host: 'argument --rank-secret: the environment could not be setargument --rank-secret: argument --master-port: invalid port: 'argument --rank: a rank from 0: 'argument --pp: pipeline stages are not served yet (#2005); serve with --pp 1argument --pp: a stage count from 1 to 64: 'argument --tp: a world from 1 to 64: ': expected http(s)://HOST[:PORT] with no path or userinfo: 'argument --segments: a count from 1: 'argument --loops: a count from 1: 'argument --device: a GPU ordinal from 0: 'argument --precision: checkpoint or full: 'argument --allowed-host: expected a hostname or bracketed IP without a port: '
+configured_mtp_rows
+*const cuda_mtp_draft.Draft
+[*]const *cuda_mtp_draft.Draft
+[]const *cuda_mtp_draft.Draft
+*const cuda_mtp.Head
+?*const cuda_mtp.Head
+*const cuda_mtp.Mtp
+  const drafted = s.mtp_drafted_total || 0, accepted = s.mtp_accepted_total || 0;
+*const fn (*anyopaque, *cuda_prompt_seq.Seq, *cuda_mtp_draft.Draft, []const u32) anyerror!void
+*const fn (*anyopaque, *cuda_prompt_seq.Seq, *cuda_mtp_draft.Draft, usize) anyerror!void
+[*]const hash_map.Custom(*stream.Stream,*cuda_mtp_types.Ctx,hash_map.AutoContext(*stream.Stream),80).Metadata
+[*]const hash_map.Custom(u64,cuda_mtp_draft.Draft,hash_map.AutoContext(u64),80).Metadata
+cuda_drafter_open.closeMtp
+cuda_drafter_open.openMtp
+cuda_drafter_open.reserveMtp
+cuda_engine_shares.setMtpLen__func_17862
+cuda_fitq_load.mtp_fc
+cuda_fitq_load.mtp_layer
+cuda_fitq_load.mtp_mixer
+cuda_fitq_load.mtp_root
+cuda_forward.Forward.mtp
+cuda_forward.Forward.mtpMode
+cuda_host_embed.MtpRequirements
+cuda_host_embed.mtpRequirements__func_14224
+cuda_latent.mtp
+cuda_latent.mtp_id
+cuda_latent.mtp__struct_20200.name
+cuda_modelopt.mtp
+cuda_mtp_absorb.absorbNormalizedRole
+cuda_mtp_absorb.absorbOne
+cuda_mtp_absorb.absorbRole
+cuda_mtp_absorb.absorbRoleSource
+cuda_mtp_absorb.batchProposalAllowed
+cuda_mtp_absorb.batchProposalNeeded
+cuda_mtp_absorb.chunkProposalNeeded
+cuda_mtp_absorb.nextChunkRows
+cuda_mtp_absorb.normalizedRange
+cuda_mtp_absorb.NormalizedRange
+cuda_mtp_absorb.projKv
+cuda_mtp_absorb.proposalNeeded
+cuda_mtp.argmaxRow
+cuda_mtp.base_rows
+cuda_mtp_batch.absorb
+cuda_mtp_batch.absorbPass
+cuda_mtp_batch.Chain
+cuda_mtp_batch.fetchChains
+cuda_mtp_batch.hold
+cuda_mtp_batch.holdPass
+cuda_mtp_batch.layerRows
+cuda_mtp_batch.plan
+cuda_mtp_batch.ringPut
+cuda_mtp_batch.ringRow
+cuda_mtp_batch.RingRow
+cuda_mtp_batch.Seg
+cuda_mtp_batch.upload
+cuda_mtp_bf16.columns
+cuda_mtp_bf16.half
+cuda_mtp_bf16.load
+*cuda_mtp_bf16.Loader
+cuda_mtp_bf16.Loader
+cuda_mtp_bf16.Loader.linear
+cuda_mtp_bf16.Loader.norm
+cuda_mtp_bf16.Loader.pack
+cuda_mtp_bf16.Loader.table__func_14684
+cuda_mtp_bf16.Loader.table__func_14685
+cuda_mtp_bf16.mlp
+cuda_mtp_bf16.Parts
+cuda_mtp_bf16.Parts.deinit
+cuda_mtp_bf16.Parts.init
+cuda_mtp_bf16.Parts.put
+cuda_mtp_bf16.Parts.raw
+cuda_mtp_bf16.routedMlp
+cuda_mtp_bf16.routedMlp.Fused
+cuda_mtp_bf16.routedMlp.Fused.rows
+cuda_mtp_bf16.routedMlp.Stacked
+cuda_mtp_bf16.routedMlp.Stacked.rows
+cuda_mtp_budget.active__func_36050

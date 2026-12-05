@@ -1,0 +1,174 @@
+{
+  "tf_fitq_moe_dn10_l3": {
+    "16": {
+      "grid_x": 2448,
+      "calls": 174,
+      "routed_rows": 22272,
+      "total_ns": 26818656,
+      "ns_per_routed_row": 1204.1422413793102
+    },
+    "17": {
+      "grid_x": 2592,
+      "calls": 162,
+      "routed_rows": 22032,
+      "total_ns": 26044544,
+      "ns_per_routed_row": 1182.1234567901236
+    },
+    "18": {
+      "grid_x": 2752,
+      "calls": 351,
+      "routed_rows": 50544,
+      "total_ns": 56820512,
+      "ns_per_routed_row": 1124.1791706236152
+    },
+    "19": {
+      "grid_x": 2896,
+      "calls": 216,
+      "routed_rows": 32832,
+      "total_ns": 36033056,
+      "ns_per_routed_row": 1097.4980506822612
+    },
+    "20": {
+      "grid_x": 3056,
+      "calls": 405,
+      "routed_rows": 64800,
+      "total_ns": 68973152,
+      "ns_per_routed_row": 1064.4004938271605
+    },
+    "21": {
+      "grid_x": 3200,
+      "calls": 270,
+      "routed_rows": 45360,
+      "total_ns": 48649472,
+      "ns_per_routed_row": 1072.5192239858907
+    },
+    "22": {
+      "grid_x": 3360,
+      "calls": 189,
+      "routed_rows": 33264,
+      "total_ns": 33351200,
+      "ns_per_routed_row": 1002.6214526214526
+    },
+    "23": {
+      "grid_x": 3504,
+      "calls": 81,
+      "routed_rows": 14904,
+      "total_ns": 14823456,
+      "ns_per_routed_row": 994.5958132045089
+    },
+    "24": {
+      "grid_x": 3664,
+      "calls": 297,
+      "routed_rows": 57024,
+      "total_ns": 54041632,
+      "ns_per_routed_row": 947.6997755331089
+    },
+    "25": {
+      "grid_x": 3824,
+      "calls": 108,
+      "routed_rows": 21600,
+      "total_ns": 20794976,
+      "ns_per_routed_row": 962.7303703703703
+    },
+    "26": {
+      "grid_x": 3968,
+      "calls": 27,
+      "routed_rows": 5616,
+      "total_ns": 4938272,
+      "ns_per_routed_row": 879.3219373219373
+    },
+    "27": {
+      "grid_x": 4128,
+      "calls": 81,
+      "routed_rows": 17496,
+      "total_ns": 15446208,
+      "ns_per_routed_row": 882.8422496570645
+    }
+  },
+  "tf_fitq_moe_gu10_l3": {
+    "16": {
+      "grid_x": 1224,
+      "calls": 174,
+      "routed_rows": 22272,
+      "total_ns": 47757792,
+      "ns_per_routed_row": 2144.2974137931033
+    },
+    "17": {
+      "grid_x": 1296,
+      "calls": 132,
+      "routed_rows": 17952,
+      "total_ns": 42516544,
+      "ns_per_routed_row": 2368.3458110516935
+    },
+    "18": {
+      "grid_x": 1376,
+      "calls": 286,
+      "routed_rows": 41184,
+      "total_ns": 91463136,
+      "ns_per_routed_row": 2220.841491841492
+    },
+    "19": {
+      "grid_x": 1448,
+      "calls": 176,
+      "routed_rows": 26752,
+      "total_ns": 58577056,
+      "ns_per_routed_row": 2189.6327751196172
+    },
+    "20": {
+      "grid_x": 1528,
+      "calls": 330,
+      "routed_rows": 52800,
+      "total_ns": 110735968,
+      "ns_per_routed_row": 2097.2721212121214
+    },
+    "21": {
+      "grid_x": 1600,
+      "calls": 220,
+      "routed_rows": 36960,
+      "total_ns": 77633952,
+      "ns_per_routed_row": 2100.4857142857145
+    },
+    "22": {
+      "grid_x": 1680,
+      "calls": 154,
+      "routed_rows": 27104,
+      "total_ns": 53404384,
+      "ns_per_routed_row": 1970.3506493506493
+    },
+    "23": {
+      "grid_x": 1752,
+      "calls": 66,
+      "routed_rows": 12144,
+      "total_ns": 23556320,
+      "ns_per_routed_row": 1939.7496706192358
+    },
+    "24": {
+      "grid_x": 1832,
+      "calls": 242,
+      "routed_rows": 46464,
+      "total_ns": 87111072,
+      "ns_per_routed_row": 1874.8078512396694
+    },
+    "25": {
+      "grid_x": 1912,
+      "calls": 88,
+      "routed_rows": 17600,
+      "total_ns": 33630400,
+      "ns_per_routed_row": 1910.8181818181818
+    },
+    "26": {
+      "grid_x": 1984,
+      "calls": 22,
+      "routed_rows": 4576,
+      "total_ns": 7904704,
+      "ns_per_routed_row": 1727.4265734265734
+    },
+    "27": {
+      "grid_x": 2064,
+      "calls": 66,
+      "routed_rows": 14256,
+      "total_ns": 24928576,
+      "ns_per_routed_row": 1748.6374859708194
+    }
+  }
+}

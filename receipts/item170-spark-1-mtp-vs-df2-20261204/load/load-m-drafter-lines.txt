@@ -1,0 +1,2 @@
+info: fitq: 32672 records, 44153725312 payload bytes: payload verified 2026-12-04T19:59:07Z (record /home/lasse/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000014e41d1.rec); skipped
+[tensorfold] serving qwen4-fitq-5p00 at http://127.0.0.1:19170/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: MTP + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 22.3s)

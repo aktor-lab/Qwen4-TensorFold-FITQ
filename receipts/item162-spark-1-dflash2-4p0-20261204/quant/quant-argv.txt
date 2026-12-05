@@ -1,0 +1,13 @@
+drafter
+--model
+/home/lasse/runs/20261204-item131-fitq-5p00-serve/models/RadixArk--Qwen4-35B-A3B-Dflash2
+--target
+/home/lasse/runs/20261204-item131-fitq-5p00-serve/pack/model.fitq
+--out
+/home/lasse/runs/20261204-item162-fitq-df2-4p0-ab/drafter-fitq-4p00
+--linear
+t4
+--rot-in-max
+4096
+--device
+cuda

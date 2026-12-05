@@ -1,0 +1,22 @@
+{
+  "plain-32": {
+    "exact": 32,
+    "total": 32,
+    "mismatches": []
+  },
+  "plain-128": {
+    "exact": 32,
+    "total": 32,
+    "mismatches": []
+  },
+  "dflash2-32": {
+    "exact": 32,
+    "total": 32,
+    "mismatches": []
+  },
+  "dflash2-128": {
+    "exact": 32,
+    "total": 32,
+    "mismatches": []
+  }
+}
