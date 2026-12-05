@@ -29,10 +29,10 @@ Other receipts: see [`receipts/`](receipts/) (internal run GB10 profile, interna
 
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg decode | DFlash2 c=8 agg decode | 128K c=1 code plain / DFlash2 | Card-resident | Receipt |
 |---|---|---|---|---|---|---|---|
-| 6.00 bpw r4096 (`7f11e5a3…`) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | 25.30 GiB | [receipt](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
-| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 6.00 bpw r4096 (`7f11e5a3…`) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | 25.30 GiB | [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw r4096 (`4067a980…`) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 (E2E) | 90.6 / 85.4 / 83.5 (E2E) | 39.2 / 73.5 | 17.05 GiB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 3.50 bpw r4096 + MTP (`b82032ef…`) | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | — | 15.12 GiB | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+| 3.50 bpw r4096 + MTP (`b82032ef…`) | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | — | 15.12 GiB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
 ## 5.00 bpw (`33846eb9…`), plain vs FITQ-6 DFlash2 drafter (`47406efe…`) · TensorFold `dd2cfe0a` (binary `b7919e54…`), GB10
 
@@ -73,9 +73,9 @@ Matched cold ABBA, exactly 8,192 input IDs, pooled code / prose / structured, ev
 
 | File | Forward KL mean | Top-1 / top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Size | Receipt |
 |---|---|---|---|---|---|---|
-| 3.50 bpw r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
-| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`file 33846eb9…`) | 0.03065 | 94.37 % / 99.80 % | 0.039 % | 3.804 vs 3.812 | 44.17 GB | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 3.50 bpw r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`file 33846eb9…`) | 0.03065 | 94.37 % / 99.80 % | 0.039 % | 3.804 vs 3.812 | 44.17 GB | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw r4096 (`670a2ce5…`) | 0.03695 | 93.97 % / 99.71 % | 25 | 3.807 vs 3.813 | 40.01 GB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 6.00 bpw r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [receipt](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
+| 6.00 bpw r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [receipt](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
 
 Multilingual is the weakest domain at every tier (KL 0.069 / 0.082 / 0.105 / 0.143 at 6.00 / 5.00 / 4.00 / 3.50 bpw; 3.50 bpw multilingual top-1 83.6 %).

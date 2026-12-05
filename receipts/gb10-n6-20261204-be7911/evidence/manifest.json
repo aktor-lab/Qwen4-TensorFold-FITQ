@@ -52,7 +52,7 @@
   "notes": null,
   "desktop_session": false,
   "gpu_mem_used_mib_at_init": null,
-  "host": "gb10-n2",
+  "host": "gb10-n6",
   "arch": "aarch64",
   "kernel": "7.0.0-1019-nvidia",
   "gpu": {
@@ -106,7 +106,7 @@
   "closed_utc": "2026-12-04T15:59:30.381164+00:00",
   "wall_s": 2396.325639,
   "gpu_summary": {
-    "host": "gb10-n2",
+    "host": "gb10-n6",
     "gpu_name": "NVIDIA GB10",
     "compute_cap": "12.1",
     "unified_memory": true,

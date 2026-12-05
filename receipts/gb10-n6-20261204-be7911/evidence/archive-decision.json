@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n2-qwen4-moe-gdn-decode-no-khead",
+  "id": "tensorfold-gb10-n6-qwen4-moe-gdn-decode-no-khead",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",

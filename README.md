@@ -43,10 +43,10 @@ The drafter is our own FITQ t6 quantization of the Apache-2.0 `RadixArk/Qwen4-35
 
 | Tier | Size | Forward KL (nats/tok) | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | MTP head | Receipt |
 |---|---:|---:|---:|---:|---:|---|---:|---|---|
-| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [receipt 1](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
-| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [receipt 1](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
+| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+| **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
 - 5.00 bpw cuts mean KL by about 17 % against 4.00 bpw; 6.00 bpw cuts it by 33 % and has a third of the high-confidence flips.
 - **Multilingual is the weakest domain at every tier.** KL is 0.069 at 6.00, 0.082 at 5.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**. The other five domains sit between 0.009 and 0.046 at every tier.
@@ -82,10 +82,10 @@ DFlash2 = plain on 7/7 prompts (integer IDs, 128 tokens). 262,144 × 1 with the 
 
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg | DFlash2 c=8 agg | 128K c=1 plain / DFlash2 (code) | Receipt |
 |---|---|---|---|---|---|---|
-| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [receipt](receipts/gb10-n2-fitq-6p00-r4096-20261205/README.md) |
-| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [receipt](receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
+| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [receipt](receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+| 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
 ¹ End-to-end aggregate including prefill (the internal run harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
 

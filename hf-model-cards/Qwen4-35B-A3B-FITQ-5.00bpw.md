@@ -36,7 +36,7 @@ This repo holds 15 files. TensorFold loads the folder, so download all of them.
 | Model folder | `model.fitq`, `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `tiktoken.model`, `chat_template.jinja`, `tokenization_qwen4.py`, `encoding_qwen4.py`, `qwen4_detector.py`, `processing_qwen4.py`, `preprocessor_config.json`, `processor_config.json`, `video_preprocessor_config.json`, `LICENSE` |
 | `fitq_stats.json` | not shipped; the pinned engine `76055ac6` treats it as optional |
 | Pack | r4096: every Hadamard input block ≤ 4,096, accepted by TensorFold unchanged |
-| Card-resident (text trunk) | 21.35 GiB, admitted by `tf-fitq-admit --card-cap 32` (212 groups, 0 refused; TensorFold `e8d655b3` tool, [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md)) |
+| Card-resident (text trunk) | 21.35 GiB, admitted by `tf-fitq-admit --card-cap 32` (212 groups, 0 refused; TensorFold `e8d655b3` tool, [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md)) |
 | MTP | packed4 MTP head kept (528 packed t4 + 13 exact). It serves exactly but is slower than plain decode on TensorFold, so use the DFlash2 drafter |
 | Engine | [`aktor-lab/TensorFold@76055ac6`](https://github.com/aktor-lab/TensorFold/commit/76055ac6e318e0d630b9c8f12d1f575691ea5372) (`qwen4-fitq` branch) |
 
@@ -44,7 +44,7 @@ Check the download with `sha256sum model.fitq` against the value above.
 
 ## Accuracy vs BF16, per domain
 
-`fitq eval` of this `model.fitq` (`33846eb9…`) against the BF16 checkpoint, identical token IDs on both sides. **Corpus v1**: the FITQ built-in held-out set, 32 × 2,048 = 65,504 predictions, A8 activation route ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md)).
+`fitq eval` of this `model.fitq` (`33846eb9…`) against the BF16 checkpoint, identical token IDs on both sides. **Corpus v1**: the FITQ built-in held-out set, 32 × 2,048 = 65,504 predictions, A8 activation route ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md)).
 
 | Domain | Forward KL (nats/token) |
 |---|---:|
@@ -62,9 +62,9 @@ The same eval on the other tiers, for comparison (all rows on corpus v1):
 | Tier | Size | Forward KL | Top-1 | Top-5 | Card-resident | Receipt |
 |---|---:|---:|---:|---:|---:|---|
 | 6.00 bpw (not released) | 48.43 GB | 0.02479 | 95.03 % | 99.87 % | 25.30 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md) |
-| **5.00 bpw (this repo)** | **44.17 GB** | **0.03065** | **94.37 %** | **99.80 %** | **21.35 GiB** | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n1-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| **5.00 bpw (this repo)** | **44.17 GB** | **0.03065** | **94.37 %** | **99.80 %** | **21.35 GiB** | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 17.05 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 3.50 bpw (not released) | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 15.12 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-fitq-3p50-42d29304-20261204/README.md) |
+| 3.50 bpw (not released) | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 15.12 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
 ## Speed on RTX 5090 32 GB (`sm_120`), per workload
 

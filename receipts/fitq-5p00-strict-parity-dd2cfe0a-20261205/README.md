@@ -55,7 +55,7 @@ At c=8 prose DFlash2 is slower than plain, which is why the serving recipe sets 
 
 ## Method
 
-The harness is the matched cold ABBA harness of [receipt](../gb10-n1-fitq-5p00-morrowmake-df2-6bpw-ab-20261204/README.md) (same prompts, nonces, cells, reps and bootstrap), with arm A changed from the BF16 drafter to plain decode, and mismatches counted instead of aborting the run. The serve folder is the pack unchanged plus `tokenizer.json` (`acfb8b5f…`), `chat_template.jinja` (`33d8fe1c…`) and `config.json` (`14f1a743…`).
+The harness is the matched cold ABBA harness of [receipt](../gb10-n5-fitq-5p00-morrowmake-df2-6bpw-ab-20261204/README.md) (same prompts, nonces, cells, reps and bootstrap), with arm A changed from the BF16 drafter to plain decode, and mismatches counted instead of aborting the run. The serve folder is the pack unchanged plus `tokenizer.json` (`acfb8b5f…`), `chat_template.jinja` (`33d8fe1c…`) and `config.json` (`14f1a743…`).
 
 ## Files
 

@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-05T04:50:32.198315+00:00",
-  "host": "gb10-n2",
+  "timestamp": "2026-12-05T04:45:09.602469+00:00",
+  "host": "gb10-n6",
   "engine": "tensorfold-fitq-a755+e8d655b3",
   "model": "qwen4-fitq-6p00",
   "quant": "fitq-6.00bpw-r4096",
   "card": "gb10-n6-gb10",
-  "drafter": "dflash2",
+  "drafter": "none",
   "profile": "custom",
   "sweep": {
     "contexts": [
@@ -36,14 +36,14 @@
       "median_prompt_tokens": 8250,
       "prompt_tokens_ok": true,
       "prompt_token_drift_pct": 0.708,
-      "median_stream_tok_s": 67.95,
-      "median_agg_tok_s": 46.83,
-      "median_agg_decode_tok_s": 67.95,
-      "median_ttft_s": 2.664,
-      "median_prefill_tok_s": 3097.3,
+      "median_stream_tok_s": 49.78,
+      "median_agg_tok_s": 37.47,
+      "median_agg_decode_tok_s": 49.78,
+      "median_ttft_s": 2.659,
+      "median_prefill_tok_s": 3103.2,
       "valid": true,
       "ceiling_pct": null,
-      "cpt_source": "cache"
+      "cpt_source": "probe"
     },
     {
       "ctx": 8192,
@@ -52,14 +52,14 @@
       "median_prompt_tokens": 8250,
       "prompt_tokens_ok": true,
       "prompt_token_drift_pct": 0.708,
-      "median_stream_tok_s": 22.81,
-      "median_agg_tok_s": 87.19,
-      "median_agg_decode_tok_s": 94.97,
-      "median_ttft_s": 18.015,
-      "median_prefill_tok_s": 458.4,
+      "median_stream_tok_s": 21.39,
+      "median_agg_tok_s": 83.82,
+      "median_agg_decode_tok_s": 90.88,
+      "median_ttft_s": 17.667,
+      "median_prefill_tok_s": 467.4,
       "valid": true,
       "ceiling_pct": null,
-      "cpt_source": "cache"
+      "cpt_source": "probe"
     },
     {
       "ctx": 8192,
@@ -68,14 +68,14 @@
       "median_prompt_tokens": 8240,
       "prompt_tokens_ok": true,
       "prompt_token_drift_pct": 0.586,
-      "median_stream_tok_s": 61.47,
-      "median_agg_tok_s": 43.74,
-      "median_agg_decode_tok_s": 61.47,
-      "median_ttft_s": 2.654,
-      "median_prefill_tok_s": 3105.1,
+      "median_stream_tok_s": 49.38,
+      "median_agg_tok_s": 37.24,
+      "median_agg_decode_tok_s": 49.38,
+      "median_ttft_s": 2.661,
+      "median_prefill_tok_s": 3096.2,
       "valid": true,
       "ceiling_pct": null,
-      "cpt_source": "cache"
+      "cpt_source": "probe"
     },
     {
       "ctx": 8192,
@@ -84,14 +84,14 @@
       "median_prompt_tokens": 8240,
       "prompt_tokens_ok": true,
       "prompt_token_drift_pct": 0.586,
-      "median_stream_tok_s": 20.69,
-      "median_agg_tok_s": 85.35,
-      "median_agg_decode_tok_s": 92.36,
-      "median_ttft_s": 17.957,
-      "median_prefill_tok_s": 459.3,
+      "median_stream_tok_s": 20.68,
+      "median_agg_tok_s": 85.95,
+      "median_agg_decode_tok_s": 93.05,
+      "median_ttft_s": 17.687,
+      "median_prefill_tok_s": 466.3,
       "valid": true,
       "ceiling_pct": null,
-      "cpt_source": "cache"
+      "cpt_source": "probe"
     },
     {
       "ctx": 8192,
@@ -100,14 +100,14 @@
       "median_prompt_tokens": 8207,
       "prompt_tokens_ok": true,
       "prompt_token_drift_pct": 0.183,
-      "median_stream_tok_s": 67.19,
-      "median_agg_tok_s": 46.24,
-      "median_agg_decode_tok_s": 67.19,
+      "median_stream_tok_s": 49.22,
+      "median_agg_tok_s": 37.17,
+      "median_agg_decode_tok_s": 49.22,
       "median_ttft_s": 2.654,
-      "median_prefill_tok_s": 3091.8,
+      "median_prefill_tok_s": 3092.6,
       "valid": true,
       "ceiling_pct": null,
-      "cpt_source": "cache"
+      "cpt_source": "probe"
     },
     {
       "ctx": 8192,
@@ -116,22 +116,22 @@
       "median_prompt_tokens": 8207,
       "prompt_tokens_ok": true,
       "prompt_token_drift_pct": 0.183,
-      "median_stream_tok_s": 21.08,
-      "median_agg_tok_s": 84.94,
-      "median_agg_decode_tok_s": 91.87,
-      "median_ttft_s": 17.976,
-      "median_prefill_tok_s": 457.0,
+      "median_stream_tok_s": 20.67,
+      "median_agg_tok_s": 85.87,
+      "median_agg_decode_tok_s": 92.95,
+      "median_ttft_s": 17.724,
+      "median_prefill_tok_s": 463.5,
       "valid": true,
       "ceiling_pct": null,
-      "cpt_source": "cache"
+      "cpt_source": "probe"
     }
   ],
   "calibration_cache": {
     "enabled": true,
     "path": "/tmp/qwen4_prompt_cal_cache.json",
-    "hits": 3,
-    "misses": 0,
+    "hits": 0,
+    "misses": 3,
     "invalidated": 0,
-    "probe_calls": 0
+    "probe_calls": 6
   }
 }

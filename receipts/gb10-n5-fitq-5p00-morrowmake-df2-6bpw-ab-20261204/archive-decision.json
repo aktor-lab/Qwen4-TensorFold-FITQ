@@ -1,5 +1,5 @@
 {
-  "id": "tensorfold-gb10-n1-gb10-fitq5p0-dflash2-fitq6-drafter-keep",
+  "id": "tensorfold-gb10-n5-gb10-fitq5p0-dflash2-fitq6-drafter-keep",
   "date": "2026-12-04",
   "hardware": "spark-gb10",
   "sm_arch": "sm_121",
@@ -16,7 +16,7 @@
   "verdict": "KEEP",
   "mechanistic_why": "Acceptance is unchanged (per-draft rate within 1.1 pp at c=1, 0.2 pp at c=4/8), so the gain comes from 4.1% shorter c=1 rounds. The t6 FITQ drafter reads about 1.8x fewer weight bytes than the BF16 glm_mm16 path, which shortens the serial drafter phase (about 8% of GPU time at c=1, 4% at c=8). Batched verify dominates at c>=4.",
   "reusable_rule": "The earlier run's drafter rule transfers across GB10 boxes and target tiers (6.00 -> 5.00 bpw): the FITQ 6.00-bpw DFlash2 drafter gives about +4.5% c=1 decode and is neutral at c>=4. Ship it as the default DFlash2 drafter for FITQ targets on GB10, gated on exact greedy IDs vs the plain target and an unchanged acceptance rate.",
-  "evidence_ref": "private recipe repo receipts/gb10-n1-fitq-5p00-morrowmake-df2-6bpw-ab-20261204/README.md, speed/abba-summary.json, parity/parity-summary.json",
+  "evidence_ref": "private recipe repo receipts/gb10-n5-fitq-5p00-morrowmake-df2-6bpw-ab-20261204/README.md, speed/abba-summary.json, parity/parity-summary.json",
   "quality_impact": "none: 48/48 parity requests (6,144 IDs) matched both the plain target and the BF16-drafter output at c=1/4/8 from the same binary; 234/234 ABBA streams (93,600 IDs) matched A1 exactly. Zero memguard trips in 8 servers.",
   "tags": ["qwen4", "fitq", "dflash2", "drafter-quant", "sm121", "abba", "DGX Spark #5", "internal run"],
   "notes": "Not a >=+5% breakthrough (c=1 +4.58%, CI upper bound +6.83%). Independent replication of internal run (DGX Spark #4, 6.00-bpw target, c=1 +4.54%). Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
