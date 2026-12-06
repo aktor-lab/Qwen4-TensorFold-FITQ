@@ -1,0 +1,24 @@
+{
+  "schema": "qwen4-gpu-preflight/1",
+  "gpu": "RTX PRO 4500 box",
+  "reachable": true,
+  "jump_host": null,
+  "gpu_free": false,
+  "safe_to_launch": false,
+  "util_pct": 0,
+  "mem_used_mib": 34,
+  "mem_total_mib": 32623,
+  "compute_apps": 0,
+  "active_procs": 32,
+  "root_free_gib": 49,
+  "home_free_gib": 49,
+  "mem_avail_gib": 21.8,
+  "clock_state": {
+    "lock_units": [],
+    "sparkdash_cap": null,
+    "power_limit_w": 200.0,
+    "power_default_w": 200.0,
+    "max_sm_mhz": 3090,
+    "stock": true
+  }
+}

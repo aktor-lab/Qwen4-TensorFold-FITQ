@@ -1,0 +1,110 @@
+# DGX Spark #2 (GB10) clock state, captured 2026-12-06T10:29:39Z after the run (idle reading below; arm-time clocks are in panel/abba-*.clocks)
+# Lock: nvidia-smi -lgc 0,2200 applied at boot 2026-11-16 17:04:31 CET by systemd units below (internal run clock audit); NOT stock-unlocked. The run changed no clock or power setting.
+
+## measured SM clock during arms (nvidia-smi clocks.sm every 2 s, 817 samples)
+a1: 2184 MHz,2190 MHz, n=210
+b1: 2184 MHz,2190 MHz, n=199
+b2: 2184 MHz,2190 MHz, n=199
+a2: 2184 MHz,2190 MHz, n=209
+
+## nvidia-smi -q -d CLOCK,PERFORMANCE (idle, post-run)
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sun Dec  6 11:29:40 2026
+Driver Version                                         : 595.99.02
+CUDA Version                                           : 13.2
+
+Attached GPUs                                          : 1
+GPU 0000000F:01:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 159124866315 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 10502476 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    Clocks
+        Graphics                                       : 214 MHz
+        SM                                             : 214 MHz
+        Memory                                         : N/A
+        Video                                          : 598 MHz
+    Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Default Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Deferred Clocks
+        Memory                                         : N/A
+    Max Clocks
+        Graphics                                       : 3003 MHz
+        SM                                             : 3003 MHz
+        Memory                                         : N/A
+        Video                                          : 3003 MHz
+    Max Customer Boost Clocks
+        Graphics                                       : N/A
+    SM Clock Samples
+        Duration                                       : N/A
+        Number of Samples                              : N/A
+        Max                                            : N/A
+        Min                                            : N/A
+        Avg                                            : N/A
+    Memory Clock Samples
+        Duration                                       : N/A
+        Number of Samples                              : N/A
+        Max                                            : N/A
+        Min                                            : N/A
+        Avg                                            : N/A
+    Clock Policy
+        Auto Boost                                     : N/A
+        Auto Boost Default                             : N/A
+
+
+## systemctl cat gpu-clock-cap.service spark-gpu-clock-limit.service
+# /etc/systemd/system/gpu-clock-cap.service
+[Unit]
+Description=Cap GB10 GPU SM clock at 2200 MHz (heat/power, near-zero perf cost)
+Wants=nvidia-persistenced.service
+After=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nvidia-smi -lgc 0,2200
+ExecStop=/usr/bin/nvidia-smi -rgc
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/spark-gpu-clock-limit.service
+[Unit]
+Description=Limit NVIDIA GPU graphics clock (0,2200 MHz), managed by sparkDash
+After=nvidia-persistenced.service
+Wants=nvidia-persistenced.service
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nvidia-smi -lgc 0,2200
+ExecStartPost=/bin/sh -c 'mkdir -p /run/sparkdash && echo 2200 $$(cat /proc/sys/kernel/random/boot_id) > /run/sparkdash/gpu-clock-cap'
+ExecStop=/usr/bin/nvidia-smi -rgc
+ExecStopPost=/bin/rm -f /run/sparkdash/gpu-clock-cap
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

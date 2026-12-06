@@ -1,0 +1,27 @@
+name, driver_version, compute_cap, clocks.current.sm [MHz], clocks.max.sm [MHz], power.limit [W], power.default_limit [W], memory.total [MiB]
+NVIDIA RTX PRO 4500 Blackwell, 620.73.04, 12.0, 180 MHz, 3090 MHz, 200.00 W, 200.00 W, 32623 MiB
+Linux 7.3.6-5-rtxpro4500 x86_64
+total 43152300
+drwxr-xr-x 2 user user        4096 Dec  6 03:05 .
+drwxr-xr-x 3 user user        4096 Dec  6 03:06 ..
+-rw-r--r-- 1 user user        1672 Dec  6 02:52 .gitattributes
+-rw-r--r-- 1 user user       11544 Dec  6 02:52 LICENSE
+-rw-r--r-- 1 user user       13784 Dec  6 02:52 README.md
+-rw-r--r-- 1 user user       11897 Dec  6 02:52 chat_template.jinja
+-rw-r--r-- 1 user user        3831 Dec  6 02:52 config.json
+-rw-r--r-- 1 user user       32745 Dec  6 02:52 encoding_qwen4.py
+-rw-r--r-- 1 user user         201 Dec  6 02:52 generation_config.json
+-rw-r--r-- 1 user user 44169242560 Dec  6 03:05 model.fitq
+-rw-r--r-- 1 user user          77 Dec  6 03:05 model.fitq.sha256
+-rw-r--r-- 1 user user         476 Dec  6 03:05 preprocessor_config.json
+-rw-r--r-- 1 user user      387552 Dec  6 03:05 preview-banner.png
+-rw-r--r-- 1 user user       31336 Dec  6 03:05 processing_qwen4.py
+-rw-r--r-- 1 user user         132 Dec  6 03:05 processor_config.json
+-rw-r--r-- 1 user user        7781 Dec  6 03:05 qwen4_detector.py
+-rw-r--r-- 1 user user     4827458 Dec  6 03:05 tiktoken.model
+-rw-r--r-- 1 user user       14766 Dec  6 03:05 tokenization_qwen4.py
+-rw-r--r-- 1 user user    13305274 Dec  6 03:05 tokenizer.json
+-rw-r--r-- 1 user user        7334 Dec  6 03:05 tokenizer_config.json
+-rw-r--r-- 1 user user         471 Dec  6 03:05 video_preprocessor_config.json
+[disk usage removed for publication]
+/dev/nvme1n1p3  1.3T  1.2T   76G  94% ./qwen4-basalt

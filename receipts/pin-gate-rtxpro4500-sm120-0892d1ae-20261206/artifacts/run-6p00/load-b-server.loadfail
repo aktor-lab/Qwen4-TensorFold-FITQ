@@ -1,0 +1,57 @@
+info: fitq: payload record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000e8033e.rec: none yet; full check
+info: fitq: 32196 records, 48417727680 payload bytes checked in 35.7 s on 6 threads
+info: fitq: payload record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000e8033e.rec written
+info: flashnext: n-gram table: 128 shards, stored int8row [160003584, 128] in all
+info: flashnext: load: kits (kernels, n-gram table mapped) 0.2 s (load so far 0.2 s)
+info: flashnext: token table (embedding) [248320, 2048]: stored int8row, held on the card as int8row
+info: flashnext: load: embedding, mixer, head 1.5 s (load so far 1.7 s)
+info: flashnext: rank 1/1 loaded layer 1/48
+info: flashnext: rank 1/1 loaded layer 2/48
+info: flashnext: rank 1/1 loaded layer 3/48
+info: flashnext: rank 1/1 loaded layer 4/48
+info: flashnext: rank 1/1 loaded layer 5/48
+info: flashnext: rank 1/1 loaded layer 6/48
+info: flashnext: rank 1/1 loaded layer 7/48
+info: flashnext: rank 1/1 loaded layer 8/48
+info: flashnext: rank 1/1 loaded layer 9/48
+info: flashnext: rank 1/1 loaded layer 10/48
+info: flashnext: rank 1/1 loaded layer 11/48
+info: flashnext: rank 1/1 loaded layer 12/48
+info: flashnext: rank 1/1 loaded layer 13/48
+info: flashnext: rank 1/1 loaded layer 14/48
+info: flashnext: rank 1/1 loaded layer 15/48
+info: flashnext: rank 1/1 loaded layer 16/48
+info: flashnext: rank 1/1 loaded layer 17/48
+info: flashnext: rank 1/1 loaded layer 18/48
+info: flashnext: rank 1/1 loaded layer 19/48
+info: flashnext: rank 1/1 loaded layer 20/48
+info: flashnext: rank 1/1 loaded layer 21/48
+info: flashnext: rank 1/1 loaded layer 22/48
+info: flashnext: rank 1/1 loaded layer 23/48
+info: flashnext: rank 1/1 loaded layer 24/48
+info: flashnext: rank 1/1 loaded layer 25/48
+info: flashnext: rank 1/1 loaded layer 26/48
+info: flashnext: rank 1/1 loaded layer 27/48
+info: flashnext: rank 1/1 loaded layer 28/48
+info: flashnext: rank 1/1 loaded layer 29/48
+info: flashnext: rank 1/1 loaded layer 30/48
+info: flashnext: rank 1/1 loaded layer 31/48
+info: flashnext: rank 1/1 loaded layer 32/48
+info: flashnext: rank 1/1 loaded layer 33/48
+info: flashnext: rank 1/1 loaded layer 34/48
+info: flashnext: rank 1/1 loaded layer 35/48
+info: flashnext: rank 1/1 loaded layer 36/48
+info: flashnext: rank 1/1 loaded layer 37/48
+info: flashnext: rank 1/1 loaded layer 38/48
+info: flashnext: rank 1/1 loaded layer 39/48
+info: flashnext: rank 1/1 loaded layer 40/48
+info: flashnext: load: 20591 records, 23.8 GiB: 21.1 s inside upload (host copy 20.0 s, waits for a slot 0.1 s), the final flush 0.0 s; process cpu 62.6 s so far
+info: flashnext: load read-ahead: 25.3 GiB advised
+info: flashnext: load: layers 25.2 s (load so far 26.9 s)
+info: flashnext: load: model file in the page cache 21.9 GiB before the release, 21.9 GiB after (TF_FLASHNEXT_LOAD_CACHE)
+info: flashnext: n-gram table warm: 20800465920 bytes read in 17662 ms
+info: flashnext: n-gram rows gathered on the host: the table is held TF_FLASHNEXT_PLE_HOLD=mapped, the model file's read-only mapping, which the card cannot map (TF_FLASHNEXT_DEVICE_NGRAM)
+info: flashnext: load: n-gram table settled, card mapping 1.0 s (load so far 27.9 s)
+info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-05T20:42:23Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000da6ab8.rec); skipped
+info: dflash2: drafter from <work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
+tensorfold: --parallel 8 needs 3.44 GiB for its streams at a 16384-token window, and the CUDA memory budget leaves 2.60 GiB: serve --parallel 6, or lower --context

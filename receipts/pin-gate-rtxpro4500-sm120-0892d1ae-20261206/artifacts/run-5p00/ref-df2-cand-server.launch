@@ -1,0 +1,2 @@
+# exe=cand sha256=dec2f1f11a536e65
+TF_FLASHNEXT_PLE_HOLD=mapped desktop-gpu --timeout 3600 -- env TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./qwen4-basalt/qwen4-basalt/pin/bin/cand-0892d1ae/tensorfold-native serve ./qwen4-basalt/qwen4-basalt/pin/packs/Qwen4-35B-A3B-FITQ-5.00bpw --host 127.0.0.1 --port 19357 --name qwen4-fitq-5p00 --backend cuda --no-update-check --drafter <work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --prompt-cache-gib 0

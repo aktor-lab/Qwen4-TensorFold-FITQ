@@ -2,7 +2,7 @@
 
 **Collaborators:** **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ `76055ac6` ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
+Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ `0892d1ae` ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `0892d1ae` is the `qwen4-fitq` branch head `eac0408d` plus two commits, `15cae87e` and `0892d1ae`, the QSA parity fix. The previous pin `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
 
 Verified server receipts only. All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. Each row links to its full receipt with raw files.
 
@@ -33,6 +33,19 @@ Other receipts: see [`receipts/`](receipts/) (internal run GB10 profile, interna
 | [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw r4096 (`4067a980…`) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 (E2E) | 90.6 / 85.4 / 83.5 (E2E) | 39.2 / 73.5 | 17.05 GiB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | 3.50 bpw r4096 + MTP (`b82032ef…`) | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | — | 15.12 GiB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+
+## 6.00 bpw (`7f11e5a3…`), plain vs FITQ-6 DFlash2 drafter (`47406efe…`) · TensorFold `0892d1ae` (binary `f6ebf6bb…`), GB10
+
+DGX Spark GB10 (`sm_121`) with a 2,200 MHz GPU clock limit. Greedy, 8,192-token context, calibrated prompts, 256 output tokens, 3 reps, c=1, median stream decode tok/s, mean of two cold runs per mode. Cells are plain / DFlash2.
+
+| Workload | Plain c=1 | DFlash2 c=1 |
+|---|---:|---:|
+| Code | 49.38 | **74.00** |
+| Prose | 49.12 | **60.27** |
+| Conversation | 49.10 | **63.11** |
+| Structured | 49.14 | **58.22** |
+
+Strict parity on the same pack: 234/234 streams (93,600 integer output IDs), DFlash2 equal to plain. [Receipt](receipts/gb10-n1-cell1-speed-20261206/README.md). Gates on other cards: see the [Release gate](README.md#release-gate) table.
 
 ## 5.00 bpw (`33846eb9…`), plain vs FITQ-6 DFlash2 drafter (`47406efe…`) · TensorFold `dd2cfe0a` (binary `b7919e54…`), GB10
 

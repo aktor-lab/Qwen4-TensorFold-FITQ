@@ -1,0 +1,7 @@
+f6ebf6bb8981ac621fac8ec291e730ee0629c62eb59f88374a5b6305682fec82  <work>/runs/cell5b/bin/tf-0892d1ae
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  <work>/runs/route1-20261205/drafter/drafter.fitq
+62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  <work>/runs/route1-20261205/drafter/config.json
+33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9  <work>/runs/route1-20261205/pack5p00/model.fitq
+acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e  <work>/runs/route1-20261205/pack5p00/tokenizer.json
+33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0  <work>/runs/route1-20261205/pack5p00/chat_template.jinja
+14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba  <work>/runs/route1-20261205/pack5p00/config.json

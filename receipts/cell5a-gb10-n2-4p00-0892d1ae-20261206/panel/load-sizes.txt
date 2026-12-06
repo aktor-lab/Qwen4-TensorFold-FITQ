@@ -1,0 +1,2 @@
+40005459712 <work>/runs/cell5a-4p00/pack/model.fitq
+455691840 <work>/runs/cell5a-4p00/drafter/drafter.fitq

@@ -1,0 +1,110 @@
+{
+  "plain": {
+    "code": {
+      "stock_arms": [
+        48.79,
+        49.57
+      ],
+      "new_arms": [
+        49.38,
+        49.37
+      ],
+      "stock_mean": 49.18,
+      "new_mean": 49.375,
+      "new_vs_stock_pct": 0.4
+    },
+    "conv": {
+      "stock_arms": [
+        48.69,
+        49.68
+      ],
+      "new_arms": [
+        49.39,
+        48.81
+      ],
+      "stock_mean": 49.185,
+      "new_mean": 49.1,
+      "new_vs_stock_pct": -0.17
+    },
+    "prose": {
+      "stock_arms": [
+        48.9,
+        49.69
+      ],
+      "new_arms": [
+        49.36,
+        48.88
+      ],
+      "stock_mean": 49.295,
+      "new_mean": 49.120000000000005,
+      "new_vs_stock_pct": -0.36
+    },
+    "structured": {
+      "stock_arms": [
+        48.72,
+        49.61
+      ],
+      "new_arms": [
+        49.43,
+        48.84
+      ],
+      "stock_mean": 49.165,
+      "new_mean": 49.135000000000005,
+      "new_vs_stock_pct": -0.06
+    }
+  },
+  "dflash2": {
+    "code": {
+      "stock_arms": [
+        74.1,
+        73.84
+      ],
+      "new_arms": [
+        74.1,
+        73.89
+      ],
+      "stock_mean": 73.97,
+      "new_mean": 73.995,
+      "new_vs_stock_pct": 0.03
+    },
+    "conv": {
+      "stock_arms": [
+        63.12,
+        63.04
+      ],
+      "new_arms": [
+        63.14,
+        63.07
+      ],
+      "stock_mean": 63.08,
+      "new_mean": 63.105000000000004,
+      "new_vs_stock_pct": 0.04
+    },
+    "prose": {
+      "stock_arms": [
+        60.29,
+        60.15
+      ],
+      "new_arms": [
+        60.28,
+        60.25
+      ],
+      "stock_mean": 60.22,
+      "new_mean": 60.265,
+      "new_vs_stock_pct": 0.07
+    },
+    "structured": {
+      "stock_arms": [
+        58.33,
+        58.2
+      ],
+      "new_arms": [
+        58.29,
+        58.14
+      ],
+      "stock_mean": 58.265,
+      "new_mean": 58.215,
+      "new_vs_stock_pct": -0.09
+    }
+  }
+}

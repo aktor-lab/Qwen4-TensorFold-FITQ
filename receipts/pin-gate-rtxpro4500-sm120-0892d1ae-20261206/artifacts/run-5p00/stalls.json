@@ -1,0 +1,58 @@
+{
+  "modes": {
+    "plain": {
+      "per_arm": {
+        "panel-a1": {
+          "engine": "candidate 0892d1ae",
+          "samples": 18,
+          "stalls": 0
+        },
+        "panel-a2": {
+          "engine": "candidate 0892d1ae",
+          "samples": 18,
+          "stalls": 0
+        }
+      },
+      "stalls": [],
+      "windows_stalled": null,
+      "windows_normal": {
+        "n": 36,
+        "with_si": 36,
+        "with_so": 0,
+        "median_bi_kib": 34620.5,
+        "min_avail_gib": 21.52
+      }
+    },
+    "df2": {
+      "per_arm": {
+        "panel-b1": {
+          "engine": "candidate 0892d1ae",
+          "samples": 18,
+          "stalls": 0
+        },
+        "panel-b2": {
+          "engine": "candidate 0892d1ae",
+          "samples": 18,
+          "stalls": 0
+        }
+      },
+      "stalls": [],
+      "windows_stalled": null,
+      "windows_normal": {
+        "n": 36,
+        "with_si": 36,
+        "with_so": 0,
+        "median_bi_kib": 44003.5,
+        "min_avail_gib": 19.68
+      }
+    }
+  },
+  "stalls_by_engine": {
+    "candidate 0892d1ae": 0,
+    "stock 76055ac6": 0
+  },
+  "samples_by_engine": {
+    "candidate 0892d1ae": 72,
+    "stock 76055ac6": 0
+  }
+}

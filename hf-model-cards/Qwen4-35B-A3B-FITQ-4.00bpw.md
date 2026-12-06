@@ -93,8 +93,8 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 | Memory | Pick | Why |
 |---|---|---|
-| **96 GB** (RTX PRO 6000 Blackwell) | **4.00 bpw + FITQ-6 drafter** (released); 6.00 bpw for quality once released (not released yet) | 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8. 6.00 bpw (not released yet): 25.30 GiB card-resident, admitted with `--card-cap 96` |
-| **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1, released); 6.00 bpw for quality once released (not released yet) | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
+| **96 GB** (RTX PRO 6000 Blackwell) | **4.00 bpw + FITQ-6 drafter**; [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) for quality | 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8. 6.00 bpw: 25.30 GiB card-resident, admitted with `--card-cap 96` |
+| **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1); [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) for quality | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
 | **32 GB** (RTX 5090, RTX PRO 4500) | **[5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) + FITQ-6 drafter** (released); 4.00 bpw + drafter for more KV headroom | 5.00 bpw admitted with `--card-cap 32` at 21.35 GiB card-resident |
 | **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
 
@@ -111,7 +111,7 @@ Verify with `sha256sum -c` against the `.sha256` file shipped in each repo.
 
 ## Quick start
 
-The pinned engine `76055ac6` loads this repo straight from a plain Hugging Face download, without the optional `fitq_stats.json`, with greedy output identical to the previous pin `dd2cfe0a` and unchanged decode speed ([DGX Spark receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-gb10-n2-20261205/README.md) · [RTX PRO 4500 receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
+The earlier pin `76055ac6` loaded this repo straight from a plain Hugging Face download, without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a` and unchanged decode speed; the current pin `0892d1ae` loads it the same way ([DGX Spark receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-gb10-n2-20261205/README.md) · [RTX PRO 4500 receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 
 Everything below lives side by side in one working folder: the `TensorFold` checkout, the recipe repo (`Qwen4-TensorFold-FITQ`), `xgrammar` and the weights folders. Run every command from that folder.
 
@@ -123,7 +123,7 @@ mkdir qwen4-fitq && cd qwen4-fitq
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 76055ac6e318e0d630b9c8f12d1f575691ea5372
+git -C TensorFold checkout 0892d1ae13a19aee11027afffa2ae30029421f54
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
 
@@ -148,7 +148,7 @@ Hosts with little system RAM (e.g. 32 GB): prefix the launch command with `TF_FL
 
 ### Sampling parameters
 
-What the pinned engine (`76055ac6`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`0892d1ae`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.

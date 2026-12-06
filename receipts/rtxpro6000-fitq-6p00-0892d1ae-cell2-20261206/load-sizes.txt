@@ -1,0 +1,3 @@
+182404136 <work>/runs/cell2/bin/tensorfold-native-0892d1ae
+48431239424 <work>/runs/cell2/models/Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq
+455691840 <work>/runs/cell2/models/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq

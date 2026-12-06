@@ -1,0 +1,5 @@
+48431239424 ./qwen4-basalt/qwen4-basalt/pin/packs/Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq
+455691840 <work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq
+188419328 ./qwen4-basalt/qwen4-basalt/pin/bin/cand-0892d1ae/tensorfold-native
+188409008 ./qwen4-basalt/qwen4-basalt/pin/bin/stock-76055ac6/tensorfold-native
+no fitq_stats.json in pack folder

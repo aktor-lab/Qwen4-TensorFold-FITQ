@@ -1,0 +1,8 @@
+info: fitq: 33166 records, 39991897344 payload bytes: payload verified 2026-12-05T20:42:02Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000da4981.rec); skipped
+info: flashnext: load: 20753 records, 16.2 GiB: 16.0 s inside upload (host copy 15.2 s, waits for a slot 0.0 s), the final flush 0.0 s; process cpu 11.4 s so far
+info: flashnext: load read-ahead: 17.0 GiB advised
+info: flashnext: load: model file in the page cache 17.9 GiB before the release, 17.9 GiB after (TF_FLASHNEXT_LOAD_CACHE)
+info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-05T20:42:23Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000008-00000000000000000000000000da6ab8.rec); skipped
+info: dflash2: drafter from <work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
+[tensorfold] CUDA sm_120 device 0 (NVIDIA RTX PRO 4500 Blackwell): model 19.20 GiB; 8 streams at once, 0.43 GiB each at a 16384-token window (fp8 caches), of 10.8 GiB left after a 1.0 GiB reserve; prompts in passes of up to 1536 rows, no prompt cache; own glue kernels
+[tensorfold] serving qwen4-fitq-4p00 at http://127.0.0.1:19357/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (<work>/hf-4p00/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 30.8s)

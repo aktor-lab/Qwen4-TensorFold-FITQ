@@ -1,0 +1,7 @@
+6cc2ab117f9b5bd3433e08a47834f69cbc399177439c3f7387ba6e83149096c0  <work>/runs/cell3/bin/tensorfold-native-0892d1ae
+47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2  <work>/runs/cell3/models/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/drafter.fitq
+62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  <work>/runs/cell3/models/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/config.json
+7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01  <work>/runs/cell3/models/Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq
+acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e  <work>/runs/cell3/models/Qwen4-35B-A3B-FITQ-6.00bpw/tokenizer.json
+33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0  <work>/runs/cell3/models/Qwen4-35B-A3B-FITQ-6.00bpw/chat_template.jinja
+14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba  <work>/runs/cell3/models/Qwen4-35B-A3B-FITQ-6.00bpw/config.json

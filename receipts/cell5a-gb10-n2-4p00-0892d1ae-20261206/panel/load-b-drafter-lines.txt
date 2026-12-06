@@ -1,0 +1,4 @@
+info: fitq: 33166 records, 39991897344 payload bytes: payload verified 2026-12-05T17:49:59Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000002482ef.rec); skipped
+info: fitq: 128 records, 455648512 payload bytes: payload verified 2026-12-05T17:49:20Z (record <work>/.cache/tensorfold/file-digests/v1/fitq-verified/0000010300000002-000000000000000000000000002813c4.rec); skipped
+info: dflash2: drafter from <work>/runs/cell5a-4p00/drafter (Apache-2.0), FITQ linears (0 plain8, 47 t6): 0.28 GiB of FITQ matrices and kit, 0.00 GiB of exact tensors and 0.19 GiB of scratch on the device
+[tensorfold] serving qwen4-fitq-4p00 at http://127.0.0.1:19348/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: DFlash2 (<work>/runs/cell5a-4p00/drafter) + copies, draft KV 33652736 bytes, bf16, per stream at maximum context; context: 16384; loaded in 30.8s)

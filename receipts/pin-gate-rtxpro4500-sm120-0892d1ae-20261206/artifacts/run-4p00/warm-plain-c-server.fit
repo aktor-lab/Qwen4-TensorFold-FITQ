@@ -1,0 +1,3 @@
+info: flashnext: load: 20753 records, 16.2 GiB: 15.0 s inside upload (host copy 13.9 s, waits for a slot 0.0 s), the final flush 0.0 s; process cpu 16.2 s so far
+info: flashnext: load read-ahead: 17.0 GiB advised
+info: flashnext: load: model file in the page cache 20.3 GiB before the release, 20.0 GiB after (TF_FLASHNEXT_LOAD_CACHE)

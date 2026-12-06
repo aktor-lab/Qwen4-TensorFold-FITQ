@@ -10,14 +10,14 @@
   "engine": {
     "repo": "https://github.com/aktor-lab/TensorFold",
     "branch": "qwen4-fitq",
-    "commit": "76055ac6e318e0d630b9c8f12d1f575691ea5372",
-    "parent_commit": "dd2cfe0adf2ac88ab8be72b4635506692e00254e",
-    "parent_parity": "loader-only change (pack loads without fitq_stats.json, no CUDA changes): greedy token IDs equal to dd2cfe0a on 8/8 prompts at c=1 and c=8 in every pair (GB10 3 pairs, RTX PRO 4500 6 pairs, plain and DFlash2), plain c=1 decode unchanged (receipts/fitq-optional-stats-gb10-n2-20261205, receipts/fitq-optional-stats-rtxpro4500-sm120-20261205); dd2cfe0a itself reproduced its parent e8d655b3 on 192/192 requests, 15,360 greedy integer token IDs (internal runs)",
+    "commit": "0892d1ae13a19aee11027afffa2ae30029421f54",
+    "parent_commit": "eac0408defaeeb0fa8db788922dc80bc5e436e23",
+    "parent_parity": "eac0408d (the qwen4-fitq branch head) plus 15cae87e and 0892d1ae, the QSA parity fix; release gates on 0892d1ae: strict 400-token streams, DFlash2 vs plain, 234/234 exact token IDs on DGX Spark 6.00, 5.00 and 4.00, RTX PRO 6000 6.00, RTX 5090 6.00 (147,456-token window) and RTX PRO 4500 5.00 and 4.00; RTX PRO 4500 6.00 plain 10/10 streams identical to 76055ac6 (receipts/gb10-n1-cell1-speed-20261206, receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206, receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206, receipts/pin-gate-rtxpro4500-sm120-0892d1ae-20261206, receipts/cell5a-gb10-n2-4p00-0892d1ae-20261206, receipts/gb10-n2-fitq-5p00-0892d1ae-cell5b-20261206, receipts/rtxpro4500-cell6-speed-20261206)",
     "build": "zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=<120|121>",
     "toolchain": {"zig": "0.17.0", "cuda": "13.x"},
     "binaries": {
-      "tensorfold-native.sm_121.aarch64.sha256": "5577a1242c5b8f7b51771752f6c0c99ea1f61b6e878ce34beb54d399f65c7b76",
-      "tensorfold-native.sm_120.x86_64.sha256": "6e5ec0bdb6522d41a2086145dc3adb1edeea768c33e5fcd7c3857f8847f531e8"
+      "tensorfold-native.sm_121.aarch64.sha256": "f6ebf6bb8981ac621fac8ec291e730ee0629c62eb59f88374a5b6305682fec82",
+      "tensorfold-native.sm_120.x86_64.sha256": "dec2f1f11a536e655c61b2a628d2324d110a093a51f6185be8f2c43e9728cff6"
     },
     "binaries_note": "SHA-256 of the binaries the release gates ran: sm_121 on the DGX Spark gate (zig 0.17.0, nvcc 13.0, with -Dnvcc), sm_120 on the RTX PRO 4500 gate (zig 0.17.0, nvcc 13.4, without -Dnvcc). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
     "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"},
@@ -39,7 +39,7 @@
       "sha256": "7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01",
       "weights_sha256": "020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485",
       "kl_vs_bf16": 0.02479, "top1": 0.9503, "top5": 0.9987, "hc_flips": 8,
-      "receipts": ["Internal run"]
+      "receipts": ["Internal run", "receipts/gb10-n1-cell1-speed-20261206", "receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206", "receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206", "receipts/rtxpro4500-cell6-speed-20261206"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw",

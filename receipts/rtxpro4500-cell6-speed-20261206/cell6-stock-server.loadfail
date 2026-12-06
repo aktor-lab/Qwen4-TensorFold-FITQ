@@ -1,0 +1,2 @@
+error: FITQ file refused: meta.source_files['preprocessor_config.json']: missing beside the weights file (only fitq_stats.json may be absent)
+tensorfold: the native CUDA engine cannot load ./qwen4-basalt/qwen4-basalt/pin/packs/Qwen4-35B-A3B-FITQ-6.00bpw with its own glue kernels (SourceFileMissing)

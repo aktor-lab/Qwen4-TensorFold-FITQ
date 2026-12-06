@@ -1,0 +1,2 @@
+temperature.gpu, clocks.current.sm [MHz], power.draw [W], power.limit [W], utilization.gpu [%]
+63.90, 2797 MHz, 64.74 W, 200.00 W, 0 %

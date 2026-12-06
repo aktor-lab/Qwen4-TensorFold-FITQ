@@ -1,0 +1,12 @@
+{
+  "files": {
+    "./qwen4-basalt/qwen4-basalt/pin/bin/cand-0892d1ae/tensorfold-native": 104718336,
+    "<work>/hf-4p00/Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq": 40005459968,
+    "<work>/.nv/ComputeCache/.metadata": 4096
+  },
+  "total_bytes": 40110182400,
+  "mem_available_bytes_before": 23461003264,
+  "warmed": false,
+  "reason": "mapped file ranges larger than MemAvailable - 3 GiB",
+  "mem_available_bytes_after": 23461003264
+}

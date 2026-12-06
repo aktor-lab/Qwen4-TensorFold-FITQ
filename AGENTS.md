@@ -35,7 +35,7 @@ Recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_a
   (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`), the engine commit from `ENGINE_PIN.json` and the `model.fitq` the server loaded:
 
   ```sh
-  uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json --engine-version 76055ac6 --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
+  uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json --engine-version 0892d1ae --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
   ```
 
   It needs uv and Python 3.9+, runs locally and uploads nothing (see the aktor-verify README for pipx or a plain venv).

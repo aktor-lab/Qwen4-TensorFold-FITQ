@@ -1,0 +1,44 @@
+{
+  "_id": "6b1470b77b8accaa9b706167",
+  "id": "aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw",
+  "private": false,
+  "tags": [
+    "tensorfold",
+    "qwen4_moe",
+    "fitq",
+    "qwen4",
+    "moe",
+    "dflash2",
+    "quantized",
+    "text-generation",
+    "conversational",
+    "base_model:Qwen/Qwen4-35B-A3B",
+    "base_model:finetune:Qwen/Qwen4-35B-A3B",
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 0,
+  "likes": 0,
+  "sha": "a00fb3e354e80680b0c7271ac5650d8e5af95a01",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "tokenizer_config": {
+      "bos_token": null,
+      "unk_token": null
+    }
+  },
+  "cardData": {
+    "tags": [
+      "fitq",
+      "tensorfold",
+      "qwen4",
+      "moe",
+      "dflash2",
+      "quantized"
+    ]
+  },
+  "spaces": [],
+  "usedStorage": 44187762844
+}

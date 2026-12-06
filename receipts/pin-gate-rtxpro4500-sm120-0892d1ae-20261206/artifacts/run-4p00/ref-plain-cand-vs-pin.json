@@ -1,0 +1,72 @@
+{
+  "rows": {
+    "tc/code": {
+      "equal": true,
+      "first_diff": null
+    },
+    "tc/prose": {
+      "equal": true,
+      "first_diff": null
+    },
+    "tc/structured": {
+      "equal": true,
+      "first_diff": null
+    },
+    "tc/math": {
+      "equal": true,
+      "first_diff": null
+    },
+    "tc/multilingual": {
+      "equal": true,
+      "first_diff": null
+    },
+    "tc/tools": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/warmup": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/decode_code": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/decode_prose": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_arith_mul": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_arith_add": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_json_fixed": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_copy_string": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_stops": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_no_loop": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_fact": {
+      "equal": true,
+      "first_diff": null
+    },
+    "av/sanity_sort": {
+      "equal": true,
+      "first_diff": null
+    }
+  }
+}

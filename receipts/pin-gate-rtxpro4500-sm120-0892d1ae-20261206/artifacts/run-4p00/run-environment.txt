@@ -1,0 +1,23 @@
+name, driver_version, compute_cap, clocks.current.sm [MHz], clocks.max.sm [MHz], power.limit [W], power.default_limit [W], memory.total [MiB]
+NVIDIA RTX PRO 4500 Blackwell, 620.73.04, 12.0, 180 MHz, 3090 MHz, 200.00 W, 200.00 W, 32623 MiB
+Linux 7.3.6-5-rtxpro4500 x86_64
+total 39086020
+drwxr-xr-x 3 user user        4096 Dec  5 20:58 .
+drwxr-xr-x 4 user user        4096 Dec  5 20:58 ..
+drwxr-xr-x 3 user user        4096 Dec  5 20:47 .cache
+-rw-r--r-- 1 user user        1672 Dec  5 20:47 .gitattributes
+-rw-r--r-- 3 user user       11544 Dec  5 20:47 LICENSE
+-rw-r--r-- 3 user user       11554 Dec  5 20:47 README.md
+-rw-r--r-- 3 user user       11897 Dec  5 20:47 chat_template.jinja
+-rw-r--r-- 3 user user        3831 Dec  5 20:47 config.json
+-rw-r--r-- 3 user user         201 Dec  5 20:47 generation_config.json
+-rw-r--r-- 3 user user 40005459712 Dec  5 20:58 model.fitq
+-rw-r--r-- 3 user user          77 Dec  5 20:47 model.fitq.sha256
+-rw-r--r-- 3 user user         476 Dec  5 20:47 preprocessor_config.json
+-rw-r--r-- 3 user user      387552 Dec  5 20:47 preview-banner.png
+-rw-r--r-- 3 user user     4827458 Dec  5 20:47 tiktoken.model
+-rw-r--r-- 3 user user    13305274 Dec  5 20:47 tokenizer.json
+-rw-r--r-- 3 user user        7334 Dec  5 20:47 tokenizer_config.json
+-rw-r--r-- 3 user user         471 Dec  5 20:47 video_preprocessor_config.json
+[disk usage removed for publication]
+/dev/nvme1n1p3  1.3T  1.2T   76G  94% ./qwen4-basalt

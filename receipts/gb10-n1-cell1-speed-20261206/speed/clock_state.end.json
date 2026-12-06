@@ -1,0 +1,11 @@
+{
+  "lock_units": [
+    {
+      "name": "gpu-clock-2200.service"
+    },
+    {
+      "name": "gpu-clock-cap.service"
+    }
+  ],
+  "stock": false
+}
