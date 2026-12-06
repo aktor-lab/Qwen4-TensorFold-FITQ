@@ -226,7 +226,14 @@ FITQ 4.00 also runs on a Mac with Apple Silicon through TensorFold's Metal backe
 
 You need Zig 0.17.0 and full Xcode with its Metal Toolchain component (`xcodebuild -downloadComponent MetalToolchain`); the Command Line Tools alone cannot compile the Metal kernels. The 4.00 pack is 40.01 GB, so use a Mac with enough unified memory for it plus the context.
 
+Run everything in one terminal, from top to bottom. Step 1 changes into the `TensorFold` folder, and all later commands run from there.
+
 ```sh
+# 0. Zig 0.17.0 and the hf command, if you don't have them
+curl -LO https://ziglang.org/download/0.17.0/zig-aarch64-macos-0.17.0.tar.xz
+tar xf zig-aarch64-macos-0.17.0.tar.xz && export PATH="$PWD/zig-aarch64-macos-0.17.0:$PATH"
+python3 -m venv hf-venv && source hf-venv/bin/activate && pip install huggingface_hub
+
 # 1. Engine at the Mac commit (default fast build, no -Dcpu flag)
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout eac0408defaeeb0fa8db788922dc80bc5e436e23
 zig build native
