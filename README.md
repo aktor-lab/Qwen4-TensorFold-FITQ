@@ -200,10 +200,6 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-nati
 
 # RTX PRO 4500 (32 GB): 6.00 bpw, 8,192-token window, one request at a time, no drafter
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --host 127.0.0.1 --port 8000
-
-# The 3.50 bpw pack is not released.
-# 24 GB: 3.50 bpw, plain decode
-./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.50bpw --backend cuda --drafter off --context 16384 --parallel 1 --host 127.0.0.1 --port 8000
 ```
 
 Add `--no-thinking` to disable the reasoning preamble. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
@@ -297,7 +293,7 @@ uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM (peak system memory on DGX Spark), 8 sanity checks and the weights check: `--weights` takes the path to the `model.fitq` file the server loaded, hashes it and says `verified` when it matches the Models table above (`declared` otherwise). The manifests send `enable_thinking: false`. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Expected ranges and reference values exist only in the 4.00 bpw manifest, for DGX Spark (GB10); an RTX card and the other tiers have none yet, so there the run reports its numbers without a range check. A 5.00 bpw run prints no expected range yet. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
 
-<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.3/docs/sample-card.png" alt="aktor-verify sample card" width="360">
+<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.6/docs/sample-card.png" alt="aktor-verify sample card" width="360">
 
 Sample card (from a Basalt run on an RTX 5090, to show the layout).
 
@@ -324,5 +320,6 @@ Sample card (from a Basalt run on an RTX 5090, to show the layout).
 
 - Recipes, model cards and quantized weights: **Apache-2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).
 - Base model: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B). Drafter source: [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (Apache-2.0).
-- Engine: [TensorFold](https://github.com/ashhart/TensorFold) (Apache-2.0), with the Qwen4 FITQ branch at [`aktor-lab/TensorFold@qwen4-fitq`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq).
+- FITQ format and converter by Morrowmake, https://github.com/Morrowmake/fitq
+- Engine: [TensorFold](https://github.com/ashhart/TensorFold) (Apache-2.0). FITQ support in the engine builds on Morrowmake's FITQ patch series (see the NOTICE file in the recipes repo). The Qwen4 work on top, the branch [`aktor-lab/TensorFold@qwen4-fitq`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), is by **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, credited equally.
 - Banner typeface: [Space Grotesk](https://github.com/floriankarsten/space-grotesk), SIL OFL 1.1 ([`assets/fonts/SpaceGrotesk-OFL.txt`](assets/fonts/SpaceGrotesk-OFL.txt)).

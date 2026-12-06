@@ -1,0 +1,19 @@
+Qwen4-35B-A3B-FITQ-6.00bpw
+Copyright 2026 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai)
+
+These FITQ quantized weights are served by the TensorFold inference engine and
+use the FITQ format and converter by Morrowmake:
+
+- Qwen4-35B-A3B base model (Apache-2.0): https://huggingface.co/Qwen/Qwen4-35B-A3B
+- FITQ format and converter by Morrowmake (Apache-2.0): https://github.com/Morrowmake/fitq
+- TensorFold (Apache-2.0): https://github.com/ashhart/TensorFold
+- Morrowmake FITQ Patch Series 0001-0010 (Apache-2.0), on which FITQ support in the engine builds:
+  https://github.com/Morrowmake/Qwen3.8-Flash-Next-2x170HX-TensorFold
+  Pinned commit: c92e82da43702c7cf35d626323fe0342b22f79fc
+- Qwen4 FITQ engine branch (Apache-2.0): https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq
+  The Qwen4 work on top of the patch series, and these quantizations, recipes and
+  receipts, are by Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai /
+  @niklaslenz_ai), credited equally.
+
+Recipes and receipts: https://github.com/aktor-lab/Qwen4-TensorFold-FITQ
+Licensed under the Apache License, Version 2.0.
