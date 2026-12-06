@@ -53,4 +53,4 @@ Method: MMLU-Pro 400 questions, GPQA Diamond 198 (public mirror), IFEval 200, th
 
 ## Note
 
-Stock MLX runs this model faster on the same Mac; this receipt shows the same recipe running on every hardware class.
+oMLX runs this model faster on the same Mac; this receipt shows the same recipe running on every hardware class.
