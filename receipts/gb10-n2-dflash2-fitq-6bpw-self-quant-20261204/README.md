@@ -2,7 +2,7 @@
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
-**KEEP.** We quantized the Apache-2.0 RadixArk DFlash2 BF16 drafter to FITQ t6 (6.00 bpw) ourselves, on DGX Spark #2, in 181 s. It replaces the Morrowmake drafter used in internal run, whose Hugging Face repo now returns 401. Our drafter made single-stream decode **+7.76%** faster than the BF16 drafter (paired 95% interval +3.47% to +9.01%). That matches the earlier run's +7.62% within noise. Summed per-stream decode rose **+2.72%** at c=4 and **+1.56%** at c=8, and both intervals exclude zero. Mean accept length and TTFT did not change. Every greedy integer token ID matched the plain-target oracle, and every candidate ABBA row matched the A1 arm exactly.
+**KEEP.** We quantized the RadixArk DFlash2 BF16 drafter to FITQ t6 (6.00 bpw) ourselves, on DGX Spark #2, in 181 s. It replaces the Morrowmake drafter used in internal run, whose Hugging Face repo now returns 401. Our drafter made single-stream decode **+7.76%** faster than the BF16 drafter (paired 95% interval +3.47% to +9.01%). That matches the earlier run's +7.62% within noise. Summed per-stream decode rose **+2.72%** at c=4 and **+1.56%** at c=8, and both intervals exclude zero. Mean accept length and TTFT did not change. Every greedy integer token ID matched the plain-target oracle, and every candidate ABBA row matched the A1 arm exactly.
 
 ## Setup
 
@@ -96,7 +96,7 @@ The two drafters behave the same within run-to-run noise.
 
 ## Reading
 
-- **The third-party dependency is gone.** We can make the drafter ourselves from Apache-2.0 RadixArk weights with the open Apache-2.0 converter in about 3 minutes, with no calibration data. The Track 2 release no longer depends on the withdrawn Morrowmake upload.
+- **The third-party dependency is gone.** We can make the drafter ourselves from the RadixArk weights (whose publisher states no licence) with the open Apache-2.0 converter in about 3 minutes, with no calibration data. The Track 2 release no longer depends on the withdrawn Morrowmake upload.
 - **The gain comes from the drafter's weight reads.** Resident drafter weights shrink from 0.51 GiB to 0.28 GiB, which saves about 1.75 ms per c=1 round on GB10's bandwidth-bound LPDDR5X. Acceptance is unchanged. At c=4 and c=8 the target's verify work dominates each round, so the gain falls to 1.5–3% of per-stream decode.
 - **Scope.** These results cover the 4.00-bpw r4096 target on DGX Spark #2.
 

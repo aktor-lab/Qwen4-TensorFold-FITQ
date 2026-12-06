@@ -1,5 +1,5 @@
 ---
-license: apache-2.0
+license: other
 base_model: Qwen/Qwen4-35B-A3B
 library_name: tensorfold
 pipeline_tag: text-generation
@@ -17,9 +17,9 @@ tags:
 
 **[Recipes & receipts: aktor-lab/Qwen4-TensorFold-FITQ](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ)** · **[Engine: aktor-lab/TensorFold @ qwen4-fitq](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** · **[All models: huggingface.co/aktor-lab](https://huggingface.co/aktor-lab)**
 
-By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
+By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Recipes, receipts and this card: Apache-2.0. The drafter weights: see [Credits & license](#credits--license).
 
-A **FITQ t6 (6.00 bpw)** quantization of the Apache-2.0 [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) DFlash2 speculative drafter, made by us for the Qwen4-35B-A3B FITQ targets on TensorFold. It cuts the drafter's weight reads from 0.51 GiB to 0.28 GiB, which shortens every draft round, while acceptance stays the same.
+A **FITQ t6 (6.00 bpw)** quantization of the [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) DFlash2 speculative drafter, made by us for the Qwen4-35B-A3B FITQ targets on TensorFold. It cuts the drafter's weight reads from 0.51 GiB to 0.28 GiB, which shortens every draft round, while acceptance stays the same.
 
 On DGX Spark with the 4.00 bpw target it decodes **+7.76 %** faster single-stream than the BF16 drafter (**75.17 vs 69.58 tok/s**, paired 95 % CI +3.47 % to +9.01 %), +2.72 % at c=4 and +1.56 % at c=8, with **100 % exact output parity** ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md)).
 
@@ -178,7 +178,7 @@ What the pinned engine (`0892d1ae`) takes on the Linux CUDA backend, read from i
 
 **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** are equal co-authors of these quantizations, recipes, receipts and the TensorFold Qwen4 FITQ engine work.
 
-- License: **Apache-2.0**. Base model: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B). Drafter source: [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (Apache-2.0).
+- License: the drafter weights here are a quantization of [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2). That repository states no licence (no license field, no LICENSE file; checked 2026-12-06), so we grant no licence to these weights beyond what RadixArk grants. Our recipes, receipts and card text are Apache-2.0. Base model: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Apache-2.0).
 - FITQ format and converter by Morrowmake, https://github.com/Morrowmake/fitq
 - Engine: [TensorFold](https://github.com/ashhart/TensorFold) (Apache-2.0). FITQ support in the engine builds on Morrowmake's FITQ patch series (see the NOTICE file in the recipes repo). The Qwen4 work on top, the branch [`aktor-lab/TensorFold@qwen4-fitq`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), is by **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, credited equally.
 - Full receipts, raw JSON and harness scripts: [github.com/aktor-lab/Qwen4-TensorFold-FITQ](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ).
