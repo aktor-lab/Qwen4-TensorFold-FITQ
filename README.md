@@ -185,6 +185,53 @@ What the pinned engine (`76055ac6`) takes on the Linux CUDA backend, read from i
 - **The Qwen cards' values for non-thinking chat**, as the engine records them: send `temperature: 0.7`, `top_p: 0.8`, `top_k: 20` and no presence penalty. Sending the three values per request works too, or start the server with `--instruct-sampling temperature=0.7,top_p=0.8,top_k=20` (not listed in `serve --help`): thinking-off requests that send no sampling fields then use those values.
 - **Fields you leave out** take their defaults from the model folder's `generation_config.json`. The 4.00 and 5.00 bpw repos ship `temperature: 1.0`, `top_p: 0.95`, `top_k: 20`, so a request without `temperature` is sampled: send `temperature: 0` for greedy. The serve flags `--temperature`, `--top-p`, `--top-k` and `--min-p` override these defaults.
 
+## Mac (Apple Silicon)
+
+FITQ 4.00 also runs on a Mac with Apple Silicon through TensorFold's Metal backend. The Mac serves one request at a time. The CUDA rows elsewhere on this page use the pinned engine in [`ENGINE_PIN.json`](ENGINE_PIN.json); the Mac uses a different engine commit, [`eac0408d`](https://github.com/aktor-lab/TensorFold/commit/eac0408defaeeb0fa8db788922dc80bc5e436e23) on the same `qwen4-fitq` branch.
+
+You need Zig 0.17.0 and full Xcode with its Metal Toolchain component (`xcodebuild -downloadComponent MetalToolchain`); the Command Line Tools alone cannot compile the Metal kernels. The 4.00 pack is 40.01 GB, so use a Mac with enough unified memory for it plus the context.
+
+```sh
+# 1. Engine at the Mac commit (default fast build, no -Dcpu flag)
+git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold && cd TensorFold && git checkout eac0408defaeeb0fa8db788922dc80bc5e436e23
+zig build native
+
+# 2. Weights + drafter (the released DFlash2 drafter used with 4.00)
+hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --local-dir Qwen4-35B-A3B-FITQ-4.00bpw
+hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
+```
+
+The server binary is `zig-out/native/bin/tensorfold-native`. Start it (OpenAI-compatible, `127.0.0.1:8090`), either with drafts off or with drafts on:
+
+```sh
+# Drafts off
+./zig-out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --host 127.0.0.1 --port 8090 --context 132096 --parallel 1 --no-drafts --no-update-check
+
+# Drafts on (DFlash2)
+./zig-out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --host 127.0.0.1 --port 8090 --context 132096 --parallel 1 --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --drafter-bits 0 --no-update-check
+```
+
+`--drafter-bits 0` loads the drafter in bf16, as measured; the Metal default of 4 re-quantizes it. Thinking is switched off per request, not by a server flag:
+
+```sh
+curl -s http://127.0.0.1:8090/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Hello"}],"max_tokens":64,"chat_template_kwargs":{"enable_thinking":false}}'
+```
+
+### Mac speed and quality (M5 Ultra 256 GB, FITQ 4.00, one request at a time)
+
+Engine `eac0408d`. Decode tok/s, thinking off, 512 output tokens per run (code prompt 1,269 tokens, prose prompt 1,364 tokens), no prompt cache, 1 warm-up plus 2 runs each, median reported.
+
+| Mode | Code | Prose |
+|---|---:|---:|
+| Drafts off | 61.89 | 61.85 |
+| Drafts on (DFlash2) | 86.75 | 90.24 |
+
+Quality (FITQ 4.00): MMLU-Pro 63.0 ±4.71, GPQA 42.42 ±6.82, IFEval 79.0 ±5.62, with 2 answers cut off.
+
+Quality method: MMLU-Pro 400 questions, GPQA Diamond 198 (public mirror), IFEval 200, thinking off, seed 42, answer limit 1024 tokens for MMLU-Pro and GPQA, 4096 for IFEval; a cut-off answer counts as wrong, and both cut-offs are in GPQA.
+
+Stock MLX runs this model faster on the same Mac; this section shows the same recipe running on every hardware class. Method and run facts: [`receipts/m5ultra-fitq-4p00-eac0408d-20261206/RESULTS.md`](receipts/m5ultra-fitq-4p00-eac0408d-20261206/RESULTS.md).
+
 ## Verify your setup (`aktor-verify`)
 
 With the server running, open a second terminal in the same working folder. One command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded. Pick the manifest for the tier you serve (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`):
