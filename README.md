@@ -26,7 +26,7 @@ Headline numbers:
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | Max quality: 96 GB cards, DGX Spark; 32 GB cards at the short windows below |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
-| `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (not released) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards (most headroom) |
+| `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (not released) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | not released; 24 GB cards use 4.00 bpw |
 | [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
 
 The pinned engine loads a pack straight from a plain Hugging Face download, without the optional `fitq_stats.json` ([receipt](receipts/fitq-optional-stats-gb10-n2-20261205/README.md)).
