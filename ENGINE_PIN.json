@@ -10,16 +10,16 @@
   "engine": {
     "repo": "https://github.com/aktor-lab/TensorFold",
     "branch": "qwen4-fitq",
-    "commit": "0892d1ae13a19aee11027afffa2ae30029421f54",
-    "parent_commit": "eac0408defaeeb0fa8db788922dc80bc5e436e23",
-    "parent_parity": "eac0408d (the qwen4-fitq branch head) plus 15cae87e and 0892d1ae, the QSA parity fix; release gates on 0892d1ae: strict 400-token streams, DFlash2 vs plain, 234/234 exact token IDs on DGX Spark 6.00, 5.00 and 4.00, RTX PRO 6000 6.00, RTX 5090 6.00 (147,456-token window) and RTX PRO 4500 5.00 and 4.00; RTX PRO 4500 6.00 plain 10/10 streams identical to 76055ac6 (receipts/gb10-n1-cell1-speed-20261206, receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206, receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206, receipts/pin-gate-rtxpro4500-sm120-0892d1ae-20261206, receipts/cell5a-gb10-n2-4p00-0892d1ae-20261206, receipts/gb10-n2-fitq-5p00-0892d1ae-cell5b-20261206, receipts/rtxpro4500-cell6-speed-20261206)",
+    "commit": "b17dea4a8c864fee67eb439b9e57243137a7bea6",
+    "parent_commit": "0892d1ae13a19aee11027afffa2ae30029421f54",
+    "parent_parity": "0892d1ae1 (previous pin) plus B5 batched GDN 64-lane LanesP staging (b9b3ce2b) and B6 qmmf sm_120 narrow8/half32 retiling, grouped shared gate+up, and side-stream HC inject overlap (b17dea4a8); release gates on b17dea4a8: RTX PRO 6000 (sm_120, stock 600 W / 3,090 MHz) 4.00 & 6.00 bpw 1,968/1,968 streams / 141,312 tokens KL=0, 6/6 32K/128K retrieval exact, 768/768 c=32/64 LanesP soak 0 errors, 80/80 ABBA cells mean +7.26% (receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207); DGX Spark GB10 (sm_121a, 2,200 MHz GPU clock limit) 5.00 bpw 168/168 streams / 34,816 tokens KL=0, 84/84 DF2 == plain, 0 new ptxas spills across +13 new kernels, 0 graph failures (receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207). Historical 0892d1ae gate summary: strict 400-token streams, DFlash2 vs plain, 234/234 exact token IDs on DGX Spark 6.00, 5.00 and 4.00, RTX PRO 6000 6.00, RTX 5090 6.00 (147,456-token window) and RTX PRO 4500 5.00 and 4.00; RTX PRO 4500 6.00 plain 10/10 streams identical to 76055ac6 (receipts/gb10-n1-cell1-speed-20261206, receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206, receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206, receipts/pin-gate-rtxpro4500-sm120-0892d1ae-20261206, receipts/cell5a-gb10-n2-4p00-0892d1ae-20261206, receipts/gb10-n2-fitq-5p00-0892d1ae-cell5b-20261206, receipts/rtxpro4500-cell6-speed-20261206)",
     "build": "zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=<120|121>",
     "toolchain": {"zig": "0.17.0", "cuda": "13.x"},
     "binaries": {
-      "tensorfold-native.sm_121.aarch64.sha256": "f6ebf6bb8981ac621fac8ec291e730ee0629c62eb59f88374a5b6305682fec82",
-      "tensorfold-native.sm_120.x86_64.sha256": "dec2f1f11a536e655c61b2a628d2324d110a093a51f6185be8f2c43e9728cff6"
+      "tensorfold-native.sm_121.aarch64.sha256": "766008a467a11c37fc87f1d133416caffcec82781094b48fd074acdcab8a6e1d",
+      "tensorfold-native.sm_120.x86_64.sha256": "39a8ea52b53c6c455cf617f56053d45f6f7ccd487cd0f8c19233ed809e0a65dc"
     },
-    "binaries_note": "SHA-256 of the binaries the release gates ran: sm_121 on the DGX Spark gate (zig 0.17.0, nvcc 13.0, with -Dnvcc), sm_120 on the RTX PRO 4500 gate (zig 0.17.0, nvcc 13.4, without -Dnvcc). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
+    "binaries_note": "SHA-256 of the b17dea4a8 binaries the release gates ran: sm_121a on the DGX Spark GB10 gate (zig 0.17.0, nvcc 13.0.88, -Dsm=121a, 2,200 MHz GPU clock limit; receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207), sm_120 on the RTX PRO 6000 gate (zig 0.17.0, nvcc 13.1, -Dsm=120, stock 600 W / 3,090 MHz; receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
     "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"},
     "grammar": {
       "library": "libtfgrammar.so",
@@ -39,7 +39,7 @@
       "sha256": "7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01",
       "weights_sha256": "020ee0c7ad959cf85b0fca661740d24078d28e7684cd2b5cb6adc48db0b62485",
       "kl_vs_bf16": 0.02479, "top1": 0.9503, "top5": 0.9987, "hc_flips": 8,
-      "receipts": ["Internal run", "receipts/gb10-n1-cell1-speed-20261206", "receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206", "receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206", "receipts/rtxpro4500-cell6-speed-20261206"]
+      "receipts": ["Internal run", "receipts/gb10-n1-cell1-speed-20261206", "receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206", "receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206", "receipts/rtxpro4500-cell6-speed-20261206", "receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw",
@@ -47,7 +47,7 @@
       "bytes": 44169242560,
       "sha256": "33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9",
       "kl_vs_bf16": 0.030647, "top1": 0.9437, "top5": 0.9980,
-      "receipts": ["Internal run", "receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205"]
+      "receipts": ["Internal run", "receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205", "receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw",
@@ -56,7 +56,7 @@
       "sha256": "4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a",
       "weights_sha256_prefix": "670a2ce5",
       "kl_vs_bf16": 0.03695, "top1": 0.9397, "top5": 0.9971, "hc_flips": 25,
-      "receipts": ["Internal run"]
+      "receipts": ["Internal run", "receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw",

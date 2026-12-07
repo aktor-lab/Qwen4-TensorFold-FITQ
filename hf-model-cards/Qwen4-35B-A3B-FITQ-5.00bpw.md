@@ -19,7 +19,7 @@ tags:
 
 By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
-FITQ (trellis) 5.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for NVIDIA Blackwell (`sm_120` RTX PRO 6000 / RTX PRO 4500 / RTX 50-series, `sm_121` DGX Spark), served by TensorFold at the pinned commit [`0892d1ae`](https://github.com/aktor-lab/TensorFold/commit/0892d1ae13a19aee11027afffa2ae30029421f54).
+FITQ (trellis) 5.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for NVIDIA Blackwell (`sm_120` RTX PRO 6000 / RTX PRO 4500 / RTX 50-series, `sm_121` DGX Spark), served by TensorFold at the pinned commit [`b17dea4a`](https://github.com/aktor-lab/TensorFold/commit/b17dea4a8c864fee67eb439b9e57243137a7bea6).
 
 The balanced tier, sized for 32 GB cards: 21.35 GiB of GPU-resident weights. With the FITQ-6 DFlash2 drafter, greedy output equals plain greedy decode on **156/156** 400-token streams (two drafter runs, 78 each), and a repeat plain run equals the first on 78/78 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)).
 
@@ -34,11 +34,12 @@ This repo holds 15 files. TensorFold loads the folder, so download all of them.
 | `model.fitq` | 44,169,242,560 B (44.17 GB) |
 | SHA-256 | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` |
 | Model folder | `model.fitq`, `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `tiktoken.model`, `chat_template.jinja`, `tokenization_qwen4.py`, `encoding_qwen4.py`, `qwen4_detector.py`, `processing_qwen4.py`, `preprocessor_config.json`, `processor_config.json`, `video_preprocessor_config.json`, `LICENSE` |
-| `fitq_stats.json` | not shipped; the pinned engine `0892d1ae` treats it as optional |
+| `fitq_stats.json` | not shipped; the pinned engine `b17dea4a` treats it as optional |
 | Pack | r4096: every Hadamard input block ≤ 4,096, accepted by TensorFold unchanged |
 | Card-resident (text trunk) | 21.35 GiB, admitted by `tf-fitq-admit --card-cap 32` (212 groups, 0 refused; TensorFold `e8d655b3` tool, [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md)) |
 | MTP | packed4 MTP head kept (528 packed t4 + 13 exact). It serves exactly but is slower than plain decode on TensorFold, so use the DFlash2 drafter |
-| Engine | [`aktor-lab/TensorFold@0892d1ae`](https://github.com/aktor-lab/TensorFold/commit/0892d1ae13a19aee11027afffa2ae30029421f54) (`qwen4-fitq` branch) |
+| Engine | [`aktor-lab/TensorFold@b17dea4a`](https://github.com/aktor-lab/TensorFold/commit/b17dea4a8c864fee67eb439b9e57243137a7bea6) (`qwen4-fitq` branch) |
+| Release gate (`b17dea4a`, active pin) | DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 300,2200`): `168/168` streams / `34,816` tok exact (`KL=0`, `c=1/16/64`, plain & FITQ-6 DFlash2), `84/84` DF2 == plain, `0` new `ptxas -v` spills across `+13` new kernels, `0` graph failures (`-2,860` decode graph nodes at `c=64`) ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207/README.md)) |
 
 Check the download with `sha256sum model.fitq` against the value above.
 
@@ -130,7 +131,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Run the build line for your card.
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 0892d1ae13a19aee11027afffa2ae30029421f54
+git -C TensorFold checkout b17dea4a8c864fee67eb439b9e57243137a7bea6
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out)   # DGX Spark (GB10)
@@ -160,7 +161,7 @@ The drafter folder needs `drafter.fitq` and its sibling `config.json`; without `
 
 ### Sampling parameters
 
-What the pinned engine (`0892d1ae`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`b17dea4a`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
@@ -175,7 +176,7 @@ With the server running, [aktor-verify](https://github.com/aktor-lab/aktor-verif
 ```sh
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-5.00bpw.aktor.json \
-  --engine-version 0892d1ae --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
+  --engine-version b17dea4a --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
 ```
 
 The 5.00 bpw manifest has no expected range or reference values yet (neither DGX Spark nor RTX), so the run reports its numbers, the sanity checks and the weights check without a range check.

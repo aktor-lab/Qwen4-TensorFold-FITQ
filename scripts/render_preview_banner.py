@@ -10,11 +10,15 @@ scratch with native libcairo + libpangocairo via ctypes (no third-party Python
 packages, no network). Text is set in the vendored OFL Space Grotesk
 (`assets/fonts/`), registered with fontconfig at render time.
 
-Every number on the card is copied from a verified receipt in `receipts/`:
-  - 242.4 tok/s  : 4.00 bpw, RTX PRO 6000, DFlash2 c=1 code (internal run)
-  - 0.025 KL / 95.0% top-1 / 8 HC flips : 6.00 bpw vs BF16 (internal run)
-  - 363 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 plain c=8 (KL internal run)
-  - 75.2 tok/s   : 4.00 bpw, DGX Spark GB10, FITQ-6 drafter c=1 (internal run)
+Every number on the card is copied from a verified lossless greedy (T=0) receipt in `receipts/`:
+  - 260.7 tok/s : 6.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), FITQ-6 DFlash2 c=1 code, TensorFold b17dea4a
+                  (receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md)
+  - 802 tok/s / 0.025 KL : 6.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), plain c=16 code (802.2 tok/s), TensorFold b17dea4a;
+                  KL 0.02479 vs BF16 (receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md)
+  - 734 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), plain c=16 code (734.4 tok/s), TensorFold b17dea4a;
+                  KL 0.03695 vs BF16 (receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md)
+  - 90.8 tok/s  : 5.00 bpw, DGX Spark GB10 (2,200 MHz GPU clock limit), FITQ-6 DFlash2 c=1 code (90.84 tok/s), TensorFold dd2cfe0a
+                  (receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)
 
 Usage:
   python3 scripts/render_preview_banner.py            # writes assets/preview-banner.png
@@ -40,12 +44,12 @@ FAMILY = "Space Grotesk"
 TOP_LEFT_PILL = "TENSORFOLD FITQ · BLACKWELL"
 TOP_RIGHT_PILL = "Lasse (@lasse_ai) · Niklas Lenz (@niklaslenz_ai)"
 TITLE = "Qwen4-35B-A3B"
-HERO = "242.4 tok/s"
-HERO_PILL = "PRO 6000 · FITQ + DFlash2"
+HERO = "260.7 tok/s"
+HERO_PILL = "PRO 6000 · 6.00 code greedy"
 CARDS = (
-    ("6.00 bpw · 0.025 KL", "95.0% Top-1 · 8 HC flips"),
-    ("4.00 bpw · 363 tok/s", "PRO 6000 c=8 · 0.037 KL"),
-    ("DGX Spark · 75.2 tok/s", "FITQ-6 Drafter · 8K"),
+    ("6.00 bpw · 802 tok/s", "PRO 6000 c=16 · 0.025 KL"),
+    ("4.00 bpw · 734 tok/s", "PRO 6000 c=16 · 0.037 KL"),
+    ("DGX Spark · 90.8 tok/s", "5.00 bpw DF2 code · greedy"),
 )
 TIER_PILLS = ("6.00 bpw", "5.00 bpw", "4.00 bpw", "3.50 bpw", "DFLASH2 FITQ-6")
 

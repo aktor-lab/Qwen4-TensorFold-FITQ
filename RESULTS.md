@@ -2,9 +2,34 @@
 
 **Collaborators:** **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ `0892d1ae` ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `0892d1ae` is the `qwen4-fitq` branch head `eac0408d` plus two commits, `15cae87e` and `0892d1ae`, the QSA parity fix. The previous pin `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
+Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ [`b17dea4a`](https://github.com/aktor-lab/TensorFold/commit/b17dea4a8c864fee67eb439b9e57243137a7bea6) ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `b17dea4a` stacks B5 batched GDN 64-lane `LanesP` staging (`b9b3ce2b`) and B6 `qmmf` `sm_120` narrow8/half32 retiling, grouped shared gate+up, and side-stream HC inject overlap (`b17dea4a`) on top of the previous pin `0892d1ae`. `0892d1ae` is the `qwen4-fitq` branch head `eac0408d` plus two commits, `15cae87e` and `0892d1ae`, the QSA parity fix. The earlier pin `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
 
 Verified server receipts only. All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. Each row links to its full receipt with raw files.
+
+## RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) · 6.00 bpw & 4.00 bpw · TensorFold `b17dea4a` (binary `39a8ea52…`), FITQ-6 drafter (`47406efe…`)
+
+Interleaved cold ABBA vs `0892d1ae` (`80/80` cells mean `+7.26%`), greedy (`T=0`), `--context 8192 --parallel 64 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts. Stream decode tok/s (mean of `B1`/`B2` arms). Values are **prose / code / conv / structured**. [Receipt](receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md).
+
+**6.00 bpw (`7f11e5a3…`):**
+
+| Mode | c=1 | c=8 | c=16 | c=32 | c=64 |
+|---|---|---|---|---|---|
+| Plain | 173.7 / 175.2 / 175.0 / 175.3 | 625.9 / 660.3 / 648.4 / 641.8 | 772.4 / **802.2** / 796.1 / 797.0 | 637.6 / 663.5 / 680.7 / 660.3 | 627.2 / 624.6 / 630.2 / 617.9 |
+| FITQ-6 DFlash2 | 188.2 / **260.7** / 235.0 / 257.5 | 547.2 / 600.3 / 606.7 / 636.2 | 639.3 / 731.2 / 694.1 / 705.2 | 543.4 / 578.9 / 587.8 / 567.7 | 515.4 / 552.6 / 540.1 / 570.6 |
+
+**4.00 bpw (`4067a980…`):**
+
+| Mode | c=1 | c=8 | c=16 | c=32 | c=64 |
+|---|---|---|---|---|---|
+| Plain | 162.6 / 164.0 / 163.7 / 163.8 | 577.9 / 596.2 / 585.0 / 591.2 | 703.7 / **734.4** / 714.3 / 726.7 | 552.4 / 591.1 / 583.9 / 552.5 | 554.3 / 559.4 / 561.1 / 560.0 |
+| FITQ-6 DFlash2 | 188.9 / **257.0** / 212.7 / 227.8 | 504.1 / 579.2 / 537.1 / 564.2 | 585.0 / 661.0 / 598.0 / 674.5 | 498.2 / 495.3 / 506.8 / 517.9 | 494.3 / 497.3 / 478.4 / 507.9 |
+
+## Release gates on active pin `b17dea4a`
+
+| Card | Tier | Result | Clocks | Receipt |
+|---|---|---|---|---|
+| RTX PRO 6000 (`sm_120`) | 4.00 bpw & 6.00 bpw | `1,968/1,968` streams / `141,312` tok exact (`KL=0`), `6/6` 32K/128K retrieval exact, `768/768` `c=32/64` `LanesP` soak (`0` errors, `0` graph failures) | stock `600 W / 3,090 MHz` | [receipt](receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md) |
+| DGX Spark GB10 (`sm_121a`) | 5.00 bpw | `168/168` streams / `34,816` tok exact (`KL=0`, `c=1/16/64`, plain & DF2), `84/84` DF2 == plain, `0` new `ptxas -v` spills across `+13` new kernels, `0` graph failures (`-2,860` nodes at `c=64`) | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 300,2200`) | [receipt](receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207/README.md) |
 
 ## 4.00 bpw r4096 (`weights_sha256 670a2ce5…`, KL 0.03695 vs BF16) · TensorFold `private lab engine @ e8d655b38`
 
