@@ -3,7 +3,7 @@
 Engine modifications live in the public fork rather than inside this recipes repo:
 
 - **Fork repository:** [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold)
-- **Active branch:** `qwen4-fitq`, pinned at `251bf834c841c1e06e90e930e3c2c1438dc12add` ([`ENGINE_PIN.json`](../ENGINE_PIN.json))
+- **Active branch:** `qwen4-fitq`, pinned at `376c1fd8d36224edcb0d0465d6f608fb21c42d81` ([`ENGINE_PIN.json`](../ENGINE_PIN.json))
 - **Base upstream commit:** `ashhart/TensorFold` @ `420bd93fbec9b019e5c3b3f3b317e9169892e963` (`1.3.7`)
 - **Morrowmake FITQ patch series (`0001`–`0010`):** [`Morrowmake/Qwen3.8-Flash-Next-2x170HX-TensorFold`](https://github.com/Morrowmake/Qwen3.8-Flash-Next-2x170HX-TensorFold) @ `c92e82da43702c7cf35d626323fe0342b22f79fc` (Apache-2.0)
 

@@ -44,6 +44,7 @@ On DGX Spark with the 4.00 bpw target it decodes **+7.76 %** faster single-strea
 | `fitq verify` | ok: 128/128 payloads, 102,144 scales, 0 errors, 0 warnings |
 | Greedy parity vs plain target (48 requests: 8 short + 8 × 8,192-ID prompts at c=1/4/8) | **48/48, 6,144 / 6,144 IDs, 0 mismatches** |
 | ABBA speed runs vs the A1 arm | **all 234 rows, 29,952 IDs identical** |
+| Release gate (`376c1fd8`, active pin) | RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), 4.00 & 6.00 bpw: `1,940/1,940` streams / `139,008` tok exact (`KL=0`), `4.00 bpw` `c=1 code` **306.2 tok/s**, `6.00 bpw` `c=1 code` **298.8 tok/s** ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md)); DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 300,2200`, `39.61 GB` 4.00 bpw `out-r4096` pack `60d1a7fe…` + this drafter): `34,464/34,464` tok exact (`KL=0`), DF2 `c=8` **246.7–309.9 tok/s** ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-b11-376c1fd8d-qualify-20261207/README.md)) |
 
 ## Works with
 
@@ -78,7 +79,7 @@ All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 509
 | Plain | 149.6 / 148.7 / 148.5 | 296.8 / 295.9 / 296.4 | **361.8 / 362.7 / 363.3** | 144.7 / 144.8 / 144.6 | 22.2 GB / 25.8 GB |
 | DFlash2 | **242.4 / 191.6 / 205.0** | 310.4 / 302.3 / 295.4 | 355.9 / 338.0 / 335.1 | **232.8 / 195.5 / 229.0** | 26.0 GB / 27.2 GB |
 
-The other tiers and the FITQ-6 drafter have not been measured on the PRO 6000 yet.
+For RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) speeds with this FITQ-6 drafter on `376c1fd8` (`4.00 bpw` `c=1 code` **306.2 tok/s**, `6.00 bpw` `c=1 code` **298.8 tok/s**), see the [RTX PRO 6000 qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md).
 
 ### DGX Spark GB10, 121 GiB unified (`sm_121`)
 
@@ -103,13 +104,13 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter. On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target.
 
-**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `251bf834`). DFlash2 output is bit-identical to plain greedy decode on every tier.
+**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `376c1fd8`). DFlash2 output is bit-identical to plain greedy decode on every tier.
 
 ## Which file for which card
 
 | Memory | Pick | Why |
 |---|---|---|
-| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; + FITQ-6 drafter | 6.00 bpw: 25.30 GiB card-resident, admitted with `--card-cap 96`. 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8 |
+| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; + FITQ-6 drafter | On `376c1fd8` (stock `600 W / 3,090 MHz`): 4.00 bpw reaches 306.2 tok/s c=1 code (DFlash2) and 1,312.6 tok/s c=16 plain (code); 6.00 bpw (25.30 GiB card-resident) reaches 298.8 tok/s c=1 code (DFlash2) and 1,111.5 tok/s c=16 plain (prose) / 1,100.8 (code) |
 | **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1) or **6.00 bpw** for quality | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
 | **32 GB** (RTX 5090, RTX PRO 4500) | **[5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw)** + FITQ-6 drafter | Admitted with `--card-cap 32` at 21.35 GiB card-resident |
 | **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
@@ -141,7 +142,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 251bf834c841c1e06e90e930e3c2c1438dc12add
+git -C TensorFold checkout 376c1fd8d36224edcb0d0465d6f608fb21c42d81
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out)   # DGX Spark (GB10)
@@ -166,7 +167,7 @@ Add `--no-thinking` to disable the reasoning preamble. For throughput serving at
 
 ### Sampling parameters
 
-What the pinned engine (`251bf834`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`376c1fd8`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
