@@ -10,17 +10,17 @@
   "engine": {
     "repo": "https://github.com/aktor-lab/TensorFold",
     "branch": "qwen4-fitq",
-    "commit": "b17dea4a8c864fee67eb439b9e57243137a7bea6",
-    "parent_commit": "0892d1ae13a19aee11027afffa2ae30029421f54",
-    "parent_parity": "0892d1ae1 (previous pin) plus B5 batched GDN 64-lane LanesP staging (b9b3ce2b) and B6 qmmf sm_120 narrow8/half32 retiling, grouped shared gate+up, and side-stream HC inject overlap (b17dea4a8); release gates on b17dea4a8: RTX PRO 6000 (sm_120, stock 600 W / 3,090 MHz) 4.00 & 6.00 bpw 1,968/1,968 streams / 141,312 tokens KL=0, 6/6 32K/128K retrieval exact, 768/768 c=32/64 LanesP soak 0 errors, 80/80 ABBA cells mean +7.26% (receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207); DGX Spark GB10 (sm_121a, 2,200 MHz GPU clock limit) 5.00 bpw 168/168 streams / 34,816 tokens KL=0, 84/84 DF2 == plain, 0 new ptxas spills across +13 new kernels, 0 graph failures (receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207). Historical 0892d1ae gate summary: strict 400-token streams, DFlash2 vs plain, 234/234 exact token IDs on DGX Spark 6.00, 5.00 and 4.00, RTX PRO 6000 6.00, RTX 5090 6.00 (147,456-token window) and RTX PRO 4500 5.00 and 4.00; RTX PRO 4500 6.00 plain 10/10 streams identical to 76055ac6 (receipts/gb10-n1-cell1-speed-20261206, receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206, receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206, receipts/pin-gate-rtxpro4500-sm120-0892d1ae-20261206, receipts/cell5a-gb10-n2-4p00-0892d1ae-20261206, receipts/gb10-n2-fitq-5p00-0892d1ae-cell5b-20261206, receipts/rtxpro4500-cell6-speed-20261206)",
+    "commit": "251bf834c841c1e06e90e930e3c2c1438dc12add",
+    "parent_commit": "b17dea4a8c864fee67eb439b9e57243137a7bea6",
+    "parent_parity": "b17dea4a8 (previous pin) plus B10 (64-lane round_streams/attn_lanes/PleLanes + vm10MaxRows=64, VRAM-fitted multi-stream prefill chunk up to 8192, DFlash2 default plain_streams=5) and B8 (48 KiB promptCompact direct_w3 prefill on 99 KiB Blackwell GPUs) in 251bf834c; release gates on 251bf834c: RTX PRO 6000 (sm_120, stock 600 W / 3,090 MHz) 4.00 bpw 716/716 streams / 53,504 tokens KL=0, 4K/32K TTFT -37.3% / -37.5%, 6/6 32K/128K retrieval exact (128K in 6.7 s), 512/512 c=64 soak 0 errors (937 tok/s), 32/32 ABBA cells mean +43.54%, 0 new ptxas spills (receipts/rtxpro6000-fitq-b8-b10-251bf834c-qualify-20261207); DGX Spark GB10 (sm_121a, 2,200 MHz GPU clock limit, 39.61 GB 4.00 bpw out-r4096 pack 60d1a7fe + RadixArk BF16 DFlash2 drafter 50dd263e) 18,080/18,080 tokens KL=0, ~4K/~32K TTFT -29.5% / -28.4%, 128/128 c=32 soak 0 errors (236 tok/s), 24/24 ABBA cells mean +46.30%, 0 new ptxas spills, 0 graph failures (receipts/gb10-fitq-b8-b10-251bf834c-qualify-20261207). Previous b17dea4a8 gate summary: RTX PRO 6000 4.00 & 6.00 bpw 1,968/1,968 streams / 141,312 tokens KL=0, 6/6 32K/128K retrieval exact, 768/768 c=32/64 LanesP soak 0 errors, 80/80 ABBA cells mean +7.26% (receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207); DGX Spark GB10 5.00 bpw 168/168 streams / 34,816 tokens KL=0, 84/84 DF2 == plain, 0 new ptxas spills across +13 new kernels, 0 graph failures (receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207). Historical 0892d1ae gate summary: strict 400-token streams, DFlash2 vs plain, 234/234 exact token IDs on DGX Spark 6.00, 5.00 and 4.00, RTX PRO 6000 6.00, RTX 5090 6.00 (147,456-token window) and RTX PRO 4500 5.00 and 4.00; RTX PRO 4500 6.00 plain 10/10 streams identical to 76055ac6 (receipts/gb10-n1-cell1-speed-20261206, receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206, receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206, receipts/pin-gate-rtxpro4500-sm120-0892d1ae-20261206, receipts/cell5a-gb10-n2-4p00-0892d1ae-20261206, receipts/gb10-n2-fitq-5p00-0892d1ae-cell5b-20261206, receipts/rtxpro4500-cell6-speed-20261206)",
     "build": "zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=<120|121>",
     "toolchain": {"zig": "0.17.0", "cuda": "13.x"},
     "binaries": {
-      "tensorfold-native.sm_121.aarch64.sha256": "766008a467a11c37fc87f1d133416caffcec82781094b48fd074acdcab8a6e1d",
-      "tensorfold-native.sm_120.x86_64.sha256": "39a8ea52b53c6c455cf617f56053d45f6f7ccd487cd0f8c19233ed809e0a65dc"
+      "tensorfold-native.sm_121.aarch64.sha256": "e08f8cb4fdd505a5b32caa7de3036f93d85a34fdbc4e62d759f7c27bf29b8220",
+      "tensorfold-native.sm_120.x86_64.sha256": "aa70fab3dbff9e153f3b35ab88e432db946aee769782cbfdd1f910ef97eb7e45"
     },
-    "binaries_note": "SHA-256 of the b17dea4a8 binaries the release gates ran: sm_121a on the DGX Spark GB10 gate (zig 0.17.0, nvcc 13.0.88, -Dsm=121a, 2,200 MHz GPU clock limit; receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207), sm_120 on the RTX PRO 6000 gate (zig 0.17.0, nvcc 13.1, -Dsm=120, stock 600 W / 3,090 MHz; receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
-    "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "8"},
+    "binaries_note": "SHA-256 of the 251bf834c binaries the release gates ran: sm_121a on the DGX Spark GB10 gate (zig 0.17.0, nvcc 13.0, -Dsm=121a, 2,200 MHz GPU clock limit; receipts/gb10-fitq-b8-b10-251bf834c-qualify-20261207), sm_120 on the RTX PRO 6000 gate (zig 0.17.0, nvcc 13.1, -Dsm=120, stock 600 W / 3,090 MHz; receipts/rtxpro6000-fitq-b8-b10-251bf834c-qualify-20261207). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
+    "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "5"},
     "grammar": {
       "library": "libtfgrammar.so",
       "needed_for": "structured output (response_format, guided_*) and tool calls with tool_choice required or a named function",
@@ -56,7 +56,7 @@
       "sha256": "4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a",
       "weights_sha256_prefix": "670a2ce5",
       "kl_vs_bf16": 0.03695, "top1": 0.9397, "top5": 0.9971, "hc_flips": 25,
-      "receipts": ["Internal run", "receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207"]
+      "receipts": ["Internal run", "receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207", "receipts/rtxpro6000-fitq-b8-b10-251bf834c-qualify-20261207"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw",
@@ -74,7 +74,7 @@
       "sha256": "47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2",
       "source": "RadixArk/Qwen4-35B-A3B-Dflash2 (Apache-2.0), model.safetensors sha256 50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
       "requires_sibling": ["config.json"],
-      "receipts": ["Internal run"]
+      "receipts": ["Internal run", "receipts/rtxpro6000-fitq-b8-b10-251bf834c-qualify-20261207"]
     }
   ],
   "companion_files": ["config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]

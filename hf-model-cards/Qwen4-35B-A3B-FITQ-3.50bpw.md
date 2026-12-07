@@ -88,7 +88,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter. On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target.
 
-**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 8 streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8`). DFlash2 output is bit-identical to plain greedy decode on every tier.
+**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `251bf834`). DFlash2 output is bit-identical to plain greedy decode on every tier.
 
 ## Which file for which card
 
@@ -122,7 +122,7 @@ mkdir qwen4-fitq && cd qwen4-fitq
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout b17dea4a8c864fee67eb439b9e57243137a7bea6
+git -C TensorFold checkout 251bf834c841c1e06e90e930e3c2c1438dc12add
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
 
@@ -145,7 +145,7 @@ Add `--no-thinking` to disable the reasoning preamble. For throughput serving at
 
 ### Sampling parameters
 
-What the pinned engine (`b17dea4a`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`251bf834`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.

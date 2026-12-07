@@ -13,7 +13,7 @@ pack = "Qwen4-35B-A3B-FITQ-6.00bpw"
 drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
 context = 16384
 parallel = 8
-env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "8" }
+env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "5" }
 
 # Real-hardware evidence in this repo (README.md and RESULTS.md):
 evidence = [

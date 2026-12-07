@@ -19,7 +19,7 @@ tags:
 
 By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
-FITQ (trellis) 6.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for NVIDIA Blackwell (`sm_120` RTX PRO 6000 / RTX PRO 4500 / RTX 50-series, `sm_121` DGX Spark), served by TensorFold at the pinned commit [`b17dea4a`](https://github.com/aktor-lab/TensorFold/commit/b17dea4a8c864fee67eb439b9e57243137a7bea6).
+FITQ (trellis) 6.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for NVIDIA Blackwell (`sm_120` RTX PRO 6000 / RTX PRO 4500 / RTX 50-series, `sm_121` DGX Spark), served by TensorFold at the pinned commit [`251bf834`](https://github.com/aktor-lab/TensorFold/commit/251bf834c841c1e06e90e930e3c2c1438dc12add).
 
 The highest-quality tier: forward KL **0.02479** nats/token vs BF16, **95.03 %** top-1 and only **8** high-confidence flips in 65,504 predictions; perplexity 3.808 vs 3.804. KL is about 33 % lower than 4.00 bpw in all six domains, for +21 % file bytes.
 
@@ -36,7 +36,8 @@ The highest-quality tier: forward KL **0.02479** nats/token vs BF16, **95.03 %**
 | Card-resident (text trunk) | 25.30 GiB (admitted with `--card-cap 96` and `--card-cap 32`) |
 | MTP | omitted (quantizer settings kept private); use the DFlash2 drafter |
 | Companion files | `config.json`, `tokenizer.json`, `chat_template.jinja`, `tokenizer_config.json` |
-| Release gate (`b17dea4a`, active pin) | RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), 6.00 & 4.00 bpw: `1,968/1,968` streams / `141,312` tok exact (`KL=0`), `80/80` ABBA cells mean `+7.26%`, `0` graph failures ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md)) |
+| Release gate (`251bf834`, active pin) | Engine verified on RTX PRO 6000 (`sm_120`, 4.00 bpw, `716/716` streams `KL=0`, `4K`/`32K` TTFT `-37%`; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b8-b10-251bf834c-qualify-20261207/README.md)) and DGX Spark GB10 (`sm_121a`, `18,080/18,080` tok `KL=0`; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-b8-b10-251bf834c-qualify-20261207/README.md)); 6.00 bpw numbers below remain on `b17dea4a` |
+| Release gate (`b17dea4a`, 6.00 bpw verified) | RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), 6.00 & 4.00 bpw: `1,968/1,968` streams / `141,312` tok exact (`KL=0`), `80/80` ABBA cells mean `+7.26%`, `0` graph failures ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md)) |
 | Release gate (`0892d1ae`, previous pin) | Strict 400-token streams, DFlash2 vs plain, exact token IDs, TensorFold `0892d1ae`: DGX Spark 234/234 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n1-cell1-speed-20261206/README.md)), RTX PRO 6000 234/234 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-6p00-0892d1ae-cell2-20261206/README.md)), RTX 5090 at 147,456 tokens 234/234 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206/README.md)), RTX PRO 4500 plain decode 10/10 streams identical to `76055ac6` ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro4500-cell6-speed-20261206/README.md)). See the [recipes README](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ#release-gate) |
 | Gates | `fitq verify` PASS (32,196 tensors, all payload hashes OK), quantizer settings kept private, TensorFold admit 205 groups / 0 refused, greedy parity plain = DFlash2 6/6, solo = c=6 concurrent 6/6 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md)) |
 
@@ -57,7 +58,7 @@ Multilingual is the weakest domain at every tier (KL 0.069 / 0.082 / 0.105 / 0.1
 
 All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. Greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 output tokens unless noted. Cells are **code / prose / structured** tok/s. "DFlash2" in the first two tables is the RadixArk BF16 drafter.
 
-### RTX PRO 6000 Blackwell 96 GB (`sm_120`), 6.00 bpw, TensorFold `b17dea4a` ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md))
+### RTX PRO 6000 Blackwell 96 GB (`sm_120`), 6.00 bpw, TensorFold `b17dea4a` (not yet re-measured on `251bf834`, [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b5-b6-b17dea4a8-qualify-20261207/README.md))
 
 Stock `600 W / 3,090 MHz` clocks, greedy (`T=0`), `--context 8192 --parallel 64 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts, FITQ-6 DFlash2 drafter (`47406efe…`). Stream decode tok/s (mean of cold `B1`/`B2` arms). Cells are **prose / code / conv / structured**.
 
@@ -109,13 +110,13 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter. On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target.
 
-**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 8 streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8`). DFlash2 output is bit-identical to plain greedy decode on every tier.
+**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `251bf834`). DFlash2 output is bit-identical to plain greedy decode on every tier.
 
 ## Which file for which card
 
 | Memory | Pick | Why |
 |---|---|---|
-| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; + FITQ-6 drafter | 6.00 bpw: 25.30 GiB card-resident, admitted with `--card-cap 96`. 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8 |
+| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak batched speed; + FITQ-6 drafter | 6.00 bpw (`b17dea4a`): 25.30 GiB card-resident, 260.7 tok/s c=1 code (DFlash2) and 802.2 tok/s c=16 plain. 4.00 bpw (`251bf834`): 1,197.6 tok/s c=16 plain (code), 1,015.8 tok/s c=64 plain (code), 4K/32K TTFT -37% |
 | **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1) or **6.00 bpw** for quality | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
 | **32 GB** (RTX 5090, RTX PRO 4500) | **[5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw)** + FITQ-6 drafter, or 6.00 bpw at the limits below | 5.00 bpw admitted with `--card-cap 32` at 21.35 GiB card-resident. 6.00 bpw is 25.30 GiB card-resident: RTX 5090 with drafts at a 147,456-token window, RTX PRO 4500 at 8,192 tokens, one request at a time, without drafts |
 | **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
@@ -147,7 +148,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout b17dea4a8c864fee67eb439b9e57243137a7bea6
+git -C TensorFold checkout 251bf834c841c1e06e90e930e3c2c1438dc12add
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out)   # DGX Spark (GB10)
@@ -166,10 +167,10 @@ Launch lines (OpenAI-compatible server on `127.0.0.1:8000`):
 
 ```sh
 # RTX PRO 6000 / DGX Spark
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --host 127.0.0.1 --port 8000
 
 # RTX 5090 (32 GB): drafts on, 147,456-token window, one request at a time
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 147456 --parallel 1 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 147456 --parallel 1 --host 127.0.0.1 --port 8000
 
 # RTX PRO 4500 (32 GB): 8,192-token window, one request at a time, no drafter
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --host 127.0.0.1 --port 8000
@@ -179,7 +180,7 @@ Add `--no-thinking` to disable the reasoning preamble. For throughput serving at
 
 ### Sampling parameters
 
-What the pinned engine (`b17dea4a`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`251bf834`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
