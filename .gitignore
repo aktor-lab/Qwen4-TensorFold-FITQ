@@ -21,3 +21,8 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# Local engine checkout, toolchain and downloaded packs (scripts/install.sh)
+/engine/
+/weights/
+aktor-receipt-*/

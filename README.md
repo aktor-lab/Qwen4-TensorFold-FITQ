@@ -154,6 +154,48 @@ TensorFold loads a model **folder**, not a bare `.fitq` file:
 
 Verify downloads with `sha256sum -c` against the `.sha256` files in each repo (values in the Models table above).
 
+## Install and start
+
+Two commands from a fresh Linux machine with a Blackwell GPU, the NVIDIA driver and CUDA 13.x to a running OpenAI-compatible server. By Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
+
+```sh
+git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorFold-FITQ
+./scripts/install.sh      # checks the machine, builds the pinned engine + libtfgrammar.so, downloads + verifies pack & drafter
+./tools/start.sh          # detects the card, starts the server, prints http://127.0.0.1:8000/v1
+./tools/verify.sh         # optional, from a second shell: benchmark the running server with aktor-verify
+```
+
+**`scripts/install.sh`**
+
+- Checks the machine first and lists everything that is missing in one go: Linux, an `sm_120` or `sm_121` GPU (`nvidia-smi`), CUDA 13.x `nvcc`, Zig 0.17.0, `git`, Python 3.11+, free disk space and the Hugging Face CLI. Without `--nvcc` it looks for `nvcc` in `$CUDA_HOME/bin`, `/usr/local/cuda/bin` and `/usr/local/cuda-13*/bin` before `PATH`, and refuses a CUDA below 13 with a message naming `--nvcc`.
+- Never uses `sudo` and changes no system settings. If Zig 0.17.0 is missing it downloads the official release tarball (SHA-256 checked) into `./engine/toolchain`. If the Hugging Face CLI is missing it installs it into `./.venv`. CUDA and the NVIDIA driver need administrator rights, so the script only tells you what to install.
+- Fetches TensorFold at exactly the commit in [`ENGINE_PIN.json`](ENGINE_PIN.json) (`0892d1ae`), checks the checked-out commit and builds it with the build line for your card from the manual steps below (a full `scripts/install.sh` run took about 7 to 8 minutes on DGX Spark). Builds are not byte-reproducible (the binary embeds build paths), so the installer never compares your build with the binary SHA-256 values in `ENGINE_PIN.json`: those identify the binaries the release gates ran. It checks the source commit, and you check the result by running it (token check or `tools/verify.sh`, below). `--engine-bin <path>` uses an existing `tensorfold-native` instead; its source commit cannot be checked, so it needs `--allow-unpinned-engine`.
+- Builds the grammar library `libtfgrammar.so` beside the engine (`out/native/lib`) with TensorFold's own `zig build grammar` step, from `xgrammar` `v0.2.8` cloned with its submodules into `./engine/toolchain/xgrammar-v0.2.8` (its commit is checked against `ENGINE_PIN.json`). It needs nothing beyond `git` and Zig. **Without this library, structured output (`response_format` `json_object` or `json_schema`, `guided_*`) and tool calls with `tool_choice` `"required"` or a named function are refused with HTTP 400; plain chat works.** `--no-grammar` skips it, and the installer then says at the end what does not work; `--xgrammar <dir>` builds from your own checkout of that tag. With `--engine-bin`, the installer only checks that the library sits in the binary's `../lib` (or beside it) and warns if it does not.
+- Downloads the preset's pack and the FITQ-6 DFlash2 drafter with their companion files into `./weights/<pack>/` and checks `model.fitq` / `drafter.fitq` against the SHA-256 in `ENGINE_PIN.json`. It also reads the source-file list from the pack's FITQ header, downloads every listed file and checks each one against the size and SHA-256 in that header, because TensorFold refuses a folder in which one is missing or differs. Files already on disk are verified and reused, never downloaded again. Hugging Face requests and downloads are retried three times with backoff, and a failure prints the real error.
+- A plain Hugging Face download is enough: the pinned `0892d1ae` loads a pack without the optional `fitq_stats.json`, so the installer skips it when absent from the repo.
+- Installs the benchmark tool [`aktor-verify`](https://github.com/aktor-lab/aktor-verify) at the tested version `0.1.6` into `./.venv`, after checking the wheel against its pinned SHA-256. `--skip-aktor-verify` installs everything else without it.
+- Paths are yours to choose: `--engine-dir`, `--weights-dir`, `--model`, `--venv`, `--nvcc`, `--zig` (or the `FITQ_*` environment variables in `--help`). `--dry-run` prints every step without doing it.
+
+**`tools/start.sh`** picks the preset for the detected card (or `--preset <name>`), checks the engine binary and the pack folders, and runs `tensorfold-native serve` with the preset's flags. Only the paths come from your machine; if a `--model` folder has a different name than its pack, `--name <pack name>` is added so the served model id stays the pack name. Flags after `--` are appended and printed as additions, for example `./tools/start.sh -- --no-thinking --prompt-cache-gib 0`. `--dry-run` prints the command, `--list-presets` shows what is covered. If `libtfgrammar.so` is not in the engine binary's `../lib`, beside it or on `LD_LIBRARY_PATH`, `start.sh` warns that structured output and forced tool calls will return HTTP 400. It starts a binary that `scripts/install.sh` built from the pinned commit; any other binary needs `--allow-unpinned-engine`. Hosts with little system RAM (for example 32 GB) start it as `TF_FLASHNEXT_PLE_HOLD=mapped ./tools/start.sh`.
+
+**`tools/verify.sh`** runs the installed `aktor-verify` against the running server with this repo's manifest for the preset's pack (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`), the pinned engine version (`0892d1ae`) and the `model.fitq` the server loaded. Before the benchmark it sends one structured-output request (`response_format` `json_schema`) and prints `Structured output OK` with the reply; if the server refuses it or the reply does not match the schema (usually a missing `libtfgrammar.so`), it stops with exit code 2 and does not run `aktor-verify`. It writes `./aktor-receipt-<date>-<id>/receipt.json` (SHA-256 sealed) and `receipt.png`, fully local. Use the same `--preset`, `--port` and `--model` as for `start.sh`.
+
+**Token check (`tools/token_check.py`)** checks your build and launch: it sends six fixed prompts at temperature 0 and compares the integer token IDs of two runs. Serve the manual launch command for your card, run `python3 tools/token_check.py --label documented --out documented.json`, stop it, start `./tools/start.sh`, then run `python3 tools/token_check.py --label preset --reference documented.json --out preset.json`. It must end with `"pass": true` (6/6 prompts equal).
+
+### Presets
+
+Presets ship in [`configs/presets/`](configs/presets/):
+
+| Preset | Card | Pack + drafter | Context × streams | Pack download |
+|---|---|---|---|---|
+| `dgx-spark` (default on GB10) | DGX Spark GB10 (`sm_121`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 1 | available |
+| `dgx-spark-quality` | DGX Spark GB10 (`sm_121`) | 6.00 bpw + FITQ-6 DFlash2 | 16,384 × 8 | available |
+| `rtx-pro-6000` (default on 96 GB `sm_120`) | RTX PRO 6000 Blackwell 96 GB (`sm_120`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 1 | available |
+
+- The RTX PRO 6000 4.00 bpw speed receipt measured plain decode and the RadixArk BF16 DFlash2 drafter; the 6.00 bpw release gate on RTX PRO 6000 ran with the FITQ-6 drafter (234/234 parity).
+- **No preset yet:** 32 GB cards (RTX 5090, RTX PRO 4500), 24 GB cards and 16 GB cards. Use the manual launch lines in Quick start below (6.00, 5.00 and 4.00 bpw are released).
+- **Not released:** 3.50 bpw ([`configs/packs.toml`](configs/packs.toml)). With your own copy of any pack, pass `--model <folder>` to `scripts/install.sh` or `tools/start.sh`.
+
 ## Quick start
 
 Everything below lives side by side in one working folder: the `TensorFold` checkout, this recipe repo (`Qwen4-TensorFold-FITQ`), `xgrammar` and the weights folders. Run every command from that folder.
@@ -191,22 +233,22 @@ Launch commands (OpenAI-compatible server on `127.0.0.1:8000`):
 
 ```sh
 # RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
 
 # 96 GB / DGX Spark max quality: 6.00 bpw + drafter, 8 slots x 16K
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
 
 # 32 GB: 5.00 bpw + drafter
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
 
 # RTX 5090 (32 GB): 6.00 bpw + drafter, 147,456-token window, one request at a time
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 147456 --parallel 1 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=8 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 147456 --parallel 1 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
 
 # RTX PRO 4500 (32 GB): 6.00 bpw, 8,192-token window, one request at a time, no drafter
-./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --host 127.0.0.1 --port 8000
+./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
 ```
 
-Add `--no-thinking` to disable the reasoning preamble. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
+The receipts measured with `--no-thinking` (disables the reasoning preamble) and `--prompt-cache-gib 0` (prompt cache off); omit either for default thinking or prompt caching. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
 
 Hosts with little system RAM (e.g. 32 GB): prefix the launch command with `TF_FLASHNEXT_PLE_HOLD=mapped`. By default (`TF_FLASHNEXT_PLE_HOLD` unset) a single-process server always copies the 20.8 GB PLE n-gram table into anonymous memory, however much `/dev/shm` has free; only a multi-rank server (`--tp 2`) shares it through `/dev/shm`. That anonymous copy is what tripped the memory guard on a 31 GB host; `mapped` reads the same bytes from the page cache ([receipt](receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 
@@ -313,10 +355,11 @@ Sample card (from a Basalt run on an RTX 5090, to show the layout).
 
 - [`RESULTS.md`](RESULTS.md): consolidated result tables.
 - [`receipts/`](receipts/): per-item server receipts with raw JSON, harness scripts and logs.
-- [`ENGINE_PIN.json`](ENGINE_PIN.json): pinned engine commit and artifact digests. Its binary SHA-256 values identify the binaries the release gates ran; they are not a check for your own build. Engine builds are not bit-reproducible (the binary embeds build paths), so a fresh build's binary hash will not match the pin's hash; check the source commit instead, then run the token check or aktor-verify.
+- [`ENGINE_PIN.json`](ENGINE_PIN.json): pinned engine commit, the `xgrammar` tag and commit for the grammar library, and artifact digests. Its binary SHA-256 values identify the binaries the release gates ran; they are not a check for your own build. Engine builds are not bit-reproducible (the binary embeds build paths), so a fresh build's binary hash will not match the pin's hash; check the source commit instead, then run the token check or aktor-verify.
 - [`hf-model-cards/`](hf-model-cards/): the Hugging Face model cards for the five `aktor-lab` repos.
 - [`assets/`](assets/): preview banner (rendered by [`scripts/render_preview_banner.py`](scripts/render_preview_banner.py)) and the vendored OFL Space Grotesk fonts.
-- [`configs/`](configs/): per-card launch presets.
+- [`configs/`](configs/): per-card launch presets ([`presets/`](configs/presets/)), card classes and pack download status.
+- [`scripts/install.sh`](scripts/install.sh), [`tools/start.sh`](tools/start.sh), [`tools/verify.sh`](tools/verify.sh): installer, launcher and benchmark step. [`tools/token_check.py`](tools/token_check.py): greedy token-ID comparison between two runs of a server.
 
 ## Credits & license
 

@@ -1,0 +1,39 @@
+# Card classes for scripts/install.sh and tools/start.sh.
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# A class is "covered" only when this repo holds a real-hardware serving receipt for it, and only covered
+# classes have presets in configs/presets/. Detection reads nvidia-smi compute_cap and memory.total of the
+# selected GPU; within one compute capability the class with the highest min_vram_mib that fits wins.
+
+[classes.dgx-spark]
+label = "NVIDIA DGX Spark (GB10, 128 GB unified memory)"
+compute_cap = "12.1"
+min_vram_mib = 0
+status = "covered"
+
+[classes.rtx-pro-6000]
+label = "RTX PRO 6000 Blackwell (96 GB)"
+compute_cap = "12.0"
+min_vram_mib = 90000
+status = "covered"
+
+[classes.32gb]
+label = "32 GB Blackwell card (RTX 5090, RTX PRO 4500)"
+compute_cap = "12.0"
+min_vram_mib = 30000
+status = "pending"
+note = "No launcher preset yet. The 6.00, 5.00 and 4.00 bpw packs are released; use the 32 GB launch lines in README Quick start."
+
+[classes.24gb]
+label = "24 GB Blackwell card"
+compute_cap = "12.0"
+min_vram_mib = 22000
+status = "pending"
+note = "No real-hardware receipt or launcher preset yet. 4.00 bpw is released; 3.50 bpw is not released."
+
+[classes.16gb]
+label = "16 GB Blackwell card (RTX 5060 Ti, RTX 5070 Ti)"
+compute_cap = "12.0"
+min_vram_mib = 0
+status = "pending"
+note = "No real-hardware receipt and no documented command yet."

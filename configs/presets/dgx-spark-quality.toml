@@ -1,0 +1,22 @@
+# DGX Spark (GB10, sm_121): 6.00 bpw + FITQ-6 DFlash2 drafter, 8 slots x 16K context.
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# Same flags as the README "Quick start" launch "96 GB / DGX Spark max quality: 6.00 bpw + drafter,
+# 8 slots x 16K". The 6.00 bpw pack is released (configs/packs.toml).
+
+name = "dgx-spark-quality"
+title = "DGX Spark GB10: 6.00 bpw + FITQ-6 DFlash2 drafter, 8 slots x 16K context"
+card_class = "dgx-spark"
+default_for_class = false
+sm = "121"
+pack = "Qwen4-35B-A3B-FITQ-6.00bpw"
+drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
+context = 16384
+parallel = 8
+env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "8" }
+
+# Real-hardware evidence in this repo (README.md and RESULTS.md):
+evidence = [
+  "RESULTS.md, all tiers on DGX Spark GB10, 6.00 bpw row: served at 16,384 x 8, plain and DFlash2, parity gate passed",
+  "README.md, FITQ-6 DFlash2 drafter table, 6.00 bpw row: this drafter on this target on GB10, every greedy token ID equal to plain",
+]

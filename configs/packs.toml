@@ -1,0 +1,28 @@
+# Download status of the Qwen4-35B-A3B FITQ packs on Hugging Face.
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# Repo, file, size and SHA-256 of every pack come from ENGINE_PIN.json ("artifacts"); this file only adds
+# whether the pack can be downloaded today and which companion files TensorFold needs next to it.
+# scripts/install.sh also asks Hugging Face live before downloading, so a pack whose upload lands later
+# works as soon as its repo is public. Flip "status" to "available" in the same commit that releases it.
+
+[packs."Qwen4-35B-A3B-FITQ-6.00bpw"]
+status = "available"
+files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
+
+[packs."Qwen4-35B-A3B-FITQ-5.00bpw"]
+status = "available"
+files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
+
+[packs."Qwen4-35B-A3B-FITQ-4.00bpw"]
+status = "available"
+files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
+
+[packs."Qwen4-35B-A3B-FITQ-3.50bpw"]
+status = "not-released"
+files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
+
+[packs."Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"]
+status = "available"
+# TensorFold reads the drafter architecture from the sibling config.json; without it the load fails.
+files = ["drafter.fitq", "drafter.fitq.sha256", "config.json"]
