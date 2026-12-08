@@ -22,6 +22,33 @@ Headline numbers:
 - **DGX Spark (GB10, `sm_121a`, 48 SMs, `2,200 MHz` GPU clock limit via `nvidia-smi -lgc 0,2200`, not stock clocks, greedy `T=0`, lossless):** on `34263ee0` (`4.00 bpw` `4067a980` + pinned `DFlash2-FITQ-6.00bpw` `47406efe`), DF2 `c=1` reaches **95.5** `prose` (`+3.48%` vs `0eb16f75`) / **121.2** `code` (`+9.10%`) / **110.4** `conv` (`+9.12%`) / **136.7** `structured` (`+8.15%`) tok/s, DF2 `c=8` reaches **347.5** `prose` (`+4.24%`) / **426.9** `code` (`+2.11%`) / **468.1** `structured` (`+6.88%`) tok/s (plus final-HEAD `df2_c8__conv` `+6.13%` 4/4 above), plain `c=1` gains `+4.24%` (`58.45..62.98` tok/s), and `4K` prefill TTFT drops **-7.31%** (`+7.89%` throughput across all 4 workloads) with `640/640` + `512/512` exact parity (`KL=0.0`), `4/4` retrieval exact, and `48/48` `c=8` soak clean.
 - **RTX PRO 4500 (`sm_120`, 82 SMs, stock `200 W / 3,090 MHz`) & RTX 5090 (`sm_120`, 170 SMs, `450 W` power limit disclosed, not stock `600 W`):** on `34263ee0`, strict `sms > 112` `sm_120` gating keeps 82-SM RTX PRO 4500 on `policy=legacy, skip_ingest=false, plain_streams=5` (`640/640` `KL=0`, `0/0` `c=8` graph captures, `c=1 8K` `prose +8.82% / code +10.57% / conv +6.09%`, `c=8 4K` `prose +8.10% / code +7.18%`), while 170-SM RTX 5090 enables `policy=rowcost, skip_ingest=true, plain_streams=9` (`640/640` `KL=0`, `0/24` regressions, `c=8 4K` `code +14.17% / conv +5.13% / prose +0.87% / structured +13.64%`).
 
+## Quick Install
+
+**Option 1 — Install with a coding agent (copy-paste into Claude Code, Codex, Antigravity, or Cursor):**
+
+```text
+Clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ and run ./scripts/install.sh (auto-detects the Blackwell GPU, builds pinned TensorFold 34263ee0 + libtfgrammar.so, and downloads + SHA-256 verifies the weight pack and FITQ-6 DFlash2 drafter).
+Start the OpenAI-compatible server with ./tools/start.sh, then verify the running server with ./tools/verify.sh.
+```
+
+**Option 2 — 3-command script or manual step-by-step:**
+
+```sh
+git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorFold-FITQ
+./scripts/install.sh
+./tools/start.sh          # optional: ./tools/verify.sh from a second shell
+```
+
+Prefer doing each step yourself? See [Manual step-by-step build & launch](#quick-start) or the [full installer & flag reference](#install-and-start).
+
+**Default serving baseline (out of the box):**
+
+- **Prefix caching ON** (and thinking ON; pass `--bench` to `./tools/start.sh`, or `--no-thinking --prompt-cache-gib 0`, for cold benchmark runs)
+- **Paged shared KV pool** across concurrency lanes (`core.kv_pool` / `cuda_kv_arena`, automatic in-engine)
+- **8-bit FP8 KV cache** (`--kv-cache fp8`)
+- **128K context (`132,096 × 4`)** on RTX PRO 6000 & DGX Spark (`32K × 2` on 32 GB 5.00 bpw; `8K`/`16K` text-only on 16 GB 3.00 bpw)
+- **FITQ-6 DFlash2 speculative decoding ON** by default (automatic `sms > 112` `rowcost` / `plain_streams=9` on RTX PRO 6000 & RTX 5090, `plain_streams=9` preset on DGX Spark, and `policy=legacy` / `plain_streams=5` on 82-SM RTX PRO 4500)
+
 ## Models
 
 | Hugging Face repo | bpw | File size | `model.fitq` SHA-256 | Recommended for |
@@ -357,7 +384,15 @@ Presets ship in [`configs/presets/`](configs/presets/):
 | `dgx-spark-quality` | DGX Spark GB10 (`sm_121`) | 6.00 bpw + FITQ-6 DFlash2 | 16,384 × 8 | available |
 | `rtx-pro-6000` (default on 96 GB `sm_120`) | RTX PRO 6000 Blackwell 96 GB (`sm_120`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 4 | available |
 
-All presets run with 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching ON, and thinking ON by default (pass `--bench` to `tools/start.sh` for cold benchmark runs with `--no-thinking --prompt-cache-gib 0`).
+**Default serving baseline across all presets:**
+
+- **Prefix caching ON** and thinking ON (pass `--bench` to `./tools/start.sh`, or `--no-thinking --prompt-cache-gib 0`, for cold benchmark runs)
+- **Paged shared KV pool** across concurrency lanes (`core.kv_pool` / `cuda_kv_arena`, automatic in-engine)
+- **8-bit FP8 KV cache** (`--kv-cache fp8`)
+- **128K context (`132,096 × 4`)** on RTX PRO 6000 & DGX Spark (`32K × 2` on 32 GB 5.00 bpw; `8K`/`16K` text-only on 16 GB 3.00 bpw)
+- **FITQ-6 DFlash2 speculative decoding ON** by default (`sms > 112` `rowcost` / `plain_streams=9` on RTX PRO 6000 & RTX 5090, `plain_streams=9` preset on DGX Spark, `policy=legacy` / `plain_streams=5` on 82-SM RTX PRO 4500)
+
+**Preset notes:**
 
 - On the RTX PRO 6000 (`sm_120`, 188 SMs, stock `600 W / 3,090 MHz`), `4.00 bpw` with the FITQ-6 DFlash2 drafter is verified on the active pin `34263ee0` (`640/640` + `512/512` exact parity `KL=0`, `policy=rowcost, skip_ingest=true, plain_streams=9`), and both `4.00 bpw` and `6.00 bpw` were verified on previous pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
 - **No preset yet:** 32 GB cards (RTX 5090, RTX PRO 4500), 24 GB cards and 16 GB cards. Use the manual launch lines in Quick start below (all five tiers — 6.00, 5.00, 4.00, 3.50 and 3.00 bpw — are released; see [`configs/packs.toml`](configs/packs.toml)). With your own copy of any pack, pass `--model <folder>` to `scripts/install.sh` or `tools/start.sh`.
@@ -419,7 +454,7 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9 ./TensorFold/out/native/bin/tensorfold-nati
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # 16 GB (RTX 5060 Ti / 5070 Ti): 3.00 bpw, text-only, 8K context (use TF_FLASHNEXT_CHUNK=128 --context 16384 for 16K ceiling)
-TF_FLASHNEXT_CHUNK=256 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.00bpw --backend cuda --context 8192 --parallel 1 --no-thinking --prompt-cache-gib 0 --no-update-check --no-drafts --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_CHUNK=256 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.00bpw --backend cuda --context 8192 --parallel 1 --kv-cache fp8 --no-drafts --host 127.0.0.1 --port 8000
 ```
 
 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching, and thinking are ON across all presets and Quick Start launches above. Historical benchmark receipts ran cold with `--no-thinking --prompt-cache-gib 0` (or `./tools/start.sh --bench`); append those flags for cold benchmark runs. On TensorFold `34263ee0`, `>112`-SM `sm_120` cards (RTX PRO 6000, RTX 5090) automatically select `policy=rowcost, skip_ingest=true, plain_streams=9` in-engine, while 82-SM RTX PRO 4500 automatically stays at `policy=legacy, skip_ingest=false, plain_streams=5`. On DGX Spark (`sm_121`), `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` keeps DFlash2 active through `c=8`.
