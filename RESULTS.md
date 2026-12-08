@@ -2,11 +2,42 @@
 
 **Collaborators:** **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ [`ff17165d`](https://github.com/aktor-lab/TensorFold/commit/ff17165dc2829e69693213fa4d0cb9b84dcba0fa) ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `ff17165d` is dual-arch release-qualified on RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) and DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit) atop the previous pin `376c1fd8` (`24/24` / `640/640` exact greedy parity `KL=0` on both architectures, `24/24` cold ABBA cells strictly `above` on RTX PRO 6000 including `+40.01%` `df2_c1` and `+27.52%` `df2_c8`, and `16/16` bit-exact ABBA cells with `0/16` below on GB10). `376c1fd8` stacks B11 (`c=1` HC fusion + MoE `u1` inline rotations + fused `.qwen4_moe` router) on top of `251bf834`. `251bf834` stacks B10 (64-lane `round_streams`/`attn_lanes`/`PleLanes` + `vm10MaxRows=64`, VRAM-fitted multi-stream prefill chunk up to `8192`, DFlash2 default `plain_streams=5`) and B8 (48 KiB `promptCompact direct_w3` prefill on 99 KiB Blackwell GPUs) on top of `b17dea4a`. `b17dea4a` stacks B5 batched GDN 64-lane `LanesP` staging (`b9b3ce2b`) and B6 `qmmf` `sm_120` narrow8/half32 retiling, grouped shared gate+up, and side-stream HC inject overlap (`b17dea4a`) on top of `0892d1ae`. `0892d1ae` is the `qwen4-fitq` branch head `eac0408d` plus two commits, `15cae87e` and `0892d1ae`, the QSA parity fix. The earlier pin `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
+Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq) `qwen4-fitq` @ [`0eb16f75`](https://github.com/aktor-lab/TensorFold/commit/0eb16f752215f218d00e99f0331338bca3db3573) ([`ENGINE_PIN.json`](ENGINE_PIN.json)). `0eb16f75` is dual-arch release-qualified on RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`, vs `376c1fd8`) and DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, not stock clocks, vs `ff17165d`) atop `ff17165d` (`24/24` / `640/640` exact greedy parity `KL=0` on both architectures, `23/24` cold ABBA cells strictly `above` / `0/24` `below` on RTX PRO 6000 including `+45.15%` `df2_c1`, `+22.48%` `plain_c1`, `-10.08%` `4K` prefill TTFT, and `20/20` bit-exact ABBA cells with `0/20` below on GB10 including `+5.82%` `plain_c1`, `+4.35%` `df2_c1`, and `-11.75%` `4K` prefill TTFT). `ff17165d` was dual-arch release-qualified atop `376c1fd8`. `376c1fd8` stacks B11 (`c=1` HC fusion + MoE `u1` inline rotations + fused `.qwen4_moe` router) on top of `251bf834`. `251bf834` stacks B10 (64-lane `round_streams`/`attn_lanes`/`PleLanes` + `vm10MaxRows=64`, VRAM-fitted multi-stream prefill chunk up to `8192`, DFlash2 default `plain_streams=5`) and B8 (48 KiB `promptCompact direct_w3` prefill on 99 KiB Blackwell GPUs) on top of `b17dea4a`. `b17dea4a` stacks B5 batched GDN 64-lane `LanesP` staging (`b9b3ce2b`) and B6 `qmmf` `sm_120` narrow8/half32 retiling, grouped shared gate+up, and side-stream HC inject overlap (`b17dea4a`) on top of `0892d1ae`. `0892d1ae` is the `qwen4-fitq` branch head `eac0408d` plus two commits, `15cae87e` and `0892d1ae`, the QSA parity fix. The earlier pin `76055ac6` is `dd2cfe0a` plus a loader change that lets a pack load without the optional `fitq_stats.json`, with greedy output identical to `dd2cfe0a`. `dd2cfe0a` is `e8d655b38` plus DFlash2 verify-graph buckets, with 192/192 parity requests (15,360 greedy IDs) reproduced against its parent.
 
 Verified server receipts only. All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. Each row links to its full receipt with raw files.
 
-## RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) · 4.00 bpw · TensorFold `ff17165d` (binary `0004a02c…`), FITQ-6 drafter (`47406efe…`)
+## RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) · 4.00 bpw · TensorFold `0eb16f75` (binary `73fadcca…`), FITQ-6 drafter (`47406efe…`)
+
+Cold nonce-seeded ABBA vs `376c1fd8` (`24/24` requests / `640/640` tokens exact greedy parity `KL=0.0`, `23/24` cells strictly `above`, `1/24` `overlap`, `0/24` `below`), greedy (`T=0`), `--context 8192 --parallel 8 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts, pinned `4.00 bpw` (`4067a980…`) and FITQ-6 DFlash2 drafter (`47406efe…`). Stream decode tok/s (mean of `B1`/`B2` arms). Values are **prose / code / conv / structured**. [Receipt](receipts/rtxpro6000-fitq-rc-0eb16f752-qualify-20261208/README.md).
+
+| Mode | c=1 | c=4 | c=8 |
+|---|---|---|---|
+| Plain | 232.9 / 232.8 / 232.7 / 232.8 (`232.8` primary mean, `+22.48%`) | 744.2 / 748.7 / 749.7 / 748.8 (`747.5` primary mean, `+21.14%`) | 1,136.5 / 1,259.2 / 1,278.4 / 1,262.3 (`1,224.7` primary mean, `+11.32%`) |
+| FITQ-6 DFlash2 | 291.6 / **457.5** / 377.1 / 408.5 (`375.4` primary mean, `+45.15%`) | 665.4 / **1,016.7** / 800.4 / 938.8 (`827.5` primary mean, `+24.43%`) | 1,062.9 / **1,445.9** / 1,239.5 / 1,448.9 (`1,249.5` primary mean, `+23.98%`) |
+
+- **Prefill TTFT (`c=1 plain`, `4.00` bpw):** `4K` `205.25 -> 184.57 ms` (**`-10.08%`**, `22,192.0 tok/s`, **`+11.21%`**), `32K` `1,657.74 -> 1,509.49 ms` (**`-8.94%`**, `21,708.0 tok/s`, **`+9.82%`**), exact IDs PASS.
+- **Retrieval & Soak (`4.00` bpw):** `32K`/`128K` retrieval **`6/6` exact** (`128K` in `5.96–5.99 s`); `c=64` soak **`512/512`** (`1,114.25 tok/s` mean, `0` errors, `0` graph failures).
+
+## DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit) · 4.00 bpw · TensorFold `0eb16f75` (binary `8e0c57a2…`), FITQ-6 drafter (`47406efe…`)
+
+Cold nonce-seeded ABBA vs `ff17165d` (`24/24` / `640/640` Stage 1 exact parity `KL=0.0`, `20/20` ABBA cells bit-exact with `0/20` below), greedy (`T=0`), `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, max SM `3,003 MHz`, `stock: false` — not stock clocks), pinned `4.00 bpw` (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`). Stream decode tok/s (mean of `B1`/`B2` arms). Values are **prose / code / conv / structured**. [Receipt](receipts/gb10-fitq-rc-0eb16f752-qualify-20261208/README.md).
+
+| Mode | c=1 | c=8 |
+|---|---|---|
+| Plain (default MTP) | 57.0 / 59.7 / 58.9 / 61.1 (`58.5` primary mean, `+5.82%`) | 171.8 / 180.1 / 169.2 / 177.8 (`173.7` primary mean, `+0.66%`) |
+| FITQ-6 DFlash2 | 93.1 / **131.6** / 101.0 / 136.1 (`108.6` primary mean, `+4.35%`) | 335.4 / **357.6** / 331.7 / 454.5 (`341.5` primary mean, `+1.47%`) |
+
+- **4K Prefill TTFT:** `969.08 -> 855.22 ms` (**`-11.75%` TTFT / `+13.31%` throughput**, `4/4` bit-exact).
+- **Retrieval & Soak:** `4/4` factual retrieval exact (`df2 == plain`); `48/48` `c=8` soak clean (`0` errors).
+
+## Release gates on active pin `0eb16f75`
+
+| Card | Tier | Result | Clocks | Receipt |
+|---|---|---|---|---|
+| RTX PRO 6000 (`sm_120`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` tok exact (`KL=0`), `23/24` cold ABBA cells strictly `above` / `1` `overlap` / `0` `below` (`df2_c1` `+45.15%`, `df2_c8` `+23.98%`, `plain_c1` `+22.48%`, `plain_c8` `+11.32%`), `4K`/`32K` TTFT `-10.08% / -8.94%` (`22,192 / 21,708 tok/s`), `6/6` `32K`/`128K` retrieval exact (`128K` in `5.96–5.99 s`), `512/512` `c=64` soak (`1,114.25 tok/s`, `0` errors), `0` new spills across `584` kernel entries | stock `600 W / 3,090 MHz` | [receipt](receipts/rtxpro6000-fitq-rc-0eb16f752-qualify-20261208/README.md) |
+| DGX Spark GB10 (`sm_121a`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` Stage 1 exact (`KL=0`), `20/20` ABBA cells bit-exact / `0/20` below (`plain_c1` `+5.82%`, `df2_c1` `+4.35%`, `df2_c8` `+1.47%`, `plain_c8` `+0.66%`, `4K` prefill `-11.75%` TTFT / `+13.31%`), `4/4` retrieval exact, `48/48` `c=8` soak clean, `0` new spills across `586` kernel entries | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, not stock clocks) | [receipt](receipts/gb10-fitq-rc-0eb16f752-qualify-20261208/README.md) |
+
+## RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) · 4.00 bpw · TensorFold `ff17165d` (binary `0004a02c…`, previous pin), FITQ-6 drafter (`47406efe…`)
 
 Cold nonce-seeded ABBA vs `376c1fd8` (`24/24` requests / `640/640` tokens exact greedy parity `KL=0.0`, `24/24` cells strictly `above`), greedy (`T=0`), `--context 8192 --parallel 8 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts, pinned `4.00 bpw` (`4067a980…`) and FITQ-6 DFlash2 drafter (`47406efe…`). Stream decode tok/s (mean of `B1`/`B2` arms). Values are **prose / code / conv / structured**. [Receipt](receipts/rtxpro6000-fitq-rc-ff17165dc-qualify-20261208/README.md).
 
@@ -29,7 +60,7 @@ Cold nonce-seeded ABBA vs `376c1fd8` (`24/24` / `640/640` Stage 1 exact parity `
 
 - **Retrieval & Soak:** `4/4` factual retrieval exact (`df2 == plain`); `48/48` `c=8` soak clean (`0` errors).
 
-## Release gates on active pin `ff17165d`
+## Release gates on previous pin `ff17165d`
 
 | Card | Tier | Result | Clocks | Receipt |
 |---|---|---|---|---|
