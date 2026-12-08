@@ -29,6 +29,7 @@ Cold nonce-seeded ABBA vs `ff17165d` (`24/24` / `640/640` Stage 1 exact parity `
 
 - **4K Prefill TTFT:** `969.08 -> 855.22 ms` (**`-11.75%` TTFT / `+13.31%` throughput**, `4/4` bit-exact).
 - **Retrieval & Soak:** `4/4` factual retrieval exact (`df2 == plain`); `48/48` `c=8` soak clean (`0` errors).
+- **Runtime preset (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9`):** On `0eb16f752` (`4.00 bpw` + `DFlash2-FITQ-6.00bpw`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, not stock clocks), keeping DFlash2 active through `c=8` at `4K` context delivers **`+23.94%`** primary mean / **`+25.79%`** median (`prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s; E2E `+10.78%..+25.55%`), `512/512` exact greedy parity (`KL=0`), and `0` `c=1`/`c=4`/`c=16` regressions ([Receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)). RTX PRO 6000 (`sm_120`) stays at `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` pending `sm_120` verification.
 
 ## Release gates on active pin `0eb16f75`
 
@@ -36,6 +37,7 @@ Cold nonce-seeded ABBA vs `ff17165d` (`24/24` / `640/640` Stage 1 exact parity `
 |---|---|---|---|---|
 | RTX PRO 6000 (`sm_120`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` tok exact (`KL=0`), `23/24` cold ABBA cells strictly `above` / `1` `overlap` / `0` `below` (`df2_c1` `+45.15%`, `df2_c8` `+23.98%`, `plain_c1` `+22.48%`, `plain_c8` `+11.32%`), `4K`/`32K` TTFT `-10.08% / -8.94%` (`22,192 / 21,708 tok/s`), `6/6` `32K`/`128K` retrieval exact (`128K` in `5.96–5.99 s`), `512/512` `c=64` soak (`1,114.25 tok/s`, `0` errors), `0` new spills across `584` kernel entries | stock `600 W / 3,090 MHz` | [receipt](receipts/rtxpro6000-fitq-rc-0eb16f752-qualify-20261208/README.md) |
 | DGX Spark GB10 (`sm_121a`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` Stage 1 exact (`KL=0`), `20/20` ABBA cells bit-exact / `0/20` below (`plain_c1` `+5.82%`, `df2_c1` `+4.35%`, `df2_c8` `+1.47%`, `plain_c8` `+0.66%`, `4K` prefill `-11.75%` TTFT / `+13.31%`), `4/4` retrieval exact, `48/48` `c=8` soak clean, `0` new spills across `586` kernel entries | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, not stock clocks) | [receipt](receipts/gb10-fitq-rc-0eb16f752-qualify-20261208/README.md) |
+| DGX Spark GB10 (`sm_121a`, `PLAIN_STREAMS=9` preset) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `512/512` exact greedy parity (`KL=0`), cold ABBA `c=8` at `4K`: **`+23.94%`** primary mean / **`+25.79%`** median (`prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s; E2E `+10.78%..+25.55%`), `0` `c=1`/`c=4`/`c=16` regressions, `0` spills across `52` kernels | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, not stock clocks) | [receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md) |
 
 ## RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) · 4.00 bpw · TensorFold `ff17165d` (binary `0004a02c…`, previous pin), FITQ-6 drafter (`47406efe…`)
 
@@ -176,7 +178,7 @@ Greedy, 400 output tokens, `--calibrate-prompts`, prompt cache off. Values are c
 
 GB10 c=4/c=8 figures are the harness's end-to-end aggregate, which includes prefill. The internal run receipt predates `median_agg_decode_tok_s`.
 
-**Serving recipe:** DFlash2 for 1–4 streams, drafts off at 8 streams. This holds on both `sm_120` and `sm_121`.
+**Serving recipe:** DGX Spark (`sm_121`) sets `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` (keeping DFlash2 active through `c=8` at `4K` context: **`+23.94%`** primary mean / **`+25.79%`** median — `prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s, E2E `+10.78%..+25.55%`, `512/512` `KL=0`, `0` `c=1`/`c=4`/`c=16` regressions, `2,200 MHz` GPU clock cap disclosed, measured on `4.00 bpw` + `DFlash2-FITQ-6.00bpw` on `0eb16f752`; [receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)). RTX PRO 6000 (`sm_120`) stays at `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` pending `sm_120` verification.
 
 Other receipts: see [`receipts/`](receipts/) (internal run GB10 profile, internal run 24 GB/Spark tier, internal run 6.00 bpw on DGX Spark #4).
 

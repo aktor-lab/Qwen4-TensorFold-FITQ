@@ -65,7 +65,7 @@ All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 509
 | Plain | 149.6 / 148.7 / 148.5 | 296.8 / 295.9 / 296.4 | **361.8 / 362.7 / 363.3** | 144.7 / 144.8 / 144.6 | 22.2 GB / 25.8 GB |
 | DFlash2 | **242.4 / 191.6 / 205.0** | 310.4 / 302.3 / 295.4 | 355.9 / 338.0 / 335.1 | **232.8 / 195.5 / 229.0** | 26.0 GB / 27.2 GB |
 
-For RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) speeds on the active pin `0eb16f75` (`4.00 bpw` `DF2 c=1 code` **457.5 tok/s**, `prose 291.6`, `DF2 c=8 code` **1,445.9 tok/s**, `plain c=1` **232.8 tok/s**, `plain c=8` **1,224.7 tok/s**, `4K` prefill `22,192 tok/s` [`+11.21%`], `c=64` soak `1,114.3 tok/s`), see the [RTX PRO 6000 `0eb16f75` qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-rc-0eb16f752-qualify-20261208/README.md) (and [previous pin `376c1fd8` receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md) for `6.00 bpw`). For DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, not stock clocks) on `0eb16f75` (`4.00 bpw` `DF2 c=1 code` **131.6 tok/s**, `prose 93.1`, `DF2 c=8 code` **357.6 tok/s**, `plain c=1` **58.5 tok/s**, `4K` prefill **`+13.31%`**), see the [GB10 `0eb16f75` qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-rc-0eb16f752-qualify-20261208/README.md) (and [previous pin `ff17165d` receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md) for `5.00 bpw` `33846eb9`).
+For RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) speeds on the active pin `0eb16f75` (`4.00 bpw` `DF2 c=1 code` **457.5 tok/s**, `prose 291.6`, `DF2 c=8 code` **1,445.9 tok/s**, `plain c=1` **232.8 tok/s**, `plain c=8` **1,224.7 tok/s**, `4K` prefill `22,192 tok/s` [`+11.21%`], `c=64` soak `1,114.3 tok/s`), see the [RTX PRO 6000 `0eb16f75` qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-rc-0eb16f752-qualify-20261208/README.md) (and [previous pin `376c1fd8` receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md) for `6.00 bpw`). For DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, not stock clocks) on `0eb16f75` (`4.00 bpw` `DF2 c=1 code` **131.6 tok/s**, `prose 93.1`, `DF2 c=8 code` **357.6 tok/s**, `plain c=1` **58.5 tok/s**, `4K` prefill **`+13.31%`**), see the [GB10 `0eb16f75` qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-rc-0eb16f752-qualify-20261208/README.md) and the [GB10 `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` runtime preset receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md) (`+23.94%` primary mean / `+25.79%` median at `c=8, 4K`, `512/512` `KL=0`; [previous pin `ff17165d` receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md) for `5.00 bpw` `33846eb9`).
 
 ### DGX Spark GB10, 121 GiB unified (`sm_121`)
 
@@ -90,7 +90,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter. On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target.
 
-**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `0eb16f75`). DFlash2 output is bit-identical to plain greedy decode on every tier.
+**Serving recipe:** DGX Spark (`sm_121`) sets `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` (keeping DFlash2 active through `c=8` at `4K` context: **`+23.94%`** primary mean / **`+25.79%`** median — `prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s, E2E `+10.78%..+25.55%`, `512/512` `KL=0`, `0` `c=1`/`c=4`/`c=16` regressions, `2,200 MHz` GPU clock cap disclosed, measured on `4.00 bpw` + `DFlash2-FITQ-6.00bpw` on `0eb16f752`; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)). RTX PRO 6000 (`sm_120`) stays at `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` pending `sm_120` verification. DFlash2 output is bit-identical to plain greedy decode on every tier.
 
 ## Which file for which card
 
@@ -143,7 +143,7 @@ One-line launch (OpenAI-compatible server on `127.0.0.1:8000`):
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.50bpw --backend cuda --drafter off --context 16384 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
 ```
 
-Add `--no-thinking` to disable the reasoning preamble. For throughput serving at 8 streams, `--drafter off` is as fast or faster.
+Add `--no-thinking` to disable the reasoning preamble. When serving with the DFlash2 drafter on DGX Spark (`sm_121`), set `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` to keep DFlash2 active through `c=8`; on RTX PRO 6000 (`sm_120`), keep `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` pending `sm_120` verification.
 
 ### Sampling parameters
 

@@ -85,6 +85,7 @@ Stock `600 W / 3,090 MHz` clocks (`stock: true`), greedy (`T=0`), `--context 819
 
 - **4K Prefill TTFT:** `969.08 -> 855.22 ms` (**`-11.75%` TTFT / `+13.31%` throughput**, `4/4` bit-exact).
 - **Retrieval & Soak:** `4/4` factual retrieval exact (`df2 == plain`); `48/48` `c=8` soak clean (`0` errors).
+- **Runtime preset (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9`):** Keeping DFlash2 active through `c=8` at `4K` context on `0eb16f752` (`4.00 bpw` + `DFlash2-FITQ-6.00bpw`, `2,200 MHz` GPU clock limit disclosed) delivers **`+23.94%`** primary mean / **`+25.79%`** median (`prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s; E2E `+10.78%..+25.55%`), `512/512` exact parity (`KL=0`), and `0` `c=1`/`c=4`/`c=16` regressions ([receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)).
 
 ### DGX Spark GB10 (`sm_121a`), 5.00 bpw (`33846eb9…`), previous pin TensorFold `ff17165d` ([receipt](receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md))
 
@@ -192,7 +193,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter (same 47 t6 linears, same payload size). On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target, which is within noise. The drafter uses 0.28 GiB of FITQ weights plus 0.19 GiB of scratch, against 0.51 GiB of BF16 weights; acceptance is unchanged and the gain comes from shorter drafter rounds.
 
-**Serving recipe (both cards):** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `0eb16f75`, falling back to plain decode automatically at 5 or more active streams).
+**Serving recipe:** DGX Spark (`sm_121`) sets `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` (keeping DFlash2 active through `c=8` at `4K` context: **`+23.94%`** primary mean / **`+25.79%`** median — `prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s, E2E `+10.78%..+25.55%`, `512/512` `KL=0`, `0` `c=1`/`c=4`/`c=16` regressions, `2,200 MHz` GPU clock cap disclosed, measured on `4.00 bpw` + `DFlash2-FITQ-6.00bpw` on `0eb16f752`; [receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)). RTX PRO 6000 (`sm_120`) stays at `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` (built-in default on `0eb16f75`, falling back to plain decode at 5+ active streams) pending `sm_120` verification.
 
 ## Release gate
 
@@ -202,6 +203,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 |---|---|---|---|---|
 | RTX PRO 6000 Blackwell 96 GB (`sm_120`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` tok exact (`KL=0`), `23/24` cold ABBA cells strictly `above` / `1` `overlap` / `0` `below` (`df2_c1` `+45.15%` `code 457.5`, `df2_c8` `+23.98%` `code 1,445.9`, `plain_c1` `+22.48%` `232.8`, `plain_c8` `+11.32%` `1,224.7`), `4K`/`32K` TTFT `-10.08% / -8.94%` (`22,192 / 21,708 tok/s`), `6/6` `32K`/`128K` retrieval exact (`128K` in `5.96–5.99 s`), `512/512` `c=64` soak (`1,114.25 tok/s`, `0` errors), `0` new spills across `584` kernel entries | stock `600 W / 3,090 MHz` | [receipt](receipts/rtxpro6000-fitq-rc-0eb16f752-qualify-20261208/README.md) |
 | DGX Spark GB10 (`sm_121a`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` Stage 1 exact (`KL=0`), `20/20` ABBA cells bit-exact / `0/20` below (`plain_c1` `+5.82%` `58.5`, `df2_c1` `+4.35%` `code 131.6`, `df2_c8` `+1.47%` `code 357.6`, `plain_c8` `+0.66%` `173.7`, `4K` prefill `-11.75%` TTFT / `+13.31%`), `4/4` retrieval exact, `48/48` `c=8` soak clean, `0` new spills across `586` kernel entries | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, not stock clocks) | [receipt](receipts/gb10-fitq-rc-0eb16f752-qualify-20261208/README.md) |
+| DGX Spark GB10 (`sm_121a`, `PLAIN_STREAMS=9` preset) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `512/512` exact greedy parity (`KL=0`), cold ABBA `c=8` at `4K`: **`+23.94%`** primary mean / **`+25.79%`** median (`prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s; E2E `+10.78%..+25.55%`), `0` `c=1`/`c=4`/`c=16` regressions, `0` spills across `52` kernels | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, not stock clocks) | [receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md) |
 
 ### Previous pin `ff17165d` (dual-arch release qualify vs `376c1fd8`)
 
@@ -347,11 +349,14 @@ hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A
 Launch commands (OpenAI-compatible server on `127.0.0.1:8000`, thinking ON, prefix caching ON, 8-bit FP8 KV cache `--kv-cache fp8`):
 
 ```sh
-# RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams
+# RTX PRO 6000 (sm_120): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams (PLAIN_STREAMS=5 pending sm_120 verification)
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 4 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
-# 96 GB / DGX Spark max quality: 6.00 bpw + drafter, 8 slots x 16K
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --kv-cache fp8 --host 127.0.0.1 --port 8000
+# DGX Spark (sm_121): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams (PLAIN_STREAMS=9 keeps DFlash2 active through c=8)
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 4 --kv-cache fp8 --host 127.0.0.1 --port 8000
+
+# DGX Spark (sm_121) max quality: 6.00 bpw + drafter, 8 slots x 16K (use PLAIN_STREAMS=5 on 96 GB sm_120 pending sm_120 verification)
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # 32 GB: 5.00 bpw + drafter
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --kv-cache fp8 --host 127.0.0.1 --port 8000
@@ -363,7 +368,7 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-nati
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
 ```
 
-8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching, and thinking are ON across all presets and Quick Start launches above. Historical benchmark receipts ran cold with `--no-thinking --prompt-cache-gib 0` (or `./tools/start.sh --bench`); append those flags for cold benchmark runs. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
+8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching, and thinking are ON across all presets and Quick Start launches above. Historical benchmark receipts ran cold with `--no-thinking --prompt-cache-gib 0` (or `./tools/start.sh --bench`); append those flags for cold benchmark runs. On DGX Spark (`sm_121`), `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` keeps DFlash2 active through `c=8` (`+23.94%` primary mean at `4K` context); on RTX PRO 6000 (`sm_120`), keep `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` pending `sm_120` verification.
 
 Hosts with little system RAM (`< 48 GiB`, e.g. 32 GB): `tools/start.sh` automatically sets `TF_FLASHNEXT_PLE_HOLD=mapped` (set `TF_FLASHNEXT_PLE_HOLD=anon` to override). For manual launches on low-RAM hosts, prefix the command with `TF_FLASHNEXT_PLE_HOLD=mapped`. By default (`TF_FLASHNEXT_PLE_HOLD` unset) a single-process server always copies the 20.8 GB PLE n-gram table into anonymous memory, however much `/dev/shm` has free; only a multi-rank server (`--tp 2`) shares it through `/dev/shm`. That anonymous copy is what tripped the memory guard on a 31 GB host; `mapped` reads the same bytes from the page cache ([receipt](receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 

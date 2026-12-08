@@ -13,10 +13,11 @@ pack = "Qwen4-35B-A3B-FITQ-6.00bpw"
 drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
 context = 16384
 parallel = 8
-env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "5" }
+env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "9" }
 
 # Real-hardware evidence in this repo (README.md and RESULTS.md):
 evidence = [
   "RESULTS.md, all tiers on DGX Spark GB10, 6.00 bpw row: served at 16,384 x 8, plain and DFlash2, parity gate passed",
   "README.md, FITQ-6 DFlash2 drafter table, 6.00 bpw row: this drafter on this target on GB10, every greedy token ID equal to plain",
+  "receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md: TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9 on 0eb16f752 (+23.94% c=8 4K primary mean on 4.00 bpw + FITQ-6 drafter, 512/512 KL=0, 2,200 MHz GPU clock cap)",
 ]
