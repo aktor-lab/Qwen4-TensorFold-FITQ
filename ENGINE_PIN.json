@@ -44,10 +44,12 @@
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw",
       "file": "model.fitq",
-      "bytes": 44169242560,
-      "sha256": "33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9",
-      "kl_vs_bf16": 0.030647, "top1": 0.9437, "top5": 0.9980,
-      "receipts": ["Internal run", "receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205", "receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207"]
+      "bytes": 44168142016,
+      "sha256": "547bafe7a4d1104b020cd1391afa3641352a9fcb81c9441ff85cd4de6db8095f",
+      "weights_sha256": "cd7c85d603a5301e91c1233421ae32a065bca438dd082e40e3ade90b193bcca0",
+      "kl_vs_bf16": 0.019215, "top1": 0.9540, "top5": 0.9991, "hc_flips": 4,
+      "kl_eval_note": "Paired 48-doc (32,005-token) held-out evaluation against prior 5.00 bpw pack 33846eb9 (0.022604 -> 0.019215, -14.99%, 10 -> 4 HC flips); separate panel from the earlier single-pack 6.00 / 4.00 / 3.50 rows.",
+      "receipts": ["Internal run", "receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205", "receipts/gb10-fitq-b5-b6-b17dea4a8-parity-20261207", "receipts/fitq-5p00-547bafe7-refresh-20261208"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw",

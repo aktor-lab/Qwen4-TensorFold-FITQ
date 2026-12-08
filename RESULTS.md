@@ -126,7 +126,7 @@ Other receipts: see [`receipts/`](receipts/) (internal run GB10 profile, interna
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg decode | DFlash2 c=8 agg decode | 128K c=1 code plain / DFlash2 | Card-resident | Receipt |
 |---|---|---|---|---|---|---|---|
 | 6.00 bpw r4096 (`7f11e5a3…`) | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | 25.30 GiB | [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
-| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (prior `33846eb9…`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | — | 21.35 GiB | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw r4096 (`4067a980…`) | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 (E2E) | 90.6 / 85.4 / 83.5 (E2E) | 39.2 / 73.5 | 17.05 GiB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | 3.50 bpw r4096 + MTP (`b82032ef…`) | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | — | 15.12 GiB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
@@ -143,7 +143,14 @@ DGX Spark GB10 (`sm_121`) with a 2,200 MHz GPU clock limit. Greedy, 8,192-token 
 
 Strict parity on the same pack: 234/234 streams (93,600 integer output IDs), DFlash2 equal to plain. [Receipt](receipts/gb10-n1-cell1-speed-20261206/README.md). Gates on other cards: see the [Release gate](README.md#release-gate) table.
 
-## 5.00 bpw (`33846eb9…`), plain vs FITQ-6 DFlash2 drafter (`47406efe…`) · TensorFold `dd2cfe0a` (binary `b7919e54…`), GB10
+## 5.00 bpw refresh (`547bafe7…`) serve gates vs prior `33846eb9…` · TensorFold `251bf834c`
+
+Paired quality and dual-card serve gates for the refreshed [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) (`547bafe7…`, `44,168,142,016` B, HF commit `2fe37549…`). [Receipt](receipts/fitq-5p00-547bafe7-refresh-20261208/README.md).
+
+- **RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`, HF-pinned `DFlash2-FITQ-6.00bpw` `47406efe`):** `8/8` clean loads, `0` CUDA graph capture failures, peak VRAM `31,160 MiB`, `72/72` streams / `10,240/10,240` tokens exact greedy parity (`DF2 == plain`). Quick ABBA vs prior `33846eb9`: plain `c=1` `-3.30%..-5.30%` (`prose 172.80 -> 166.27`, `code 173.99 -> 168.16`, `conv 173.88 -> 168.14`, `structured 176.56 -> 167.20` tok/s, reflecting elimination of `t2`/`t2p5` experts), plain `c=8` iso-speed (`+0.48%` mean); DFlash2 `c=1` still `+12.5%..+53.3%` faster than plain (`prose -1.78%`, `code -18.97%` at `318.1 -> 257.8` on single-prompt acceptance shift `2.71 -> 2.22` tok/rnd, `conv -8.94%`, `structured +0.78%`), `c=8` `+1.08%` mean.
+- **DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 300,2200`, drafter `d93c0dcd`):** `10/10` clean loads, `0` graph failures, `640/640` tokens exact greedy parity (`DF2 == plain`). Quick ABBA vs prior `33846eb9`: plain `c=1` `+0.68%` (`50.75 -> 51.10` tok/s), plain `c=8` E2E `-0.44%`; DFlash2 `c=1` `+0.50%` mean stream / `+0.73%` E2E (`prose +13.88%`, `code +8.40%`, `conv +1.38%`, `structured -15.85%`), `c=8` `+8.42%` stream / `+1.01%` E2E (`prose +4.59%`, `code +5.83%`, `conv +32.87%`, `structured -5.04%`).
+
+## 5.00 bpw (prior `33846eb9…`), plain vs FITQ-6 DFlash2 drafter (`47406efe…`) · TensorFold `dd2cfe0a` (binary `b7919e54…`), GB10
 
 Matched cold A1 plain → B1 DFlash2 → B2 DFlash2 → A2 plain, exactly 8,192 input IDs, 400 greedy output IDs, prompt cache off, DGX Spark with a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). Aggregate decode tok/s, median of 4 samples per cell. Released as [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw).
 
@@ -155,7 +162,7 @@ Matched cold A1 plain → B1 DFlash2 → B2 DFlash2 → A2 plain, exactly 8,192 
 
 Strict parity: B1, B2 and A2 equal A1 on **234/234** streams (93,600 integer output IDs); 128-ID panel DFlash2 = plain 48/48. Conversation was not speed-tested. [Receipt](receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)
 
-## 5.00 bpw (`33846eb9…`) on RTX 5090 32 GB (`sm_120`) · TensorFold `dd2cfe0a` (binary `5632eedc…`), FITQ-6 drafter (`47406efe…`)
+## 5.00 bpw (prior `33846eb9…`) on RTX 5090 32 GB (`sm_120`) · TensorFold `dd2cfe0a` (binary `5632eedc…`), FITQ-6 drafter (`47406efe…`)
 
 Stock clocks, power limit 450 W (default 600 W), calibrated 8K prompts (8,207–8,285 tokens), 256 greedy output tokens, 3 reps, prompt cache off, `--context 16384 --parallel 8`. Decode tok/s summed over streams at c>1. Values are code / prose / conv / structured.
 
@@ -183,8 +190,10 @@ Matched cold ABBA, exactly 8,192 input IDs, pooled code / prose / structured, ev
 | File | Forward KL mean | Top-1 / top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Size | Receipt |
 |---|---|---|---|---|---|---|
 | 3.50 bpw r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
-| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`file 33846eb9…`) | 0.03065 | 94.37 % / 99.80 % | 0.039 % | 3.804 vs 3.812 | 44.17 GB | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`file 547bafe7…`) | 0.01922\* | 95.40 % / 99.91 % | 4 (0.024 %) | 3.548 vs 3.549 | 44.17 GB | [receipt](receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
 | 4.00 bpw r4096 (`670a2ce5…`) | 0.03695 | 93.97 % / 99.71 % | 25 | 3.807 vs 3.813 | 40.01 GB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | 6.00 bpw r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [receipt](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
 
-Multilingual is the weakest domain at every tier (KL 0.069 / 0.082 / 0.105 / 0.143 at 6.00 / 5.00 / 4.00 / 3.50 bpw; 3.50 bpw multilingual top-1 83.6 %).
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, and `3.50` rows.*
+
+Multilingual is the weakest domain at every tier (on corpus v1: KL `0.069` / `0.105` / `0.143` at `6.00` / `4.00` / `3.50` bpw, `3.50` bpw multilingual top-1 `83.6 %`; on the paired 48-doc panel for `5.00` bpw `547bafe7`: KL `0.04755` vs `0.05412` on prior `33846eb9`).

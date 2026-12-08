@@ -26,7 +26,7 @@ Headline numbers:
 | Hugging Face repo | bpw | File size | `model.fitq` SHA-256 | Recommended for |
 |---|---:|---:|---|---|
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | Max quality: 96 GB cards, DGX Spark; 32 GB cards at the short windows below |
-| [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) | 5.00 | 44.17 GB | `33846eb957e7fec42d1242d90aa21d52ad71048823ff7cb5db580c3732b052b9` | 32 GB cards |
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) | 5.00 | 44.17 GB | `547bafe7a4d1104b020cd1391afa3641352a9fcb81c9441ff85cd4de6db8095f` | 32 GB cards |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
 | `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (not released) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | not released; 24 GB cards use 4.00 bpw |
 | [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
@@ -41,19 +41,21 @@ The drafter is our own FITQ t6 quantization of the `RadixArk/Qwen4-35B-A3B-Dflas
 
 ## Accuracy vs BF16
 
-`fitq eval` against the local BF16 checkpoint, identical token IDs on both sides. **Corpus: v1**, the FITQ built-in 6-domain held-out set (chat, code, math, multilingual, structured, tools), 32 rows × 2,048 = **65,504 predictions**, A8 activation route, bf16 layer execution. The 4.00 and 6.00 bpw evals share the byte-identical token stream (`ids_sha256 ac6f8078…`); the 5.00 and 3.50 bpw evals used the same default set and settings. No tier below was scored on any other corpus, so the rows are directly comparable.
+`fitq eval` against the local BF16 checkpoint, identical token IDs on both sides. **Corpus: v1**, the FITQ built-in 6-domain held-out set (chat, code, math, multilingual, structured, tools), 32 rows × 2,048 = **65,504 predictions**, A8 activation route, bf16 layer execution. The 4.00 and 6.00 bpw evals share the byte-identical token stream (`ids_sha256 ac6f8078…`); 3.50 bpw used the same default set and settings. The refreshed **5.00 bpw** (`547bafe7`) row marked `*` was scored on a separate paired 48-document held-out panel against the prior `33846eb9` 5.00 bpw pack (see note below).
 
 | Tier | Size | Forward KL (nats/tok) | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | MTP head | Receipt |
 |---|---:|---:|---:|---:|---:|---|---:|---|---|
 | **6.00 bpw** r4096 | 48.43 GB | **0.02479** | **95.03 %** | **99.87 %** | **8** (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | omitted | [receipt 1](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
-| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.03065 | 94.37 % | 99.80 % | 0.039 % | 3.804 vs 3.812 | 21.35 GiB | packed4 | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| **5.00 bpw** r4096 + MTP | 44.17 GB | 0.01922\* | 95.40 % | 99.91 % | 4 (0.024 %) | 3.548 vs 3.549 | 21.35 GiB | packed4 | [receipt](receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
 | **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
-- 5.00 bpw cuts mean KL by about 17 % against 4.00 bpw; 6.00 bpw cuts it by 33 % and has a third of the high-confidence flips.
-- **Multilingual is the weakest domain at every tier.** KL is 0.069 at 6.00, 0.082 at 5.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**. The other five domains sit between 0.009 and 0.046 at every tier.
-- Perplexity stays within ±0.3 % of BF16 for all tiers. BF16 reference PPL differs slightly between hosts (3.804–3.813) because of a PyTorch fallback kernel on some hosts; compare KL and top-k, which are scored within each run.
-- `weights_sha256` (FITQ payload digest): 6.00 `020ee0c7…`, 4.00 `670a2ce5…`, 3.50 `a944210c…`.
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, and `3.50` rows.*
+
+- On corpus v1, prior 5.00 bpw (`33846eb9`, KL `0.03065`) cut mean KL by about 17 % against 4.00 bpw and 6.00 bpw cut it by 33 % with a third of the high-confidence flips; the refreshed 5.00 bpw (`547bafe7`) cuts paired forward KL a further **-14.99 %** (`0.02260 -> 0.01922`) and HC flips by **-60 %** (`10 -> 4`) vs `33846eb9`.
+- **Multilingual is the weakest domain at every tier.** On corpus v1, KL is 0.069 at 6.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**; on the paired 48-doc panel for 5.00 bpw, `547bafe7` lowers multilingual KL from `0.05412` (`33846eb9`) to **`0.04755`** (`-12.15%`).
+- Perplexity stays within ±0.3 % of BF16 for all tiers. BF16 reference PPL differs slightly between hosts (3.804–3.813 on corpus v1) because of a PyTorch fallback kernel on some hosts; compare KL and top-k, which are scored within each run.
+- `weights_sha256` (FITQ payload digest): 6.00 `020ee0c7…`, 5.00 `cd7c85d6…`, 4.00 `670a2ce5…`, 3.50 `a944210c…`.
 - The built-in MTP heads (4.00, 5.00, 3.50) serve exactly but are slower than plain decode on this engine (internal runs), so use the DFlash2 drafter instead.
 
 ## Speed
@@ -102,7 +104,7 @@ Stock `600 W / 3,090 MHz` clocks (`stock: true`), greedy (`T=0`), `--context 819
 
 128K prefill runs at 11,722 tok/s (11.2 s TTFT). DFlash2 output matches plain greedy token-for-token (7/7 integer-ID parity).
 
-### RTX 5090 32 GB (`sm_120`), 5.00 bpw, TensorFold `dd2cfe0a` ([receipt](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md))
+### RTX 5090 32 GB (`sm_120`), 5.00 bpw (prior `33846eb9`), TensorFold `dd2cfe0a` ([receipt](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md))
 
 8K prompts, 256 output tokens, 3 reps, FITQ-6 drafter for DFlash2. Decode tok/s summed over streams at c>1. Cells are **code / prose / conv / structured**.
 
@@ -118,13 +120,17 @@ DFlash2 = plain on 7/7 prompts (integer IDs, 128 tokens). 262,144 × 1 with the 
 | Tier | Plain c=1 | DFlash2 c=1 | Plain c=8 agg | DFlash2 c=8 agg | 128K c=1 plain / DFlash2 (code) | Receipt |
 |---|---|---|---|---|---|---|
 | 6.00 bpw | 49.8 / 49.4 / 49.2 | 68.0 / 61.5 / 67.2 | 90.9 / 93.1 / 93.0 | 95.0 / 92.4 / 91.9 | 47.3 / 73.2 | [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
-| 5.00 bpw | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
+| 5.00 bpw (prior `33846eb9`) | 51.5 / 51.4 / 51.2 | 75.3 / 57.9 / 66.2 | 91.8 / 90.8 / 91.2 | 95.6 / 90.0 / 88.8 | not measured | [receipt](receipts/gb10-n5-fitq-5p00-r4096-mtp-serve-20261204/README.md) |
 | 4.00 bpw | 53.6 / 53.7 / 53.8 | 76.5 / 65.7 / 62.7 | 87.4 / 86.9 / 86.9 ¹ | 90.6 / 85.4 / 83.5 ¹ | 39.2 / 73.5 | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | 3.50 bpw ² | 57.0 / — / 56.7 | 77.7 / — / 66.4 | — | — | not measured | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 
 ¹ End-to-end aggregate including prefill (the internal run harness predates the decode-only aggregate). ² 200 output tokens, code and structured only; the 200-token c=8 cells are prefill-dominated and omitted.
 
-**5.00 bpw with the FITQ-6 drafter** (TensorFold `dd2cfe0a`, same `33846eb9` pack, 8,192 input / 400 output IDs, aggregate decode tok/s, code / prose / structured): plain c=1 52.13 / 52.11 / 52.18, DFlash2 c=1 90.84 / 57.76 / 71.14; plain c=8 100.20 / 101.68 / 99.46, DFlash2 c=8 111.72 / 98.50 / 100.84. Both DFlash2 runs equal plain token for token on 156/156 streams (78 each), and the plain repeat equals the first plain run on 78/78 ([receipt](receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)).
+**5.00 bpw with the FITQ-6 drafter (prior `33846eb9`)** (TensorFold `dd2cfe0a`, prior `33846eb9` pack, 8,192 input / 400 output IDs, aggregate decode tok/s, code / prose / structured): plain c=1 52.13 / 52.11 / 52.18, DFlash2 c=1 90.84 / 57.76 / 71.14; plain c=8 100.20 / 101.68 / 99.46, DFlash2 c=8 111.72 / 98.50 / 100.84. Both DFlash2 runs equal plain token for token on 156/156 streams (78 each), and the plain repeat equals the first plain run on 78/78 ([receipt](receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)).
+
+**Refreshed 5.00 bpw (`547bafe7`) serve gates (TensorFold `251bf834c`, [receipt](receipts/fitq-5p00-547bafe7-refresh-20261208/README.md)):**
+- **RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`, HF-pinned FITQ-6 drafter `47406efe`):** `8/8` clean loads, `0` graph failures, peak VRAM `31,160 MiB`, `72/72` streams / `10,240/10,240` tokens exact greedy parity (`DF2 == plain`). Quick ABBA vs prior `33846eb9`: plain `c=1` `-3.30%..-5.30%` (`166.27–168.16` vs `172.80–176.56` tok/s, reflecting elimination of `t2`/`t2p5` experts), plain `c=8` iso-speed (`+0.48%` mean); DFlash2 `c=1` still `+12.5%..+53.3%` faster than plain (`prose -1.78%`, `code -18.97%` at `257.8` vs `318.1` on single-prompt acceptance shift `2.71 -> 2.22` tok/rnd, `conv -8.94%`, `structured +0.78%`), `c=8` `+1.08%` mean.
+- **DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 300,2200`, drafter `d93c0dcd`):** `10/10` clean loads, `0` graph failures, `640/640` tokens exact greedy parity (`DF2 == plain`). Quick ABBA vs prior `33846eb9`: plain `c=1` `+0.68%` (`50.75 -> 51.10` tok/s), plain `c=8` E2E `-0.44%`; DFlash2 `c=1` `+0.50%` mean stream (`prose +13.88%`, `code +8.40%`, `conv +1.38%`, `structured -15.85%`), `c=8` `+8.42%` stream / `+1.01%` E2E.
 
 ### FITQ-6 DFlash2 vs plain decode, 6.00 bpw on DGX Spark, TensorFold `0892d1ae`
 
