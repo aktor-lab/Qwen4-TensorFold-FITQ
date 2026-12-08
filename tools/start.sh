@@ -34,17 +34,24 @@ usage() {
 Usage: tools/start.sh [--preset NAME|auto] [options] [-- <extra tensorfold-native serve flags>]
 
 Starts the OpenAI-compatible TensorFold server for one preset (configs/presets/). Default serving
-keeps thinking ON, prefix caching ON, and passes --kv-cache fp8 explicitly (unless --kv-cache is
-supplied after --). On hosts with < 48 GiB total RAM, TF_FLASHNEXT_PLE_HOLD=mapped is set
+keeps thinking ON, prefix caching ON, passes --kv-cache fp8 explicitly (unless --kv-cache is supplied
+after --), omits --context on auto-headroom presets so TensorFold auto-sizes up to 262,144 against
+remaining VRAM after TENSORFOLD_MEMORY_RESERVE_GIB, and sets TF_DFLASH2_SUFFIX=1 on DFlash2 presets
+(exact KL=0.0 hybrid suffix drafter; set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces
+TF_DFLASH2_SUFFIX=0). On hosts with < 48 GiB total RAM, TF_FLASHNEXT_PLE_HOLD=mapped is set
 automatically to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts
 (set TF_FLASHNEXT_PLE_HOLD=anon to override).
 
 Presets (only card classes with a real-hardware receipt in this repo):
-  dgx-spark           DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, 128K context, 4 streams (default on GB10)
-  dgx-spark-quality   DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 8 x 16K (max quality on GB10)
-  rtx-pro-6000        RTX PRO 6000 96 GB: 4.00 bpw + FITQ-6 drafter, 128K context, 4 streams (default)
-  auto                detect the card with nvidia-smi and use its default preset (default)
-32 GB, 24 GB and 16 GB cards have no preset yet; use the manual Quick start commands in README.md.
+  rtx-pro-6000          RTX PRO 6000 96 GB: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 16 = 4.19M KV (default)
+  rtx-pro-6000-quality  RTX PRO 6000 96 GB: 6.00 bpw + FITQ-6 drafter, auto (up to 256K) x 14 = 3.67M KV (max quality)
+  dgx-spark             DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 16 = 4.19M KV (default on GB10)
+  dgx-spark-quality     DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 16K x 8 (max quality on GB10)
+  rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 2 (default on 32 GB)
+  rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
+  rtx-16gb              16 GB Blackwell: 3.00 bpw text-only, explicit 16K x 1 --no-drafts guardrail (default on 16 GB)
+  auto                  detect the card with nvidia-smi and use its default preset (default)
+Only 24 GB cards have no preset yet; use the manual Quick start commands in README.md.
 
 Options:
   --preset NAME          Preset name or auto (env FITQ_PRESET)
@@ -59,7 +66,7 @@ Options:
   --host ADDR            Bind address (default: 127.0.0.1)
   --port PORT            Bind port (default: 8000)
   --gpu N                Serve on GPU N (sets CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=N)
-  --bench                Append --no-thinking --prompt-cache-gib 0 for cold benchmark runs
+  --bench                Force TF_DFLASH2_SUFFIX=0 and append --no-thinking --prompt-cache-gib 0 for cold benchmark runs
   --allow-unpinned-engine
                          Start an engine binary that scripts/install.sh did not build from the pinned commit
   --ignore-card-check    Allow a preset whose card class differs from the detected card
@@ -125,7 +132,7 @@ if [[ "$PRESET" == "auto" ]]; then
     pending)
       say "This card is a ${DETECT_LABEL} ($GPU_NAME). There is no preset for it yet."
       say "$DETECT_NOTE"
-      say "Covered today: DGX Spark (GB10) and RTX PRO 6000 Blackwell 96 GB. See tools/start.sh --list-presets."
+      say "Covered today: RTX PRO 6000 96 GB, DGX Spark (GB10), 32 GB Blackwell, and 16 GB Blackwell. See tools/start.sh --list-presets."
       exit 3 ;;
     *) say "Unsupported GPU $GPU_NAME: $DETECT_NOTE."; exit 3 ;;
   esac
@@ -162,7 +169,7 @@ check_folder() { # label dir file bytes status companions...
   local f have missing=()
   if [[ ! -f "$dir/$file" ]]; then
     if [[ "$status" == "not-released" ]]; then
-      PROBLEMS+=("$label is not released on Hugging Face, and there is no local copy at $dir. Use a released preset (dgx-spark, dgx-spark-quality or rtx-pro-6000), or pass --model <folder> with your own copy.")
+      PROBLEMS+=("$label is not released on Hugging Face, and there is no local copy at $dir. Use a released preset (see --list-presets), or pass --model <folder> with your own copy.")
     else
       PROBLEMS+=("$label not found at $dir/$file. Run ./scripts/install.sh --preset $PRESET_NAME first, or pass the folder explicitly.")
     fi
@@ -253,8 +260,18 @@ host_mem_total_kib() {
   echo ""
 }
 
+HAS_NO_DRAFTS=0
+if [[ " ${PRESET_ARGS:-} " == *" --no-drafts "* ]]; then
+  HAS_NO_DRAFTS=1
+fi
+
 ENV_ASSIGN=()
-for kv in $PRESET_ENV; do ENV_ASSIGN+=("$kv"); done
+for kv in $PRESET_ENV; do
+  if [[ "$kv" == TENSORFOLD_MEMORY_RESERVE_GIB=* && -n "${TENSORFOLD_MEMORY_RESERVE_GIB:-}" ]]; then
+    continue
+  fi
+  ENV_ASSIGN+=("$kv")
+done
 HOST_MEM_KIB="$(host_mem_total_kib)"
 LOW_RAM_THRESHOLD_KIB=$((48 * 1024 * 1024))
 if [[ -z "${TF_FLASHNEXT_PLE_HOLD:-}" && " $PRESET_ENV " != *" TF_FLASHNEXT_PLE_HOLD="* \
@@ -263,26 +280,50 @@ if [[ -z "${TF_FLASHNEXT_PLE_HOLD:-}" && " $PRESET_ENV " != *" TF_FLASHNEXT_PLE_
   HOST_MEM_GIB=$(( HOST_MEM_KIB / 1024 / 1024 ))
   say "Host RAM is ~${HOST_MEM_GIB} GiB (< 48 GiB): setting TF_FLASHNEXT_PLE_HOLD=mapped to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts (set TF_FLASHNEXT_PLE_HOLD=anon to override)."
 fi
+if (( BENCH )); then
+  FILTERED_ENV=()
+  for kv in ${ENV_ASSIGN[@]+"${ENV_ASSIGN[@]}"}; do
+    [[ "$kv" == TF_DFLASH2_SUFFIX=* ]] && continue
+    FILTERED_ENV+=("$kv")
+  done
+  ENV_ASSIGN=(${FILTERED_ENV[@]+"${FILTERED_ENV[@]}"} "TF_DFLASH2_SUFFIX=0")
+elif (( ! HAS_NO_DRAFTS )) && [[ "${DRAFTER_NAME:-off}" != "off" ]]; then
+  if [[ -z "${TF_DFLASH2_SUFFIX:-}" && " $PRESET_ENV " != *" TF_DFLASH2_SUFFIX="* ]]; then
+    ENV_ASSIGN+=("TF_DFLASH2_SUFFIX=1")
+  fi
+fi
 if [[ -n "$GPU_INDEX" ]]; then
   ENV_ASSIGN+=("CUDA_DEVICE_ORDER=PCI_BUS_ID" "CUDA_VISIBLE_DEVICES=$GPU_INDEX")
 fi
 
+HAS_CONTEXT=0
 HAS_KV_CACHE=0
 HAS_NO_THINKING=0
 HAS_PROMPT_CACHE=0
 for arg in ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}; do
   case "$arg" in
+    --context|--context=*) HAS_CONTEXT=1 ;;
     --kv-cache|--kv-cache=*) HAS_KV_CACHE=1 ;;
     --no-thinking) HAS_NO_THINKING=1 ;;
     --prompt-cache-gib|--prompt-cache-gib=*) HAS_PROMPT_CACHE=1 ;;
   esac
 done
 
-CMD=("$ENGINE_BIN" serve "$MODEL_DIR" --backend cuda --drafter "${DRAFTER_DIR:-off}"
-     --context "$PRESET_CONTEXT" --parallel "$PRESET_PARALLEL")
+if (( HAS_NO_DRAFTS )); then
+  CMD=("$ENGINE_BIN" serve "$MODEL_DIR" --backend cuda)
+else
+  CMD=("$ENGINE_BIN" serve "$MODEL_DIR" --backend cuda --drafter "${DRAFTER_DIR:-off}")
+fi
+if (( ! HAS_CONTEXT )) && [[ -n "${PRESET_CONTEXT:-}" && "${PRESET_CONTEXT}" != "auto" ]]; then
+  CMD+=(--context "$PRESET_CONTEXT")
+fi
+CMD+=(--parallel "$PRESET_PARALLEL")
 if (( ! HAS_KV_CACHE )); then
   CMD+=(--kv-cache fp8)
 fi
+for arg in ${PRESET_ARGS:-}; do
+  CMD+=("$arg")
+done
 CMD+=(--host "$HOST" --port "$PORT")
 # TensorFold serves a folder under its folder name. A --model folder with another name still serves as
 # the pack name, unless the extra flags set --name themselves.
@@ -318,12 +359,16 @@ say "Preset:   $PRESET_NAME ($PRESET_TITLE)"
 say "Engine:   $ENGINE_NOTE"
 say "Grammar:  ${GRAMMAR_NOTE:-not found: structured output and required tool calls return HTTP 400}"
 say "Model:    $MODEL_DIR"
-say "Drafter:  ${DRAFTER_DIR:-off}"
+if (( HAS_NO_DRAFTS )); then
+  say "Drafter:  off (--no-drafts)"
+else
+  say "Drafter:  ${DRAFTER_DIR:-off}"
+fi
 if [[ -n "$NAME_NOTE" ]]; then
   say "Added so the model id is the pack name: $NAME_NOTE"
 fi
 if (( BENCH )); then
-  say "Benchmark mode (--bench): --no-thinking --prompt-cache-gib 0"
+  say "Benchmark mode (--bench): TF_DFLASH2_SUFFIX=0 --no-thinking --prompt-cache-gib 0"
 fi
 if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
   say "Added to the preset command: ${EXTRA_ARGS[*]}"

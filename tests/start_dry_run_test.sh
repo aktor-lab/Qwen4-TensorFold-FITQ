@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Dry-run checks for tools/start.sh UX defaults. No GPU, no CUDA and no network needed.
+# Dry-run checks for tools/start.sh UX defaults across all 7 verified presets.
+# No GPU, no CUDA and no network needed.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 #   bash tests/start_dry_run_test.sh
 set -uo pipefail
@@ -18,40 +19,121 @@ run_start() { # out-file err-file args...
   "$START" --ignore-card-check --dry-run "$@" >"$out" 2>"$err"
 }
 
-# 1. Default mode across all 3 presets (high-RAM mock so PLE_HOLD is deterministic)
-for preset in rtx-pro-6000 dgx-spark dgx-spark-quality; do
-  if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_FLASHNEXT_PLE_HOLD="" run_start "$TMP/$preset.out" "$TMP/$preset.err" --preset "$preset" \
-    && grep -q -- "--kv-cache fp8" "$TMP/$preset.out" \
-    && ! grep -q -- "--prompt-cache-gib" "$TMP/$preset.out" \
-    && ! grep -q -- "--no-thinking" "$TMP/$preset.out"; then
-    if [[ "$preset" == "dgx-spark-quality" ]]; then
-      if grep -q -- "--context 16384 --parallel 8" "$TMP/$preset.out"; then
-        pass "1.$preset default flags (--context 16384 --parallel 8 --kv-cache fp8, thinking+cache ON)"
-      else
-        fail "1.$preset context/parallel"; cat "$TMP/$preset.out"
-      fi
-    else
-      if grep -q -- "--context 132096 --parallel 4" "$TMP/$preset.out"; then
-        pass "1.$preset default flags (--context 132096 --parallel 4 --kv-cache fp8, thinking+cache ON)"
-      else
-        fail "1.$preset context/parallel"; cat "$TMP/$preset.out"
-      fi
-    fi
-  else
-    fail "1.$preset default mode"; cat "$TMP/$preset.out" "$TMP/$preset.err"
+ALL_PRESETS=(
+  rtx-pro-6000
+  rtx-pro-6000-quality
+  dgx-spark
+  dgx-spark-quality
+  rtx-32gb
+  rtx-32gb-quality
+  rtx-16gb
+)
+
+# 1. Default serving mode across all 7 presets (high-RAM mock, unset TF_DFLASH2_SUFFIX)
+for preset in "${ALL_PRESETS[@]}"; do
+  out="$TMP/$preset.out"
+  err="$TMP/$preset.err"
+  if ! FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) env -u TF_FLASHNEXT_PLE_HOLD -u TF_DFLASH2_SUFFIX "$START" --ignore-card-check --dry-run --preset "$preset" >"$out" 2>"$err" \
+    || ! grep -q -- "--kv-cache fp8" "$out" \
+    || grep -q -- "--prompt-cache-gib" "$out" \
+    || grep -q -- "--no-thinking" "$out"; then
+    fail "1.$preset default mode"; cat "$out" "$err"
+    continue
   fi
+
+  case "$preset" in
+    rtx-pro-6000|dgx-spark)
+      if ! grep -q -- "--context" "$out" \
+        && grep -q -- "--parallel 16" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-4.00bpw" "$out" \
+        && grep -q "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9" "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out" \
+        && grep -q -- "--drafter " "$out"; then
+        pass "1.$preset default flags (auto context omitted, --parallel 16, PLAIN_STREAMS=9, TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-pro-6000-quality)
+      if ! grep -q -- "--context" "$out" \
+        && grep -q -- "--parallel 14" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-6.00bpw" "$out" \
+        && grep -q "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9" "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out"; then
+        pass "1.$preset default flags (6.00 bpw, auto context omitted, --parallel 14, TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    dgx-spark-quality)
+      if grep -q -- "--context 16384 --parallel 8" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-6.00bpw" "$out" \
+        && grep -q "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9" "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out"; then
+        pass "1.$preset default flags (6.00 bpw --context 16384 --parallel 8, TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-32gb)
+      if ! grep -q -- "--context" "$out" \
+        && grep -q -- "--parallel 2" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-4.00bpw" "$out" \
+        && grep -q -- "--drafter " "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out" \
+        && ! grep -q "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS" "$out"; then
+        pass "1.$preset default flags (4.00 bpw, auto context omitted, --parallel 2, TF_DFLASH2_SUFFIX=1, no PLAIN_STREAMS)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-32gb-quality)
+      if ! grep -q -- "--context" "$out" \
+        && grep -q -- "--parallel 1" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-5.00bpw" "$out" \
+        && grep -q -- "--drafter " "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out" \
+        && ! grep -q "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS" "$out"; then
+        pass "1.$preset default flags (5.00 bpw, auto context omitted, --parallel 1, TF_DFLASH2_SUFFIX=1, no PLAIN_STREAMS)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-16gb)
+      if grep -q -- "--context 16384 --parallel 1 --kv-cache fp8 --no-drafts" "$out" \
+        && grep -q "TF_FLASHNEXT_CHUNK=128" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-3.00bpw" "$out" \
+        && ! grep -q -- "--drafter" "$out" \
+        && ! grep -q "TF_DFLASH2_SUFFIX=1" "$out"; then
+        pass "1.$preset default flags (3.00 bpw --context 16384 --no-drafts, no --drafter, no TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+  esac
 done
 
-# 2. --bench mode appends --no-thinking --prompt-cache-gib 0
-for preset in rtx-pro-6000 dgx-spark dgx-spark-quality; do
-  if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_FLASHNEXT_PLE_HOLD="" run_start "$TMP/$preset.bench.out" "$TMP/$preset.bench.err" --preset "$preset" --bench \
+# 2. --bench mode forces TF_DFLASH2_SUFFIX=0 and appends --no-thinking --prompt-cache-gib 0 across all 7 presets
+for preset in "${ALL_PRESETS[@]}"; do
+  if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) env -u TF_FLASHNEXT_PLE_HOLD -u TF_DFLASH2_SUFFIX "$START" --ignore-card-check --dry-run --preset "$preset" --bench >"$TMP/$preset.bench.out" 2>"$TMP/$preset.bench.err" \
+    && grep -q "TF_DFLASH2_SUFFIX=0" "$TMP/$preset.bench.out" \
+    && ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/$preset.bench.out" \
     && grep -q -- "--no-thinking --prompt-cache-gib 0" "$TMP/$preset.bench.out" \
     && grep -q -- "--kv-cache fp8" "$TMP/$preset.bench.out"; then
-    pass "2.$preset --bench appends --no-thinking --prompt-cache-gib 0"
+    pass "2.$preset --bench forces TF_DFLASH2_SUFFIX=0 --no-thinking --prompt-cache-gib 0"
   else
     fail "2.$preset --bench mode"; cat "$TMP/$preset.bench.out" "$TMP/$preset.bench.err"
   fi
 done
+
+# 2b. --bench overrides caller TF_DFLASH2_SUFFIX=1 to TF_DFLASH2_SUFFIX=0
+if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_DFLASH2_SUFFIX=1 run_start "$TMP/bench_override.out" "$TMP/bench_override.err" --preset rtx-pro-6000 --bench \
+  && grep -q "TF_DFLASH2_SUFFIX=0" "$TMP/bench_override.out" \
+  && ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/bench_override.out"; then
+  pass "2b --bench overrides caller TF_DFLASH2_SUFFIX=1 to TF_DFLASH2_SUFFIX=0"
+else
+  fail "2b --bench caller TF_DFLASH2_SUFFIX=1 override"; cat "$TMP/bench_override.out" "$TMP/bench_override.err"
+fi
 
 # 3. Override -- --kv-cache bf16 does not duplicate --kv-cache fp8
 if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_FLASHNEXT_PLE_HOLD="" run_start "$TMP/kv.out" "$TMP/kv.err" --preset rtx-pro-6000 -- --kv-cache bf16 \
@@ -87,6 +169,33 @@ if FITQ_HOST_MEM_KIB=$((32 * 1024 * 1024)) TF_FLASHNEXT_PLE_HOLD=anon run_start 
   pass "6 caller TF_FLASHNEXT_PLE_HOLD=anon respected on low-RAM host"
 else
   fail "6 caller TF_FLASHNEXT_PLE_HOLD=anon override"; cat "$TMP/anon.out" "$TMP/anon.err"
+fi
+
+# 7. Caller TF_DFLASH2_SUFFIX=0 overrides serving default (does not emit TF_DFLASH2_SUFFIX=1)
+if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_DFLASH2_SUFFIX=0 run_start "$TMP/suffix0.out" "$TMP/suffix0.err" --preset rtx-pro-6000 \
+  && ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/suffix0.out"; then
+  pass "7 caller TF_DFLASH2_SUFFIX=0 overrides serving default"
+else
+  fail "7 caller TF_DFLASH2_SUFFIX=0 override"; cat "$TMP/suffix0.out" "$TMP/suffix0.err"
+fi
+
+# 8. Caller TENSORFOLD_MEMORY_RESERVE_GIB override is respected (never clobbered by preset env)
+if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TENSORFOLD_MEMORY_RESERVE_GIB=2.0 run_start "$TMP/reserve.out" "$TMP/reserve.err" --preset rtx-pro-6000 \
+  && ! grep -q "TENSORFOLD_MEMORY_RESERVE_GIB=" "$TMP/reserve.out"; then
+  pass "8 caller TENSORFOLD_MEMORY_RESERVE_GIB override respected"
+else
+  fail "8 caller TENSORFOLD_MEMORY_RESERVE_GIB override"; cat "$TMP/reserve.out" "$TMP/reserve.err"
+fi
+
+# 9. -- --context 65536 passes through cleanly on both auto and explicit-context presets
+if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) run_start "$TMP/ctx_auto.out" "$TMP/ctx_auto.err" --preset rtx-pro-6000 -- --context 65536 \
+  && grep -q -- "--context 65536" "$TMP/ctx_auto.out" \
+  && FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) run_start "$TMP/ctx_expl.out" "$TMP/ctx_expl.err" --preset dgx-spark-quality -- --context 65536 \
+  && grep -q -- "--context 65536" "$TMP/ctx_expl.out" \
+  && ! grep -q -- "--context 16384" "$TMP/ctx_expl.out"; then
+  pass "9 -- --context 65536 passes through cleanly on auto and explicit presets"
+else
+  fail "9 -- --context 65536 passthrough"; cat "$TMP/ctx_auto.out" "$TMP/ctx_expl.out"
 fi
 
 if [[ "$FAILS" -eq 0 ]]; then

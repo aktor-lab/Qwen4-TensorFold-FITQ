@@ -1,0 +1,32 @@
+# 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti, sm_120): 3.00 bpw text-only, explicit 16K x 1 --no-drafts guardrail.
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# Verified on a physical 16 GB RTX 5060 Ti at 14,554 MiB active VRAM (1,297 MiB free / 16,311 MiB) under
+# the default 1.0 GiB memory reserve. Text-only (--vision remains engine-blocked).
+#
+# Explicit context = 16384 guardrail: cuda_auto_window.zig reserves a 512 MiB safety margin on top of the
+# default 1.0 GiB TENSORFOLD_MEMORY_RESERVE_GIB, so the 0.33 GiB left after loading 3.00 bpw on 16 GB
+# would collapse to 1,024 tokens if --context were omitted. Keeping context = 16384 preserves the full
+# verified 16K window with zero reserve override (opting into TENSORFOLD_MEMORY_RESERVE_GIB=0.5 leaves
+# enough room for 32K/48K).
+#
+# --no-drafts is mandatory on 16 GB: without it, the built-in MTP head loads (+0.86 GiB) and exceeds the
+# 14.3 GiB device budget. TF_FLASHNEXT_CHUNK=128 shrinks prefill scratch so 16,384 fits cleanly.
+
+name = "rtx-16gb"
+title = "16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti): 3.00 bpw text-only, explicit 16K x 1 (--no-drafts guardrail)"
+card_class = "16gb"
+default_for_class = true
+sm = "120"
+pack = "Qwen4-35B-A3B-FITQ-3.00bpw"
+drafter = "off"
+context = 16384
+parallel = 1
+env = { TF_FLASHNEXT_CHUNK = "128" }
+serve_args = ["--no-drafts"]
+
+# Real-hardware evidence in this repo (receipts/):
+evidence = [
+  "receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md: 16 GB RTX 5060 Ti (sm_120) 3.00 bpw text-only at 16,384 x 1 (TF_FLASHNEXT_CHUNK=128 --kv-cache fp8 --no-drafts): 13.86 GiB model + chunk-128 scratch, 0.28 GiB/stream, 1.1 GiB host prompt cache, 14,554 MiB active VRAM (1,297 MiB free / 16,311 MiB), greedy 2/2 exact",
+  "receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md: 16 GB RTX 5060 Ti 3.00 bpw text-only throughput and 16K ceiling verification",
+]

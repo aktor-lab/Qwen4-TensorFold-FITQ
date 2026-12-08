@@ -1,0 +1,32 @@
+# 32 GB Blackwell (RTX 5090 170 SMs, RTX PRO 4500 82 SMs, sm_120): 4.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 2.
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# context = "auto" omits --context so TensorFold's cuda_auto_window.zig auto-sizes up to 262,144 against
+# remaining VRAM after TENSORFOLD_MEMORY_RESERVE_GIB (default max(1 GiB, total/32) = 1.0 GiB on 32 GB).
+# Intentionally sets env = {} (no TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS override) so TensorFold's automatic
+# sms > 112 gating selects policy=rowcost / plain_streams=9 on 170-SM RTX 5090 and policy=legacy /
+# plain_streams=5 on 82-SM RTX PRO 4500.
+#
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
+# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+#
+# Verified on a desktop 32 GB Blackwell card (~3.02 GiB compositor overhead) at 262,144 x 2, 23,516 MiB
+# active VRAM (8,649 MiB free / 32,623 MiB total), 2 x 3.65 GiB/stream FP8 KV, 0.9 GiB host prompt cache.
+
+name = "rtx-32gb"
+title = "32 GB Blackwell (RTX 5090, RTX PRO 4500): 4.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 2"
+card_class = "32gb"
+default_for_class = true
+sm = "120"
+pack = "Qwen4-35B-A3B-FITQ-4.00bpw"
+drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
+context = "auto"
+parallel = 2
+env = {}
+
+# Real-hardware evidence in this repo (receipts/):
+evidence = [
+  "receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md: 32 GB RTX PRO 4500 (sm_120, 82 SMs, desktop ~3.02 GiB compositor) 4.00 bpw + FITQ-6 DFlash2 at 262,144 x 2 (--kv-cache fp8): 19.49 GiB model, 2 x 3.65 GiB/stream, 0.9 GiB host prompt cache, 23,516 MiB active VRAM (8,649 MiB free / 32,623 MiB), greedy 2/2 exact",
+  "receipts/rtxpro4500-fitq-rc-34263ee0d-confirm-20261208/README.md: RTX PRO 4500 (82 SMs) automatic policy=legacy / plain_streams=5 confirmation (640/640 KL=0)",
+  "receipts/rtx5090-fitq-rc-34263ee0d-confirm-20261208/README.md: RTX 5090 (170 SMs, 450 W cap disclosed) automatic policy=rowcost / plain_streams=9 confirmation (640/640 KL=0)",
+]

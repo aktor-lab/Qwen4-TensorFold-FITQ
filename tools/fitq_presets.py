@@ -157,14 +157,24 @@ def cmd_resolve(args, pin, packs, classes, presets) -> int:
     sm = str(p["sm"])
     grammar = eng.get("grammar", {}) or {}
     env = p.get("env", {}) or {}
+    serve_args = p.get("serve_args", []) or []
+    raw_ctx = p["context"]
+    if isinstance(raw_ctx, str) and raw_ctx.strip().lower() == "auto":
+        preset_ctx: int | str = "auto"
+    else:
+        ctx_val = int(raw_ctx)
+        if ctx_val <= 0:
+            raise SystemExit(f"Error: preset {args.preset!r} has invalid context {raw_ctx!r}.")
+        preset_ctx = ctx_val
     emit(
         PRESET_NAME=args.preset,
         PRESET_TITLE=p.get("title", ""),
         PRESET_CLASS=p.get("card_class", ""),
         PRESET_SM=sm,
-        PRESET_CONTEXT=int(p["context"]),
+        PRESET_CONTEXT=preset_ctx,
         PRESET_PARALLEL=int(p["parallel"]),
         PRESET_ENV=[f"{k}={v}" for k, v in env.items()],
+        PRESET_ARGS=[str(x) for x in serve_args],
         PACK_NAME=pk["name"], PACK_REPO=pk["repo"], PACK_FILE=pk["file"], PACK_BYTES=pk["bytes"],
         PACK_SHA256=pk["sha256"], PACK_STATUS=pk["status"], PACK_FILES=pk["files"],
         PACK_BPW=pack_bpw(pk["name"]),

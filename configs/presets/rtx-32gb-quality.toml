@@ -1,0 +1,31 @@
+# 32 GB Blackwell (RTX 5090 170 SMs, RTX PRO 4500 82 SMs, sm_120): 5.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 1.
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# Max-quality preset on 32 GB Blackwell. context = "auto" omits --context so TensorFold's
+# cuda_auto_window.zig auto-sizes up to 262,144 against remaining VRAM after TENSORFOLD_MEMORY_RESERVE_GIB
+# (default max(1 GiB, total/32) = 1.0 GiB on 32 GB): auto-adapts from ~208K on desktop (~3 GiB compositor)
+# up to full 256K (262,144) on headless 32 GB cards without manual tuning.
+#
+# Intentionally sets env = {} so 170-SM RTX 5090 gets automatic policy=rowcost / plain_streams=9 and
+# 82-SM RTX PRO 4500 gets automatic policy=legacy / plain_streams=5.
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
+# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+#
+# For 2 concurrent streams on desktop 32 GB, override with `-- --context 65536 --parallel 2` (verified at 28,251 MiB).
+
+name = "rtx-32gb-quality"
+title = "32 GB Blackwell (RTX 5090, RTX PRO 4500): 5.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 1"
+card_class = "32gb"
+default_for_class = false
+sm = "120"
+pack = "Qwen4-35B-A3B-FITQ-5.00bpw"
+drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
+context = "auto"
+parallel = 1
+env = {}
+
+# Real-hardware evidence in this repo (receipts/):
+evidence = [
+  "receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md: 32 GB RTX PRO 4500 (sm_120, 82 SMs, desktop ~3.02 GiB compositor) 5.00 bpw + FITQ-6 DFlash2 at 196,608 x 1 (--kv-cache fp8): 23.96 GiB model, 2.79 GiB/stream, 28,348 MiB active VRAM (3,817 MiB free), greedy 2/2 exact; 65,536 x 2 verified at 28,251 MiB (3,914 MiB free); headless 32 GB fits 262,144 x 1",
+  "receipts/fitq-5p00-547bafe7-refresh-20261208/README.md: refreshed 5.00 bpw (547bafe7) KL and serve parity receipt",
+]

@@ -64,11 +64,16 @@ Builds TensorFold at the commit pinned in ENGINE_PIN.json and downloads the FITQ
 drafter for one preset, SHA-256 verified. Then prints the tools/start.sh command that serves it.
 
 Presets (configs/presets/, only card classes with a real-hardware receipt in this repo):
-  dgx-spark           DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, 128K context, 1 stream (default on GB10)
-  dgx-spark-quality   DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 8 x 16K (max quality on GB10)
-  rtx-pro-6000        RTX PRO 6000 96 GB: 4.00 bpw + FITQ-6 drafter, 128K context, 1 stream (default)
-  auto                detect the card with nvidia-smi and use its default preset (default)
-32 GB, 24 GB and 16 GB cards have no preset yet; use the manual Quick start commands in README.md.
+  rtx-pro-6000          RTX PRO 6000 96 GB: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 16 = 4.19M KV (default)
+  rtx-pro-6000-quality  RTX PRO 6000 96 GB: 6.00 bpw + FITQ-6 drafter, auto (up to 256K) x 14 = 3.67M KV (max quality)
+  dgx-spark             DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 16 = 4.19M KV (default on GB10)
+  dgx-spark-quality     DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 16K x 8 (max quality on GB10)
+  rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 2 (default on 32 GB)
+  rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
+  rtx-16gb              16 GB Blackwell: 3.00 bpw text-only, explicit 16K x 1 --no-drafts guardrail (default on 16 GB)
+  auto                  detect the card with nvidia-smi and use its default preset (default)
+Default serving via tools/start.sh enables TF_DFLASH2_SUFFIX=1 (exact KL=0.0; --bench forces 0).
+Only 24 GB cards have no preset yet; use the manual Quick start commands in README.md.
 
 Options:
   --preset NAME        Preset name or auto (env FITQ_PRESET; default: auto)
@@ -199,7 +204,7 @@ if [[ "$PRESET" == "auto" ]]; then
     pending)
       echo "[install] This card is a ${DETECT_LABEL}. There is no preset for it yet." >&2
       echo "[install] ${DETECT_NOTE}" >&2
-      echo "[install] Covered today: DGX Spark (GB10) and RTX PRO 6000 Blackwell 96 GB. See ./scripts/install.sh --list-presets." >&2
+      echo "[install] Covered today: RTX PRO 6000 96 GB, DGX Spark (GB10), 32 GB Blackwell, and 16 GB Blackwell. See ./scripts/install.sh --list-presets." >&2
       exit 3 ;;
     *)
       echo "[install] Unsupported GPU: ${DETECT_NOTE}." >&2
@@ -534,7 +539,7 @@ if [[ ${#PENDING[@]} -gt 0 ]]; then
   for p in "${PENDING[@]}"; do
     echo "[install] $p is not released on Hugging Face. Preset $PRESET_NAME cannot be installed from Hugging Face today." >&2
   done
-  echo "[install] Use a released preset (dgx-spark, dgx-spark-quality or rtx-pro-6000), or pass --model <folder> with your own copy of the pack (or place it in $WEIGHTS_DIR/<pack name>/) and re-run; its SHA-256 must match ENGINE_PIN.json." >&2
+  echo "[install] Use a released preset (see ./scripts/install.sh --list-presets), or pass --model <folder> with your own copy of the pack (or place it in $WEIGHTS_DIR/<pack name>/) and re-run; its SHA-256 must match ENGINE_PIN.json." >&2
   exit 3
 fi
 

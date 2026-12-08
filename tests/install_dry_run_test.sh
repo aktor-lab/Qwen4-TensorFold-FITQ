@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Dry-run checks for scripts/install.sh. No GPU, no CUDA and no build needed; it reads the pack header
 # from Hugging Face once per case, so it needs network access to huggingface.co.
+# Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 #   bash tests/install_dry_run_test.sh
 # Cases:
 #   1. --engine-dir is a git worktree (.git is a file): accepted, the pinned commit is checked out there.
@@ -8,10 +9,14 @@
 #   3. A build into a non-default --engine-dir: the start hint names --engine-bin, not --allow-unpinned-engine.
 #   4. --engine-bin without --allow-unpinned-engine: refused, and no "WARNING: using ..." line.
 #   5. --engine-bin with --allow-unpinned-engine: the WARNING line, and the start hint carries both flags.
+#   6. Released packs available; dgx-spark-quality dry-run works.
+#   7. fitq_presets.py detect across all 5 Blackwell card classes (12.1, 12.0 96/32/24/16 GB).
+#   8. Dry-run rtx-32gb and rtx-16gb (rtx-16gb skips drafter download).
 set -uo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL="$ROOT_DIR/scripts/install.sh"
+HELPER="$ROOT_DIR/tools/fitq_presets.py"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/fitq-install-test.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -77,7 +82,6 @@ else
 fi
 
 # 6. Released pack status: 6.00, 5.00, 4.00, 3.50, 3.00 bpw and drafter available; dgx-spark-quality works.
-HELPER="$ROOT_DIR/tools/fitq_presets.py"
 if python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-6.00bpw | grep -q "PACK_STATUS=available" \
   && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-5.00bpw | grep -q "PACK_STATUS=available" \
   && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-4.00bpw | grep -q "PACK_STATUS=available" \
@@ -89,6 +93,47 @@ if python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-6.00bpw | grep -q "PACK_STATUS=avai
   pass "6 released packs (6.00/5.00/4.00/3.50/3.00/drafter) available, dgx-spark-quality dry-run OK"
 else
   fail "6 released packs status and dgx-spark-quality dry-run"; sed 's/^/    /' "$TMP/6.txt" 2>/dev/null | tail -5
+fi
+
+# 7. fitq_presets.py detect across all 5 card classes (12.1, 12.0 96/32/24/16 GB)
+check_detect() {
+  local label="$1" cap="$2" vram="$3" want_class="$4" want_status="$5" want_preset="$6"
+  local out="$TMP/detect-$label.txt"
+  if [[ -n "$vram" ]]; then
+    python3 "$HELPER" detect --compute-cap "$cap" --vram-mib "$vram" >"$out"
+  else
+    python3 "$HELPER" detect --compute-cap "$cap" >"$out"
+  fi
+  if grep -q "^DETECT_CLASS=$want_class$" "$out" \
+    && grep -q "^DETECT_STATUS=$want_status$" "$out" \
+    && grep -q "^DETECT_PRESET=$want_preset$" "$out"; then
+    pass "7.$label detect ($cap ${vram:-unified} MiB -> $want_class / $want_status / ${want_preset:-none})"
+  else
+    fail "7.$label detect ($cap ${vram:-unified})"; cat "$out"
+  fi
+}
+check_detect gb10   12.1 ""    dgx-spark    covered dgx-spark
+check_detect 96gb   12.0 97887 rtx-pro-6000 covered rtx-pro-6000
+check_detect 32gb   12.0 32623 32gb         covered rtx-32gb
+check_detect 24gb   12.0 24576 24gb         pending "''"
+check_detect 16gb   12.0 16311 16gb         covered rtx-16gb
+
+# 8. Dry-run rtx-32gb and rtx-16gb (confirming rtx-16gb skips drafter download)
+if "$INSTALL" --dry-run --preset rtx-32gb --ignore-card-check --skip-weights --skip-aktor-verify --no-grammar --engine-dir "$TMP/worktree" >"$TMP/8a.txt" 2>&1 \
+  && grep -q "Pack:       aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw (available)" "$TMP/8a.txt" \
+  && grep -q "Drafter:    aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (available)" "$TMP/8a.txt"; then
+  pass "8a rtx-32gb dry-run selects 4.00 bpw + FITQ-6 DFlash2 drafter"
+else
+  fail "8a rtx-32gb dry-run"; sed 's/^/    /' "$TMP/8a.txt" 2>/dev/null | tail -10
+fi
+
+if "$INSTALL" --dry-run --preset rtx-16gb --ignore-card-check --skip-engine --skip-aktor-verify --no-grammar --weights-dir "$TMP/w16" >"$TMP/8b.txt" 2>&1 \
+  && grep -q "Pack:       aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw (available)" "$TMP/8b.txt" \
+  && grep -q "Drafter:    off" "$TMP/8b.txt" \
+  && ! grep -q "DFlash2" "$TMP/8b.txt"; then
+  pass "8b rtx-16gb dry-run selects 3.00 bpw and skips drafter download"
+else
+  fail "8b rtx-16gb dry-run"; sed 's/^/    /' "$TMP/8b.txt" 2>/dev/null | tail -15
 fi
 
 if [[ "$FAILS" -eq 0 ]]; then

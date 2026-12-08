@@ -1,26 +1,34 @@
-# RTX PRO 6000 Blackwell 96 GB (sm_120, 188 SMs): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams.
+# RTX PRO 6000 Blackwell 96 GB (sm_120, 188 SMs): 4.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 16 (4.19M KV).
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
 #
-# Same flags as the README "Quick start" launch "RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2
-# drafter, 128K context, 4 streams". tools/start.sh adds --kv-cache fp8 explicitly (unless overridden).
+# context = "auto" omits --context so TensorFold's cuda_auto_window.zig auto-sizes up to 262,144 against
+# remaining VRAM after TENSORFOLD_MEMORY_RESERVE_GIB (default max(1 GiB, total/32) = 3.0 GiB on 96 GB).
+# On 96 GB this resolves to 262,144 x 16 = 4,194,304 (4.19M) simultaneous FP8 KV tokens with 12.3 GiB
+# worst-case full-saturation headroom (including 3.0 GiB reserve) and automatic 8.0 GiB host prompt cache.
+# Override with `-- --parallel 4` (or `8`) to keep 16.0-26.5 GiB of device-resident prompt cache for
+# fastest multi-turn TTFT (136K needle PASS in 6.41 s); `-- --parallel 18` reaches 4.72M KV with 5.0 GiB headroom.
 #
-# Verified on TensorFold 34263ee0d for 188-SM sm_120: policy=rowcost, skip_ingest=true, plain_streams=9,
-# plain_acc=0.75 (and 9 is also the automatic in-engine default on >112-SM sm_120 cards; 82-SM RTX PRO 4500
-# stays at plain_streams=5, policy=legacy, skip_ingest=false automatically).
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
+# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+#
+# Verified on TensorFold 34263ee0d (identical text KV/VRAM budget on 526fd92a0 and active pin ce031fa2f) for 188-SM sm_120:
+# policy=rowcost, skip_ingest=true, plain_streams=9, plain_acc=0.75 (9 is also the automatic in-engine
+# default on >112-SM sm_120 cards).
 
 name = "rtx-pro-6000"
-title = "RTX PRO 6000 Blackwell 96 GB: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams"
+title = "RTX PRO 6000 Blackwell 96 GB: 4.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 16 (4.19M KV)"
 card_class = "rtx-pro-6000"
 default_for_class = true
 sm = "120"
 pack = "Qwen4-35B-A3B-FITQ-4.00bpw"
 drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
-context = 132096
-parallel = 4
+context = "auto"
+parallel = 16
 env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "9" }
 
 # Real-hardware evidence in this repo (RESULTS.md and receipts/):
 evidence = [
-  "receipts/rtxpro6000-fitq-rc-34263ee0d-qualify-20261208/README.md: RTX PRO 6000 (sm_120, 188 SMs, stock 600 W / 3,090 MHz) 4.00 bpw + FITQ-6 DFlash2 on 34263ee0d (policy=rowcost, skip_ingest=true, plain_streams=9): df2_c1 code 544.16 / prose 302.42 / conv 406.98 / structured 441.03 tok/s, df2_c8 code 1,535.78 tok/s, 640/640 KL=0 + 512/512 confirm, 6/6 32K/128K retrieval exact, 512/512 c=64 soak",
-  "RESULTS.md, 4.00 bpw table, RTX PRO 6000 rows: 4.00 bpw served at 132,096 x 1 and 16,384 x 8 on sm_120, plain and DFlash2, integer token-ID parity 7/7",
+  "receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md: RTX PRO 6000 (sm_120, 188 SMs, stock 600 W / 3,090 MHz) 4.00 bpw + FITQ-6 DFlash2 at 262,144 x 16 (--kv-cache fp8): 4.19M simultaneous KV capacity, 3.65 GiB/stream, 24,934 MiB boot VRAM (72,315 MiB free), 12.3 GiB worst-case headroom incl. 3.0 GiB reserve, 8.0 GiB host prompt cache; --parallel 4/8 keeps 16.0-26.5 GiB device prompt cache (136,425-tok needle PASS in 6.41 s); --parallel 18 (4.72M KV, 5.0 GiB headroom) verified clean",
+  "receipts/rtxpro6000-fitq-rc-526fd92a0-qualify-20261208/README.md: previous pin 526fd92a0 qualify on RTX PRO 6000 (sm_120, 188 SMs, stock 600 W / 3,090 MHz): 640/640 KL=0, 4K prefill 26,230.1 tok/s (-12.50% TTFT), 32K prefill 24,730.3 tok/s (-10.24% TTFT), 128K retrieval 5.27 s, 512/512 c=64 soak",
+  "receipts/rtxpro6000-fitq-rc-34263ee0d-qualify-20261208/README.md: RTX PRO 6000 4.00 bpw + FITQ-6 DFlash2 on 34263ee0d (policy=rowcost, skip_ingest=true, plain_streams=9): df2_c1 code 544.16 / prose 302.42 / conv 406.98 / structured 441.03 tok/s, df2_c8 code 1,535.78 tok/s, 640/640 KL=0",
 ]

@@ -1,0 +1,29 @@
+# RTX PRO 6000 Blackwell 96 GB (sm_120, 188 SMs): 6.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 14 (3.67M KV).
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# context = "auto" omits --context so TensorFold's cuda_auto_window.zig auto-sizes up to 262,144 against
+# remaining VRAM after TENSORFOLD_MEMORY_RESERVE_GIB (default max(1 GiB, total/32) = 3.0 GiB on 96 GB).
+# On 96 GB this resolves to 262,144 x 14 = 3,670,016 (3.67M) simultaneous FP8 KV tokens with 11.4 GiB
+# worst-case full-saturation headroom (including 3.0 GiB reserve) and 8.0 GiB host prompt cache.
+# Override with `-- --parallel 16` for 4.19M KV with 4.1 GiB headroom, or `-- --parallel 4` (or `8`) to
+# keep 16.0-22.5 GiB of device-resident prompt cache.
+#
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
+# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+
+name = "rtx-pro-6000-quality"
+title = "RTX PRO 6000 Blackwell 96 GB: 6.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 14 (3.67M KV)"
+card_class = "rtx-pro-6000"
+default_for_class = false
+sm = "120"
+pack = "Qwen4-35B-A3B-FITQ-6.00bpw"
+drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
+context = "auto"
+parallel = 14
+env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "9" }
+
+# Real-hardware evidence in this repo (RESULTS.md and receipts/):
+evidence = [
+  "receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md: RTX PRO 6000 (sm_120, 188 SMs, stock 600 W / 3,090 MHz) 6.00 bpw + FITQ-6 DFlash2 at 262,144 x 14 (--kv-cache fp8): 3.67M simultaneous KV capacity, 31.72 GiB model, 3.65 GiB/stream, 33,262 MiB boot VRAM (63,987 MiB free), 11.4 GiB worst-case headroom incl. 3.0 GiB reserve, 8.0 GiB host prompt cache; --parallel 16 (4.19M KV, 4.1 GiB headroom) and --parallel 4/8 (16.0-22.5 GiB device prompt cache, greedy 2/2 exact) verified clean",
+  "receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md: RTX PRO 6000 6.00 bpw + FITQ-6 DFlash2 parity and speed gate",
+]

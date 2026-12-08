@@ -21,8 +21,7 @@ status = "covered"
 label = "32 GB Blackwell card (RTX 5090, RTX PRO 4500)"
 compute_cap = "12.0"
 min_vram_mib = 30000
-status = "pending"
-note = "No launcher preset yet. The 6.00, 5.00 and 4.00 bpw packs are released; use the 32 GB launch lines in README Quick start."
+status = "covered"
 
 [classes.24gb]
 label = "24 GB Blackwell card"
@@ -35,5 +34,4 @@ note = "No real-hardware receipt or launcher preset yet. Both 4.00 bpw and 3.50 
 label = "16 GB Blackwell card (RTX 5060 Ti, RTX 5070 Ti)"
 compute_cap = "12.0"
 min_vram_mib = 0
-status = "pending"
-note = "No launcher preset yet. 3.00 bpw is released (text-only on TensorFold 376c1fd8d; --vision is engine-blocked). Verified 16 GB command: TF_FLASHNEXT_CHUNK=256 --context 8192 --parallel 1 --no-drafts (16K with TF_FLASHNEXT_CHUNK=128); see receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md."
+status = "covered"
