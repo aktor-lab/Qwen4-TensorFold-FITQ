@@ -1,11 +1,12 @@
-# RTX PRO 6000 Blackwell 96 GB (sm_120): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams.
+# RTX PRO 6000 Blackwell 96 GB (sm_120, 188 SMs): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams.
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
 #
 # Same flags as the README "Quick start" launch "RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2
 # drafter, 128K context, 4 streams". tools/start.sh adds --kv-cache fp8 explicitly (unless overridden).
 #
-# Coverage note: the RTX PRO 6000 serving receipt measured the 4.00 bpw pack plain and with the RadixArk
-# BF16 DFlash2 drafter. The FITQ-6 drafter itself has been measured on DGX Spark only so far.
+# Verified on TensorFold 34263ee0d for 188-SM sm_120: policy=rowcost, skip_ingest=true, plain_streams=9,
+# plain_acc=0.75 (and 9 is also the automatic in-engine default on >112-SM sm_120 cards; 82-SM RTX PRO 4500
+# stays at plain_streams=5, policy=legacy, skip_ingest=false automatically).
 
 name = "rtx-pro-6000"
 title = "RTX PRO 6000 Blackwell 96 GB: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams"
@@ -16,9 +17,10 @@ pack = "Qwen4-35B-A3B-FITQ-4.00bpw"
 drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
 context = 132096
 parallel = 4
-env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "5" }
+env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "9" }
 
-# Real-hardware evidence in this repo (RESULTS.md):
+# Real-hardware evidence in this repo (RESULTS.md and receipts/):
 evidence = [
+  "receipts/rtxpro6000-fitq-rc-34263ee0d-qualify-20261208/README.md: RTX PRO 6000 (sm_120, 188 SMs, stock 600 W / 3,090 MHz) 4.00 bpw + FITQ-6 DFlash2 on 34263ee0d (policy=rowcost, skip_ingest=true, plain_streams=9): df2_c1 code 544.16 / prose 302.42 / conv 406.98 / structured 441.03 tok/s, df2_c8 code 1,535.78 tok/s, 640/640 KL=0 + 512/512 confirm, 6/6 32K/128K retrieval exact, 512/512 c=64 soak",
   "RESULTS.md, 4.00 bpw table, RTX PRO 6000 rows: 4.00 bpw served at 132,096 x 1 and 16,384 x 8 on sm_120, plain and DFlash2, integer token-ID parity 7/7",
 ]
