@@ -19,7 +19,7 @@ tags:
 
 By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
 
-FITQ (trellis) 3.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for 16 GB NVIDIA Blackwell GPUs (`sm_120` RTX 5060 Ti / RTX 5070 Ti), served **text-only** by TensorFold at the pinned commit [`34263ee0`](https://github.com/aktor-lab/TensorFold/commit/34263ee0df731adf1b172e9b8a43bce0558c22b0) (16 GB serve receipt below measured on `376c1fd8d`).
+FITQ (trellis) 3.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for 16 GB NVIDIA Blackwell GPUs (`sm_120` RTX 5060 Ti / RTX 5070 Ti), served **text-only** by TensorFold at the pinned commit [`526fd92a`](https://github.com/aktor-lab/TensorFold/commit/526fd92a0de4b7255b836afa64086a6c57b8e934) (16 GB serve receipt below measured on `376c1fd8d`).
 
 The 16 GB budget tier: **13.15 GiB** (`13.145 GiB`) card-resident text weights + **20.8 GB** host-backed `int8row` PLE, verified on an RTX 5060 Ti 16 GB (`sm_120`, stock clocks) at **92.51 tok/s** (short greedy) and **90.56 tok/s** (6.5K greedy) at `8K` context (`14,578 / 16,311 MiB` VRAM, `1,273 MiB` free), with a `16K` context ceiling (`14,484 / 16,311 MiB` VRAM). Forward KL **0.092133** nats/token vs BF16, **90.04 %** top-1, **99.19 %** top-5, PPL 3.801 vs 3.810 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)).
 
@@ -116,7 +116,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x (-Dsm=120 for RTX 50-series)
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 34263ee0df731adf1b172e9b8a43bce0558c22b0
+git -C TensorFold checkout 526fd92a0de4b7255b836afa64086a6c57b8e934
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
 
@@ -152,12 +152,12 @@ With the server running, open a second terminal in the same working folder:
 ```sh
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-3.00bpw.aktor.json \
-  --engine-version 34263ee0 --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
+  --engine-version 526fd92a --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
 ```
 
 ### Sampling parameters
 
-What the pinned engine (`34263ee0`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`526fd92a`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. Any nonzero value (including `presence_penalty: 1.5`) is refused with HTTP 400.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
