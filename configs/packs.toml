@@ -19,7 +19,11 @@ status = "available"
 files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
 
 [packs."Qwen4-35B-A3B-FITQ-3.50bpw"]
-status = "not-released"
+status = "available"
+files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
+
+[packs."Qwen4-35B-A3B-FITQ-3.00bpw"]
+status = "available"
 files = ["model.fitq", "model.fitq.sha256", "config.json", "tokenizer.json", "chat_template.jinja", "tokenizer_config.json"]
 
 [packs."Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"]

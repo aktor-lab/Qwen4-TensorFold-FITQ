@@ -248,15 +248,28 @@ Matched cold ABBA, exactly 8,192 input IDs, pooled code / prose / structured, ev
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter; on the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target. The released drafter needs its sibling `config.json` beside `drafter.fitq`.
 
+## RTX 5060 Ti 16 GB (`sm_120`, stock clocks) · 3.00 bpw (`df298e22…`, text-only) · TensorFold `376c1fd8`
+
+Verified 16 GB text serve (`13.15 GiB` card-resident trunk + `20.8 GB` host-backed `int8row` PLE, greedy `temperature=0`, `--parallel 1 --no-thinking --prompt-cache-gib 0 --no-drafts`, default `1.0 GiB` reserve). [Receipt](receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md).
+
+| Test | Prompt Tokens | Completion Tokens | Client TTFT (s) | Client Decode (tok/s) | Server Decode (tok/s) | VRAM (`used / total`) |
+|---|---:|---:|---:|---:|---:|---|
+| Short greedy (8K, `TF_FLASHNEXT_CHUNK=256`) | 44 | 107 | 0.0561 | **92.51** | 92.6 | 14,578 / 16,311 MiB (1,273 MiB free) |
+| 6.5K greedy (8K, `TF_FLASHNEXT_CHUNK=256`) | 6,508 | 80 | 1.7733 | **90.56** | 90.6 | 14,578 / 16,311 MiB (1,273 MiB free) |
+| 16K context ceiling (`TF_FLASHNEXT_CHUNK=128`) | — | — | — | PASS (HTTP 200) | — | 14,484 / 16,311 MiB (1,367 MiB free) |
+
+`32K` context and `parallel=4/8` do not fit under the default `1.0 GiB` reserve. `--vision` is engine-blocked on TensorFold `376c1fd8d` (`BadVisionWidth` + missing FITQ vision loader); serve **text-only** today.
+
 ## Quality vs BF16 (`fitq eval`, corpus v1: built-in held-out 6-domain set, 32 × 2048, A8, identical token IDs)
 
 | File | Forward KL mean | Top-1 / top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Size | Receipt |
 |---|---|---|---|---|---|---|
-| 3.50 bpw r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| [3.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw) r4096 (`file df298e22…`, 16 GB text-only) | 0.09213 | 90.04 % / 99.19 % | 86 (0.259 %) | 3.801 vs 3.810 | 35.82 GB | [receipt](receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md) |
+| [3.50 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) r4096 + MTP (`a944210c…`, fitq 42d29304) | 0.05186 | 92.76 % / 99.58 % | 44 | 3.799 vs 3.809 | 37.93 GB | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
 | [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) r4096 + MTP (`file 547bafe7…`) | 0.01922\* | 95.40 % / 99.91 % | 4 (0.024 %) | 3.548 vs 3.549 | 44.17 GB | [receipt](receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
-| 4.00 bpw r4096 (`670a2ce5…`) | 0.03695 | 93.97 % / 99.71 % | 25 | 3.807 vs 3.813 | 40.01 GB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 6.00 bpw r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [receipt](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
+| [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) r4096 (`670a2ce5…`) | 0.03695 | 93.97 % / 99.71 % | 25 | 3.807 vs 3.813 | 40.01 GB | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) r4096 96gb (`file 7f11e5a3…`) | **0.02479** | **95.03 % / 99.87 %** | **8** | 3.808 vs 3.804 | 48.43 GB | [receipt](receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt](receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
 
-*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, and `3.50` rows.*
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, `3.50`, and `3.00` rows.*
 
-Multilingual is the weakest domain at every tier (on corpus v1: KL `0.069` / `0.105` / `0.143` at `6.00` / `4.00` / `3.50` bpw, `3.50` bpw multilingual top-1 `83.6 %`; on the paired 48-doc panel for `5.00` bpw `547bafe7`: KL `0.04755` vs `0.05412` on prior `33846eb9`).
+Multilingual is the weakest domain at every tier (on corpus v1: KL `0.069` / `0.105` / `0.143` / `0.249` at `6.00` / `4.00` / `3.50` / `3.00` bpw, `3.50` bpw multilingual top-1 `83.6 %`, `3.00` bpw `78.0 %`; on the paired 48-doc panel for `5.00` bpw `547bafe7`: KL `0.04755` vs `0.05412` on prior `33846eb9`). Note: `3.00 bpw` is a low-bit 16 GB budget tier below `3.50`/`4.00 bpw`; `fitq eval` measures language transformer weights and excludes host-backed `int8row` PLE and `int8` vision encoder error.

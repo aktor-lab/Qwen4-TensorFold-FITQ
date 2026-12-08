@@ -53,7 +53,7 @@ CARDS = (
     ("4.00 bpw · 1,446 tok/s", "PRO 6000 c=8 code · 0.037 KL"),
     ("DGX Spark · 131.6 tok/s", "4.00 bpw DF2 code · greedy"),
 )
-TIER_PILLS = ("6.00 bpw", "5.00 bpw", "4.00 bpw", "3.50 bpw", "DFLASH2 FITQ-6")
+TIER_PILLS = ("6.00 bpw", "5.00 bpw", "4.00 bpw", "3.50 bpw", "3.00 bpw", "DFLASH2 FITQ-6")
 
 FORBIDDEN = ("Maxrio9", "/home/", "/mnt/")
 
@@ -465,8 +465,8 @@ def render(path: Path) -> None:
     # tier pills
     x = 65.0
     for label in TIER_PILLS:
-        w = pill(cv, x, 494, 44, label, "Bold", 16.0, 1.4, pad=20)
-        x += w + 12
+        w = pill(cv, x, 494, 44, label, "Bold", 16.0, 1.4, pad=13)
+        x += w + 8
     cv.save(path)
 
 

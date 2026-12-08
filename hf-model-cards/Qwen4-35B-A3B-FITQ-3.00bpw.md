@@ -1,0 +1,169 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen4-35B-A3B
+library_name: tensorfold
+pipeline_tag: text-generation
+tags:
+  - fitq
+  - tensorfold
+  - qwen4
+  - moe
+  - dflash2
+  - quantized
+---
+![Qwen4-35B-A3B TensorFold FITQ](preview-banner.png)
+
+# Qwen4-35B-A3B · FITQ 3.00 bpw (TensorFold)
+
+**[Recipes & receipts: aktor-lab/Qwen4-TensorFold-FITQ](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ)** · **[Engine: aktor-lab/TensorFold @ qwen4-fitq](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** · **[All models: huggingface.co/aktor-lab](https://huggingface.co/aktor-lab)**
+
+By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, equal co-authors. Apache-2.0.
+
+FITQ (trellis) 3.00 bpw quantization of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) for 16 GB NVIDIA Blackwell GPUs (`sm_120` RTX 5060 Ti / RTX 5070 Ti), served **text-only** by TensorFold at the pinned commit [`0eb16f75`](https://github.com/aktor-lab/TensorFold/commit/0eb16f752215f218d00e99f0331338bca3db3573) (16 GB serve receipt below measured on `376c1fd8d`).
+
+The 16 GB budget tier: **13.15 GiB** (`13.145 GiB`) card-resident text weights + **20.8 GB** host-backed `int8row` PLE, verified on an RTX 5060 Ti 16 GB (`sm_120`, stock clocks) at **92.51 tok/s** (short greedy) and **90.56 tok/s** (6.5K greedy) at `8K` context (`14,578 / 16,311 MiB` VRAM, `1,273 MiB` free), with a `16K` context ceiling (`14,484 / 16,311 MiB` VRAM). Forward KL **0.092133** nats/token vs BF16, **90.04 %** top-1, **99.19 %** top-5, PPL 3.801 vs 3.810 ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)).
+
+**Best for:** 16 GB Blackwell cards serving a single text stream (`--parallel 1 --no-drafts`, `8K`–`16K` context). If you have 24 GB or more VRAM, prefer [3.50 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) or [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) — multilingual is notably weaker at 3.00 bpw (KL `0.248597`, top-1 `78.04%`).
+
+> **Important disclosures (read before serving):**
+> 1. **Provenance:** `model.fitq` SHA-256 `df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62` (`35.82 GB` / `35,815,336,640` B), `r4096` (every Hadamard input block ≤ 4,096), `13.15 GiB` card-resident trunk + `20.8 GB` host-backed `int8row` PLE.
+> 2. **Eval scope & low-bit tier:** `fitq eval` measures language transformer weights and excludes `int8row` PLE table quantization error and `int8` vision encoder error; `3.00 bpw` is a low-bit 16 GB budget tier below `3.50` / `4.00 bpw`.
+> 3. **Verified 16 GB flags (TensorFold `376c1fd8d`):** `--context 8192 --parallel 1 --no-drafts` with `TF_FLASHNEXT_CHUNK=256`; `16K` ceiling with `TF_FLASHNEXT_CHUNK=128 --context 16384 --parallel 1 --no-drafts`. `parallel=4/8` and `32K` do not fit under the default `1.0 GiB` reserve; `MTP` / speculative drafts are off.
+> 4. **Vision caveat (engine-side, not pack):** although `int8` vision weights are embedded in the pack, `--vision` is currently engine-blocked and untested live on TensorFold `376c1fd8d` (`BadVisionWidth` due to hardcoded `2560` vs Qwen4-35B-A3B's `2048` + missing FITQ vision weight loader) until a follow-up TensorFold vision-loader PR lands. Serve **text-only** today (`image`/`video`/`audio` parts are rejected with HTTP 400).
+
+## Files
+
+| File | Value |
+|---|---|
+| `model.fitq` | 35,815,336,640 B (35.82 GB) |
+| SHA-256 | `df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62` |
+| Payload digest | `weights_sha256` `ad07130bfd367d20646af05d5cfd60818d92c66aa282ae54a32dce8c410638fe` |
+| Pack | `r4096`: every Hadamard input block ≤ 4,096 (83 hyper-connection read-out tensors capped from 8,192 to 4,096), accepted by TensorFold unchanged |
+| Card-resident (text trunk) | 13.15 GiB (`13.145 GiB`) text GPU weights + 20.8 GB (`20,800,471,040` B) host-backed `int8row` PLE + `int8` vision weights embedded |
+| Companion files | `config.json`, `tokenizer.json`, `chat_template.jinja`, `tokenizer_config.json`, `tiktoken.model`, `generation_config.json` |
+| Verification | `fitq verify --write-sha256` PASS across all 33,166 tensors (`33,166` payload hashes verified, `194,287,600` FP16 scales finite, `0` errors) |
+| 16 GB serve gate (`376c1fd8d`) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks): 8K text serve PASS (`14,578 / 16,311 MiB` VRAM, `92.51` / `90.56 tok/s`), 16K context ceiling PASS (`14,484 / 16,311 MiB` VRAM); `--vision` engine-blocked ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)) |
+
+## Accuracy vs BF16
+
+### 3.00 bpw per-domain breakdown
+
+`fitq eval` against the local BF16 checkpoint on the 6-domain held-out set (`32 rows × 2,048 tok = 65,504` predictions, `A8` activation route, BF16 reference). Measures language transformer weights and excludes host-backed `int8row` PLE and `int8` vision encoder error.
+
+| Domain | Tokens | Forward KL (mean) | Top-1 | HC flips (p ≥ 0.90) | dPPL |
+|---|---:|---:|---:|---:|---:|
+| `chat` | 12,282 | 0.090512 | 88.75 % | 0.331 % (16) | +0.63 % |
+| `code` | 12,282 | 0.052636 | 94.64 % | 0.200 % (16) | −0.09 % |
+| `math` | 10,235 | 0.054154 | 93.51 % | 0.176 % (11) | +0.18 % |
+| `multilingual` (weakest domain) | 10,235 | 0.248597 | 78.04 % | 0.986 % (27) | −3.39 % |
+| `structured` | 10,235 | 0.079606 | 89.32 % | 0.141 % (6) | +0.69 % |
+| `tools` | 10,235 | 0.035516 | 95.33 % | 0.140 % (10) | +0.43 % |
+| **Overall** | **65,504** | **0.092133** | **90.04 %** | **0.2589 % (86)** | **−0.23 % (3.801 vs 3.810)** |
+
+### All tiers for comparison
+
+`fitq eval` against the local BF16 checkpoint with identical token IDs on both sides. **Corpus v1**: the FITQ built-in 6-domain held-out set (chat, code, math, multilingual, structured, tools), 32 × 2,048 = 65,504 predictions, A8 activation route. The refreshed 5.00 bpw (`547bafe7`) row marked `*` was evaluated on a separate paired 48-doc panel (see note below).
+
+| Tier | Size | Forward KL | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | Receipt |
+|---|---:|---:|---:|---:|---:|---|---:|---|
+| [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 48.43 GB | 0.02479 | 95.03 % | 99.87 % | 8 (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | [receipt 1](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
+| [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) + MTP | 44.17 GB | 0.01922\* | 95.40 % | 99.91 % | 4 (0.024 %) | 3.548 vs 3.549 | 21.35 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
+| [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| [3.50 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| **3.00 bpw (this repo)** | **35.82 GB** | **0.09213** | **90.04 %** | **99.19 %** | **86 (0.259 %)** | **3.801 vs 3.810** | **13.15 GiB** | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md) |
+
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, `3.50`, and `3.00` rows.*
+
+## 16 GB Speed & Residency (RTX 5060 Ti 16 GB, TensorFold `376c1fd8d`)
+
+Physical NVIDIA GeForce RTX 5060 Ti 16 GB (`16,311 MiB`, `sm_120`, stock clocks), greedy (`temperature=0`), `--parallel 1 --no-thinking --prompt-cache-gib 0 --no-drafts`, default `1.0 GiB` reserve ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)):
+
+| Test | Prompt Tokens | Completion Tokens | Client TTFT (s) | Client Decode (tok/s) | Server Decode (tok/s) | VRAM (`used / total`) |
+|---|---:|---:|---:|---:|---:|---|
+| Short greedy (8K, `CHUNK=256`) | 44 | 107 | 0.0561 | **92.51** | 92.6 | 14,578 / 16,311 MiB (1,273 MiB free) |
+| 6.5K greedy (8K, `CHUNK=256`) | 6,508 | 80 | 1.7733 | **90.56** | 90.6 | 14,578 / 16,311 MiB (1,273 MiB free) |
+| 16K context ceiling (`CHUNK=128`) | — | — | — | PASS (HTTP 200) | — | 14,484 / 16,311 MiB (1,367 MiB free) |
+
+- Warm startup: `19.8 s` at `8K` (`21.53 s` at `16K`), with the `20.8 GB` host-backed `int8row` PLE table mapped onto the card in `463 ms`.
+- `32K` context and `parallel=4/8` do not fit on 16 GB under the default `1.0 GiB` reserve.
+
+## Which file for which card
+
+| Memory | Pick | Why |
+|---|---|---|
+| **96 GB** (RTX PRO 6000 Blackwell) | [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) for quality, [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) for peak speed; + [FITQ-6 drafter](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | Both fit 128K context with tens of GB to spare |
+| **128 GB unified** (DGX Spark GB10) | [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) or [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) + FITQ-6 drafter | Every tier fits at 128K |
+| **32 GB** (RTX 5090, RTX PRO 4500) | [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) + FITQ-6 drafter | 21.35 GiB card-resident; served on physical RTX 5090 |
+| **24 GB** | [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) or [3.50 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) | 3.50 bpw is 15.12 GiB card-resident (admitted with `--card-cap 24`) |
+| **16 GB** (RTX 5060 Ti, RTX 5070 Ti) | **3.00 bpw (this repo)**, text-only, `--parallel 1 --no-drafts` | 13.15 GiB card-resident; verified on RTX 5060 Ti 16 GB at 8K (`TF_FLASHNEXT_CHUNK=256`, `92.51` / `90.56 tok/s`) and 16K (`TF_FLASHNEXT_CHUNK=128`); `--vision` engine-blocked on `376c1fd8d` |
+
+## Companion files (required)
+
+TensorFold loads a model **folder**, not a bare `.fitq` file. Keep `model.fitq`, `config.json`, **`tokenizer.json`**, **`chat_template.jinja`**, **`tokenizer_config.json`**, `tiktoken.model` and `generation_config.json` together. Without `tokenizer.json` the server refuses the folder (`UnsupportedModel`). Verify with `sha256sum -c` against the `.sha256` file shipped in the repo.
+
+## Quick start
+
+Everything below lives side by side in one working folder: the `TensorFold` checkout, the recipe repo (`Qwen4-TensorFold-FITQ`), `xgrammar` and the weights folder. Run every command from that folder.
+
+Prerequisites on `PATH`: `zig` 0.17.0, `uv` (for `aktor-verify`) and the `hf` command from the `huggingface_hub` CLI (for example `pip install -U "huggingface_hub[cli]"`).
+
+```sh
+mkdir qwen4-fitq && cd qwen4-fitq
+
+# 0. Zig 0.17.0, if you don't have it
+curl -LO https://ziglang.org/download/0.17.0/zig-$(uname -m)-linux-0.17.0.tar.xz
+tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-linux-0.17.0:$PATH"
+
+# 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x (-Dsm=120 for RTX 50-series)
+git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
+git -C TensorFold checkout 0eb16f752215f218d00e99f0331338bca3db3573
+git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
+(cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
+
+# Grammar library for structured output and forced tool calls (without it they return HTTP 400)
+git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+(cd TensorFold && zig build grammar -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -Dxgrammar="$PWD/../xgrammar" -p out)
+
+# 2. Weights
+hf download aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw --local-dir Qwen4-35B-A3B-FITQ-3.00bpw
+```
+
+Verified 16 GB launch commands (text-only OpenAI-compatible server on `127.0.0.1:8000`; do NOT pass `--vision` on `376c1fd8d`):
+
+```sh
+# 16 GB — 8K context (verified on RTX 5060 Ti 16 GB: 14,578 / 16,311 MiB VRAM, 92.51 / 90.56 tok/s)
+TF_FLASHNEXT_CHUNK=256 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.00bpw --backend cuda --context 8192 --parallel 1 --no-thinking --prompt-cache-gib 0 --no-update-check --no-drafts --host 127.0.0.1 --port 8000
+
+# 16 GB — 16K context ceiling (verified on RTX 5060 Ti 16 GB: 14,484 / 16,311 MiB VRAM)
+TF_FLASHNEXT_CHUNK=128 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.00bpw --backend cuda --context 16384 --parallel 1 --no-thinking --prompt-cache-gib 0 --no-update-check --no-drafts --host 127.0.0.1 --port 8000
+```
+
+Hosts with `< 48 GiB` system RAM (e.g. 32 GB): prefix the command with `TF_FLASHNEXT_PLE_HOLD=mapped` so the `20.8 GB` host-backed PLE n-gram table is read from the page cache instead of copied into anonymous RAM.
+
+### Verify your setup (`aktor-verify`)
+
+With the server running, open a second terminal in the same working folder:
+
+```sh
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+  --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-3.00bpw.aktor.json \
+  --engine-version 0eb16f75 --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
+```
+
+### Sampling parameters
+
+What the pinned engine (`0eb16f75`) takes on the Linux CUDA backend, read from its source:
+
+- **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. Any nonzero value (including `presence_penalty: 1.5`) is refused with HTTP 400.
+- **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
+- **`repetition_penalty`:** the chat and completion routes do not read it, so it has no effect.
+- **Fields you leave out** take their defaults from `generation_config.json`; send `temperature: 0` for greedy.
+
+## Credits & license
+
+**Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** are equal co-authors of these quantizations, recipes, receipts and the TensorFold Qwen4 FITQ engine work.
+
+- License: **Apache-2.0**. Base model: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+- FITQ format and converter by Morrowmake, https://github.com/Morrowmake/fitq
+- Engine: [TensorFold](https://github.com/ashhart/TensorFold) (Apache-2.0). FITQ support in the engine builds on Morrowmake's FITQ patch series (see the NOTICE file in the recipes repo). The Qwen4 work on top, the branch [`aktor-lab/TensorFold@qwen4-fitq`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), is by **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**, credited equally.
+- Full receipts, raw JSON and harness scripts: [github.com/aktor-lab/Qwen4-TensorFold-FITQ](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ).

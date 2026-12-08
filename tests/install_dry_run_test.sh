@@ -76,16 +76,17 @@ else
   fail "5 --engine-bin with the flag: WARNING line, both flags in the start hint"; sed 's/^/    /' "$TMP/5.txt" | tail -5
 fi
 
-# 6. Released pack status: 6.00, 5.00, 4.00 bpw and drafter available; 3.50 bpw not-released; dgx-spark-quality works.
+# 6. Released pack status: 6.00, 5.00, 4.00, 3.50, 3.00 bpw and drafter available; dgx-spark-quality works.
 HELPER="$ROOT_DIR/tools/fitq_presets.py"
 if python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-6.00bpw | grep -q "PACK_STATUS=available" \
   && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-5.00bpw | grep -q "PACK_STATUS=available" \
   && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-4.00bpw | grep -q "PACK_STATUS=available" \
+  && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-3.50bpw | grep -q "PACK_STATUS=available" \
+  && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-3.00bpw | grep -q "PACK_STATUS=available" \
   && python3 "$HELPER" pack Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw | grep -q "PACK_STATUS=available" \
-  && python3 "$HELPER" pack Qwen4-35B-A3B-FITQ-3.50bpw | grep -q "PACK_STATUS=not-released" \
   && "$INSTALL" --dry-run --preset dgx-spark-quality --ignore-card-check --skip-weights --skip-aktor-verify --no-grammar --engine-dir "$TMP/worktree" >"$TMP/6.txt" 2>&1 \
   && grep -q "Pack:       aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw (available)" "$TMP/6.txt"; then
-  pass "6 released packs (6.00/5.00/4.00/drafter) available, 3.50 not-released, dgx-spark-quality dry-run OK"
+  pass "6 released packs (6.00/5.00/4.00/3.50/3.00/drafter) available, dgx-spark-quality dry-run OK"
 else
   fail "6 released packs status and dgx-spark-quality dry-run"; sed 's/^/    /' "$TMP/6.txt" 2>/dev/null | tail -5
 fi

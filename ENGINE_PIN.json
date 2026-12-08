@@ -67,7 +67,17 @@
       "sha256": "b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba",
       "weights_sha256": "a944210c315f319dabe068d7b6d80094049fdb3068baeb55ed62b91841467df0",
       "kl_vs_bf16": 0.05186, "top1": 0.9276, "top5": 0.9958, "hc_flips": 44,
-      "receipts": ["Internal run"]
+      "receipts": ["receipts/gb10-n6-fitq-3p50-42d29304-20261204"]
+    },
+    {
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw",
+      "file": "model.fitq",
+      "bytes": 35815336640,
+      "sha256": "df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62",
+      "weights_sha256": "ad07130bfd367d20646af05d5cfd60818d92c66aa282ae54a32dce8c410638fe",
+      "kl_vs_bf16": 0.092133, "top1": 0.9004, "top5": 0.9919, "hc_flips": 86,
+      "kl_eval_note": "6-domain held-out fitq eval (32x2048 = 65,504 predictions, A8 activation route); measures transformer weights and excludes host-backed 20.8 GB int8row PLE and int8 vision encoder error. Low-bit 16 GB budget tier below 3.50/4.00 bpw; text-only on TensorFold 376c1fd8d (--vision engine-blocked until follow-up PR).",
+      "receipts": ["receipts/fitq-3p00-df298e22-16gb-serve-20261208"]
     },
     {
       "hf_repo": "aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw",

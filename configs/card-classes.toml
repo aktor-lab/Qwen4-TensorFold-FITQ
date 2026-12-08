@@ -29,11 +29,11 @@ label = "24 GB Blackwell card"
 compute_cap = "12.0"
 min_vram_mib = 22000
 status = "pending"
-note = "No real-hardware receipt or launcher preset yet. 4.00 bpw is released; 3.50 bpw is not released."
+note = "No real-hardware receipt or launcher preset yet. Both 4.00 bpw and 3.50 bpw are released."
 
 [classes.16gb]
 label = "16 GB Blackwell card (RTX 5060 Ti, RTX 5070 Ti)"
 compute_cap = "12.0"
 min_vram_mib = 0
 status = "pending"
-note = "No real-hardware receipt and no documented command yet."
+note = "No launcher preset yet. 3.00 bpw is released (text-only on TensorFold 376c1fd8d; --vision is engine-blocked). Verified 16 GB command: TF_FLASHNEXT_CHUNK=256 --context 8192 --parallel 1 --no-drafts (16K with TF_FLASHNEXT_CHUNK=128); see receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md."

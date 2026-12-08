@@ -18,4 +18,4 @@ Detection rules (compute capability and VRAM from `nvidia-smi`) and coverage. Co
 
 ## Pack download status (`packs.toml`)
 
-Which Hugging Face repos can be downloaded today and which companion files each pack folder needs. Repo, size and SHA-256 come from [`../ENGINE_PIN.json`](../ENGINE_PIN.json). Today 6.00, 5.00 and 4.00 bpw and the FITQ-6 DFlash2 drafter are available; 3.50 bpw is not released.
+Which Hugging Face repos can be downloaded today and which companion files each pack folder needs. Repo, size and SHA-256 come from [`../ENGINE_PIN.json`](../ENGINE_PIN.json). Today 6.00, 5.00, 4.00, 3.50 and 3.00 bpw and the FITQ-6 DFlash2 drafter are available.

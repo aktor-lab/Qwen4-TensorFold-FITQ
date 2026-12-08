@@ -14,7 +14,6 @@ tags:
 ![Qwen4-35B-A3B TensorFold FITQ](preview-banner.png)
 
 # Qwen4-35B-A3B · FITQ 3.50 bpw (TensorFold)
-> **Not released yet.** This pack's Hugging Face repo is not public yet; the download line below works only after the release.
 
 **[Recipes & receipts: aktor-lab/Qwen4-TensorFold-FITQ](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ)** · **[Engine: aktor-lab/TensorFold @ qwen4-fitq](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** · **[All models: huggingface.co/aktor-lab](https://huggingface.co/aktor-lab)**
 
@@ -45,14 +44,15 @@ The compact tier for 24 GB cards: forward KL **0.05186** nats/token vs BF16, **9
 
 | Tier | Size | Forward KL | Top-1 | Top-5 | HC flips (p ≥ 0.9) | PPL FITQ vs BF16 | Card-resident | Receipt |
 |---|---:|---:|---:|---:|---:|---|---:|---|
-| 6.00 bpw | 48.43 GB | 0.02479 | 95.03 % | 99.87 % | 8 (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | [receipt 1](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
+| [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 48.43 GB | 0.02479 | 95.03 % | 99.87 % | 8 (0.024 %) | 3.808 vs 3.804 | 25.30 GiB | [receipt 1](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md), [receipt 2](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-6p00-r4096-20261205/README.md) |
 | [5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) + MTP | 44.17 GB | 0.01922\* | 95.40 % | 99.91 % | 4 (0.024 %) | 3.548 vs 3.549 | 21.35 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
-| 4.00 bpw | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
+| [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | **3.50 bpw + MTP** | **37.93 GB** | **0.05186** | **92.76 %** | **99.58 %** | **44 (0.133 %)** | **3.799 vs 3.809** | **15.12 GiB** | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| [3.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw) (16 GB text-only) | 35.82 GB | 0.09213 | 90.04 % | 99.19 % | 86 (0.259 %) | 3.801 vs 3.810 | 13.15 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md) |
 
-*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, and `3.50` rows.*
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, `3.50`, and `3.00` rows.*
 
-Multilingual is the weakest domain at every tier (on corpus v1: KL 0.069 / 0.105 / 0.143 at 6.00 / 4.00 / 3.50 bpw, 3.50 bpw multilingual top-1 83.6 %; on the paired 48-doc panel for 5.00 bpw `547bafe7`: KL 0.04755 vs 0.05412 on prior `33846eb9`). Perplexity stays within ±0.3 % of BF16 for every tier.
+Multilingual is the weakest domain at every tier (on corpus v1: KL 0.069 / 0.105 / 0.143 / 0.249 at 6.00 / 4.00 / 3.50 / 3.00 bpw, 3.50 bpw multilingual top-1 83.6 %, 3.00 bpw 78.0 %; on the paired 48-doc panel for 5.00 bpw `547bafe7`: KL 0.04755 vs 0.05412 on prior `33846eb9`). Perplexity stays within ±0.3 % of BF16 for every tier. Note: `3.00 bpw` is a low-bit 16 GB budget tier served **text-only** on TensorFold `376c1fd8d` (`--vision` is engine-blocked until a follow-up PR).
 
 ## Speed
 
@@ -99,7 +99,8 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 | **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw** for quality, **4.00 bpw** for peak speed; + FITQ-6 drafter | 6.00 bpw: 25.30 GiB card-resident, admitted with `--card-cap 96`. 4.00 bpw: measured 242.4 tok/s c=1 and 363.3 tok/s c=8 |
 | **128 GB unified** (DGX Spark GB10) | **4.00 bpw + FITQ-6 drafter** (75.2 tok/s c=1) or **6.00 bpw** for quality | Every tier fits at 128K; decode is bandwidth-bound, so fewer bits decode faster |
 | **32 GB** (RTX 5090, RTX PRO 4500) | **[5.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw)** + FITQ-6 drafter | Admitted with `--card-cap 32` at 21.35 GiB card-resident |
-| **24 GB** | **3.50 bpw** (or 4.00 bpw) | 3.50 bpw admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
+| **24 GB** | **3.50 bpw** (or [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)) | 3.50 bpw admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded) |
+| **16 GB** (RTX 5060 Ti, RTX 5070 Ti) | **[3.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw)** (text-only, `--parallel 1 --no-drafts`) | 13.15 GiB card-resident; verified on RTX 5060 Ti 16 GB at 8K (`TF_FLASHNEXT_CHUNK=256`, `92.51` / `90.56 tok/s`) and 16K (`TF_FLASHNEXT_CHUNK=128`); `--vision` engine-blocked on `376c1fd8d` |
 
 The 32 GB and 24 GB rows rest on TensorFold's admission check and the device footprint measured on larger cards; they have not yet been served on a physical 32 GB or 24 GB card.
 

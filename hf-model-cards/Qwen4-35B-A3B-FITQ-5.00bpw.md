@@ -64,16 +64,17 @@ Paired `fitq eval-compare` of this `model.fitq` (`547bafe7…`) against the prio
 
 Over all six domains (`32,005` scored tokens): pooled forward KL **`0.019215`** (vs `0.022604` on prior `33846eb9`, **`-14.99 %`**, 95% CI `[-20.41%, -9.18%]`, Wilcoxon `W=310.0, p=0.00378`, `34/48` improved), macro forward KL `0.022373` (`-17.63 %`), top-1 agreement **95.40 %** (`+0.51 pp`), top-5 **99.91 %** (`+0.03 pp`), high-confidence flips (p ≥ 0.9) **4 (0.024 %)** (down from 10 / 0.061 %, `-60 %`), perplexity **3.5483** vs **3.5488** for BF16 (`-0.014 %`).
 
-Other tiers for comparison (`6.00`, `4.00`, and `3.50` bpw on the earlier single-pack corpus v1 panel; `5.00` bpw `547bafe7` on the paired 48-doc panel):
+Other tiers for comparison (`6.00`, `4.00`, `3.50`, and `3.00` bpw on the earlier single-pack corpus v1 panel; `5.00` bpw `547bafe7` on the paired 48-doc panel):
 
 | Tier | Size | Forward KL | Top-1 | Top-5 | Card-resident | Receipt |
 |---|---:|---:|---:|---:|---:|---|
 | [6.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 48.43 GB | 0.02479 | 95.03 % | 99.87 % | 25.30 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md) |
 | **5.00 bpw (this repo)** | **44.17 GB** | **0.01922\*** | **95.40 %** | **99.91 %** | **21.35 GiB** | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
 | [4.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 17.05 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
-| 3.50 bpw (not released) | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 15.12 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| [3.50 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 15.12 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| [3.00 bpw](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw) (16 GB text-only) | 35.82 GB | 0.09213 | 90.04 % | 99.19 % | 13.15 GiB | [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md) |
 
-*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, and `3.50` rows.*
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, `3.50`, and `3.00` rows. `3.00 bpw` is a low-bit 16 GB budget tier served **text-only** on TensorFold `376c1fd8d` (`--vision` is engine-blocked until a follow-up PR).*
 
 ## Speed on DGX Spark GB10 (`sm_121a`), previous pin TensorFold `ff17165d` (prior `33846eb9` pack + pinned `DFlash2-FITQ-6.00bpw`), per workload
 

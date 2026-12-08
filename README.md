@@ -28,14 +28,15 @@ Headline numbers:
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw) | 6.00 | 48.43 GB | `7f11e5a3af95a1c2c2de1c0e350dd1f471f0d9ed28ef0325f27245d9a6e80c01` | Max quality: 96 GB cards, DGX Spark; 32 GB cards at the short windows below |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw) | 5.00 | 44.17 GB | `547bafe7a4d1104b020cd1391afa3641352a9fcb81c9441ff85cd4de6db8095f` | 32 GB cards |
 | [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) | 4.00 | 40.01 GB | `4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a` | Speed: RTX PRO 6000, DGX Spark, 24 GB cards |
-| `aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw` (not released) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | not released; 24 GB cards use 4.00 bpw |
-| [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for every tier above |
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw) | 3.50 | 37.93 GB | `b82032efdfbb195ee48647ccc03bdf4b3c00f684dea5819f9f9fe09b99805aba` | 24 GB cards; fastest plain decode on DGX Spark |
+| [`aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw) | 3.00 | 35.82 GB | `df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62` | 16 GB cards (RTX 5060 Ti / 5070 Ti), text-only (`--parallel 1 --no-drafts`, `--vision` engine-blocked on `376c1fd8d`) |
+| [`aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw) | 6.00 | 455.7 MB | `drafter.fitq` `47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2` | Speculative drafter for 6.00–3.50 bpw (off on 16 GB / 3.00 bpw) |
 
 The pinned engine loads a pack straight from a plain Hugging Face download, without the optional `fitq_stats.json` ([receipt](receipts/fitq-optional-stats-gb10-n2-20261205/README.md)).
 
-The 6.00, 5.00 and 4.00 bpw packs and the FITQ-6 drafter are released. The 3.50 bpw pack is not released; its SHA-256 value above is what a release would carry.
+All five FITQ tiers (`6.00`, `5.00`, `4.00`, `3.50`, and `3.00 bpw`) and the FITQ-6 drafter are released.
 
-All four targets are `r4096` packs: every Hadamard input block is at most 4,096 wide, so TensorFold's admission check accepts them unchanged. "File size" counts the `.fitq` file bytes (10⁹ B). The large on-disk size relative to the bpw comes from the int8 vision tower, the int8 embedding and the host-side PLE n-gram tables. Only the text trunk is GPU-resident (see the card-resident column below).
+All five targets are `r4096` packs: every Hadamard input block is at most 4,096 wide, so TensorFold's admission check accepts them unchanged. "File size" counts the `.fitq` file bytes (10⁹ B). The large on-disk size relative to the bpw comes from the int8 vision tower, the int8 embedding and the host-side PLE n-gram tables. Only the text trunk is GPU-resident (see the card-resident column below).
 
 The drafter is our own FITQ t6 quantization of the `RadixArk/Qwen4-35B-A3B-Dflash2` BF16 drafter (its publisher states no licence) (47 t6 linears + 34 exact tensors, no calibration data). See [receipt](receipts/gb10-n2-dflash2-fitq-6bpw-self-quant-20261204/README.md).
 
@@ -49,13 +50,15 @@ The drafter is our own FITQ t6 quantization of the `RadixArk/Qwen4-35B-A3B-Dflas
 | **5.00 bpw** r4096 + MTP | 44.17 GB | 0.01922\* | 95.40 % | 99.91 % | 4 (0.024 %) | 3.548 vs 3.549 | 21.35 GiB | packed4 | [receipt](receipts/fitq-5p00-547bafe7-refresh-20261208/README.md) |
 | **4.00 bpw** r4096 | 40.01 GB | 0.03695 | 93.97 % | 99.71 % | 25 (0.075 %) | 3.807 vs 3.813 | 17.05 GiB | included | [receipt](receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md) |
 | **3.50 bpw** r4096 + MTP | 37.93 GB | 0.05186 | 92.76 % | 99.58 % | 44 (0.133 %) | 3.799 vs 3.809 | 15.12 GiB | kept | [receipt](receipts/gb10-n6-fitq-3p50-42d29304-20261204/README.md) |
+| **3.00 bpw** r4096 (16 GB text-only) | 35.82 GB | 0.09213 | 90.04 % | 99.19 % | 86 (0.259 %) | 3.801 vs 3.810 | 13.15 GiB | off on 16 GB | [receipt](receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md) |
 
-*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, and `3.50` rows.*
+*\*`547bafe7` was measured on a paired 48-doc (32,005-token) panel where it beat prior `5.00 bpw` `33846eb9` by `-14.99%` (`0.02260 -> 0.01922`, `10 -> 4` HC flips) — not directly comparable to the earlier single-pack corpus v1 panel used for the `6.00`, `4.00`, `3.50`, and `3.00` rows.*
 
 - On corpus v1, prior 5.00 bpw (`33846eb9`, KL `0.03065`) cut mean KL by about 17 % against 4.00 bpw and 6.00 bpw cut it by 33 % with a third of the high-confidence flips; the refreshed 5.00 bpw (`547bafe7`) cuts paired forward KL a further **-14.99 %** (`0.02260 -> 0.01922`) and HC flips by **-60 %** (`10 -> 4`) vs `33846eb9`.
-- **Multilingual is the weakest domain at every tier.** On corpus v1, KL is 0.069 at 6.00, 0.105 at 4.00 and **0.143 at 3.50 bpw (top-1 83.6 %)**; on the paired 48-doc panel for 5.00 bpw, `547bafe7` lowers multilingual KL from `0.05412` (`33846eb9`) to **`0.04755`** (`-12.15%`).
+- **Multilingual is the weakest domain at every tier.** On corpus v1, KL is 0.069 at 6.00, 0.105 at 4.00, **0.143 at 3.50 bpw (top-1 83.6 %)**, and **0.249 at 3.00 bpw (top-1 78.0 %)**; on the paired 48-doc panel for 5.00 bpw, `547bafe7` lowers multilingual KL from `0.05412` (`33846eb9`) to **`0.04755`** (`-12.15%`).
 - Perplexity stays within ±0.3 % of BF16 for all tiers. BF16 reference PPL differs slightly between hosts (3.804–3.813 on corpus v1) because of a PyTorch fallback kernel on some hosts; compare KL and top-k, which are scored within each run.
-- `weights_sha256` (FITQ payload digest): 6.00 `020ee0c7…`, 5.00 `cd7c85d6…`, 4.00 `670a2ce5…`, 3.50 `a944210c…`.
+- `weights_sha256` (FITQ payload digest): 6.00 `020ee0c7…`, 5.00 `cd7c85d6…`, 4.00 `670a2ce5…`, 3.50 `a944210c…`, 3.00 `ad07130b…`.
+- **3.00 bpw (16 GB budget tier) disclosures:** `fitq eval` measures language transformer weights and excludes host-backed `20.8 GB` `int8row` PLE table quantization error and `int8` vision encoder error; `3.00 bpw` is a low-bit 16 GB budget tier below `3.50`/`4.00 bpw`. Although `int8` vision weights are embedded in the pack, `--vision` is currently engine-blocked (`BadVisionWidth` + missing FITQ vision loader) on TensorFold `376c1fd8d` until a follow-up PR lands; serve **text-only** today.
 - The built-in MTP heads (4.00, 5.00, 3.50) serve exactly but are slower than plain decode on this engine (internal runs), so use the DFlash2 drafter instead.
 
 ## Speed
@@ -139,6 +142,13 @@ Stock `600 W / 3,090 MHz` clocks (`stock: true`), greedy (`T=0`), `--context 819
 | DFlash2 | **242.4 / 191.6 / 205.0** | 310.4 / 302.3 / 295.4 | 355.9 / 338.0 / 335.1 | **232.8 / 195.5 / 229.0** | 26.0 GB / 27.2 GB |
 
 128K prefill runs at 11,722 tok/s (11.2 s TTFT). DFlash2 output matches plain greedy token-for-token (7/7 integer-ID parity).
+
+### RTX 5060 Ti 16 GB (`sm_120`, stock clocks), 3.00 bpw (text-only), TensorFold `376c1fd8` ([receipt](receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md))
+
+Verified 16 GB text serve (`13.15 GiB` card-resident trunk + `20.8 GB` host-backed `int8row` PLE, `--parallel 1 --no-thinking --prompt-cache-gib 0 --no-drafts`, default `1.0 GiB` reserve):
+
+- **8K context (`TF_FLASHNEXT_CHUNK=256`):** `14,578 / 16,311 MiB` VRAM (`1,273 MiB` free), `19.8 s` warm start. Short greedy (`44` in / `107` out): TTFT `0.0561 s`, **`92.51 tok/s`** client (`92.6` server). 6.5K greedy (`6,508` in / `80` out): TTFT `1.7733 s`, **`90.56 tok/s`** client (`90.6` server).
+- **16K context ceiling (`TF_FLASHNEXT_CHUNK=128`):** PASS (`14,484 / 16,311 MiB` VRAM, `21.53 s` startup). `32K` and `parallel=4/8` do not fit under the default `1.0 GiB` reserve; `--vision` is engine-blocked on `376c1fd8d` (serve text-only).
 
 ### RTX 5090 32 GB (`sm_120`), 5.00 bpw (prior `33846eb9`), TensorFold `dd2cfe0a` ([receipt](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md))
 
@@ -256,9 +266,10 @@ The 6.00 bpw pack did not load at 8 slots × 16K on the RTX PRO 4500 (the engine
 | **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw + FITQ-6 drafter** for quality; **4.00 bpw + drafter** for peak batched throughput and lower VRAM footprint | On `0eb16f75` (stock `600 W / 3,090 MHz`), 4.00 bpw reaches 457.5 tok/s c=1 code (DFlash2), 1,445.9 tok/s c=8 code (DFlash2), 232.8 tok/s c=1 plain, 1,224.7 tok/s c=8 plain, 22,192 tok/s 4K prefill, and 1,114.3 tok/s `c=64` soak (17.05 GiB card-resident); on previous pin `376c1fd8`, 6.00 bpw reaches 298.8 tok/s c=1 code (DFlash2), 1,111.5 tok/s c=16 plain (prose) / 1,100.8 (code), and 1,086.1 tok/s c=8 plain (code) (25.30 GiB card-resident). Either fits 128K context with tens of GB to spare |
 | **128 GB unified** (DGX Spark GB10, 121 GiB usable) | **6.00 bpw + FITQ-6 drafter** for quality; **4.00 bpw + drafter** for speed (131.6 tok/s code DF2 on `0eb16f75`) | Every tier fits at 128K. Decode is bandwidth-bound, so fewer bits decode faster (`0eb16f75` 4.00 bpw: 58.5 tok/s plain / 131.6 tok/s code DF2 at `2,200 MHz` GPU clock limit) |
 | **32 GB** (RTX 5090, RTX PRO 4500) | **5.00 bpw + FITQ-6 drafter**; 4.00 bpw + drafter for more KV headroom; 6.00 bpw at the explicit context limits below | 5.00 bpw is admitted with `--card-cap 32` at 21.35 GiB card-resident, leaving room for KV. 6.00 bpw (25.30 GiB card-resident) leaves little KV headroom on 32 GB: **RTX 5090** runs it with the drafter at a 147,456-token window; **RTX PRO 4500** runs it at an 8,192-token window, one request at a time, without the drafter. The 6.00 bpw shape of 8 slots × 16K did not load on the RTX PRO 4500 |
-| **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) is admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded on device, 17.41 GiB with the drafter). Note the weaker multilingual domain |
+| **24 GB** | **4.00 bpw** or **3.50 bpw** | 3.50 bpw is admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded on device, 17.41 GiB with the drafter). Note the weaker multilingual domain |
+| **16 GB** (RTX 5060 Ti, RTX 5070 Ti) | **3.00 bpw** (text-only, `--parallel 1 --no-drafts`) | 13.15 GiB card-resident + 20.8 GB host-backed `int8row` PLE. Verified on a physical RTX 5060 Ti 16 GB at 8K (`TF_FLASHNEXT_CHUNK=256`, `92.51` / `90.56 tok/s`) and 16K (`TF_FLASHNEXT_CHUNK=128`); `32K` and `parallel=4/8` do not fit, and `--vision` is engine-blocked on `376c1fd8d` ([receipt](receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)) |
 
-5.00 bpw has been served on a physical RTX 5090 32 GB ([receipt](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md)), and 6.00 bpw on a physical RTX 5090 ([receipt](receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206/README.md)) and a physical RTX PRO 4500 ([receipt](receipts/rtxpro4500-cell6-speed-20261206/README.md)). The other 32 GB and 24 GB entries are based on TensorFold's admission check and on the device footprint measured on larger cards.
+5.00 bpw has been served on a physical RTX 5090 32 GB ([receipt](receipts/rtx5090-fitq-5p00-dd2cfe0a-20261205/README.md)), 6.00 bpw on a physical RTX 5090 ([receipt](receipts/rtx5090-fitq-6p00-0892d1ae-cell3-20261206/README.md)) and a physical RTX PRO 4500 ([receipt](receipts/rtxpro4500-cell6-speed-20261206/README.md)), and 3.00 bpw on a physical RTX 5060 Ti 16 GB ([receipt](receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)). The remaining 32 GB and 24 GB entries are based on TensorFold's admission check and on the device footprint measured on larger cards.
 
 ### Companion files (required)
 
@@ -310,8 +321,7 @@ Presets ship in [`configs/presets/`](configs/presets/):
 All presets run with 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching ON, and thinking ON by default (pass `--bench` to `tools/start.sh` for cold benchmark runs with `--no-thinking --prompt-cache-gib 0`).
 
 - On the RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), `4.00 bpw` with the FITQ-6 DFlash2 drafter is verified on the active pin `0eb16f75` (`24/24` / `640/640` exact parity `KL=0`, `23/24` cold ABBA cells strictly `above`, `0` `below`), and both `4.00 bpw` and `6.00 bpw` were verified on previous pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
-- **No preset yet:** 32 GB cards (RTX 5090, RTX PRO 4500), 24 GB cards and 16 GB cards. Use the manual launch lines in Quick start below (6.00, 5.00 and 4.00 bpw are released).
-- **Not released:** 3.50 bpw ([`configs/packs.toml`](configs/packs.toml)). With your own copy of any pack, pass `--model <folder>` to `scripts/install.sh` or `tools/start.sh`.
+- **No preset yet:** 32 GB cards (RTX 5090, RTX PRO 4500), 24 GB cards and 16 GB cards. Use the manual launch lines in Quick start below (all five tiers — 6.00, 5.00, 4.00, 3.50 and 3.00 bpw — are released; see [`configs/packs.toml`](configs/packs.toml)). With your own copy of any pack, pass `--model <folder>` to `scripts/install.sh` or `tools/start.sh`.
 
 ## Quick start
 
@@ -343,6 +353,8 @@ git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgramma
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --local-dir Qwen4-35B-A3B-FITQ-4.00bpw   # RTX PRO 6000 / DGX Spark / 24 GB
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw --local-dir Qwen4-35B-A3B-FITQ-5.00bpw   # 32 GB cards
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-FITQ-6.00bpw   # max quality: RTX PRO 6000 / DGX Spark / RTX 5090 / RTX PRO 4500 (limits below)
+hf download aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw --local-dir Qwen4-35B-A3B-FITQ-3.50bpw   # 24 GB cards
+hf download aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw --local-dir Qwen4-35B-A3B-FITQ-3.00bpw   # 16 GB cards (text-only on 376c1fd8d)
 hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
 ```
 
@@ -366,6 +378,9 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-nati
 
 # RTX PRO 4500 (32 GB): 6.00 bpw, 8,192-token window, one request at a time, no drafter
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
+
+# 16 GB (RTX 5060 Ti / 5070 Ti): 3.00 bpw, text-only, 8K context (use TF_FLASHNEXT_CHUNK=128 --context 16384 for 16K ceiling)
+TF_FLASHNEXT_CHUNK=256 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.00bpw --backend cuda --context 8192 --parallel 1 --no-thinking --prompt-cache-gib 0 --no-update-check --no-drafts --host 127.0.0.1 --port 8000
 ```
 
 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching, and thinking are ON across all presets and Quick Start launches above. Historical benchmark receipts ran cold with `--no-thinking --prompt-cache-gib 0` (or `./tools/start.sh --bench`); append those flags for cold benchmark runs. On DGX Spark (`sm_121`), `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` keeps DFlash2 active through `c=8` (`+23.94%` primary mean at `4K` context); on RTX PRO 6000 (`sm_120`), keep `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` pending `sm_120` verification.
@@ -481,7 +496,7 @@ Sample card (from a Basalt run on an RTX 5090, to show the layout).
 - [`RESULTS.md`](RESULTS.md): consolidated result tables.
 - [`receipts/`](receipts/): per-item server receipts with raw JSON, harness scripts and logs.
 - [`ENGINE_PIN.json`](ENGINE_PIN.json): pinned engine commit, the `xgrammar` tag and commit for the grammar library, and artifact digests. Its binary SHA-256 values identify the binaries the release gates ran; they are not a check for your own build. Engine builds are not bit-reproducible (the binary embeds build paths), so a fresh build's binary hash will not match the pin's hash; check the source commit instead, then run the token check or aktor-verify.
-- [`hf-model-cards/`](hf-model-cards/): the Hugging Face model cards for the five `aktor-lab` repos.
+- [`hf-model-cards/`](hf-model-cards/): the Hugging Face model cards for the six `aktor-lab` repos.
 - [`assets/`](assets/): preview banner (rendered by [`scripts/render_preview_banner.py`](scripts/render_preview_banner.py)) and the vendored OFL Space Grotesk fonts.
 - [`configs/`](configs/): per-card launch presets ([`presets/`](configs/presets/)), card classes and pack download status.
 - [`scripts/install.sh`](scripts/install.sh), [`tools/start.sh`](tools/start.sh), [`tools/verify.sh`](tools/verify.sh): installer, launcher and benchmark step. [`tools/token_check.py`](tools/token_check.py): greedy token-ID comparison between two runs of a server.

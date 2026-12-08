@@ -1,0 +1,35 @@
+{
+  "aktor_manifest": 1,
+  "recipe": "Qwen4-TensorFold-FITQ 3.00 bpw",
+  "recipe_commit": "da82ab3e",
+  "tool_version": ">=0.1.5,<0.2",
+  "model": "Qwen4-35B-A3B",
+  "model_aliases": [
+    "qwen4-fitq-3p0",
+    "Qwen4-35B-A3B-FITQ-3.00",
+    "Qwen4-35B-A3B",
+    "Qwen4-35B-A3B-FITQ-3.00bpw",
+    "Qwen4-35B-A3B-fitq-3p0-r4096",
+    "Qwen4-35B-A3B-fitq-3p0",
+    "Qwen4-35B-A3B-fitq-3p00-r4096",
+    "Qwen4-35B-A3B-fitq-3p00"
+  ],
+  "engine": {
+    "name": "TensorFold",
+    "version": "0eb16f75"
+  },
+  "quant": {
+    "name": "FITQ",
+    "bpw": 3.0
+  },
+  "weights_sha256": "df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62",
+  "thinking": "off",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "variants": [],
+  "expected": [],
+  "reference": []
+}
