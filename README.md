@@ -1,6 +1,6 @@
 ![Qwen4-35B-A3B TensorFold FITQ](assets/preview-banner.png)
 
-*Banner figures (greedy `T=0`, lossless): `306.2 tok/s` = RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), `4.00 bpw` + FITQ-6 DFlash2 `code` c=1 (`376c1fd8`); `1,101 tok/s` = RTX PRO 6000 (stock `600 W / 3,090 MHz`), `6.00 bpw` plain `code` c=16 (`376c1fd8`, `1,100.8` code / `1,111.5` prose, `0.025` KL vs BF16); `1,313 tok/s` = RTX PRO 6000 (stock `600 W / 3,090 MHz`), `4.00 bpw` plain `code` c=16 (`376c1fd8`, `1,312.6`, `0.037` KL vs BF16); `90.8 tok/s` = DGX Spark GB10 (`2,200 MHz` GPU clock limit, `nvidia-smi -lgc 300,2200`), `5.00 bpw` + FITQ-6 DFlash2 `code` c=1 (`dd2cfe0a`).*
+*Banner figures (greedy `T=0`, lossless): `509.5 tok/s` = RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), `4.00 bpw` + FITQ-6 DFlash2 `code` c=1 (`ff17165d`); `1,101 tok/s` = RTX PRO 6000 (stock `600 W / 3,090 MHz`), `6.00 bpw` plain `code` c=16 (`376c1fd8`, `1,100.8` code / `1,111.5` prose, `0.025` KL vs BF16); `1,627 tok/s` = RTX PRO 6000 (stock `600 W / 3,090 MHz`), `4.00 bpw` + FITQ-6 DFlash2 `code` c=8 (`ff17165d`, `1,627.4`, `0.037` KL vs BF16); `96.4 tok/s` = DGX Spark GB10 (`2,200 MHz` GPU clock limit, `nvidia-smi -lgc 300,2200`, not stock clocks), `5.00 bpw` (`33846eb9`) + FITQ-6 DFlash2 `code` c=1 (`ff17165d`).*
 
 # Qwen4-35B-A3B · FITQ on TensorFold
 
@@ -11,15 +11,15 @@ By **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz
 | | |
 |---|---|
 | **Recipes (this repo)** | [`aktor-lab/Qwen4-TensorFold-FITQ`](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ) |
-| **Engine** | [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), branch `qwen4-fitq` @ [`376c1fd8`](https://github.com/aktor-lab/TensorFold/commit/376c1fd8d36224edcb0d0465d6f608fb21c42d81) (pin in [`ENGINE_PIN.json`](ENGINE_PIN.json)) |
+| **Engine** | [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq), branch `qwen4-fitq` @ [`ff17165d`](https://github.com/aktor-lab/TensorFold/commit/ff17165dc2829e69693213fa4d0cb9b84dcba0fa) (pin in [`ENGINE_PIN.json`](ENGINE_PIN.json)) |
 | **Weights** | [`huggingface.co/aktor-lab`](https://huggingface.co/aktor-lab) |
 | **Receipts** | [`RESULTS.md`](RESULTS.md) and [`receipts/`](receipts/): every number below links back to a server receipt. All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. |
 
 Headline numbers:
 
 - **6.00 bpw is near-lossless:** forward KL **0.02479** nats/token vs BF16, **95.03 %** top-1, only **8** high-confidence flips in 65,504 predictions, PPL 3.808 vs 3.804.
-- **RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`):** on `376c1fd8`, 4.00 bpw reaches **306.2 tok/s** single-stream on code with FITQ-6 DFlash2, **1,312.6 tok/s** aggregate at c=16 plain (code), and **1,005.9 tok/s** mean in `c=64` soak (`512/512`), with 4K/32K TTFT cut **-38.3% / -38.7%** (`333 -> 205 ms` / `2,717 -> 1,665 ms`) and 128K retrieval in **6.5 s**; 6.00 bpw reaches **298.8 tok/s** single-stream on code with FITQ-6 DFlash2, **1,111.5 tok/s** (prose) / **1,100.8 tok/s** (code) at c=16 plain, and **1,086.1 tok/s** at c=8 plain (code) (`0/1,940` parity mismatches across both tiers).
-- **DGX Spark (GB10, `2,200 MHz` GPU clock limit via `nvidia-smi -lgc 300,2200`, not stock clocks):** on `376c1fd8` (`39.61 GB` 4.00 bpw `out-r4096` pack `60d1a7fe…` + pinned `DFlash2-FITQ-6.00bpw` `47406efe…`), plain c=8 reaches **250.5 / 295.8 / 323.5 / 301.9 tok/s** (`+69..117%`), DF2 c=8 reaches **246.7 / 247.9 / 309.9 / 300.5 tok/s** (`+69..104%`), `c=32` soak averages **247.3 tok/s** (`128/128`), and ~4K/~32K TTFT drops **-32.6% / -32.7%** (`0/34,464` exact parity); on pinned weights, 5.00 bpw + FITQ-6 DFlash2 decodes at **90.8 tok/s** single-stream on code (`dd2cfe0a`).
+- **RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`, greedy `T=0`, lossless):** on `ff17165d`, 4.00 bpw reaches **509.5 tok/s** single-stream on code with FITQ-6 DFlash2 (`prose 264.5 / code 509.5 / conv 387.2 / structured 411.8`, `+40.01%` primary mean vs `376c1fd8`), **1,331.6 tok/s** primary mean / **1,627.4 tok/s** code at `c=8` DF2 (`+27.52%`), **220.8 tok/s** plain `c=1` (`+16.10%`), **1,214.5 tok/s** plain `c=8` (`+10.39%`), and **1,011.5 tok/s** mean in `c=64` soak (`512/512`), with `6/6` `32K/128K` retrieval exact (`128K` in `6.5 s`) and `24/24` / `640/640` exact greedy parity (`KL=0.0`); on previous pin `376c1fd8`, 6.00 bpw reaches **298.8 tok/s** single-stream on code with FITQ-6 DFlash2, **1,111.5 tok/s** (prose) / **1,100.8 tok/s** (code) at `c=16` plain, and **1,086.1 tok/s** at `c=8` plain (code).
+- **DGX Spark (GB10, `sm_121a`, `2,200 MHz` GPU clock limit via `nvidia-smi -lgc 300,2200`, not stock clocks, greedy `T=0`, lossless):** on `ff17165d` (`5.00 bpw` `33846eb9` + pinned `DFlash2-FITQ-6.00bpw` `47406efe`), DF2 `c=1` reaches **70.0 / 96.4 / 66.1 / 157.4 tok/s** (`prose / code / conv / structured`, warm-A2 `+20.46%` / raw `+70.79%`), DF2 `c=8` reaches **261.6 tok/s** primary mean / **284.2 tok/s** code (warm-A2 `+9.61%`), plain `c=1` reaches **50.3 tok/s** (`+3.57%`), and plain `c=8` reaches **135.1 tok/s** (`+2.51%`) with `16/16` bit-exact ABBA cells (`0/16` below), `24/24` / `640/640` Stage 1 exact parity on `4.00 bpw`, `4/4` retrieval exact, and `48/48` `c=8` soak clean. Historical `376c1fd8` `4.00 bpw` `out-r4096` (`60d1a7fe…`) and `dd2cfe0a` / `0892d1ae` rows are preserved below.
 
 ## Models
 
@@ -62,7 +62,30 @@ The drafter is our own FITQ t6 quantization of the `RadixArk/Qwen4-35B-A3B-Dflas
 
 All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured. Greedy, FP8 KV, prompt cache off, calibrated 8K prompts, 400 output tokens unless noted. Cells are **code / prose / structured**. "DFlash2" in the first two tables uses the RadixArk BF16 drafter; the FITQ-6 drafter table follows.
 
-### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw & 6.00 bpw, TensorFold `376c1fd8` ([receipt](receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md))
+### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw, TensorFold `ff17165d` ([receipt](receipts/rtxpro6000-fitq-rc-ff17165dc-qualify-20261208/README.md))
+
+Stock `600 W / 3,090 MHz` clocks (`stock: true`), greedy (`T=0`), `--context 8192 --parallel 8 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts, pinned `4.00 bpw` (`4067a980…`) and FITQ-6 DFlash2 drafter (`47406efe…`). Stream decode tok/s (mean of `B1`/`B2` arms in cold nonce-seeded ABBA vs `376c1fd8`, `24/24` / `640/640` exact greedy parity `KL=0.0`, `24/24` cells strictly `above`). Cells are **prose / code / conv / structured**.
+
+| Mode | c=1 | c=4 | c=8 |
+|---|---|---|---|
+| Plain | 220.7 / 220.9 / 221.0 / 220.9 (`220.8` primary mean, `+16.10%`) | 705.4 / 716.3 / 707.3 / 710.5 (`709.7` primary mean, `+14.76%`) | 1,210.1 / 1,215.1 / 1,218.4 / 1,204.5 (`1,214.5` primary mean, `+10.39%`) |
+| FITQ-6 DFlash2 | 264.5 / **509.5** / 387.2 / 411.8 (`+40.01%` primary mean) | 651.8 / **1,016.7** / 750.3 / 920.6 (`+19.70%` primary mean) | 1,112.8 / **1,627.4** / 1,254.5 / 1,429.4 (`1,331.6` primary mean, `+27.52%`) |
+
+- **Prefill TTFT (`c=1 plain`, `4.00` bpw):** neutral vs `376c1fd8` (`4K` `205.17 -> 204.10 ms` `-0.52%`, `32K` `1,651.05 -> 1,654.73 ms` `+0.22%`, exact IDs PASS).
+- **Retrieval & Soak (`4.00` bpw):** `32K`/`128K` retrieval **`6/6` exact** (`128K` in `6.5 s`); `c=64` soak **`512/512`** (`1,011.49 tok/s` mean, `0` errors, `0` graph failures).
+
+### DGX Spark GB10 (`sm_121a`), 5.00 bpw (`33846eb9…`), TensorFold `ff17165d` ([receipt](receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md))
+
+`2,200 MHz` GPU clock limit (`nvidia-smi -lgc 300,2200`, max SM `3,003 MHz`, not stock clocks), greedy (`T=0`), `5.00 bpw` (`33846eb9…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`). Cold nonce-seeded ABBA vs `376c1fd8` (`16/16` cells bit-exact, `0/16` below; Stage 1 exact parity `24/24` / `640/640` `KL=0.0` on `4.00 bpw` `4067a980…`). Cells are **prose / code / conv / structured**. Warm-`A2` deltas are listed alongside raw ABBA because `A1` on `df2` was the first NVMe read of the `44.17 GB` pack into OS page cache.
+
+| Mode | c=1 | c=8 |
+|---|---|---|
+| Plain (default MTP) | 52.1 / 48.9 / 49.9 / 57.4 (`50.3` primary mean, `+3.57%`) | 142.3 / 131.1 / 132.1 / 129.8 (`135.1` primary mean, `+2.51%`) |
+| FITQ-6 DFlash2 | 70.0 / **96.4** / 66.1 / 157.4 (warm-A2 `+20.46%` / raw `+70.79%`) | 243.7 / **284.2** / 256.9 / 414.1 (`261.6` primary mean, warm-A2 `+9.61%`) |
+
+- **Retrieval & Soak:** `4/4` factual retrieval exact (`df2 == plain`); `48/48` `c=8` soak clean (`0` errors).
+
+### RTX PRO 6000 Blackwell Workstation 96 GB (`sm_120`), 4.00 bpw & 6.00 bpw, previous pin TensorFold `376c1fd8` ([receipt](receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md))
 
 Stock `600 W / 3,090 MHz` clocks (`stock: true`), greedy (`T=0`), `--context 8192 --parallel 64 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts, pinned `4.00 bpw` (`4067a980…`), `6.00 bpw` (`7f11e5a3…`), and FITQ-6 DFlash2 drafter (`47406efe…`). Stream decode tok/s (mean of `B1`/`B2` arms in interleaved ABBA vs `b17dea4a`, `0/1,940` token-ID mismatches across `139,008` tokens, `KL=0.0`). Cells are **prose / code / conv / structured**.
 
@@ -157,11 +180,18 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter (same 47 t6 linears, same payload size). On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target, which is within noise. The drafter uses 0.28 GiB of FITQ weights plus 0.19 GiB of scratch, against 0.51 GiB of BF16 weights; acceptance is unchanged and the gain comes from shorter drafter rounds.
 
-**Serving recipe (both cards):** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `376c1fd8`, falling back to plain decode automatically at 5 or more active streams).
+**Serving recipe (both cards):** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `ff17165d`, falling back to plain decode automatically at 5 or more active streams).
 
 ## Release gate
 
-### Active pin `376c1fd8` (B11 HC fusion + MoE `u1` inline rotations + fused `.qwen4_moe` router on `251bf834`)
+### Active pin `ff17165d` (dual-arch release qualify vs `376c1fd8`)
+
+| Card | Tier | Result | Clocks | Receipt |
+|---|---|---|---|---|
+| RTX PRO 6000 Blackwell 96 GB (`sm_120`) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` tok exact (`KL=0`), `24/24` cold ABBA cells strictly `above` (`df2_c1` `+40.01%` `code 509.5`, `df2_c8` `+27.52%` `code 1,627.4`, `plain_c1` `+16.10%` `220.8`, `plain_c8` `+10.39%` `1,214.5`), `4K`/`32K` TTFT neutral (`-0.52% / +0.22%`), `6/6` `32K`/`128K` retrieval exact, `512/512` `c=64` soak (`1,011.49 tok/s`, `0` errors), `0` spills across `476` kernel entries | stock `600 W / 3,090 MHz` | [receipt](receipts/rtxpro6000-fitq-rc-ff17165dc-qualify-20261208/README.md) |
+| DGX Spark GB10 (`sm_121a`) | Stage 1 `4.00 bpw` (`4067a980…`); Stages 2–4 `5.00 bpw` (`33846eb9…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `24/24` / `640/640` Stage 1 exact (`KL=0`, `0` errors on default MTP & DF2), `16/16` ABBA cells bit-exact / `0/16` below (`df2_c1` warm-A2 `+20.46%` / raw `+70.79%` `code 96.4`, `df2_c8` warm-A2 `+9.61%` `code 284.2`, `plain_c1` `+3.57%` `50.3`, `plain_c8` `+2.51%` `135.1`), `4/4` retrieval exact, `48/48` `c=8` soak clean, `0` spills across `108` `flashnext_hc.cu` kernels | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 300,2200`, not stock clocks) | [receipt](receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md) |
+
+### Previous pin `376c1fd8` (B11 HC fusion + MoE `u1` inline rotations + fused `.qwen4_moe` router on `251bf834`)
 
 | Card | Tier | Result | Clocks | Receipt |
 |---|---|---|---|---|
@@ -202,7 +232,7 @@ The 6.00 bpw pack did not load at 8 slots × 16K on the RTX PRO 4500 (the engine
 
 | Memory | Pick | Why |
 |---|---|---|
-| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw + FITQ-6 drafter** for quality; **4.00 bpw + drafter** for peak batched throughput and lower VRAM footprint | On `376c1fd8` (stock `600 W / 3,090 MHz`), 4.00 bpw reaches 306.2 tok/s c=1 code (DFlash2), 1,312.6 tok/s c=16 plain (code), 1,005.9 tok/s `c=64` soak, and cuts 4K/32K TTFT by -38.3% / -38.7% (17.05 GiB card-resident); 6.00 bpw reaches 298.8 tok/s c=1 code (DFlash2), 1,111.5 tok/s c=16 plain (prose) / 1,100.8 (code), and 1,086.1 tok/s c=8 plain (code) (25.30 GiB card-resident). Either fits 128K context with tens of GB to spare |
+| **96 GB** (RTX PRO 6000 Blackwell) | **6.00 bpw + FITQ-6 drafter** for quality; **4.00 bpw + drafter** for peak batched throughput and lower VRAM footprint | On `ff17165d` (stock `600 W / 3,090 MHz`), 4.00 bpw reaches 509.5 tok/s c=1 code (DFlash2), 1,627.4 tok/s c=8 code (DFlash2), 220.8 tok/s c=1 plain, 1,214.5 tok/s c=8 plain, and 1,011.5 tok/s `c=64` soak (17.05 GiB card-resident); on previous pin `376c1fd8`, 6.00 bpw reaches 298.8 tok/s c=1 code (DFlash2), 1,111.5 tok/s c=16 plain (prose) / 1,100.8 (code), and 1,086.1 tok/s c=8 plain (code) (25.30 GiB card-resident). Either fits 128K context with tens of GB to spare |
 | **128 GB unified** (DGX Spark GB10, 121 GiB usable) | **6.00 bpw + FITQ-6 drafter** for quality; **4.00 bpw + drafter** for speed (75.2 tok/s) | Every tier fits at 128K. Decode is bandwidth-bound, so fewer bits decode faster (3.50 → 6.00 bpw: 57.0 → 49.5 tok/s plain) |
 | **32 GB** (RTX 5090, RTX PRO 4500) | **5.00 bpw + FITQ-6 drafter**; 4.00 bpw + drafter for more KV headroom; 6.00 bpw at the explicit context limits below | 5.00 bpw is admitted with `--card-cap 32` at 21.35 GiB card-resident, leaving room for KV. 6.00 bpw (25.30 GiB card-resident) leaves little KV headroom on 32 GB: **RTX 5090** runs it with the drafter at a 147,456-token window; **RTX PRO 4500** runs it at an 8,192-token window, one request at a time, without the drafter. The 6.00 bpw shape of 8 slots × 16K did not load on the RTX PRO 4500 |
 | **24 GB** | **4.00 bpw** (released) | 3.50 bpw (not released) is admitted with `--card-cap 24` at 15.12 GiB card-resident (16.69 GiB loaded on device, 17.41 GiB with the drafter). Note the weaker multilingual domain |
@@ -233,16 +263,16 @@ git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorF
 
 - Checks the machine first and lists everything that is missing in one go: Linux, an `sm_120` or `sm_121` GPU (`nvidia-smi`), CUDA 13.x `nvcc`, Zig 0.17.0, `git`, Python 3.11+, free disk space and the Hugging Face CLI. Without `--nvcc` it looks for `nvcc` in `$CUDA_HOME/bin`, `/usr/local/cuda/bin` and `/usr/local/cuda-13*/bin` before `PATH`, and refuses a CUDA below 13 with a message naming `--nvcc`.
 - Never uses `sudo` and changes no system settings. If Zig 0.17.0 is missing it downloads the official release tarball (SHA-256 checked) into `./engine/toolchain`. If the Hugging Face CLI is missing it installs it into `./.venv`. CUDA and the NVIDIA driver need administrator rights, so the script only tells you what to install.
-- Fetches TensorFold at exactly the commit in [`ENGINE_PIN.json`](ENGINE_PIN.json) (`376c1fd8`), checks the checked-out commit and builds it with the build line for your card from the manual steps below (a full `scripts/install.sh` run took about 7 to 8 minutes on DGX Spark). Builds are not byte-reproducible (the binary embeds build paths), so the installer never compares your build with the binary SHA-256 values in `ENGINE_PIN.json`: those identify the binaries the release gates ran. It checks the source commit, and you check the result by running it (token check or `tools/verify.sh`, below). `--engine-bin <path>` uses an existing `tensorfold-native` instead; its source commit cannot be checked, so it needs `--allow-unpinned-engine`.
+- Fetches TensorFold at exactly the commit in [`ENGINE_PIN.json`](ENGINE_PIN.json) (`ff17165d`), checks the checked-out commit and builds it with the build line for your card from the manual steps below (a full `scripts/install.sh` run took about 7 to 8 minutes on DGX Spark). Builds are not byte-reproducible (the binary embeds build paths), so the installer never compares your build with the binary SHA-256 values in `ENGINE_PIN.json`: those identify the binaries the release gates ran. It checks the source commit, and you check the result by running it (token check or `tools/verify.sh`, below). `--engine-bin <path>` uses an existing `tensorfold-native` instead; its source commit cannot be checked, so it needs `--allow-unpinned-engine`.
 - Builds the grammar library `libtfgrammar.so` beside the engine (`out/native/lib`) with TensorFold's own `zig build grammar` step, from `xgrammar` `v0.2.8` cloned with its submodules into `./engine/toolchain/xgrammar-v0.2.8` (its commit is checked against `ENGINE_PIN.json`). It needs nothing beyond `git` and Zig. **Without this library, structured output (`response_format` `json_object` or `json_schema`, `guided_*`) and tool calls with `tool_choice` `"required"` or a named function are refused with HTTP 400; plain chat works.** `--no-grammar` skips it, and the installer then says at the end what does not work; `--xgrammar <dir>` builds from your own checkout of that tag. With `--engine-bin`, the installer only checks that the library sits in the binary's `../lib` (or beside it) and warns if it does not.
 - Downloads the preset's pack and the FITQ-6 DFlash2 drafter with their companion files into `./weights/<pack>/` and checks `model.fitq` / `drafter.fitq` against the SHA-256 in `ENGINE_PIN.json`. It also reads the source-file list from the pack's FITQ header, downloads every listed file and checks each one against the size and SHA-256 in that header, because TensorFold refuses a folder in which one is missing or differs. Files already on disk are verified and reused, never downloaded again. Hugging Face requests and downloads are retried three times with backoff, and a failure prints the real error.
-- A plain Hugging Face download is enough: the pinned `376c1fd8` loads a pack without the optional `fitq_stats.json`, so the installer skips it when absent from the repo.
+- A plain Hugging Face download is enough: the pinned `ff17165d` loads a pack without the optional `fitq_stats.json`, so the installer skips it when absent from the repo.
 - Installs the benchmark tool [`aktor-verify`](https://github.com/aktor-lab/aktor-verify) at the tested version `0.1.6` into `./.venv`, after checking the wheel against its pinned SHA-256. `--skip-aktor-verify` installs everything else without it.
 - Paths are yours to choose: `--engine-dir`, `--weights-dir`, `--model`, `--venv`, `--nvcc`, `--zig` (or the `FITQ_*` environment variables in `--help`). `--dry-run` prints every step without doing it.
 
 **`tools/start.sh`** picks the preset for the detected card (or `--preset <name>`), checks the engine binary and the pack folders, and runs `tensorfold-native serve` with the preset's flags. Default serving keeps thinking ON, prefix caching ON, and passes `--kv-cache fp8` explicitly (8-bit FP8 KV cache is active across all presets; override after `--`, for example `-- --kv-cache bf16`). Pass `--bench` to append `--no-thinking --prompt-cache-gib 0` for cold benchmark runs matching the receipts. Only the paths come from your machine; if a `--model` folder has a different name than its pack, `--name <pack name>` is added so the served model id stays the pack name. Flags after `--` are appended and printed as additions. `--dry-run` prints the command, `--list-presets` shows what is covered. If `libtfgrammar.so` is not in the engine binary's `../lib`, beside it or on `LD_LIBRARY_PATH`, `start.sh` warns that structured output and forced tool calls will return HTTP 400. It starts a binary that `scripts/install.sh` built from the pinned commit; any other binary needs `--allow-unpinned-engine`. On hosts with `< 48 GiB` total RAM, `tools/start.sh` automatically sets `TF_FLASHNEXT_PLE_HOLD=mapped` (unless `TF_FLASHNEXT_PLE_HOLD` is already set in the environment; set `TF_FLASHNEXT_PLE_HOLD=anon` to override) to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts.
 
-**`tools/verify.sh`** runs the installed `aktor-verify` against the running server with this repo's manifest for the preset's pack (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`), the pinned engine version (`376c1fd8`) and the `model.fitq` the server loaded. Before the benchmark it sends one structured-output request (`response_format` `json_schema`) and prints `Structured output OK` with the reply; if the server refuses it or the reply does not match the schema (usually a missing `libtfgrammar.so`), it stops with exit code 2 and does not run `aktor-verify`. It writes `./aktor-receipt-<date>-<id>/receipt.json` (SHA-256 sealed) and `receipt.png`, fully local. Use the same `--preset`, `--port` and `--model` as for `start.sh`.
+**`tools/verify.sh`** runs the installed `aktor-verify` against the running server with this repo's manifest for the preset's pack (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`), the pinned engine version (`ff17165d`) and the `model.fitq` the server loaded. Before the benchmark it sends one structured-output request (`response_format` `json_schema`) and prints `Structured output OK` with the reply; if the server refuses it or the reply does not match the schema (usually a missing `libtfgrammar.so`), it stops with exit code 2 and does not run `aktor-verify`. It writes `./aktor-receipt-<date>-<id>/receipt.json` (SHA-256 sealed) and `receipt.png`, fully local. Use the same `--preset`, `--port` and `--model` as for `start.sh`.
 
 **Token check (`tools/token_check.py`)** checks your build and launch: it sends six fixed prompts at temperature 0 and compares the integer token IDs of two runs. Serve the manual launch command for your card, run `python3 tools/token_check.py --label documented --out documented.json`, stop it, start `./tools/start.sh`, then run `python3 tools/token_check.py --label preset --reference documented.json --out preset.json`. It must end with `"pass": true` (6/6 prompts equal).
 
@@ -258,7 +288,7 @@ Presets ship in [`configs/presets/`](configs/presets/):
 
 All presets run with 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching ON, and thinking ON by default (pass `--bench` to `tools/start.sh` for cold benchmark runs with `--no-thinking --prompt-cache-gib 0`).
 
-- On the RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), both `4.00 bpw` and `6.00 bpw` with the FITQ-6 DFlash2 drafter are verified on the active pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
+- On the RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), `4.00 bpw` with the FITQ-6 DFlash2 drafter is verified on the active pin `ff17165d` (`24/24` / `640/640` exact parity `KL=0`, `24/24` cold ABBA cells strictly `above`), and both `4.00 bpw` and `6.00 bpw` were verified on previous pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
 - **No preset yet:** 32 GB cards (RTX 5090, RTX PRO 4500), 24 GB cards and 16 GB cards. Use the manual launch lines in Quick start below (6.00, 5.00 and 4.00 bpw are released).
 - **Not released:** 3.50 bpw ([`configs/packs.toml`](configs/packs.toml)). With your own copy of any pack, pass `--model <folder>` to `scripts/install.sh` or `tools/start.sh`.
 
@@ -278,7 +308,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Run the build line for your card.
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 376c1fd8d36224edcb0d0465d6f608fb21c42d81
+git -C TensorFold checkout ff17165dc2829e69693213fa4d0cb9b84dcba0fa
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out)   # DGX Spark (GB10)
@@ -320,7 +350,7 @@ Hosts with little system RAM (`< 48 GiB`, e.g. 32 GB): `tools/start.sh` automati
 
 ### Sampling parameters
 
-What the pinned engine (`376c1fd8`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`ff17165d`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
@@ -390,17 +420,17 @@ With the server running, open a second terminal in the same working folder. One 
 # 4.00 bpw
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json \
-  --engine-version 376c1fd8 --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
+  --engine-version ff17165d --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
 
 # 5.00 bpw
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-5.00bpw.aktor.json \
-  --engine-version 376c1fd8 --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
+  --engine-version ff17165d --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
 
 # 6.00 bpw
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-6.00bpw.aktor.json \
-  --engine-version 376c1fd8 --weights Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq --yes
+  --engine-version ff17165d --weights Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq --yes
 ```
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM (peak system memory on DGX Spark), 8 sanity checks and the weights check: `--weights` takes the path to the `model.fitq` file the server loaded, hashes it and says `verified` when it matches the Models table above (`declared` otherwise). The manifests send `enable_thinking: false`. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Expected ranges and reference values exist only in the 4.00 bpw manifest, for DGX Spark (GB10); an RTX card and the other tiers have none yet, so there the run reports its numbers without a range check. A 5.00 bpw run prints no expected range yet. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
@@ -412,7 +442,8 @@ Sample card (from a Basalt run on an RTX 5090, to show the layout).
 ## Engine notes
 
 - The receipts above were measured on TensorFold `e8d655b3` (internal runs) and on `dd2cfe0a` (drafter A/B rows and the [5.00 bpw strict-parity run](receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)). `dd2cfe0a` is `e8d655b3` plus DFlash2 verify-graph buckets; it reproduced all 192 parity requests (15,360 greedy integer token IDs) of its parent on both GB10 hosts.
-- The active pin `376c1fd8` (`376c1fd8d36224edcb0d0465d6f608fb21c42d81`) stacks B11 (`c=1` HC fusion + MoE `u1` inline rotations + fused `.qwen4_moe` router) on `251bf834`. Both `sm_120` (RTX PRO 6000, stock `600 W / 3,090 MHz`, `4.00` & `6.00` bpw) and `sm_121a` (DGX Spark GB10, `2,200 MHz` GPU clock limit, `4.00` bpw `out-r4096` + `DFlash2-FITQ-6.00bpw`) passed exact greedy parity with `0` mismatches, `0` new `ptxas -v` spills, and `0` graph failures; see [Release gate](#release-gate).
+- The active pin `ff17165d` (`ff17165dc2829e69693213fa4d0cb9b84dcba0fa`) is dual-arch release-qualified on RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`, `4.00` bpw + pinned `DFlash2-FITQ-6.00bpw`) and DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 300,2200`, not stock clocks; Stage 1 `4.00` bpw + Stages 2–4 `5.00` bpw `33846eb9` + pinned `DFlash2-FITQ-6.00bpw`), passing exact greedy parity with `0` mismatches, `0` spills in static `ptxas -v` audits, and `0` graph failures; see [Release gate](#release-gate).
+- The previous pin `376c1fd8` (`376c1fd8d36224edcb0d0465d6f608fb21c42d81`) stacks B11 (`c=1` HC fusion + MoE `u1` inline rotations + fused `.qwen4_moe` router) on `251bf834`. Both `sm_120` (RTX PRO 6000, stock `600 W / 3,090 MHz`, `4.00` & `6.00` bpw) and `sm_121a` (DGX Spark GB10, `2,200 MHz` GPU clock limit, `4.00` bpw `out-r4096` + `DFlash2-FITQ-6.00bpw`) passed exact greedy parity with `0` mismatches, `0` new `ptxas -v` spills, and `0` graph failures; see [Release gate](#release-gate).
 - The previous pin `251bf834` (`251bf834c841c1e06e90e930e3c2c1438dc12add`) stacks B10 (64-lane `round_streams`/`attn_lanes`/`PleLanes` + `vm10MaxRows=64`, VRAM-fitted multi-stream prefill chunk up to `8192`, DFlash2 default `plain_streams=5`) and B8 (48 KiB `promptCompact direct_w3` prefill on 99 KiB Blackwell GPUs) on `b17dea4a`. Both `sm_120` and `sm_121a` passed exact greedy parity with `0` mismatches, `0` new `ptxas -v` spills, and `0` graph failures.
 - The previous pin `b17dea4a` (`b17dea4a8c864fee67eb439b9e57243137a7bea6`) stacks two optimizations on `0892d1ae`: B5 batched GDN 64-lane `LanesP` staging (`b9b3ce2b`) and B6 `qmmf` `sm_120` narrow8/half32 retiling, grouped shared gate+up, and side-stream HC inject overlap (`b17dea4a`). Both `sm_120` and `sm_121a` passed exact greedy parity with `0` mismatches and `0` graph failures.
 - The previous pin `0892d1ae` is the `qwen4-fitq` branch head `eac0408d` plus two commits, `15cae87e` and `0892d1ae`, the QSA parity fix. Its 400-token strict panels are preserved under [Release gate](#release-gate).

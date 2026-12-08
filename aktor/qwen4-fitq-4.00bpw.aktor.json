@@ -16,7 +16,7 @@
   ],
   "engine": {
     "name": "TensorFold",
-    "version": "376c1fd8"
+    "version": "ff17165d"
   },
   "quant": {
     "name": "FITQ",

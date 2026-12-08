@@ -65,7 +65,7 @@ All DGX Spark runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`). RTX 509
 | Plain | 149.6 / 148.7 / 148.5 | 296.8 / 295.9 / 296.4 | **361.8 / 362.7 / 363.3** | 144.7 / 144.8 / 144.6 | 22.2 GB / 25.8 GB |
 | DFlash2 | **242.4 / 191.6 / 205.0** | 310.4 / 302.3 / 295.4 | 355.9 / 338.0 / 335.1 | **232.8 / 195.5 / 229.0** | 26.0 GB / 27.2 GB |
 
-For RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) speeds on `376c1fd8` (`4.00 bpw` and `6.00 bpw`), see the [RTX PRO 6000 qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md).
+For RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`) speeds on the active pin `ff17165d` (`4.00 bpw` `DF2 c=1 code` **509.5 tok/s**, `DF2 c=8 code` **1,627.4 tok/s**, `plain c=1` **220.8 tok/s**, `plain c=8` **1,214.5 tok/s**), see the [RTX PRO 6000 `ff17165d` qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-rc-ff17165dc-qualify-20261208/README.md) (and [previous pin `376c1fd8` receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md) for `6.00 bpw`). For DGX Spark GB10 (`sm_121a`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 300,2200`, not stock clocks) on `ff17165d` (`5.00 bpw` `33846eb9` `DF2 c=1 code` **96.4 tok/s**, `DF2 c=8 code` **284.2 tok/s**), see the [GB10 `ff17165d` qualify receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md).
 
 ### DGX Spark GB10, 121 GiB unified (`sm_121`)
 
@@ -90,7 +90,7 @@ Matched cold A1→B1→B2→A2 runs, exactly 8,192 input IDs, pooled over code /
 
 † Measured with an earlier, independently produced t6 build of the same RadixArk drafter. On the 4.00 bpw target the two t6 builds measured +7.62 % and +7.76 % on the same host, binary and target.
 
-**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `376c1fd8`). DFlash2 output is bit-identical to plain greedy decode on every tier.
+**Serving recipe:** DFlash2 on for 1–4 concurrent streams, drafts off at 5+ streams (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5` is the built-in default on `ff17165d`). DFlash2 output is bit-identical to plain greedy decode on every tier.
 
 ## Which file for which card
 
@@ -124,7 +124,7 @@ mkdir qwen4-fitq && cd qwen4-fitq
 # Engine (pinned): Zig 0.17.0 + CUDA 13.x; -Dsm=120 for RTX PRO 6000 / RTX 50-series, -Dsm=121 for DGX Spark
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 376c1fd8d36224edcb0d0465d6f608fb21c42d81
+git -C TensorFold checkout ff17165dc2829e69693213fa4d0cb9b84dcba0fa
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
 
@@ -147,7 +147,7 @@ Add `--no-thinking` to disable the reasoning preamble. For throughput serving at
 
 ### Sampling parameters
 
-What the pinned engine (`376c1fd8`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`ff17165d`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.

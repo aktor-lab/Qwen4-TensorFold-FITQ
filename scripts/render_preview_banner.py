@@ -11,16 +11,16 @@ packages, no network). Text is set in the vendored OFL Space Grotesk
 (`assets/fonts/`), registered with fontconfig at render time.
 
 Every number on the card is copied from a verified lossless greedy (T=0) receipt in `receipts/`:
-  - 306.2 tok/s : 4.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), FITQ-6 DFlash2 c=1 code (306.21 tok/s), TensorFold 376c1fd8
-                  (receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md)
+  - 509.5 tok/s : 4.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), FITQ-6 DFlash2 c=1 code (509.5 tok/s), TensorFold ff17165d
+                  (receipts/rtxpro6000-fitq-rc-ff17165dc-qualify-20261208/README.md)
   - 1,101 tok/s / 0.025 KL : 6.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), plain c=16 code (1,100.77 tok/s; prose 1,111.50), TensorFold 376c1fd8
                   (receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md);
                   KL 0.02479 vs BF16 (receipts/qwen4-35b-a3b-fitq-6p0-96gb-kl-gb10-n4.md)
-  - 1,313 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), plain c=16 code (1,312.62 tok/s), TensorFold 376c1fd8
-                  (receipts/rtxpro6000-fitq-b11-376c1fd8d-qualify-20261207/README.md);
+  - 1,627 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), FITQ-6 DFlash2 c=8 code (1,627.4 tok/s), TensorFold ff17165d
+                  (receipts/rtxpro6000-fitq-rc-ff17165dc-qualify-20261208/README.md);
                   KL 0.03695 vs BF16 (receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md)
-  - 90.8 tok/s  : 5.00 bpw, DGX Spark GB10 (2,200 MHz GPU clock limit), FITQ-6 DFlash2 c=1 code (90.84 tok/s), TensorFold dd2cfe0a
-                  (receipts/fitq-5p00-strict-parity-dd2cfe0a-20261205/README.md)
+  - 96.4 tok/s  : 5.00 bpw (prior 33846eb9), DGX Spark GB10 (2,200 MHz GPU clock limit), FITQ-6 DFlash2 c=1 code (96.4 tok/s), TensorFold ff17165d
+                  (receipts/gb10-fitq-rc-ff17165dc-qualify-20261208/README.md)
 
 Usage:
   python3 scripts/render_preview_banner.py            # writes assets/preview-banner.png
@@ -46,12 +46,12 @@ FAMILY = "Space Grotesk"
 TOP_LEFT_PILL = "TENSORFOLD FITQ · BLACKWELL"
 TOP_RIGHT_PILL = "Lasse (@lasse_ai) · Niklas Lenz (@niklaslenz_ai)"
 TITLE = "Qwen4-35B-A3B"
-HERO = "306.2 tok/s"
+HERO = "509.5 tok/s"
 HERO_PILL = "PRO 6000 · 4.00 code greedy"
 CARDS = (
     ("6.00 bpw · 1,101 tok/s", "PRO 6000 c=16 · 0.025 KL"),
-    ("4.00 bpw · 1,313 tok/s", "PRO 6000 c=16 · 0.037 KL"),
-    ("DGX Spark · 90.8 tok/s", "5.00 bpw DF2 code · greedy"),
+    ("4.00 bpw · 1,627 tok/s", "PRO 6000 c=8 code · 0.037 KL"),
+    ("DGX Spark · 96.4 tok/s", "5.00 bpw DF2 code · greedy"),
 )
 TIER_PILLS = ("6.00 bpw", "5.00 bpw", "4.00 bpw", "3.50 bpw", "DFLASH2 FITQ-6")
 
