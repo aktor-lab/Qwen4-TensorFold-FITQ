@@ -234,7 +234,7 @@ git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorF
 - Installs the benchmark tool [`aktor-verify`](https://github.com/aktor-lab/aktor-verify) at the tested version `0.1.6` into `./.venv`, after checking the wheel against its pinned SHA-256. `--skip-aktor-verify` installs everything else without it.
 - Paths are yours to choose: `--engine-dir`, `--weights-dir`, `--model`, `--venv`, `--nvcc`, `--zig` (or the `FITQ_*` environment variables in `--help`). `--dry-run` prints every step without doing it.
 
-**`tools/start.sh`** picks the preset for the detected card (or `--preset <name>`), checks the engine binary and the pack folders, and runs `tensorfold-native serve` with the preset's flags. Only the paths come from your machine; if a `--model` folder has a different name than its pack, `--name <pack name>` is added so the served model id stays the pack name. Flags after `--` are appended and printed as additions, for example `./tools/start.sh -- --no-thinking --prompt-cache-gib 0`. `--dry-run` prints the command, `--list-presets` shows what is covered. If `libtfgrammar.so` is not in the engine binary's `../lib`, beside it or on `LD_LIBRARY_PATH`, `start.sh` warns that structured output and forced tool calls will return HTTP 400. It starts a binary that `scripts/install.sh` built from the pinned commit; any other binary needs `--allow-unpinned-engine`. Hosts with little system RAM (for example 32 GB) start it as `TF_FLASHNEXT_PLE_HOLD=mapped ./tools/start.sh`.
+**`tools/start.sh`** picks the preset for the detected card (or `--preset <name>`), checks the engine binary and the pack folders, and runs `tensorfold-native serve` with the preset's flags. Default serving keeps thinking ON, prefix caching ON, and passes `--kv-cache fp8` explicitly (8-bit FP8 KV cache is active across all presets; override after `--`, for example `-- --kv-cache bf16`). Pass `--bench` to append `--no-thinking --prompt-cache-gib 0` for cold benchmark runs matching the receipts. Only the paths come from your machine; if a `--model` folder has a different name than its pack, `--name <pack name>` is added so the served model id stays the pack name. Flags after `--` are appended and printed as additions. `--dry-run` prints the command, `--list-presets` shows what is covered. If `libtfgrammar.so` is not in the engine binary's `../lib`, beside it or on `LD_LIBRARY_PATH`, `start.sh` warns that structured output and forced tool calls will return HTTP 400. It starts a binary that `scripts/install.sh` built from the pinned commit; any other binary needs `--allow-unpinned-engine`. On hosts with `< 48 GiB` total RAM, `tools/start.sh` automatically sets `TF_FLASHNEXT_PLE_HOLD=mapped` (unless `TF_FLASHNEXT_PLE_HOLD` is already set in the environment; set `TF_FLASHNEXT_PLE_HOLD=anon` to override) to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts.
 
 **`tools/verify.sh`** runs the installed `aktor-verify` against the running server with this repo's manifest for the preset's pack (`aktor/qwen4-fitq-<bpw>bpw.aktor.json`), the pinned engine version (`376c1fd8`) and the `model.fitq` the server loaded. Before the benchmark it sends one structured-output request (`response_format` `json_schema`) and prints `Structured output OK` with the reply; if the server refuses it or the reply does not match the schema (usually a missing `libtfgrammar.so`), it stops with exit code 2 and does not run `aktor-verify`. It writes `./aktor-receipt-<date>-<id>/receipt.json` (SHA-256 sealed) and `receipt.png`, fully local. Use the same `--preset`, `--port` and `--model` as for `start.sh`.
 
@@ -246,9 +246,11 @@ Presets ship in [`configs/presets/`](configs/presets/):
 
 | Preset | Card | Pack + drafter | Context × streams | Pack download |
 |---|---|---|---|---|
-| `dgx-spark` (default on GB10) | DGX Spark GB10 (`sm_121`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 1 | available |
+| `dgx-spark` (default on GB10) | DGX Spark GB10 (`sm_121`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 4 | available |
 | `dgx-spark-quality` | DGX Spark GB10 (`sm_121`) | 6.00 bpw + FITQ-6 DFlash2 | 16,384 × 8 | available |
-| `rtx-pro-6000` (default on 96 GB `sm_120`) | RTX PRO 6000 Blackwell 96 GB (`sm_120`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 1 | available |
+| `rtx-pro-6000` (default on 96 GB `sm_120`) | RTX PRO 6000 Blackwell 96 GB (`sm_120`) | 4.00 bpw + FITQ-6 DFlash2 | 132,096 × 4 | available |
+
+All presets run with 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching ON, and thinking ON by default (pass `--bench` to `tools/start.sh` for cold benchmark runs with `--no-thinking --prompt-cache-gib 0`).
 
 - On the RTX PRO 6000 (`sm_120`, stock `600 W / 3,090 MHz`), both `4.00 bpw` and `6.00 bpw` with the FITQ-6 DFlash2 drafter are verified on the active pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
 - **No preset yet:** 32 GB cards (RTX 5090, RTX PRO 4500), 24 GB cards and 16 GB cards. Use the manual launch lines in Quick start below (6.00, 5.00 and 4.00 bpw are released).
@@ -287,28 +289,28 @@ hf download aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-FITQ-
 hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw
 ```
 
-Launch commands (OpenAI-compatible server on `127.0.0.1:8000`):
+Launch commands (OpenAI-compatible server on `127.0.0.1:8000`, thinking ON, prefix caching ON, 8-bit FP8 KV cache `--kv-cache fp8`):
 
 ```sh
-# RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 1 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
+# RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 132096 --parallel 4 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # 96 GB / DGX Spark max quality: 6.00 bpw + drafter, 8 slots x 16K
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # 32 GB: 5.00 bpw + drafter
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-5.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 32768 --parallel 2 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # RTX 5090 (32 GB): 6.00 bpw + drafter, 147,456-token window, one request at a time
-TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 147456 --parallel 1 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
+TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=5 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 147456 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # RTX PRO 4500 (32 GB): 6.00 bpw, 8,192-token window, one request at a time, no drafter
-./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --no-thinking --prompt-cache-gib 0 --host 127.0.0.1 --port 8000
+./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter off --context 8192 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
 ```
 
-The receipts measured with `--no-thinking` (disables the reasoning preamble) and `--prompt-cache-gib 0` (prompt cache off); omit either for default thinking or prompt caching. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
+8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching, and thinking are ON across all presets and Quick Start launches above. Historical benchmark receipts ran cold with `--no-thinking --prompt-cache-gib 0` (or `./tools/start.sh --bench`); append those flags for cold benchmark runs. Throughput (`--parallel 8`) favours plain decode; set `--drafter off` there.
 
-Hosts with little system RAM (e.g. 32 GB): prefix the launch command with `TF_FLASHNEXT_PLE_HOLD=mapped`. By default (`TF_FLASHNEXT_PLE_HOLD` unset) a single-process server always copies the 20.8 GB PLE n-gram table into anonymous memory, however much `/dev/shm` has free; only a multi-rank server (`--tp 2`) shares it through `/dev/shm`. That anonymous copy is what tripped the memory guard on a 31 GB host; `mapped` reads the same bytes from the page cache ([receipt](receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
+Hosts with little system RAM (`< 48 GiB`, e.g. 32 GB): `tools/start.sh` automatically sets `TF_FLASHNEXT_PLE_HOLD=mapped` (set `TF_FLASHNEXT_PLE_HOLD=anon` to override). For manual launches on low-RAM hosts, prefix the command with `TF_FLASHNEXT_PLE_HOLD=mapped`. By default (`TF_FLASHNEXT_PLE_HOLD` unset) a single-process server always copies the 20.8 GB PLE n-gram table into anonymous memory, however much `/dev/shm` has free; only a multi-rank server (`--tp 2`) shares it through `/dev/shm`. That anonymous copy is what tripped the memory guard on a 31 GB host; `mapped` reads the same bytes from the page cache ([receipt](receipts/fitq-optional-stats-rtxpro4500-sm120-20261205/README.md)).
 
 ### Sampling parameters
 

@@ -138,7 +138,7 @@ hf download aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --local-dir Qwen4-35B-A
 One-line launch (OpenAI-compatible server on `127.0.0.1:8000`):
 
 ```sh
-./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.50bpw --backend cuda --drafter off --context 16384 --parallel 1 --host 127.0.0.1 --port 8000
+./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-3.50bpw --backend cuda --drafter off --context 16384 --parallel 1 --kv-cache fp8 --host 127.0.0.1 --port 8000
 ```
 
 Add `--no-thinking` to disable the reasoning preamble. For throughput serving at 8 streams, `--drafter off` is as fast or faster.

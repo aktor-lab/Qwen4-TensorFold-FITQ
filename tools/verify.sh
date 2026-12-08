@@ -33,7 +33,8 @@ Usage: tools/verify.sh [--preset NAME|auto] [options] [-- <extra aktor-verify fl
 
 Measures the server started by tools/start.sh with aktor-verify and writes a sealed receipt
 (./aktor-receipt-<date>-<id>/receipt.json and receipt.png). Use the same --preset, --host, --port,
---weights-dir and --model as for tools/start.sh.
+--weights-dir and --model as for tools/start.sh. For cold benchmark runs matching the repo receipts
+(thinking off, prefix cache off), start the server with: ./tools/start.sh --bench.
 
 Options:
   --preset NAME        Preset name or auto (env FITQ_PRESET; default: auto, detected with nvidia-smi)

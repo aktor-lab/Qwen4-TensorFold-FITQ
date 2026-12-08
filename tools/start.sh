@@ -25,6 +25,7 @@ PORT="8000"
 GPU_INDEX=""
 ALLOW_UNPINNED_ENGINE=0
 IGNORE_CARD_CHECK=0
+BENCH=0
 DRY_RUN=0
 EXTRA_ARGS=()
 
@@ -32,13 +33,16 @@ usage() {
   cat <<'EOF'
 Usage: tools/start.sh [--preset NAME|auto] [options] [-- <extra tensorfold-native serve flags>]
 
-Starts the OpenAI-compatible TensorFold server for one preset (configs/presets/). The command is exactly
-the README "Quick start" launch for that preset; only the paths come from your machine.
+Starts the OpenAI-compatible TensorFold server for one preset (configs/presets/). Default serving
+keeps thinking ON, prefix caching ON, and passes --kv-cache fp8 explicitly (unless --kv-cache is
+supplied after --). On hosts with < 48 GiB total RAM, TF_FLASHNEXT_PLE_HOLD=mapped is set
+automatically to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts
+(set TF_FLASHNEXT_PLE_HOLD=anon to override).
 
 Presets (only card classes with a real-hardware receipt in this repo):
-  dgx-spark           DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, 128K context, 1 stream (default on GB10)
+  dgx-spark           DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, 128K context, 4 streams (default on GB10)
   dgx-spark-quality   DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 8 x 16K (max quality on GB10)
-  rtx-pro-6000        RTX PRO 6000 96 GB: 4.00 bpw + FITQ-6 drafter, 128K context, 1 stream (default)
+  rtx-pro-6000        RTX PRO 6000 96 GB: 4.00 bpw + FITQ-6 drafter, 128K context, 4 streams (default)
   auto                detect the card with nvidia-smi and use its default preset (default)
 32 GB, 24 GB and 16 GB cards have no preset yet; use the manual Quick start commands in README.md.
 
@@ -55,12 +59,13 @@ Options:
   --host ADDR            Bind address (default: 127.0.0.1)
   --port PORT            Bind port (default: 8000)
   --gpu N                Serve on GPU N (sets CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=N)
+  --bench                Append --no-thinking --prompt-cache-gib 0 for cold benchmark runs
   --allow-unpinned-engine
                          Start an engine binary that scripts/install.sh did not build from the pinned commit
   --ignore-card-check    Allow a preset whose card class differs from the detected card
   --dry-run              Print the exact command and exit (works without a GPU when --preset is given)
   -h, --help             Show this help text
-Flags after -- are appended to the preset command and printed as additions (for example --no-thinking).
+Flags after -- are appended to the preset command and printed as additions (for example --kv-cache bf16).
 EOF
 }
 
@@ -75,6 +80,7 @@ while (( $# > 0 )); do
     --host)         HOST="${2:?missing value for --host}"; shift 2 ;;
     --port)         PORT="${2:?missing value for --port}"; shift 2 ;;
     --gpu)          GPU_INDEX="${2:?missing value for --gpu}"; shift 2 ;;
+    --bench)        BENCH=1; shift ;;
     --allow-unpinned-engine) ALLOW_UNPINNED_ENGINE=1; shift ;;
     --ignore-card-check)     IGNORE_CARD_CHECK=1; shift ;;
     --dry-run)      DRY_RUN=1; shift ;;
@@ -234,20 +240,60 @@ fi
 
 # ---------------------------------------------------------------- command
 # Same order as the README "Quick start" launches:
-#   <ENV> tensorfold-native serve <model> --backend cuda --drafter <dir|off> --context N --parallel N --host H --port P
+#   <ENV> tensorfold-native serve <model> --backend cuda --drafter <dir|off> --context N --parallel N --kv-cache fp8 --host H --port P
+host_mem_total_kib() {
+  if [[ -n "${FITQ_HOST_MEM_KIB:-}" ]]; then
+    printf '%s\n' "$FITQ_HOST_MEM_KIB"
+    return 0
+  fi
+  if [[ -r /proc/meminfo ]]; then
+    awk '/^MemTotal:/ { print $2; exit }' /proc/meminfo
+    return 0
+  fi
+  echo ""
+}
+
 ENV_ASSIGN=()
 for kv in $PRESET_ENV; do ENV_ASSIGN+=("$kv"); done
+HOST_MEM_KIB="$(host_mem_total_kib)"
+LOW_RAM_THRESHOLD_KIB=$((48 * 1024 * 1024))
+if [[ -z "${TF_FLASHNEXT_PLE_HOLD:-}" && " $PRESET_ENV " != *" TF_FLASHNEXT_PLE_HOLD="* \
+      && "$HOST_MEM_KIB" =~ ^[0-9]+$ && "$HOST_MEM_KIB" -lt "$LOW_RAM_THRESHOLD_KIB" ]]; then
+  ENV_ASSIGN+=("TF_FLASHNEXT_PLE_HOLD=mapped")
+  HOST_MEM_GIB=$(( HOST_MEM_KIB / 1024 / 1024 ))
+  say "Host RAM is ~${HOST_MEM_GIB} GiB (< 48 GiB): setting TF_FLASHNEXT_PLE_HOLD=mapped to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts (set TF_FLASHNEXT_PLE_HOLD=anon to override)."
+fi
 if [[ -n "$GPU_INDEX" ]]; then
   ENV_ASSIGN+=("CUDA_DEVICE_ORDER=PCI_BUS_ID" "CUDA_VISIBLE_DEVICES=$GPU_INDEX")
 fi
+
+HAS_KV_CACHE=0
+HAS_NO_THINKING=0
+HAS_PROMPT_CACHE=0
+for arg in ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}; do
+  case "$arg" in
+    --kv-cache|--kv-cache=*) HAS_KV_CACHE=1 ;;
+    --no-thinking) HAS_NO_THINKING=1 ;;
+    --prompt-cache-gib|--prompt-cache-gib=*) HAS_PROMPT_CACHE=1 ;;
+  esac
+done
+
 CMD=("$ENGINE_BIN" serve "$MODEL_DIR" --backend cuda --drafter "${DRAFTER_DIR:-off}"
-     --context "$PRESET_CONTEXT" --parallel "$PRESET_PARALLEL" --host "$HOST" --port "$PORT")
+     --context "$PRESET_CONTEXT" --parallel "$PRESET_PARALLEL")
+if (( ! HAS_KV_CACHE )); then
+  CMD+=(--kv-cache fp8)
+fi
+CMD+=(--host "$HOST" --port "$PORT")
 # TensorFold serves a folder under its folder name. A --model folder with another name still serves as
 # the pack name, unless the extra flags set --name themselves.
 NAME_NOTE=""
 if [[ "$(basename -- "$MODEL_DIR")" != "$PACK_NAME" && " ${EXTRA_ARGS[*]-} " != *" --name "* ]]; then
   CMD+=(--name "$PACK_NAME")
   NAME_NOTE="--name $PACK_NAME (the folder is named $(basename -- "$MODEL_DIR"))"
+fi
+if (( BENCH )); then
+  (( HAS_NO_THINKING )) || CMD+=(--no-thinking)
+  (( HAS_PROMPT_CACHE )) || CMD+=(--prompt-cache-gib 0)
 fi
 if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
   CMD+=("${EXTRA_ARGS[@]}")
@@ -275,6 +321,9 @@ say "Model:    $MODEL_DIR"
 say "Drafter:  ${DRAFTER_DIR:-off}"
 if [[ -n "$NAME_NOTE" ]]; then
   say "Added so the model id is the pack name: $NAME_NOTE"
+fi
+if (( BENCH )); then
+  say "Benchmark mode (--bench): --no-thinking --prompt-cache-gib 0"
 fi
 if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
   say "Added to the preset command: ${EXTRA_ARGS[*]}"

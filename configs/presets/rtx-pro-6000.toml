@@ -1,21 +1,21 @@
-# RTX PRO 6000 Blackwell 96 GB (sm_120): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, one stream.
+# RTX PRO 6000 Blackwell 96 GB (sm_120): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams.
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
 #
 # Same flags as the README "Quick start" launch "RTX PRO 6000 / DGX Spark: 4.00 bpw + FITQ-6 DFlash2
-# drafter, 128K context". tools/start.sh adds nothing else.
+# drafter, 128K context, 4 streams". tools/start.sh adds --kv-cache fp8 explicitly (unless overridden).
 #
 # Coverage note: the RTX PRO 6000 serving receipt measured the 4.00 bpw pack plain and with the RadixArk
 # BF16 DFlash2 drafter. The FITQ-6 drafter itself has been measured on DGX Spark only so far.
 
 name = "rtx-pro-6000"
-title = "RTX PRO 6000 Blackwell 96 GB: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 1 stream"
+title = "RTX PRO 6000 Blackwell 96 GB: 4.00 bpw + FITQ-6 DFlash2 drafter, 128K context, 4 streams"
 card_class = "rtx-pro-6000"
 default_for_class = true
 sm = "120"
 pack = "Qwen4-35B-A3B-FITQ-4.00bpw"
 drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
 context = 132096
-parallel = 1
+parallel = 4
 env = { TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS = "5" }
 
 # Real-hardware evidence in this repo (RESULTS.md):
