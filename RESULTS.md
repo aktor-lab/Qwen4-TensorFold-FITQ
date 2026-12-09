@@ -6,14 +6,20 @@ Public engine pin: [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorF
 
 Verified server receipts only. Earlier DGX Spark speed runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`); the `ce031fa2f` GB10 vision gate ran at `3,003 MHz` unthrottled. RTX 5090 runs used a `450.00 W` power limit (`600 W` default, max SM `3,105 MHz`). The other RTX cards had no clock or power limit configured. Each row links to its full receipt with raw files.
 
-## Release gate on active pin `ce031fa2` (FITQ `--vision` dual-arch `sm_120` + `sm_121`)
+## Release gate on active pin `cabb6ad1` (host-only `TF_DFLASH2_SUFFIX=1` matcher tuning)
+
+| GPU | Pack + drafter | Gate result | Clocks / power | Receipt |
+| --- | --- | --- | --- | --- |
+| DGX Spark GB10 (`sm_121`, 48 SMs) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) | `0/2,024` greedy mismatches × `7` arms (`KL=0.0`), Tier-2 exact PASS, `0%` OFF-path overhead (`+0.51%` all), `+20.43%` `structured_json_repeat` (`635.50 tok/s`, `+5.24%` vs `ce031fa2` ON), `+13.18%` `structured`, `+15.57%` `code_edit_rename` (`556.20 tok/s`), `+1.18%` `cold_conv` recovery vs `ce031fa2` ON, `9/9` unit tests PASS, `0` CUDA kernel edits | `2,200 MHz` GPU clock limit (`nvidia-smi -lgc 0,2200`, `stock: false`, max boost `3,003 MHz`) | [receipt](receipts/gb10-fitq-suffix-tune-cabb6ad1e-20261209/README.md) |
+
+## Release gate on previous pin `ce031fa2` (FITQ `--vision` dual-arch `sm_120` + `sm_121`, preserved in active pin `cabb6ad1`)
 
 | Card | Tier | Result | Clocks | Receipt |
 |---|---|---|---|---|
 | RTX 5090 (`sm_120`, 170 SMs) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) + `--vision` | Single & multi-image HTTP 200 (plain `0.593 s` / `0.756 s`, DFlash2 `0.344 s` byte-identical `1.72x` faster), `640/640` exact text parity (`KL=0.0`, plain `225.89` / DFlash2 `462.28 tok/s`), `262,144` live auto-window (`8.13` / `7.68 GiB` free at `--parallel 2`), `0` spills / `0 B` stack | `450.00 W` power limit (`600 W` default, max SM `3,105 MHz`) | [receipt](receipts/blackwell-fitq-vision-ce031fa2f-dualarch-20261209/README.md) |
 | DGX Spark GB10 (`sm_121`, 48 SMs) | 4.00 bpw (`4067a980…`) + pinned `DFlash2-FITQ-6.00bpw` (`47406efe…`) + `--vision` | Single & multi-image HTTP 200 (plain `2.338 s` / `2.703 s`, DFlash2 `1.179 s` byte-identical `1.98x` faster), `640/640` exact text parity (`KL=0.0`, plain `61.14` / DFlash2 `138.29 tok/s`), `262,144` live auto-window (`61.49` / `32.17 GiB` free at `--parallel 4`), `0` spills / `0 B` stack | `3,003 MHz` unthrottled (earlier GB10 speed receipts used `2,200 MHz` limit) | [receipt](receipts/blackwell-fitq-vision-ce031fa2f-dualarch-20261209/README.md) |
 
-## RTX PRO 6000 (`sm_120`, 188 SMs, stock `600 W / 3,090 MHz`) · 4.00 bpw · TensorFold `526fd92a` (preserved in `ce031fa2`; binary `23eb8a91…`), FITQ-6 drafter (`47406efe…`)
+## RTX PRO 6000 (`sm_120`, 188 SMs, stock `600 W / 3,090 MHz`) · 4.00 bpw · TensorFold `526fd92a` (preserved in active pin `cabb6ad1`; binary `23eb8a91…`), FITQ-6 drafter (`47406efe…`)
 
 Cold nonce-seeded ABBA vs `34263ee0` (`24/24` / `640/640` exact greedy parity `KL=0.0`, `16` touched kernels `0` spills / `0 B` stack), greedy (`T=0`), `--context 8192 --parallel 8 --no-thinking --prompt-cache-gib 0`, 1,024-token prompts, pinned `4.00 bpw` (`4067a980…`) and FITQ-6 DFlash2 drafter (`47406efe…`). Stream decode tok/s (mean of `B1`/`B2` arms). Values are **prose / code / conv / structured**. [Receipt](receipts/rtxpro6000-fitq-rc-526fd92a0-qualify-20261208/README.md).
 
@@ -78,7 +84,7 @@ Cold nonce-seeded ABBA vs `0eb16f75` (`640/640` + `512/512` exact greedy parity 
 
 ## 4-Tier Blackwell High-Context & Multi-User Capacity (`262,144` FP8 KV)
 
-Measured live on TensorFold `34263ee0` (identical KV/VRAM budget on active pin `ce031fa2`, `--kv-cache fp8` dynamic per-stream `kv8` window, prefix caching ON; [Receipt](receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md)):
+Measured live on TensorFold `34263ee0` (identical KV/VRAM budget on active pin `cabb6ad1`, `--kv-cache fp8` dynamic per-stream `kv8` window, prefix caching ON; [Receipt](receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md)):
 
 | Tier / GPU | Pack + drafter | Verified preset / capacity | Headroom & prompt cache | Footprint & retrieval |
 |---|---|---|---|---|
@@ -112,7 +118,7 @@ Cold nonce-seeded ABBA vs `ff17165d` (`24/24` / `640/640` Stage 1 exact parity `
 
 - **4K Prefill TTFT:** `969.08 -> 855.22 ms` (**`-11.75%` TTFT / `+13.31%` throughput**, `4/4` bit-exact).
 - **Retrieval & Soak:** `4/4` factual retrieval exact (`df2 == plain`); `48/48` `c=8` soak clean (`0` errors).
-- **Runtime preset (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9`):** On `0eb16f752` (`4.00 bpw` + `DFlash2-FITQ-6.00bpw`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, not stock clocks), keeping DFlash2 active through `c=8` at `4K` context delivers **`+23.94%`** primary mean / **`+25.79%`** median (`prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s; E2E `+10.78%..+25.55%`), `512/512` exact greedy parity (`KL=0`), and `0` `c=1`/`c=4`/`c=16` regressions ([Receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)). On `526fd92a` (and `34263ee0`, preserved in active pin `ce031fa2`), `>112`-SM `sm_120` cards (RTX PRO 6000, RTX 5090) also default to `plain_streams=9` automatically in-engine.
+- **Runtime preset (`TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9`):** On `0eb16f752` (`4.00 bpw` + `DFlash2-FITQ-6.00bpw`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, not stock clocks), keeping DFlash2 active through `c=8` at `4K` context delivers **`+23.94%`** primary mean / **`+25.79%`** median (`prose +17.10%` `232.3`, `code +25.09%` `247.9`, `conv +29.70%` `253.7`, `structured +42.43%` `283.2` tok/s; E2E `+10.78%..+25.55%`), `512/512` exact greedy parity (`KL=0`), and `0` `c=1`/`c=4`/`c=16` regressions ([Receipt](receipts/gb10-fitq-df2-plain-streams9-0eb16f752-20261208/README.md)). On `526fd92a` (and `34263ee0`, preserved in active pin `cabb6ad1`), `>112`-SM `sm_120` cards (RTX PRO 6000, RTX 5090) also default to `plain_streams=9` automatically in-engine.
 
 ## Release gates on previous pin `0eb16f75`
 
@@ -341,7 +347,7 @@ Verified 16 GB text serve (`13.15 GiB` card-resident trunk + `20.8 GB` host-back
 | 6.5K greedy (8K, `TF_FLASHNEXT_CHUNK=256`) | 6,508 | 80 | 1.7733 | **90.56** | 90.6 | 14,578 / 16,311 MiB (1,273 MiB free) |
 | 16K context ceiling (`TF_FLASHNEXT_CHUNK=128`) | — | — | — | PASS (HTTP 200) | — | 14,484 / 16,311 MiB (1,367 MiB free) |
 
-`32K` context and `parallel=4/8` do not fit under the default `1.0 GiB` reserve. The 16 GB preset serves text-only by default for VRAM headroom (FITQ `--vision` is supported on pinned TensorFold `ce031fa2`).
+`32K` context and `parallel=4/8` do not fit under the default `1.0 GiB` reserve. The 16 GB preset serves text-only by default for VRAM headroom (FITQ `--vision` is supported on pinned TensorFold `cabb6ad1`).
 
 ## Quality vs BF16 (`fitq eval`, corpus v1: built-in held-out 6-domain set, 32 × 2048, A8, identical token IDs)
 

@@ -29,7 +29,7 @@ The 16 GB budget tier: **13.15 GiB** (`13.145 GiB`) card-resident text weights +
 > 1. **Provenance:** `model.fitq` SHA-256 `df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62` (`35.82 GB` / `35,815,336,640` B), `r4096` (every Hadamard input block ≤ 4,096), `13.15 GiB` card-resident trunk + `20.8 GB` host-backed `int8row` PLE.
 > 2. **Eval scope & low-bit tier:** `fitq eval` measures language transformer weights and excludes `int8row` PLE table quantization error and `int8` vision encoder error; `3.00 bpw` is a low-bit 16 GB budget tier below `3.50` / `4.00 bpw`.
 > 3. **Verified 16 GB flags (TensorFold `376c1fd8d`):** `--context 8192 --parallel 1 --no-drafts` with `TF_FLASHNEXT_CHUNK=256`; `16K` ceiling with `TF_FLASHNEXT_CHUNK=128 --context 16384 --parallel 1 --no-drafts`. `parallel=4/8` and `32K` do not fit under the default `1.0 GiB` reserve; `MTP` / speculative drafts are off.
-> 4. **Vision note:** FITQ `--vision` is supported on pinned TensorFold `ce031fa2` (single & multi-image HTTP 200, plain & DFlash2, `640/640` `KL=0.0` text parity, `262,144` live auto-window headroom; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/blackwell-fitq-vision-ce031fa2f-dualarch-20261209/README.md)). On 16 GB cards, the `rtx-16gb` preset serves text-only by default to preserve VRAM headroom.
+> 4. **Vision note:** FITQ `--vision` is supported on pinned TensorFold `cabb6ad1` (single & multi-image HTTP 200, plain & DFlash2, `640/640` `KL=0.0` text parity, `262,144` live auto-window headroom; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/blackwell-fitq-vision-ce031fa2f-dualarch-20261209/README.md)). On 16 GB cards, the `rtx-16gb` preset serves text-only by default to preserve VRAM headroom.
 
 ## Files
 
@@ -42,7 +42,7 @@ The 16 GB budget tier: **13.15 GiB** (`13.145 GiB`) card-resident text weights +
 | Card-resident (text trunk) | 13.15 GiB (`13.145 GiB`) text GPU weights + 20.8 GB (`20,800,471,040` B) host-backed `int8row` PLE + `int8` vision weights embedded |
 | Companion files | `config.json`, `tokenizer.json`, `chat_template.jinja`, `tokenizer_config.json`, `tiktoken.model`, `generation_config.json` |
 | Verification | `fitq verify --write-sha256` PASS across all 33,166 tensors (`33,166` payload hashes verified, `194,287,600` FP16 scales finite, `0` errors) |
-| 16 GB serve gate (`376c1fd8d`) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks): 8K text serve PASS (`14,578 / 16,311 MiB` VRAM, `92.51` / `90.56 tok/s`), 16K context ceiling PASS (`14,484 / 16,311 MiB` VRAM) ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)); FITQ `--vision` is supported on pinned TensorFold `ce031fa2` |
+| 16 GB serve gate (`376c1fd8d`) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks): 8K text serve PASS (`14,578 / 16,311 MiB` VRAM, `92.51` / `90.56 tok/s`), 16K context ceiling PASS (`14,484 / 16,311 MiB` VRAM) ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)); FITQ `--vision` is supported on pinned TensorFold `cabb6ad1` |
 
 ## Accuracy vs BF16
 
@@ -116,7 +116,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x (-Dsm=120 for RTX 50-series)
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout ce031fa2f7de1328e130b5156f2ced8bc6040b49
+git -C TensorFold checkout cabb6ad1ec66ba842115a54a1b49deb089934205
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
 
@@ -128,7 +128,7 @@ git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgramma
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw --local-dir Qwen4-35B-A3B-FITQ-3.00bpw
 ```
 
-Verified 16 GB launch commands (text-only OpenAI-compatible server on `127.0.0.1:8000`; 16 GB preset omits `--vision` by default for VRAM headroom, while FITQ `--vision` is supported on pinned TensorFold `ce031fa2`):
+Verified 16 GB launch commands (text-only OpenAI-compatible server on `127.0.0.1:8000`; 16 GB preset omits `--vision` by default for VRAM headroom, while FITQ `--vision` is supported on pinned TensorFold `cabb6ad1`):
 
 ```sh
 # 16 GB — 8K context (verified on RTX 5060 Ti 16 GB: 14,578 / 16,311 MiB VRAM, 92.51 / 90.56 tok/s)
@@ -152,12 +152,12 @@ With the server running, open a second terminal in the same working folder:
 ```sh
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-3.00bpw.aktor.json \
-  --engine-version ce031fa2 --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
+  --engine-version cabb6ad1 --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
 ```
 
 ### Sampling parameters
 
-What the pinned engine (`ce031fa2`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`cabb6ad1`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. Any nonzero value (including `presence_penalty: 1.5`) is refused with HTTP 400.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.

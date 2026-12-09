@@ -11,7 +11,7 @@
 # tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
 # set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
 #
-# Verified on TensorFold 34263ee0d (identical text KV/VRAM budget on 526fd92a0 and active pin ce031fa2f) for 188-SM sm_120:
+# Verified on TensorFold 34263ee0d (identical text KV/VRAM budget on 526fd92a0, ce031fa2f, and active pin cabb6ad1e) for 188-SM sm_120:
 # policy=rowcost, skip_ingest=true, plain_streams=9, plain_acc=0.75 (9 is also the automatic in-engine
 # default on >112-SM sm_120 cards).
 
