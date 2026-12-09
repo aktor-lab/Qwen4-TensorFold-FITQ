@@ -8,8 +8,8 @@
 #
 # Intentionally sets env = {} so 170-SM RTX 5090 gets automatic policy=rowcost / plain_streams=9 and
 # 82-SM RTX PRO 4500 gets automatic policy=legacy / plain_streams=5.
-# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
-# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 by default in both serving and --bench (exact KL=0.0
+# hybrid suffix drafter; set TF_DFLASH2_SUFFIX=0 to disable for isolated ablations).
 #
 # For 2 concurrent streams on desktop 32 GB, override with `-- --context 65536 --parallel 2` (verified at 28,251 MiB).
 

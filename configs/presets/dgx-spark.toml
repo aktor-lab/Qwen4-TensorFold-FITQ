@@ -9,8 +9,8 @@
 # fastest multi-turn TTFT (136K needle PASS in 27.95 s). 5.00 bpw is also verified up to 262,144 x 14
 # (3.67M KV, ~22.0 GiB headroom).
 #
-# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
-# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 by default in both serving and --bench (exact KL=0.0
+# hybrid suffix drafter; set TF_DFLASH2_SUFFIX=0 to disable for isolated ablations).
 
 name = "dgx-spark"
 title = "DGX Spark GB10: 4.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 16 (4.19M KV)"

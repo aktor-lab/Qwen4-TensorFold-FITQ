@@ -3,7 +3,7 @@
 #
 # Same flags as the README "Quick start" launch "DGX Spark max quality: 6.00 bpw + drafter,
 # 8 slots x 16K" (explicit context = 16384 matching the existing verified 6.00 bpw GB10 receipt).
-# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0; --bench forces 0).
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 by default in both serving and --bench (exact KL=0.0; set TF_DFLASH2_SUFFIX=0 to opt out).
 
 name = "dgx-spark-quality"
 title = "DGX Spark GB10: 6.00 bpw + FITQ-6 DFlash2 drafter, 8 slots x 16K context"

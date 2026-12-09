@@ -77,12 +77,12 @@ for preset in "${ALL_PRESETS[@]}"; do
       ;;
     rtx-32gb)
       if ! grep -q -- "--context" "$out" \
-        && grep -q -- "--parallel 2" "$out" \
+        && grep -q -- "--parallel 1" "$out" \
         && grep -q "Qwen4-35B-A3B-FITQ-4.00bpw" "$out" \
         && grep -q -- "--drafter " "$out" \
         && grep -q "TF_DFLASH2_SUFFIX=1" "$out" \
         && ! grep -q "TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS" "$out"; then
-        pass "1.$preset default flags (4.00 bpw, auto context omitted, --parallel 2, TF_DFLASH2_SUFFIX=1, no PLAIN_STREAMS)"
+        pass "1.$preset default flags (4.00 bpw, auto context omitted, --parallel 1, TF_DFLASH2_SUFFIX=1, no PLAIN_STREAMS)"
       else
         fail "1.$preset flags"; cat "$out"
       fi
@@ -113,26 +113,37 @@ for preset in "${ALL_PRESETS[@]}"; do
   esac
 done
 
-# 2. --bench mode forces TF_DFLASH2_SUFFIX=0 and appends --no-thinking --prompt-cache-gib 0 across all 7 presets
+# 2. --bench mode keeps TF_DFLASH2_SUFFIX=1 on all 6 DFlash2 presets (and omits it on rtx-16gb --no-drafts) while appending --no-thinking --prompt-cache-gib 0
 for preset in "${ALL_PRESETS[@]}"; do
-  if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) env -u TF_FLASHNEXT_PLE_HOLD -u TF_DFLASH2_SUFFIX "$START" --ignore-card-check --dry-run --preset "$preset" --bench >"$TMP/$preset.bench.out" 2>"$TMP/$preset.bench.err" \
-    && grep -q "TF_DFLASH2_SUFFIX=0" "$TMP/$preset.bench.out" \
-    && ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/$preset.bench.out" \
-    && grep -q -- "--no-thinking --prompt-cache-gib 0" "$TMP/$preset.bench.out" \
-    && grep -q -- "--kv-cache fp8" "$TMP/$preset.bench.out"; then
-    pass "2.$preset --bench forces TF_DFLASH2_SUFFIX=0 --no-thinking --prompt-cache-gib 0"
-  else
+  if ! FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) env -u TF_FLASHNEXT_PLE_HOLD -u TF_DFLASH2_SUFFIX "$START" --ignore-card-check --dry-run --preset "$preset" --bench >"$TMP/$preset.bench.out" 2>"$TMP/$preset.bench.err" \
+    || ! grep -q -- "--no-thinking --prompt-cache-gib 0" "$TMP/$preset.bench.out" \
+    || ! grep -q -- "--kv-cache fp8" "$TMP/$preset.bench.out"; then
     fail "2.$preset --bench mode"; cat "$TMP/$preset.bench.out" "$TMP/$preset.bench.err"
+    continue
+  fi
+  if [[ "$preset" == "rtx-16gb" ]]; then
+    if ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/$preset.bench.out"; then
+      pass "2.$preset --bench appends --no-thinking --prompt-cache-gib 0 without TF_DFLASH2_SUFFIX=1"
+    else
+      fail "2.$preset --bench should not set TF_DFLASH2_SUFFIX=1"; cat "$TMP/$preset.bench.out"
+    fi
+  else
+    if grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/$preset.bench.out" \
+      && ! grep -q "TF_DFLASH2_SUFFIX=0" "$TMP/$preset.bench.out"; then
+      pass "2.$preset --bench keeps TF_DFLASH2_SUFFIX=1 and appends --no-thinking --prompt-cache-gib 0"
+    else
+      fail "2.$preset --bench should keep TF_DFLASH2_SUFFIX=1"; cat "$TMP/$preset.bench.out"
+    fi
   fi
 done
 
-# 2b. --bench overrides caller TF_DFLASH2_SUFFIX=1 to TF_DFLASH2_SUFFIX=0
-if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_DFLASH2_SUFFIX=1 run_start "$TMP/bench_override.out" "$TMP/bench_override.err" --preset rtx-pro-6000 --bench \
-  && grep -q "TF_DFLASH2_SUFFIX=0" "$TMP/bench_override.out" \
-  && ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/bench_override.out"; then
-  pass "2b --bench overrides caller TF_DFLASH2_SUFFIX=1 to TF_DFLASH2_SUFFIX=0"
+# 2b. Caller TF_DFLASH2_SUFFIX=0 under --bench is respected and does not emit TF_DFLASH2_SUFFIX=1
+if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_DFLASH2_SUFFIX=0 run_start "$TMP/bench_override.out" "$TMP/bench_override.err" --preset rtx-pro-6000 --bench \
+  && ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/bench_override.out" \
+  && grep -q -- "--no-thinking --prompt-cache-gib 0" "$TMP/bench_override.out"; then
+  pass "2b caller TF_DFLASH2_SUFFIX=0 under --bench is respected (no TF_DFLASH2_SUFFIX=1)"
 else
-  fail "2b --bench caller TF_DFLASH2_SUFFIX=1 override"; cat "$TMP/bench_override.out" "$TMP/bench_override.err"
+  fail "2b caller TF_DFLASH2_SUFFIX=0 under --bench"; cat "$TMP/bench_override.out" "$TMP/bench_override.err"
 fi
 
 # 3. Override -- --kv-cache bf16 does not duplicate --kv-cache fp8

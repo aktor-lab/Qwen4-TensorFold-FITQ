@@ -8,6 +8,7 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 
 ## Active Pin `cabb6ad1e` Receipts (2026-12-09)
 
+- [FITQ 6.00 bpw high-bit floor refresh (`ab93977e`, HF commit `231c96d0`: paired 48-doc KL `0.015959` `-6.28%` vs `7f11e5a3`, `3 -> 1` HC flips, `0` `t2..t3p5` experts, MTP `packed4`, `--vision omit`; dual-arch live serve + DFlash2 exact parity `sm_120` 96 GB `381.70 tok/s` & `sm_121` GB10 `135.67 tok/s`) & 32 GB desktop auto-window preset verification (`rtx-32gb` `auto x 1`, `6.14 GiB` headroom, `KL=0`)](fitq-6p00-ab93977e-refresh-20261209/README.md)
 - [DGX Spark GB10 (`sm_121`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, `stock: false`) `TF_DFLASH2_SUFFIX=1` matcher tuning verification (`0/2,024` greedy mismatches × `7` arms `KL=0.0`, `0%` OFF-path overhead, `+20.43%` `structured_json_repeat` `635.50 tok/s`, `+13.18%` `structured`, `+15.57%` `code_edit_rename` `556.20 tok/s`, `+1.18%` `cold_conv` recovery vs old ON)](gb10-fitq-suffix-tune-cabb6ad1e-20261209/README.md)
 
 ## Previous Pin `ce031fa2f` Receipts (2026-12-09)

@@ -37,8 +37,8 @@ Starts the OpenAI-compatible TensorFold server for one preset (configs/presets/)
 keeps thinking ON, prefix caching ON, passes --kv-cache fp8 explicitly (unless --kv-cache is supplied
 after --), omits --context on auto-headroom presets so TensorFold auto-sizes up to 262,144 against
 remaining VRAM after TENSORFOLD_MEMORY_RESERVE_GIB, and sets TF_DFLASH2_SUFFIX=1 on DFlash2 presets
-(exact KL=0.0 hybrid suffix drafter; set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces
-TF_DFLASH2_SUFFIX=0). On hosts with < 48 GiB total RAM, TF_FLASHNEXT_PLE_HOLD=mapped is set
+(exact KL=0.0 hybrid suffix drafter; ON by default in both serving and --bench; set
+TF_DFLASH2_SUFFIX=0 to disable for isolated ablations). On hosts with < 48 GiB total RAM, TF_FLASHNEXT_PLE_HOLD=mapped is set
 automatically to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts
 (set TF_FLASHNEXT_PLE_HOLD=anon to override).
 
@@ -47,7 +47,7 @@ Presets (only card classes with a real-hardware receipt in this repo):
   rtx-pro-6000-quality  RTX PRO 6000 96 GB: 6.00 bpw + FITQ-6 drafter, auto (up to 256K) x 14 = 3.67M KV (max quality)
   dgx-spark             DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 16 = 4.19M KV (default on GB10)
   dgx-spark-quality     DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 16K x 8 (max quality on GB10)
-  rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 2 (default on 32 GB)
+  rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (default on 32 GB)
   rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
   rtx-16gb              16 GB Blackwell: 3.00 bpw text-only, explicit 16K x 1 --no-drafts guardrail (default on 16 GB)
   auto                  detect the card with nvidia-smi and use its default preset (default)
@@ -66,7 +66,7 @@ Options:
   --host ADDR            Bind address (default: 127.0.0.1)
   --port PORT            Bind port (default: 8000)
   --gpu N                Serve on GPU N (sets CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=N)
-  --bench                Force TF_DFLASH2_SUFFIX=0 and append --no-thinking --prompt-cache-gib 0 for cold benchmark runs
+  --bench                Append --no-thinking --prompt-cache-gib 0 for cold benchmark runs (keeps TF_DFLASH2_SUFFIX=1 on DFlash2 presets; set TF_DFLASH2_SUFFIX=0 to disable)
   --allow-unpinned-engine
                          Start an engine binary that scripts/install.sh did not build from the pinned commit
   --ignore-card-check    Allow a preset whose card class differs from the detected card
@@ -280,14 +280,7 @@ if [[ -z "${TF_FLASHNEXT_PLE_HOLD:-}" && " $PRESET_ENV " != *" TF_FLASHNEXT_PLE_
   HOST_MEM_GIB=$(( HOST_MEM_KIB / 1024 / 1024 ))
   say "Host RAM is ~${HOST_MEM_GIB} GiB (< 48 GiB): setting TF_FLASHNEXT_PLE_HOLD=mapped to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts (set TF_FLASHNEXT_PLE_HOLD=anon to override)."
 fi
-if (( BENCH )); then
-  FILTERED_ENV=()
-  for kv in ${ENV_ASSIGN[@]+"${ENV_ASSIGN[@]}"}; do
-    [[ "$kv" == TF_DFLASH2_SUFFIX=* ]] && continue
-    FILTERED_ENV+=("$kv")
-  done
-  ENV_ASSIGN=(${FILTERED_ENV[@]+"${FILTERED_ENV[@]}"} "TF_DFLASH2_SUFFIX=0")
-elif (( ! HAS_NO_DRAFTS )) && [[ "${DRAFTER_NAME:-off}" != "off" ]]; then
+if (( ! HAS_NO_DRAFTS )) && [[ "${DRAFTER_NAME:-off}" != "off" ]]; then
   if [[ -z "${TF_DFLASH2_SUFFIX:-}" && " $PRESET_ENV " != *" TF_DFLASH2_SUFFIX="* ]]; then
     ENV_ASSIGN+=("TF_DFLASH2_SUFFIX=1")
   fi
@@ -368,7 +361,7 @@ if [[ -n "$NAME_NOTE" ]]; then
   say "Added so the model id is the pack name: $NAME_NOTE"
 fi
 if (( BENCH )); then
-  say "Benchmark mode (--bench): TF_DFLASH2_SUFFIX=0 --no-thinking --prompt-cache-gib 0"
+  say "Benchmark mode (--bench): --no-thinking --prompt-cache-gib 0 (TF_DFLASH2_SUFFIX=1 stays ON on DFlash2 presets unless TF_DFLASH2_SUFFIX=0 is set)"
 fi
 if [[ ${#EXTRA_ARGS[@]} -gt 0 ]]; then
   say "Added to the preset command: ${EXTRA_ARGS[*]}"

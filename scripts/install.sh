@@ -72,7 +72,7 @@ Presets (configs/presets/, only card classes with a real-hardware receipt in thi
   rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
   rtx-16gb              16 GB Blackwell: 3.00 bpw text-only, explicit 16K x 1 --no-drafts guardrail (default on 16 GB)
   auto                  detect the card with nvidia-smi and use its default preset (default)
-Default serving via tools/start.sh enables TF_DFLASH2_SUFFIX=1 (exact KL=0.0; --bench forces 0).
+Default serving and --bench via tools/start.sh enable TF_DFLASH2_SUFFIX=1 (exact KL=0.0; set TF_DFLASH2_SUFFIX=0 to opt out).
 Only 24 GB cards have no preset yet; use the manual Quick start commands in README.md.
 
 Options:

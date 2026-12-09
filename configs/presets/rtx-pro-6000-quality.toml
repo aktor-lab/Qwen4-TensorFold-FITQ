@@ -8,8 +8,8 @@
 # Override with `-- --parallel 16` for 4.19M KV with 4.1 GiB headroom, or `-- --parallel 4` (or `8`) to
 # keep 16.0-22.5 GiB of device-resident prompt cache.
 #
-# tools/start.sh enables TF_DFLASH2_SUFFIX=1 in normal serving (exact KL=0.0 hybrid suffix drafter;
-# set TF_DFLASH2_SUFFIX=0 to disable, and --bench always forces TF_DFLASH2_SUFFIX=0).
+# tools/start.sh enables TF_DFLASH2_SUFFIX=1 by default in both serving and --bench (exact KL=0.0
+# hybrid suffix drafter; set TF_DFLASH2_SUFFIX=0 to disable for isolated ablations).
 
 name = "rtx-pro-6000-quality"
 title = "RTX PRO 6000 Blackwell 96 GB: 6.00 bpw + FITQ-6 DFlash2 drafter, auto (up to 256K) x 14 (3.67M KV)"
