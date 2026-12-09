@@ -19,8 +19,8 @@ Every number on the card is copied from a verified lossless greedy (T=0) receipt
   - 1,536 tok/s / 0.037 KL : 4.00 bpw, RTX PRO 6000 (stock 600 W / 3,090 MHz), FITQ-6 DFlash2 c=8 code (1,535.78 tok/s, KL=0), TensorFold 34263ee0
                   (receipts/rtxpro6000-fitq-rc-34263ee0d-qualify-20261208/README.md);
                   KL 0.03695 vs BF16 (receipts/qwen4-35b-a3b-fitq-4p0-gb10-n2-d8eedb.md)
-  - 121.2 tok/s : 4.00 bpw, DGX Spark GB10 (2,200 MHz GPU clock limit disclosed), FITQ-6 DFlash2 c=1 code (121.178 tok/s, +9.10% vs 0eb16f75 on matched suite, KL=0), TensorFold 34263ee0
-                  (receipts/gb10-fitq-rc-34263ee0d-qualify-20261208/README.md)
+  - 152.0 tok/s : 4.00 bpw, DGX Spark GB10 (2,200 MHz GPU clock limit disclosed), FITQ-6 DFlash2 c=1 code (152.01 tok/s, +8.32% vs 79c3dcb57, KL=0), TensorFold b2e11b03
+                  (receipts/blackwell-fitq-rc-b2e11b03e-tree-hc-adaptive-20261209/README.md)
 
 Usage:
   python3 scripts/render_preview_banner.py            # writes assets/preview-banner.png
@@ -51,7 +51,7 @@ HERO_PILL = "PRO 6000 · 4.00 code greedy"
 CARDS = (
     ("6.00 bpw · 1,101 tok/s", "PRO 6000 c=16 · 0.025 KL"),
     ("4.00 bpw · 1,536 tok/s", "PRO 6000 c=8 code · 0.037 KL"),
-    ("DGX Spark · 121.2 tok/s", "4.00 bpw DF2 code · greedy"),
+    ("DGX Spark · 152.0 tok/s", "4.00 bpw DF2 code · greedy"),
 )
 TIER_PILLS = ("6.00 bpw", "5.00 bpw", "4.00 bpw", "3.50 bpw", "3.00 bpw", "DFLASH2 FITQ-6")
 

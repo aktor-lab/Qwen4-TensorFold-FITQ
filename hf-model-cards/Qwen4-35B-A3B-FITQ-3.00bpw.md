@@ -29,7 +29,7 @@ The 16 GB budget tier: **13.15 GiB** (`13.145 GiB`) card-resident text weights +
 > 1. **Provenance:** `model.fitq` SHA-256 `df298e22776cac6b178872786564c80300b58b57398c94fdc6f43a6e0cf7fe62` (`35.82 GB` / `35,815,336,640` B), `r4096` (every Hadamard input block ≤ 4,096), `13.15 GiB` card-resident trunk + `20.8 GB` host-backed `int8row` PLE.
 > 2. **Eval scope & low-bit tier:** `fitq eval` measures language transformer weights and excludes `int8row` PLE table quantization error and `int8` vision encoder error; `3.00 bpw` is a low-bit 16 GB budget tier below `3.50` / `4.00 bpw`.
 > 3. **Verified 16 GB flags (TensorFold `376c1fd8d`):** `--context 8192 --parallel 1 --no-drafts` with `TF_FLASHNEXT_CHUNK=256`; `16K` ceiling with `TF_FLASHNEXT_CHUNK=128 --context 16384 --parallel 1 --no-drafts`. `parallel=4/8` and `32K` do not fit under the default `1.0 GiB` reserve; `MTP` / speculative drafts are off.
-> 4. **Vision note:** FITQ `--vision` is supported on pinned TensorFold `79c3dcb57` (single & multi-image HTTP 200, plain & DFlash2, `640/640` `KL=0.0` text parity, `262,144` live auto-window headroom; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/blackwell-fitq-vision-ce031fa2f-dualarch-20261209/README.md)). On 16 GB cards, the `rtx-16gb` preset serves text-only by default to preserve VRAM headroom.
+> 4. **Vision note:** FITQ `--vision` is supported on pinned TensorFold `b2e11b03e` (single & multi-image HTTP 200, plain & DFlash2, `640/640` `KL=0.0` text parity, `262,144` live auto-window headroom; [receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/blackwell-fitq-vision-ce031fa2f-dualarch-20261209/README.md)). On 16 GB cards, the `rtx-16gb` preset serves text-only by default to preserve VRAM headroom.
 
 ## Files
 
@@ -42,8 +42,9 @@ The 16 GB budget tier: **13.15 GiB** (`13.145 GiB`) card-resident text weights +
 | Card-resident (text trunk) | 13.15 GiB (`13.145 GiB`) text GPU weights + 20.8 GB (`20,800,471,040` B) host-backed `int8row` PLE + `int8` vision weights embedded |
 | Companion files | `config.json`, `tokenizer.json`, `chat_template.jinja`, `tokenizer_config.json`, `tiktoken.model`, `generation_config.json` |
 | Verification | `fitq verify --write-sha256` PASS across all 33,166 tensors (`33,166` payload hashes verified, `194,287,600` FP16 scales finite, `0` errors) |
-| 16 GB Offload + DFlash2 gate (`79c3dcb57`, active pin) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks, `31.16 GiB` RAM, default `1.0 GiB` reserve): `64K` `L=176` **`191.47/130.58 tok/s`** (`2.25×`/`1.51×`, `2,551 MiB` free), `128K` `L=160` **`175.61/122.33 tok/s`** (`1.89×`/`1.27×`, `3,409 MiB` free, default `rtx-16gb`), `256K` `L=128` **`168.10/122.25 tok/s`** (`2.06×`/`1.45×`, `4,969 MiB` free, `256K` NIAH PASS `252,888` tok), exact `KL=0.0`, requires **`>= 32 GB` system RAM** (`+ TF_FLASHNEXT_PLE_HOLD=mapped`); on 16 GB RAM hosts use `--preset rtx-16gb-no-offload` ([16 GB receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtx5060ti-16gb-fitq-3p00-offload-dflash2-20261209/README.md)) |
-| 16 GB serve gate (`376c1fd8d`, all-on-card) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks): 8K text serve PASS (`14,578 / 16,311 MiB` VRAM, `92.51` / `90.56 tok/s`), 16K context ceiling PASS (`14,484 / 16,311 MiB` VRAM) ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)); FITQ `--vision` is supported on pinned TensorFold `79c3dcb57` |
+| Release gate (`b2e11b03e`, active pin — fused HC prefill, `c=1` confidence-pruned DFlash2 tree verify, GB10 `sm_121` `c>=2` adaptive calibration) | 4 commits atop `79c3dcb57`: DGX Spark GB10 (`sm_121`, `2,200 MHz` GPU clock limit disclosed, `stock: false`, `4.00 bpw` + `DFlash2-FITQ-6.00bpw` + `TF_DFLASH2_SUFFIX=1`) `640/640` exact `KL=0.0`, `c=1` **`152.01` `code` (`+8.32%`) / `105.75` `prose` (`+9.08%`) / `101.95` `conv` (`+10.83%`) / `166.33` `structured` (`-0.57%`)** (mean `+5.94%`, 3/4 ABOVE), `c=4` **`+2.71%`** (4/4 ABOVE), `c=8` **`+1.77%`**, `4K` **`+9.74%`** (`4,566.2 tok/s`) / `32K` **`+12.50%`** (`5,802.5 tok/s`) prefill, `16K` NIAH & `c=8` soak PASS; stock RTX PRO 4500 32 GB (`sm_120`, 82 SMs, `200 W / 3,090 MHz`) `640/640` `KL=0.0`, `c=1` `conv +14.13%` / `structured +9.90%`, `c=8` **`code 1,049.19 tok/s` (`+11.82%`)**, `4K` `+2.39%` / `16K` `+2.31%` prefill, `16K` NIAH & `c=8` soak `32/32` PASS, Phase 1 Offload+DFlash2 `320/320` `KL=0.0` (`-6,795 MiB` VRAM), `--vision` HTTP 200 in `0.351 s`; `17/17` Zig tests, `0` new `ptxas` spills ([release receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/blackwell-fitq-rc-b2e11b03e-tree-hc-adaptive-20261209/README.md)) |
+| 16 GB Offload + DFlash2 gate (`79c3dcb57`, previous pin — preserved in `b2e11b03e`) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks, `31.16 GiB` RAM, default `1.0 GiB` reserve): `64K` `L=176` **`191.47/130.58 tok/s`** (`2.25×`/`1.51×`, `2,551 MiB` free), `128K` `L=160` **`175.61/122.33 tok/s`** (`1.89×`/`1.27×`, `3,409 MiB` free, default `rtx-16gb`), `256K` `L=128` **`168.10/122.25 tok/s`** (`2.06×`/`1.45×`, `4,969 MiB` free, `256K` NIAH PASS `252,888` tok), exact `KL=0.0`, requires **`>= 32 GB` system RAM** (`+ TF_FLASHNEXT_PLE_HOLD=mapped`); on 16 GB RAM hosts use `--preset rtx-16gb-no-offload` ([16 GB receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/rtx5060ti-16gb-fitq-3p00-offload-dflash2-20261209/README.md)) |
+| 16 GB serve gate (`376c1fd8d`, all-on-card) | RTX 5060 Ti 16 GB (`sm_120`, stock clocks): 8K text serve PASS (`14,578 / 16,311 MiB` VRAM, `92.51` / `90.56 tok/s`), 16K context ceiling PASS (`14,484 / 16,311 MiB` VRAM) ([receipt](https://github.com/aktor-lab/Qwen4-TensorFold-FITQ/blob/main/receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md)); FITQ `--vision` is supported on pinned TensorFold `b2e11b03e` |
 
 ## Accuracy vs BF16
 
@@ -117,7 +118,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x (-Dsm=120 for RTX 50-series)
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 79c3dcb57a4f1db4420d2a07064074e9aa671ddf
+git -C TensorFold checkout b2e11b03e8e367a04ccc52b1cc8335f7b0685092
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)
 
@@ -129,7 +130,7 @@ git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgramma
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw --local-dir Qwen4-35B-A3B-FITQ-3.00bpw
 ```
 
-Verified 16 GB launch commands (text-only OpenAI-compatible server on `127.0.0.1:8000`; 16 GB preset omits `--vision` by default for VRAM headroom, while FITQ `--vision` is supported on pinned TensorFold `79c3dcb57`):
+Verified 16 GB launch commands (text-only OpenAI-compatible server on `127.0.0.1:8000`; 16 GB preset omits `--vision` by default for VRAM headroom, while FITQ `--vision` is supported on pinned TensorFold `b2e11b03e`):
 
 ```sh
 # 16 GB — 8K context (verified on RTX 5060 Ti 16 GB: 14,578 / 16,311 MiB VRAM, 92.51 / 90.56 tok/s)
@@ -153,12 +154,12 @@ With the server running, open a second terminal in the same working folder:
 ```sh
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-3.00bpw.aktor.json \
-  --engine-version 79c3dcb57 --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
+  --engine-version b2e11b03e --weights Qwen4-35B-A3B-FITQ-3.00bpw/model.fitq --yes
 ```
 
 ### Sampling parameters
 
-What the pinned engine (`79c3dcb57`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`b2e11b03e`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. Any nonzero value (including `presence_penalty: 1.5`) is refused with HTTP 400.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
