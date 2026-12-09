@@ -56,7 +56,7 @@ Multilingual is still the weakest domain at both bit rates. Its KL is about 3.7Ã
 
 ## Caveats
 
-- **Different hosts and Python environments.** The 4.00 bpw run used DGX Spark #2 with `~/qwen4-fitq/.venv`. This run used DGX Spark #4 with
+- **Different hosts and Python environments.** The 4.00 bpw run used DGX Spark #2 with `<venv>`. This run used DGX Spark #4 with
   `~/venv-fitq` and `transformers-qwen4/site`. In this environment `causal_conv1d` falls back to the PyTorch reference implementation.
   The BF16 reference perplexity therefore differs (3.804 here vs 3.813). KL, top-k and flips are each scored against the BF16
   pass of the same run, so the 4.00-vs-6.00 comparison is still within-run vs within-run. Do not compare perplexity across the two runs at sub-0.3 % precision.
