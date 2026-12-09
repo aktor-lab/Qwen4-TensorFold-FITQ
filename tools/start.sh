@@ -49,7 +49,10 @@ Presets (only card classes with a real-hardware receipt in this repo):
   dgx-spark-quality     DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 16K x 8 (max quality on GB10)
   rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (default on 32 GB)
   rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
-  rtx-16gb              16 GB Blackwell: 3.00 bpw text-only, explicit 16K x 1 --no-drafts guardrail (default on 16 GB)
+  rtx-16gb              16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 128K x 1 with expert offload (>= 32 GB RAM, default on 16 GB)
+  rtx-16gb-64k          16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 64K x 1 max-speed offload (>= 32 GB RAM)
+  rtx-16gb-256k         16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 256K x 1 max-context offload (>= 32 GB RAM)
+  rtx-16gb-no-offload   16 GB Blackwell: 3.00 bpw all-on-card, 16K x 1 --no-drafts (safe on 16 GB RAM hosts)
   auto                  detect the card with nvidia-smi and use its default preset (default)
 Only 24 GB cards have no preset yet; use the manual Quick start commands in README.md.
 
@@ -266,13 +269,35 @@ if [[ " ${PRESET_ARGS:-} " == *" --no-drafts "* ]]; then
 fi
 
 ENV_ASSIGN=()
+OFFLOAD_ACTIVE=0
+if [[ "${TF_FITQ_EXPERT_OFFLOAD:-}" == "1" ]]; then
+  OFFLOAD_ACTIVE=1
+fi
 for kv in $PRESET_ENV; do
   if [[ "$kv" == TENSORFOLD_MEMORY_RESERVE_GIB=* && -n "${TENSORFOLD_MEMORY_RESERVE_GIB:-}" ]]; then
     continue
   fi
+  if [[ "$kv" == TF_FITQ_EXPERT_PROFILE=* ]]; then
+    if [[ -n "${TF_FITQ_EXPERT_PROFILE:-}" ]]; then
+      continue
+    fi
+    prof_val="${kv#TF_FITQ_EXPERT_PROFILE=}"
+    if [[ -n "$prof_val" && "$prof_val" != /* ]]; then
+      kv="TF_FITQ_EXPERT_PROFILE=$ROOT_DIR/$prof_val"
+    fi
+  fi
+  if [[ "$kv" == TF_FITQ_EXPERT_OFFLOAD=1 ]]; then
+    OFFLOAD_ACTIVE=1
+  fi
   ENV_ASSIGN+=("$kv")
 done
 HOST_MEM_KIB="$(host_mem_total_kib)"
+OFFLOAD_MIN_RAM_KIB=$((24 * 1024 * 1024))
+if (( OFFLOAD_ACTIVE )) && [[ "${FITQ_IGNORE_RAM_CHECK:-0}" != "1" ]] \
+      && [[ "$HOST_MEM_KIB" =~ ^[0-9]+$ && "$HOST_MEM_KIB" -lt "$OFFLOAD_MIN_RAM_KIB" ]]; then
+  HOST_MEM_GIB=$(( HOST_MEM_KIB / 1024 / 1024 ))
+  die "Phase 1 cold-expert offload (TF_FITQ_EXPERT_OFFLOAD=1) requires >= 32 GB system RAM (+ TF_FLASHNEXT_PLE_HOLD=mapped), but this host has ~${HOST_MEM_GIB} GiB (< 24 GiB). Offload pins ~12.24 GiB of non-pageable host RAM for all 256 experts (invariant to --context and TF_FITQ_EXPERT_LINES) and risks OOM on 16 GB RAM hosts. On 16 GB RAM hosts, use --preset rtx-16gb-no-offload (16K all-on-card without offload), or set FITQ_IGNORE_RAM_CHECK=1 to override."
+fi
 LOW_RAM_THRESHOLD_KIB=$((48 * 1024 * 1024))
 if [[ -z "${TF_FLASHNEXT_PLE_HOLD:-}" && " $PRESET_ENV " != *" TF_FLASHNEXT_PLE_HOLD="* \
       && "$HOST_MEM_KIB" =~ ^[0-9]+$ && "$HOST_MEM_KIB" -lt "$LOW_RAM_THRESHOLD_KIB" ]]; then

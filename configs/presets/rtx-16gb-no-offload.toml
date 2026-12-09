@@ -1,0 +1,27 @@
+# 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti, sm_120): 3.00 bpw text-only, explicit 16K x 1 --no-drafts all-on-card guardrail (safe on 16 GB system-RAM hosts).
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# Use this preset on 16 GB VRAM + 16 GB system-RAM hosts where Phase 1 Cold-Expert Offload's ~12.24 GiB
+# pinned host bank cannot fit. Verified on a physical 16 GB RTX 5060 Ti at 14,554 MiB active VRAM
+# (1,297 MiB free / 16,311 MiB) under the default 1.0 GiB memory reserve.
+#
+# --no-drafts is mandatory without offload on 16 GB: without it, the built-in MTP head loads (+0.86 GiB)
+# and exceeds the 14.3 GiB device budget. TF_FLASHNEXT_CHUNK=128 shrinks prefill scratch so 16,384 fits cleanly.
+
+name = "rtx-16gb-no-offload"
+title = "16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti): 3.00 bpw all-on-card, 16K x 1 (--no-drafts, 16 GB RAM safe)"
+card_class = "16gb"
+default_for_class = false
+sm = "120"
+pack = "Qwen4-35B-A3B-FITQ-3.00bpw"
+drafter = "off"
+context = 16384
+parallel = 1
+env = { TF_FLASHNEXT_CHUNK = "128" }
+serve_args = ["--no-drafts"]
+
+# Real-hardware evidence in this repo (receipts/):
+evidence = [
+  "receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md: 16 GB RTX 5060 Ti (sm_120) 3.00 bpw text-only at 16,384 x 1 (TF_FLASHNEXT_CHUNK=128 --kv-cache fp8 --no-drafts): 13.86 GiB model + chunk-128 scratch, 0.28 GiB/stream, 1.1 GiB host prompt cache, 14,554 MiB active VRAM (1,297 MiB free / 16,311 MiB), greedy 2/2 exact",
+  "receipts/fitq-3p00-df298e22-16gb-serve-20261208/README.md: 16 GB RTX 5060 Ti 3.00 bpw text-only throughput and 16K ceiling verification",
+]

@@ -1,0 +1,24 @@
+# 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti, sm_120): max-context 256K x 1 preset with 3.00 bpw + FITQ-6 DFlash2 drafter + Phase 1 Cold-Expert Offload (requires >= 32 GB system RAM).
+# Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
+#
+# Verified on a physical 16 GB RTX 5060 Ti (31.16 GiB host RAM, default 1.0 GiB reserve):
+#   - 168.10 tok/s code (2.06x vs plain 81.56 tok/s), 122.25 tok/s prose (1.45x vs plain 84.37 tok/s)
+#   - 10,882 MiB used / 4,969 MiB free / 16,311 MiB total VRAM, 89.45% expert cache hit rate, exact KL=0.0
+#   - 256K NIAH PASS (252,888 prompt tokens, 62.05 tok/s decode at depth, exact needle retrieval)
+#   - Requires >= 32 GB system RAM (+ TF_FLASHNEXT_PLE_HOLD=mapped).
+
+name = "rtx-16gb-256k"
+title = "16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti): 3.00 bpw + FITQ-6 drafter, 256K x 1 max-context offload (>= 32 GB RAM)"
+card_class = "16gb"
+default_for_class = false
+sm = "120"
+pack = "Qwen4-35B-A3B-FITQ-3.00bpw"
+drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
+context = 262144
+parallel = 1
+env = { TF_FITQ_EXPERT_OFFLOAD = "1", TF_FITQ_EXPERT_LINES = "128", TF_FITQ_EXPERT_PROFILE = "configs/profiles/qwen4exp-40x256.prof", TF_FLASHNEXT_CHUNK = "128", TF_FLASHNEXT_PLE_HOLD = "mapped" }
+
+# Real-hardware evidence in this repo (receipts/):
+evidence = [
+  "receipts/rtx5060ti-16gb-fitq-3p00-offload-dflash2-20261209/README.md: 16 GB RTX 5060 Ti (sm_120, 31.16 GiB RAM) 3.00 bpw + FITQ-6 DFlash2 at 262,144 x 1 (TF_FITQ_EXPERT_OFFLOAD=1 TF_FITQ_EXPERT_LINES=128): 168.10 tok/s code (2.06x), 122.25 tok/s prose (1.45x), 10,882 MiB used / 4,969 MiB free, 89.45% cache hit, 256K NIAH PASS (252,888 prompt tok, 62.05 tok/s), exact KL=0.0",
+]

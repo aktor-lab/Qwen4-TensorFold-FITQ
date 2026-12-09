@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dry-run checks for tools/start.sh UX defaults across all 7 verified presets.
+# Dry-run checks for tools/start.sh UX defaults across all 10 verified presets.
 # No GPU, no CUDA and no network needed.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 #   bash tests/start_dry_run_test.sh
@@ -27,9 +27,12 @@ ALL_PRESETS=(
   rtx-32gb
   rtx-32gb-quality
   rtx-16gb
+  rtx-16gb-64k
+  rtx-16gb-256k
+  rtx-16gb-no-offload
 )
 
-# 1. Default serving mode across all 7 presets (high-RAM mock, unset TF_DFLASH2_SUFFIX)
+# 1. Default serving mode across all 10 presets (high-RAM mock, unset TF_DFLASH2_SUFFIX)
 for preset in "${ALL_PRESETS[@]}"; do
   out="$TMP/$preset.out"
   err="$TMP/$preset.err"
@@ -100,12 +103,55 @@ for preset in "${ALL_PRESETS[@]}"; do
       fi
       ;;
     rtx-16gb)
+      if grep -q -- "--context 131072 --parallel 1 --kv-cache fp8" "$out" \
+        && grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$out" \
+        && grep -q "TF_FITQ_EXPERT_LINES=160" "$out" \
+        && grep -q "TF_FITQ_EXPERT_PROFILE=$ROOT_DIR/configs/profiles/qwen4exp-40x256.prof" "$out" \
+        && grep -q "TF_FLASHNEXT_CHUNK=128" "$out" \
+        && grep -q "TF_FLASHNEXT_PLE_HOLD=mapped" "$out" \
+        && grep -q "Qwen4-35B-A3B-FITQ-3.00bpw" "$out" \
+        && grep -q -- "--drafter " "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out" \
+        && ! grep -q -- "--no-drafts" "$out"; then
+        pass "1.$preset default flags (3.00 bpw + DFlash2, 128K offload L=160, profile resolved, TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-16gb-64k)
+      if grep -q -- "--context 65536 --parallel 1 --kv-cache fp8" "$out" \
+        && grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$out" \
+        && grep -q "TF_FITQ_EXPERT_LINES=176" "$out" \
+        && grep -q "TF_FITQ_EXPERT_PROFILE=$ROOT_DIR/configs/profiles/qwen4exp-40x256.prof" "$out" \
+        && grep -q "TF_FLASHNEXT_PLE_HOLD=mapped" "$out" \
+        && grep -q -- "--drafter " "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out"; then
+        pass "1.$preset default flags (3.00 bpw + DFlash2, 64K offload L=176, TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-16gb-256k)
+      if grep -q -- "--context 262144 --parallel 1 --kv-cache fp8" "$out" \
+        && grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$out" \
+        && grep -q "TF_FITQ_EXPERT_LINES=128" "$out" \
+        && grep -q "TF_FITQ_EXPERT_PROFILE=$ROOT_DIR/configs/profiles/qwen4exp-40x256.prof" "$out" \
+        && grep -q "TF_FLASHNEXT_PLE_HOLD=mapped" "$out" \
+        && grep -q -- "--drafter " "$out" \
+        && grep -q "TF_DFLASH2_SUFFIX=1" "$out"; then
+        pass "1.$preset default flags (3.00 bpw + DFlash2, 256K offload L=128, TF_DFLASH2_SUFFIX=1)"
+      else
+        fail "1.$preset flags"; cat "$out"
+      fi
+      ;;
+    rtx-16gb-no-offload)
       if grep -q -- "--context 16384 --parallel 1 --kv-cache fp8 --no-drafts" "$out" \
         && grep -q "TF_FLASHNEXT_CHUNK=128" "$out" \
         && grep -q "Qwen4-35B-A3B-FITQ-3.00bpw" "$out" \
         && ! grep -q -- "--drafter" "$out" \
+        && ! grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$out" \
         && ! grep -q "TF_DFLASH2_SUFFIX=1" "$out"; then
-        pass "1.$preset default flags (3.00 bpw --context 16384 --no-drafts, no --drafter, no TF_DFLASH2_SUFFIX=1)"
+        pass "1.$preset default flags (3.00 bpw --context 16384 --no-drafts, no --drafter, no offload, no TF_DFLASH2_SUFFIX=1)"
       else
         fail "1.$preset flags"; cat "$out"
       fi
@@ -113,7 +159,7 @@ for preset in "${ALL_PRESETS[@]}"; do
   esac
 done
 
-# 2. --bench mode keeps TF_DFLASH2_SUFFIX=1 on all 6 DFlash2 presets (and omits it on rtx-16gb --no-drafts) while appending --no-thinking --prompt-cache-gib 0
+# 2. --bench mode keeps TF_DFLASH2_SUFFIX=1 on all 9 DFlash2 presets (and omits it on rtx-16gb-no-offload --no-drafts) while appending --no-thinking --prompt-cache-gib 0
 for preset in "${ALL_PRESETS[@]}"; do
   if ! FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) env -u TF_FLASHNEXT_PLE_HOLD -u TF_DFLASH2_SUFFIX "$START" --ignore-card-check --dry-run --preset "$preset" --bench >"$TMP/$preset.bench.out" 2>"$TMP/$preset.bench.err" \
     || ! grep -q -- "--no-thinking --prompt-cache-gib 0" "$TMP/$preset.bench.out" \
@@ -121,7 +167,7 @@ for preset in "${ALL_PRESETS[@]}"; do
     fail "2.$preset --bench mode"; cat "$TMP/$preset.bench.out" "$TMP/$preset.bench.err"
     continue
   fi
-  if [[ "$preset" == "rtx-16gb" ]]; then
+  if [[ "$preset" == "rtx-16gb-no-offload" ]]; then
     if ! grep -q "TF_DFLASH2_SUFFIX=1" "$TMP/$preset.bench.out"; then
       pass "2.$preset --bench appends --no-thinking --prompt-cache-gib 0 without TF_DFLASH2_SUFFIX=1"
     else
@@ -207,6 +253,29 @@ if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) run_start "$TMP/ctx_auto.out" "$TMP/c
   pass "9 -- --context 65536 passes through cleanly on auto and explicit presets"
 else
   fail "9 -- --context 65536 passthrough"; cat "$TMP/ctx_auto.out" "$TMP/ctx_expl.out"
+fi
+
+# 10. Host-RAM preflight for Phase 1 cold-expert offload (< 24 GiB refused on rtx-16gb; 31 GiB accepted; rtx-16gb-no-offload accepted on 16 GiB)
+if ! FITQ_HOST_MEM_KIB=$((16 * 1024 * 1024)) env -u FITQ_IGNORE_RAM_CHECK "$START" --ignore-card-check --dry-run --preset rtx-16gb >"$TMP/ram16.out" 2>"$TMP/ram16.err" \
+  && grep -q "rtx-16gb-no-offload" "$TMP/ram16.err" \
+  && grep -q "32 GB" "$TMP/ram16.err"; then
+  pass "10a < 24 GiB host RAM refused on rtx-16gb with actionable rtx-16gb-no-offload hint"
+else
+  fail "10a < 24 GiB host RAM refusal on rtx-16gb"; cat "$TMP/ram16.out" "$TMP/ram16.err"
+fi
+
+if FITQ_HOST_MEM_KIB=$((31 * 1024 * 1024)) env -u FITQ_IGNORE_RAM_CHECK "$START" --ignore-card-check --dry-run --preset rtx-16gb >"$TMP/ram31.out" 2>"$TMP/ram31.err" \
+  && grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$TMP/ram31.out"; then
+  pass "10b 31 GiB host RAM accepted on rtx-16gb"
+else
+  fail "10b 31 GiB host RAM acceptance on rtx-16gb"; cat "$TMP/ram31.out" "$TMP/ram31.err"
+fi
+
+if FITQ_HOST_MEM_KIB=$((16 * 1024 * 1024)) env -u FITQ_IGNORE_RAM_CHECK "$START" --ignore-card-check --dry-run --preset rtx-16gb-no-offload >"$TMP/ram16_nooff.out" 2>"$TMP/ram16_nooff.err" \
+  && grep -q -- "--no-drafts" "$TMP/ram16_nooff.out"; then
+  pass "10c 16 GiB host RAM accepted on rtx-16gb-no-offload"
+else
+  fail "10c 16 GiB host RAM on rtx-16gb-no-offload"; cat "$TMP/ram16_nooff.out" "$TMP/ram16_nooff.err"
 fi
 
 if [[ "$FAILS" -eq 0 ]]; then

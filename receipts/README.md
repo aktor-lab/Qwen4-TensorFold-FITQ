@@ -6,7 +6,12 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - End-to-end server speed receipts (`code`, `prose`, `structured`, plain + drafted)
 - KL / greedy-parity verification records against the full-precision reference
 
-## Active Pin `cabb6ad1e` Receipts (2026-12-09)
+## Active Pin `79c3dcb57` Receipts (2026-12-09)
+
+- [TensorFold `79c3dcb57` combined 6-commit release stack (`fn_attn_fused8` dual-arch prefill `+11.14%` 4K / `+8.95%` 16K on stock RTX PRO 4500 32 GB & `+4.39%` 4K / `+4.28%` 16K on GB10 `2,200 MHz` cap `stock: false`; Phase 1 `sm_120` Cold-Expert Offload + DFlash2 `320/320` exact `KL=0.0` `-6,959 MiB` VRAM, `sm_121` offload refusal `48/48` PASS; opt-in Tier-2 B2 GDN `fp8_scaled + FP32_MASK=32767` strictly OFF by default; `--vision` HTTP 200; 32 GB host-RAM floor audit)](blackwell-fitq-rc-79c3dcb57-offload-fused8-fp8s-20261209/README.md)
+- [16 GB RTX 5060 Ti FITQ 3.00 bpw (`df298e22`) + Phase 1 Cold-Expert Offload + DFlash2 (`47406efe`) 64K / 128K / 256K verification (`191.47 / 175.61 / 168.10 tok/s` code, `256K` NIAH PASS `252,888` tok, exact `KL=0.0`, `>= 32 GB` system RAM + `TF_FLASHNEXT_PLE_HOLD=mapped`)](rtx5060ti-16gb-fitq-3p00-offload-dflash2-20261209/README.md)
+
+## Previous Pin `cabb6ad1e` Receipts (2026-12-09)
 
 - [FITQ 6.00 bpw high-bit floor refresh (`ab93977e`, HF commit `231c96d0`: paired 48-doc KL `0.015959` `-6.28%` vs `7f11e5a3`, `3 -> 1` HC flips, `0` `t2..t3p5` experts, MTP `packed4`, `--vision omit`; dual-arch live serve + DFlash2 exact parity `sm_120` 96 GB `381.70 tok/s` & `sm_121` GB10 `135.67 tok/s`) & 32 GB desktop auto-window preset verification (`rtx-32gb` `auto x 1`, `6.14 GiB` headroom, `KL=0`)](fitq-6p00-ab93977e-refresh-20261209/README.md)
 - [DGX Spark GB10 (`sm_121`, `2,200 MHz` GPU clock limit `nvidia-smi -lgc 0,2200`, `stock: false`) `TF_DFLASH2_SUFFIX=1` matcher tuning verification (`0/2,024` greedy mismatches × `7` arms `KL=0.0`, `0%` OFF-path overhead, `+20.43%` `structured_json_repeat` `635.50 tok/s`, `+13.18%` `structured`, `+15.57%` `code_edit_rename` `556.20 tok/s`, `+1.18%` `cold_conv` recovery vs old ON)](gb10-fitq-suffix-tune-cabb6ad1e-20261209/README.md)
@@ -25,6 +30,6 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - [DGX Spark GB10 (`sm_121a`, 48 SMs, `2,200 MHz` GPU clock limit) qualify](gb10-fitq-rc-34263ee0d-qualify-20261208/README.md) *(unchanged 48-SM `fn_gdn_chain_tpr_short_kh48_bf16` kernel on `526fd92a0`)*
 - [RTX PRO 4500 (`sm_120`, 82 SMs, stock `200 W / 3,090 MHz`) confirm](rtxpro4500-fitq-rc-34263ee0d-confirm-20261208/README.md)
 - [RTX 5090 (`sm_120`, 170 SMs, `450 W` power limit) confirm](rtx5090-fitq-rc-34263ee0d-confirm-20261208/README.md)
-- [4-tier Blackwell high-context & multi-user presets (`262,144` FP8 KV, up to `4.19M–4.72M` capacity, `256K -> 1M` audit)](blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md) *(identical KV/VRAM budget on active pin `cabb6ad1e`)*
+- [4-tier Blackwell high-context & multi-user presets (`262,144` FP8 KV, up to `4.19M–4.72M` capacity, `256K -> 1M` audit)](blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md) *(identical KV/VRAM budget on active pin `79c3dcb57`)*
 
 Unverified probes or runs without independent checks must not be committed here.

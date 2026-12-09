@@ -11,7 +11,7 @@
 #   5. --engine-bin with --allow-unpinned-engine: the WARNING line, and the start hint carries both flags.
 #   6. Released packs available; dgx-spark-quality dry-run works.
 #   7. fitq_presets.py detect across all 5 Blackwell card classes (12.1, 12.0 96/32/24/16 GB).
-#   8. Dry-run rtx-32gb and rtx-16gb (rtx-16gb skips drafter download).
+#   8. Dry-run rtx-32gb, rtx-16gb (3.00 bpw + DFlash2), and rtx-16gb-no-offload (skips drafter download).
 set -uo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -127,13 +127,21 @@ else
   fail "8a rtx-32gb dry-run"; sed 's/^/    /' "$TMP/8a.txt" 2>/dev/null | tail -10
 fi
 
-if "$INSTALL" --dry-run --preset rtx-16gb --ignore-card-check --skip-engine --skip-aktor-verify --no-grammar --weights-dir "$TMP/w16" >"$TMP/8b.txt" 2>&1 \
+if "$INSTALL" --dry-run --preset rtx-16gb --ignore-card-check --skip-weights --skip-aktor-verify --no-grammar --engine-dir "$TMP/worktree" >"$TMP/8b.txt" 2>&1 \
   && grep -q "Pack:       aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw (available)" "$TMP/8b.txt" \
-  && grep -q "Drafter:    off" "$TMP/8b.txt" \
-  && ! grep -q "DFlash2" "$TMP/8b.txt"; then
-  pass "8b rtx-16gb dry-run selects 3.00 bpw and skips drafter download"
+  && grep -q "Drafter:    aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (available)" "$TMP/8b.txt"; then
+  pass "8b rtx-16gb dry-run selects 3.00 bpw + FITQ-6 DFlash2 drafter"
 else
   fail "8b rtx-16gb dry-run"; sed 's/^/    /' "$TMP/8b.txt" 2>/dev/null | tail -15
+fi
+
+if "$INSTALL" --dry-run --preset rtx-16gb-no-offload --ignore-card-check --skip-engine --skip-aktor-verify --no-grammar --weights-dir "$TMP/w16" >"$TMP/8c.txt" 2>&1 \
+  && grep -q "Pack:       aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw (available)" "$TMP/8c.txt" \
+  && grep -q "Drafter:    off" "$TMP/8c.txt" \
+  && ! grep -q "DFlash2" "$TMP/8c.txt"; then
+  pass "8c rtx-16gb-no-offload dry-run selects 3.00 bpw and skips drafter download"
+else
+  fail "8c rtx-16gb-no-offload dry-run"; sed 's/^/    /' "$TMP/8c.txt" 2>/dev/null | tail -15
 fi
 
 if [[ "$FAILS" -eq 0 ]]; then
