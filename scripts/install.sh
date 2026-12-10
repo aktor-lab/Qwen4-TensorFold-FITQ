@@ -71,6 +71,7 @@ Presets (configs/presets/, only card classes with a real-hardware receipt in thi
   rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 2 (default on 32 GB)
   rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
   rtx-16gb              16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 128K x 1 with expert offload (>= 32 GB RAM, default on 16 GB)
+  rtx-16gb-quality      16 GB Blackwell: 4.00 bpw + FITQ-6 drafter, 128K x 1 with expert offload (>= 32 GB RAM)
   rtx-16gb-64k          16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 64K x 1 max-speed offload (>= 32 GB RAM)
   rtx-16gb-256k         16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 256K x 1 max-context offload (>= 32 GB RAM)
   rtx-16gb-no-offload   16 GB Blackwell: 3.00 bpw all-on-card, 16K x 1 --no-drafts (safe on 16 GB RAM hosts)

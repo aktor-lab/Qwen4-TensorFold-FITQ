@@ -144,6 +144,14 @@ else
   fail "8c rtx-16gb-no-offload dry-run"; sed 's/^/    /' "$TMP/8c.txt" 2>/dev/null | tail -15
 fi
 
+if "$INSTALL" --dry-run --preset rtx-16gb-quality --ignore-card-check --skip-weights --skip-aktor-verify --no-grammar --engine-dir "$TMP/worktree" >"$TMP/8d.txt" 2>&1 \
+  && grep -q "Pack:       aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw (available)" "$TMP/8d.txt" \
+  && grep -q "Drafter:    aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw (available)" "$TMP/8d.txt"; then
+  pass "8d rtx-16gb-quality dry-run selects 4.00 bpw + FITQ-6 DFlash2 drafter"
+else
+  fail "8d rtx-16gb-quality dry-run"; sed 's/^/    /' "$TMP/8d.txt" 2>/dev/null | tail -15
+fi
+
 if [[ "$FAILS" -eq 0 ]]; then
   echo "All install.sh dry-run checks passed."
 else

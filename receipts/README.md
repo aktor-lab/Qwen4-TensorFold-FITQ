@@ -6,8 +6,9 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - End-to-end server speed receipts (`code`, `prose`, `structured`, plain + drafted)
 - KL / greedy-parity verification records against the full-precision reference
 
-## Active Pin `b2e11b03e` Receipts (2026-12-09)
+## Active Pin `b2e11b03e` Receipts (2026-12-09 – 2026-12-10)
 
+- [16 GB RTX 5060 Ti (PCIe Gen 5 x8, stock clocks) vs DGX Spark GB10 (`2,200 MHz` cap, `stock: false`) on live `b2e11b03e` + FITQ 4.00 bpw (`4067a980`) + DFlash2 (`47406efe`): 128K `L=128` (`1.0 GiB` res, `126.67` code / `98.96` prose tok/s, `3,075 MiB` active free VRAM, `14.50 GiB` pinned RAM), 128K `L=136` (`0.5 GiB` res, `154.32` code / `122.53` prose tok/s, `+15.5%` vs GB10 prose), `64K L=144` (`138.42` / `106.24`), `256K L=96` (`106.72` / `85.29`), exact cross-arch `KL=0.0`](rtx5060ti-16gb-fitq-4p00-offload-vs-gb10-20261210/README.md)
 - [TensorFold `b2e11b03e` 4-commit release stack (fused HC prefill + `c=1` confidence-pruned DFlash2 tree verify + GB10 `sm_121` `c>=2` adaptive decode calibration: DGX Spark GB10 `2,200 MHz` cap `stock: false` `640/640` `KL=0.0`, `c=1` `code` `152.01 tok/s` `+8.32%` / `c=1` mean `+5.94%`, `c=4` `+2.71%` 4/4 ABOVE, `c=8` `+1.77%`, `4K` `+9.74%` / `32K` `+12.50%` prefill, `16K` NIAH & `c=8` soak PASS; stock RTX PRO 4500 32 GB `200 W / 3,090 MHz` `640/640` `KL=0.0`, `c=1` `conv +14.13%` / `structured +9.90%`, `c=8` `code 1,049.19 tok/s` `+11.82%`, `4K` `+2.39%` / `16K` `+2.31%` prefill, `16K` NIAH & `c=8` soak `32/32` PASS, Phase 1 Offload+DFlash2 `320/320` `KL=0.0` `-6,795 MiB` VRAM, `--vision` HTTP 200; `0` new `ptxas` spills, `17/17` Zig tests)](blackwell-fitq-rc-b2e11b03e-tree-hc-adaptive-20261209/README.md)
 
 ## Previous Pin `79c3dcb57` Receipts (2026-12-09)
