@@ -278,6 +278,9 @@ for kv in $PRESET_ENV; do
   if [[ "$kv" == TENSORFOLD_MEMORY_RESERVE_GIB=* && -n "${TENSORFOLD_MEMORY_RESERVE_GIB:-}" ]]; then
     continue
   fi
+  if [[ "$kv" == TF_FLASHNEXT_CHUNK=* && -n "${TF_FLASHNEXT_CHUNK:-}" ]]; then
+    continue
+  fi
   if [[ "$kv" == TF_FITQ_EXPERT_LINES=* && -n "${TF_FITQ_EXPERT_LINES:-}" ]]; then
     continue
   fi

@@ -63,7 +63,10 @@ Presets ship in [`configs/presets/`](../configs/presets/) across 4 verified Blac
 | `dgx-spark-quality` | DGX Spark GB10 (`sm_121`) | 6.00 bpw + FITQ-6 DFlash2 | 16,384 × 8 (explicit) | available |
 | `rtx-32gb` (default on 32 GB `sm_120`) | 32 GB Blackwell (RTX 5090, RTX PRO 4500) | 4.00 bpw + FITQ-6 DFlash2 | `auto` (up to 262,144) × 1 | available |
 | `rtx-32gb-quality` | 32 GB Blackwell (RTX 5090, RTX PRO 4500) | 5.00 bpw + FITQ-6 DFlash2 | `auto` (~208K desktop / 256K headless) × 1 | available |
-| `rtx-16gb` (default on 16 GB `sm_120`) | 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti) | 3.00 bpw text-only (`--no-drafts`) | 16,384 × 1 (explicit guardrail) | available |
+| `rtx-16gb` (default on 16 GB `sm_120`, `>= 32 GB` RAM) | 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti) | 3.00 bpw + FITQ-6 DFlash2 (offload `L=160`) | 131,072 × 1 | available |
+| `rtx-16gb-quality` (`>= 32 GB` RAM) | 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti) | 4.00 bpw + FITQ-6 DFlash2 (offload `L=128`, `CHUNK=512`, `0.75 GiB` res) | 131,072 × 1 | available |
+| `rtx-16gb-64k` / `rtx-16gb-256k` (`>= 32 GB` RAM) | 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti) | 3.00 bpw + FITQ-6 DFlash2 (offload `L=176` / `L=128`) | 65,536 × 1 / 262,144 × 1 | available |
+| `rtx-16gb-no-offload` (16 GB RAM hosts) | 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti) | 3.00 bpw text-only (`--no-drafts`) | 16,384 × 1 (explicit guardrail) | available |
 
 **Default serving baseline across all presets:**
 

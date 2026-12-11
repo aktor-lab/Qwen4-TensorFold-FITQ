@@ -1,18 +1,19 @@
 # 16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti, sm_120): 4.00 bpw + FITQ-6 DFlash2 drafter, 128K x 1 with Phase 1 Cold-Expert Offload (requires >= 32 GB system RAM).
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal co-authors.
 #
-# Verified on a physical 16 GB RTX 5060 Ti (PCIe Gen 5 x8, stock clocks, 32 GB host RAM):
-#   - OOM-safe default (L=128, 1.0 GiB reserve): 126.67 tok/s code (1.54x vs plain 82.38 tok/s),
-#     98.96 tok/s prose (1.09x vs plain 91.02 tok/s), 12,776 MiB active used / 3,075 MiB free / 16,311 MiB total VRAM,
-#     90.54% expert cache hit rate, 14.50 GiB pinned host RAM (RssShmem), MemAvailable >= 2.19 GiB, exact KL=0.0.
-#   - Verified caller overrides (exact KL=0.0):
-#       * 128K max-speed (0.5 GiB reserve): TF_FITQ_EXPERT_LINES=136 TENSORFOLD_MEMORY_RESERVE_GIB=0.5 ./tools/start.sh --preset rtx-16gb-quality
-#         -> 154.32 tok/s code (1.82x), 122.53 tok/s prose (1.31x), +15.5% vs DGX Spark GB10 (2,200 MHz) DFlash2 prose.
-#       * 64K (L=144, 1.0 GiB reserve): 138.42 tok/s code / 106.24 tok/s prose.
-#       * 256K (L=96, 1.0 GiB reserve): 106.72 tok/s code / 85.29 tok/s prose.
+# Verified on a physical 16 GB RTX 5060 Ti (PCIe Gen 5 x8, stock clocks, 31.16 GiB host RAM, live 1b61bf0da):
+#   - Default (L=128, TF_FLASHNEXT_CHUNK=512, 0.75 GiB reserve): 1.72x faster cold long-prompt TTFT
+#     (7.22 s vs 12.39 s at 11.3K tok; 26.30 s vs 45.25 s at 46.3K tok), cold decode 116.35 code / 84.02 prose tok/s,
+#     warm mapped-PLE decode 145.94 code / 98.45 prose tok/s, 13,822 MiB active peak / 2,029 MiB free VRAM (OOM-safe),
+#     14.505 GiB pinned host RAM (RssShmem), MemAvailable >= 2.13 GiB, exact KL=0.0 (4/4).
+#   - Controlled cold / warm mapped-PLE (CHUNK=128) overrides (exact KL=0.0):
+#       * 128K (L=136, 0.5 GiB reserve): TF_FITQ_EXPERT_LINES=136 TENSORFOLD_MEMORY_RESERVE_GIB=0.5 ./tools/start.sh --preset rtx-16gb-quality
+#         -> 123.03 / 88.87 tok/s cold, 157.25 / 103.89 tok/s warm (code / prose).
+#       * 64K (L=144, 1.0 GiB reserve): 122.85 / 88.35 tok/s cold, 166.71 / 107.81 tok/s warm.
+#       * 256K (L=96, 1.0 GiB reserve): 95.47 / 67.43 tok/s cold, 107.70 / 73.66 tok/s warm.
 #   - Requires >= 32 GB system RAM (+ TF_FLASHNEXT_PLE_HOLD=mapped): Phase 1 offload pins ~14.50 GiB of
 #     non-pageable host RAM for all 256 experts across all 40 layers (invariant to --context and TF_FITQ_EXPERT_LINES).
-#   - For maximum 16 GB speed (175.61 / 122.33 tok/s at 128K), use the default --preset rtx-16gb (3.00 bpw).
+#   - For maximum 16 GB speed (170.19 / 135.13 cold, 199.04 / 142.65 warm tok/s at 128K), use --preset rtx-16gb (3.00 bpw).
 
 name = "rtx-16gb-quality"
 title = "16 GB Blackwell (RTX 5060 Ti, RTX 5070 Ti): 4.00 bpw + FITQ-6 drafter, 128K x 1 with expert offload (>= 32 GB RAM)"
@@ -23,9 +24,9 @@ pack = "Qwen4-35B-A3B-FITQ-4.00bpw"
 drafter = "Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw"
 context = 131072
 parallel = 1
-env = { TF_FITQ_EXPERT_OFFLOAD = "1", TF_FITQ_EXPERT_LINES = "128", TF_FITQ_EXPERT_PROFILE = "configs/profiles/qwen4exp-40x256.prof", TF_FLASHNEXT_CHUNK = "128", TF_FLASHNEXT_PLE_HOLD = "mapped" }
+env = { TF_FITQ_EXPERT_OFFLOAD = "1", TF_FITQ_EXPERT_LINES = "128", TF_FITQ_EXPERT_PROFILE = "configs/profiles/qwen4exp-40x256.prof", TF_FLASHNEXT_CHUNK = "512", TF_FLASHNEXT_PLE_HOLD = "mapped", TENSORFOLD_MEMORY_RESERVE_GIB = "0.75" }
 
 # Real-hardware evidence in this repo (receipts/):
 evidence = [
-  "receipts/rtx5060ti-16gb-fitq-4p00-offload-vs-gb10-20261210/README.md: 16 GB RTX 5060 Ti (sm_120, PCIe Gen 5 x8, stock clocks) 4.00 bpw + FITQ-6 DFlash2 at 131,072 x 1: default L=128 (1.0 GiB reserve) 126.67 code / 98.96 prose tok/s (3,075 MiB active free VRAM, 14.50 GiB pinned host RAM, MemAvailable >= 2.19 GiB); caller override L=136 (0.5 GiB reserve) 154.32 code / 122.53 prose tok/s (+15.5% vs GB10 2,200 MHz DFlash2 prose); 64K L=144 138.42 / 106.24 tok/s; 256K L=96 106.72 / 85.29 tok/s; exact cross-arch KL=0.0",
+  "receipts/rtx5060ti-16gb-fitq-cold-warm-chunk512-20261211/README.md: 16 GB RTX 5060 Ti (sm_120, PCIe Gen 5 x8, stock clocks, live 1b61bf0da) 4.00 bpw + FITQ-6 DFlash2 at 131,072 x 1: default L=128 CHUNK=512 (0.75 GiB reserve) 1.72x faster cold TTFT (7.22 s 11.3K / 26.30 s 46.3K), cold decode 116.35 code / 84.02 prose, warm decode 145.94 code / 98.45 prose, 2,029 MiB active free VRAM, MemAvailable >= 2.13 GiB, exact KL=0.0; controlled CHUNK=128 cold/warm: 128K L=128 119.92/84.85 cold (145.91/98.52 warm), 128K L=136 (0.5 GiB) 123.03/88.87 cold (157.25/103.89 warm), 64K L=144 122.85/88.35 cold (166.71/107.81 warm), 256K L=96 95.47/67.43 cold (107.70/73.66 warm)",
 ]

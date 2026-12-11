@@ -8,6 +8,7 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 
 ## Active Pin `1b61bf0da` Receipts (2026-12-11)
 
+- [Controlled 16 GB RTX 5060 Ti cold-vs-warm mapped-PLE verification (64K/128K/256K across 4.00 & 3.00 bpw) & `TF_FLASHNEXT_CHUNK=512` + `TENSORFOLD_MEMORY_RESERVE_GIB=0.75` for `rtx-16gb-quality` on live `1b61bf0da` (`1.72×` faster cold TTFT `7.22 s` 11.3K / `26.30 s` 46.3K, `2,029 MiB` active free VRAM, `KL=0.0`, withdraws prior warm-cache `+15.5%` GB10 prose claim)](rtx5060ti-16gb-fitq-cold-warm-chunk512-20261211/README.md)
 - [TensorFold `1b61bf0da` dual-arch `widecopy-127` verification (host-only Zig, `0` `.cu`/`.cuh` diffs, `0` `ptxas` spills / `0 B` stack, exact `KL=0.0` across 4 Blackwell GPUs: DGX Spark GB10 `2,200 MHz` cap `stock: false` verbatim copy `+51.92%` to `977.03 tok/s` / 171.7K `+41.31%` to `788.54 tok/s`; RTX 5090 `450 W` cap `+26.29%`..`+98.0%` copy & 128K decode `+87.2%`; stock RTX PRO 4500 `+40.38%` verbatim copy / `+55.57%` thinking copy; stock RTX PRO 6000 128K copy `+3.13%` E2E & multi-slot guard neutral)](blackwell-fitq-dualarch-widecopy-127-20261211/README.md)
 
 ## Previous Pin `c2211054` Receipts (2026-12-10)
@@ -16,7 +17,7 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 
 ## Previous Pin `b2e11b03e` Receipts (2026-12-09 – 2026-12-10)
 
-- [16 GB RTX 5060 Ti (PCIe Gen 5 x8, stock clocks) vs DGX Spark GB10 (`2,200 MHz` cap, `stock: false`) on live `b2e11b03e` + FITQ 4.00 bpw (`4067a980`) + DFlash2 (`47406efe`): 128K `L=128` (`1.0 GiB` res, `126.67` code / `98.96` prose tok/s, `3,075 MiB` active free VRAM, `14.50 GiB` pinned RAM), 128K `L=136` (`0.5 GiB` res, `154.32` code / `122.53` prose tok/s, `+15.5%` vs GB10 prose), `64K L=144` (`138.42` / `106.24`), `256K L=96` (`106.72` / `85.29`), exact cross-arch `KL=0.0`](rtx5060ti-16gb-fitq-4p00-offload-vs-gb10-20261210/README.md)
+- [16 GB RTX 5060 Ti (PCIe Gen 5 x8, stock clocks) vs DGX Spark GB10 (`2,200 MHz` cap, `stock: false`) on live `b2e11b03e` + FITQ 4.00 bpw (`4067a980`) + DFlash2 (`47406efe`) — historical; see 2026-12-11 errata & controlled cold-vs-warm receipt above](rtx5060ti-16gb-fitq-4p00-offload-vs-gb10-20261210/README.md)
 - [TensorFold `b2e11b03e` 4-commit release stack (fused HC prefill + `c=1` confidence-pruned DFlash2 tree verify + GB10 `sm_121` `c>=2` adaptive decode calibration: DGX Spark GB10 `2,200 MHz` cap `stock: false` `640/640` `KL=0.0`, `c=1` `code` `152.01 tok/s` `+8.32%` / `c=1` mean `+5.94%`, `c=4` `+2.71%` 4/4 ABOVE, `c=8` `+1.77%`, `4K` `+9.74%` / `32K` `+12.50%` prefill, `16K` NIAH & `c=8` soak PASS; stock RTX PRO 4500 32 GB `200 W / 3,090 MHz` `640/640` `KL=0.0`, `c=1` `conv +14.13%` / `structured +9.90%`, `c=8` `code 1,049.19 tok/s` `+11.82%`, `4K` `+2.39%` / `16K` `+2.31%` prefill, `16K` NIAH & `c=8` soak `32/32` PASS, Phase 1 Offload+DFlash2 `320/320` `KL=0.0` `-6,795 MiB` VRAM, `--vision` HTTP 200; `0` new `ptxas` spills, `17/17` Zig tests)](blackwell-fitq-rc-b2e11b03e-tree-hc-adaptive-20261209/README.md)
 
 ## Previous Pin `79c3dcb57` Receipts (2026-12-09)

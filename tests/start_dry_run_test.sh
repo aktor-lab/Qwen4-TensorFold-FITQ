@@ -124,13 +124,14 @@ for preset in "${ALL_PRESETS[@]}"; do
         && grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$out" \
         && grep -q "TF_FITQ_EXPERT_LINES=128" "$out" \
         && grep -q "TF_FITQ_EXPERT_PROFILE=$ROOT_DIR/configs/profiles/qwen4exp-40x256.prof" "$out" \
-        && grep -q "TF_FLASHNEXT_CHUNK=128" "$out" \
+        && grep -q "TF_FLASHNEXT_CHUNK=512" "$out" \
+        && grep -q "TENSORFOLD_MEMORY_RESERVE_GIB=0.75" "$out" \
         && grep -q "TF_FLASHNEXT_PLE_HOLD=mapped" "$out" \
         && grep -q "Qwen4-35B-A3B-FITQ-4.00bpw" "$out" \
         && grep -q -- "--drafter " "$out" \
         && grep -q "TF_DFLASH2_SUFFIX=1" "$out" \
         && ! grep -q -- "--no-drafts" "$out"; then
-        pass "1.$preset default flags (4.00 bpw + DFlash2, 128K offload L=128, profile resolved, TF_DFLASH2_SUFFIX=1)"
+        pass "1.$preset default flags (4.00 bpw + DFlash2, 128K offload L=128, CHUNK=512, reserve 0.75, profile resolved, TF_DFLASH2_SUFFIX=1)"
       else
         fail "1.$preset flags"; cat "$out"
       fi
@@ -261,14 +262,15 @@ else
   fail "8 caller TENSORFOLD_MEMORY_RESERVE_GIB override"; cat "$TMP/reserve.out" "$TMP/reserve.err"
 fi
 
-# 8b. Caller TF_FITQ_EXPERT_LINES and TENSORFOLD_MEMORY_RESERVE_GIB overrides are respected on rtx-16gb-quality
-if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_FITQ_EXPERT_LINES=136 TENSORFOLD_MEMORY_RESERVE_GIB=0.5 run_start "$TMP/lines_override.out" "$TMP/lines_override.err" --preset rtx-16gb-quality \
+# 8b. Caller TF_FITQ_EXPERT_LINES, TENSORFOLD_MEMORY_RESERVE_GIB, and TF_FLASHNEXT_CHUNK overrides are respected on rtx-16gb-quality
+if FITQ_HOST_MEM_KIB=$((64 * 1024 * 1024)) TF_FITQ_EXPERT_LINES=136 TENSORFOLD_MEMORY_RESERVE_GIB=0.5 TF_FLASHNEXT_CHUNK=128 run_start "$TMP/lines_override.out" "$TMP/lines_override.err" --preset rtx-16gb-quality \
   && ! grep -q "TF_FITQ_EXPERT_LINES=" "$TMP/lines_override.out" \
   && ! grep -q "TENSORFOLD_MEMORY_RESERVE_GIB=" "$TMP/lines_override.out" \
+  && ! grep -q "TF_FLASHNEXT_CHUNK=" "$TMP/lines_override.out" \
   && grep -q "TF_FITQ_EXPERT_OFFLOAD=1" "$TMP/lines_override.out"; then
-  pass "8b caller TF_FITQ_EXPERT_LINES=136 TENSORFOLD_MEMORY_RESERVE_GIB=0.5 respected on rtx-16gb-quality"
+  pass "8b caller TF_FITQ_EXPERT_LINES=136 TENSORFOLD_MEMORY_RESERVE_GIB=0.5 TF_FLASHNEXT_CHUNK=128 respected on rtx-16gb-quality"
 else
-  fail "8b caller TF_FITQ_EXPERT_LINES override on rtx-16gb-quality"; cat "$TMP/lines_override.out" "$TMP/lines_override.err"
+  fail "8b caller override on rtx-16gb-quality"; cat "$TMP/lines_override.out" "$TMP/lines_override.err"
 fi
 
 # 9. -- --context 65536 passes through cleanly on both auto and explicit-context presets

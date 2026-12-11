@@ -1,3 +1,5 @@
+> **Errata (2026-12-11):** Under `TF_FLASHNEXT_PLE_HOLD=mapped`, OS page cache was not evicted between consecutive runs in this 2026-12-10 sequence: `128K L=128` (`126.67 / 98.96 tok/s`) ran first with a cold mapped-PLE page cache, while `128K L=136` (`154.32 / 122.53 tok/s`), `64K`, and `256K` ran immediately afterwards with a warm mapped-PLE page cache. We therefore withdraw the `+15.5% vs DGX Spark GB10 prose` comparison; see [`../rtx5060ti-16gb-fitq-cold-warm-chunk512-20261211/README.md`](../rtx5060ti-16gb-fitq-cold-warm-chunk512-20261211/README.md) for controlled `POSIX_FADV_DONTNEED` cold-vs-warm measurements on live `1b61bf0da` (cold `128K L=136`: `123.03 / 88.87`, warm: `157.25 / 103.89` tok/s, strictly below GB10 prose `106.13 tok/s`). The historical tables below are preserved verbatim for auditability.
+
 # Apples-to-Apples 16 GB RTX 5060 Ti (PCIe Gen 5 x8) vs DGX Spark GB10 (`2,200 MHz`) on Live `b2e11b03e` + FITQ 4.00 bpw (`4067a980`) + DFlash2 (`47406efe`)
 
 **Collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.

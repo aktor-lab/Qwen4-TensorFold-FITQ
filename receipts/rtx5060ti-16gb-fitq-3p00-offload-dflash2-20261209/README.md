@@ -1,3 +1,5 @@
+> **Controlled Cold-vs-Warm Update (2026-12-11):** OS page cache was not evicted between consecutive `TF_FLASHNEXT_PLE_HOLD=mapped` runs in this 2026-12-09 sequence. For controlled `POSIX_FADV_DONTNEED` cold-vs-warm measurements on live `1b61bf0da` (128K `L=160` cold `170.19 / 135.13` tok/s, warm `199.04 / 142.65` tok/s), see [`../rtx5060ti-16gb-fitq-cold-warm-chunk512-20261211/README.md`](../rtx5060ti-16gb-fitq-cold-warm-chunk512-20261211/README.md). The historical tables below are preserved verbatim for auditability.
+
 # 16 GB RTX 5060 Ti — FITQ 3.00 bpw (`df298e22`) + Phase 1 Cold-Expert Offload + DFlash2 (`47406efe`) 64K / 128K / 256K Verification
 
 - **Equal collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
