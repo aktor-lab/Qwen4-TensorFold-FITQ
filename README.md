@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/preview-banner.png" alt="Qwen4-35B-A3B FITQ on TensorFold" width="100%" />
 
-  <sub>Banner figures (greedy <code>T=0</code>, lossless <code>KL=0.0</code>, active pin <code>c2211054</code> / <code>c22110545ac9</code>): RTX PRO 6000 (stock <code>600 W / 3,090 MHz</code>) &amp; DGX Spark GB10 (<code>2,200 MHz</code> GPU clock cap disclosed, <code>stock: false</code>) — full provenance in <a href="BENCHMARKS.md"><code>BENCHMARKS.md</code></a>.</sub>
+  <sub>Banner figures (greedy <code>T=0</code>, lossless <code>KL=0.0</code>, active pin <code>1b61bf0da</code> / <code>1b61bf0dae8d</code>): RTX PRO 6000 (stock <code>600 W / 3,090 MHz</code>) &amp; DGX Spark GB10 (<code>2,200 MHz</code> GPU clock cap disclosed, <code>stock: false</code>) — full provenance in <a href="BENCHMARKS.md"><code>BENCHMARKS.md</code></a>.</sub>
 
   <br /><br />
 
@@ -17,7 +17,7 @@
 
 # Qwen4-35B-A3B · FITQ on TensorFold
 
-Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** (`qwen4-fitq` @ [`c2211054`](https://github.com/aktor-lab/TensorFold/commit/c22110545ac9a245820be93a48bb376b8bfcd354) / `c22110545ac9`) with a custom **FITQ-6 DFlash2** speculative drafter — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
+Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** (`qwen4-fitq` @ [`1b61bf0da`](https://github.com/aktor-lab/TensorFold/commit/1b61bf0dae8deea58670991c32c2a4b65a233d6f) / `1b61bf0dae8d`) with a custom **FITQ-6 DFlash2** speculative drafter — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
 
 By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**. Out of the box, `./tools/start.sh` launches an OpenAI-compatible server with **FP8 KV cache** (`--kv-cache fp8`), **auto-headroom context up to `262,144` (256K)**, **prefix caching ON**, **native `--vision`**, and **FITQ-6 DFlash2 + `TF_DFLASH2_SUFFIX=1` ON** (with Phase 1 `sm_120` Cold-Expert Offload on 16 GB cards with `>= 32 GB` system RAM).
 
@@ -29,7 +29,7 @@ By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** 
 
 ```sh
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorFold-FITQ
-./scripts/install.sh                  # detects Blackwell GPU, builds pinned TensorFold c2211054 + libtfgrammar.so, downloads & SHA-256 verifies weights
+./scripts/install.sh                  # detects Blackwell GPU, builds pinned TensorFold 1b61bf0da + libtfgrammar.so, downloads & SHA-256 verifies weights
 ./tools/start.sh --preset rtx-pro-6000 # or omit --preset to auto-detect; run ./tools/verify.sh from a second shell
 ```
 
@@ -39,7 +39,7 @@ Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode**:
 
 ```text
 Clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ and follow AGENTS.md and ENGINE_PIN.json:
-run ./scripts/install.sh (auto-detects the Blackwell GPU, builds pinned TensorFold c2211054 + libtfgrammar.so,
+run ./scripts/install.sh (auto-detects the Blackwell GPU, builds pinned TensorFold 1b61bf0da + libtfgrammar.so,
 and downloads + SHA-256 verifies the matching FITQ pack and FITQ-6 DFlash2 drafter), start the OpenAI-compatible
 server with ./tools/start.sh, then verify the running server with ./tools/verify.sh and report the receipt.
 ```
@@ -55,8 +55,8 @@ All five `r4096` FITQ packs load directly from a plain Hugging Face download. Sp
 | Hardware Tier | Recommended Pack (HF) | KL vs BF16 | Default Context | Flagship Speeds (`prose` / `code` / `conv` tok/s) | Receipt |
 |---|---|---:|---|---|---|
 | **96 GB RTX PRO 6000** (`sm_120`, stock `600 W`) | **[`4.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)** (speed) · **[`6.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw)** (quality) | `0.03695` · **`0.01596`**\* | `262,144 × 16` (`4.19M` KV) | 4.00 DF2 `c=1`: **`302.4` / `544.2` / `407.0`** · `c=8`: **`1,107.5` / `1,535.8` / `1,256.4`** · 4K prefill **`26.2K`**; 6.00 `c=16` plain: `1,111.5` / `1,100.8` | [526fd92a](receipts/rtxpro6000-fitq-rc-526fd92a0-qualify-20261208/README.md) · [6.00](receipts/fitq-6p00-ab93977e-refresh-20261209/README.md) |
-| **DGX Spark GB10 121 GiB** (`sm_121a`, `2,200 MHz` cap) | **[`4.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)** · **[`6.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw)** | `0.03695` · **`0.01596`**\* | `262,144 × 16` (`4.19M` KV) | 4.00 DF2 `c=1`: **`105.8` / `152.0` / `102.0`** · `c=8`: **`302.0` / `332.4` / `295.6`** · 4K **`4,566`** / 32K **`5,803`** prefill | [b2e11b03e](receipts/blackwell-fitq-rc-b2e11b03e-tree-hc-adaptive-20261209/README.md) · [c2211054](receipts/blackwell-fitq-rc-c2211054-qmmf-offload-p2-20261210/README.md) |
-| **32 GB RTX 5090 (`450 W` cap) / PRO 4500 (stock)** | **[`5.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw)** · **[`4.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)** | `0.01922`\* · `0.03695` | `auto` (up to `262,144`) × `1` | 5090 4.00 DF2 `c=8` 4K: **`606.6` / `686.4` / `630.5`**; PRO 4500 `c=8`: **`1,049.2`** code · 4K **`12,575`** prefill | [5090](receipts/rtx5090-fitq-rc-34263ee0d-confirm-20261208/README.md) · [PRO 4500](receipts/blackwell-fitq-rc-c2211054-qmmf-offload-p2-20261210/README.md) |
+| **DGX Spark GB10 121 GiB** (`sm_121a`, `2,200 MHz` cap) | **[`4.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)** · **[`6.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-6.00bpw)** | `0.03695` · **`0.01596`**\* | `262,144 × 16` (`4.19M` KV) | 4.00 DF2 `c=1`: **`105.8` / `152.0` / `102.0`** · `c=8`: **`302.0` / `332.4` / `295.6`** · `widecopy-127` verbatim copy **`+51.9%`** to **`977.0`** / 171.7K **`+41.3%`** (`KL=0.0`) | [1b61bf0da](receipts/blackwell-fitq-dualarch-widecopy-127-20261211/README.md) · [b2e11b03e](receipts/blackwell-fitq-rc-b2e11b03e-tree-hc-adaptive-20261209/README.md) |
+| **32 GB RTX 5090 (`450 W` cap) / PRO 4500 (stock)** | **[`5.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-5.00bpw)** · **[`4.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)** | `0.01922`\* · `0.03695` | `auto` (up to `262,144`) × `1` | `widecopy-127`: 5090 **`+26.3%..+98.0%`** copy, PRO 4500 **`+40.4%`** (`KL=0.0`); 5090 `c=8`: **`606.6` / `686.4` / `630.5`**; PRO 4500 `c=8`: **`1,049.2`** code | [1b61bf0da](receipts/blackwell-fitq-dualarch-widecopy-127-20261211/README.md) · [PRO 4500](receipts/blackwell-fitq-rc-c2211054-qmmf-offload-p2-20261210/README.md) |
 | **16 GB RTX 5060 Ti** (`sm_120`, stock, `>= 32 GB` RAM) | **[`3.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.00bpw)** (`rtx-16gb`) · **[`4.00 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw)** (`rtx-16gb-quality`) | `0.09213` · `0.03695` | `131,072 × 1` (offload; `256K` NIAH PASS) | 3.00 DF2 128K: **`122.3` prose / `175.6` code**; 4.00 DF2 128K OOM-safe default: **`99.0` prose / `126.7` code** | [3.00](receipts/rtx5060ti-16gb-fitq-3p00-offload-dflash2-20261209/README.md) · [4.00](receipts/rtx5060ti-16gb-fitq-4p00-offload-vs-gb10-20261210/README.md) |
 
 *\*Paired 48-doc Corpus v1 KL (`ab93977e` 6.00 bpw: `95.82%` top-1, `1` HC flip; `547bafe7` 5.00 bpw: `95.40%` top-1). Also released: **[`3.50 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw)** (`0.05186` KL, 24 GB) and **[`DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw)** (`455.7 MB`, installed automatically).*
@@ -82,9 +82,9 @@ All five `r4096` FITQ packs load directly from a plain Hugging Face download. Sp
 
 ## For Coding Agents & Automation
 
-Machine-readable source of truth: **[`ENGINE_PIN.json`](ENGINE_PIN.json)** (active commit `c2211054` / `c22110545ac9a245820be93a48bb376b8bfcd354`, exact `model.fitq` & `drafter.fitq` SHA-256s) · **[`AGENTS.md`](AGENTS.md)** · **[`RESULTS.md`](RESULTS.md)**.
+Machine-readable source of truth: **[`ENGINE_PIN.json`](ENGINE_PIN.json)** (active commit `1b61bf0da` / `1b61bf0dae8deea58670991c32c2a4b65a233d6f`, exact `model.fitq` & `drafter.fitq` SHA-256s) · **[`AGENTS.md`](AGENTS.md)** · **[`RESULTS.md`](RESULTS.md)**.
 
-| Hardware Class | Preset | Automatic Policy (`c2211054`) | Context |
+| Hardware Class | Preset | Automatic Policy (`1b61bf0da`) | Context |
 |---|---|---|---|
 | **RTX PRO 6000 96 GB** (`188 SMs`, `sm_120`) | `rtx-pro-6000` / `-quality` | `rowcost`, `skip_ingest=true`, `plain_streams=9` | `262,144 × 16` / `14` |
 | **DGX Spark GB10 121 GiB** (`48 SMs`, `sm_121a`) | `dgx-spark` / `-quality` | `plain_streams=9`, DFlash2 active through `c=8` | `262,144 × 16` |

@@ -6,7 +6,11 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - End-to-end server speed receipts (`code`, `prose`, `structured`, plain + drafted)
 - KL / greedy-parity verification records against the full-precision reference
 
-## Active Pin `c2211054` Receipts (2026-12-10)
+## Active Pin `1b61bf0da` Receipts (2026-12-11)
+
+- [TensorFold `1b61bf0da` dual-arch `widecopy-127` verification (host-only Zig, `0` `.cu`/`.cuh` diffs, `0` `ptxas` spills / `0 B` stack, exact `KL=0.0` across 4 Blackwell GPUs: DGX Spark GB10 `2,200 MHz` cap `stock: false` verbatim copy `+51.92%` to `977.03 tok/s` / 171.7K `+41.31%` to `788.54 tok/s`; RTX 5090 `450 W` cap `+26.29%`..`+98.0%` copy & 128K decode `+87.2%`; stock RTX PRO 4500 `+40.38%` verbatim copy / `+55.57%` thinking copy; stock RTX PRO 6000 128K copy `+3.13%` E2E & multi-slot guard neutral)](blackwell-fitq-dualarch-widecopy-127-20261211/README.md)
+
+## Previous Pin `c2211054` Receipts (2026-12-10)
 
 - [TensorFold `c2211054` dual-arch release qualification (`sm_120` `qmmf` prefill + strictly opt-in Phase 2 Cold-Expert Offload: stock RTX PRO 4500 32 GB `640/640` `KL=0.0`, `4K +0.92%` / `16K +0.72%` prefill, neutral decode, `6.3K` retrieval & soak PASS, `12/12` offload `KL=0.0` non-regression `24 GB DF2 +1.47%` / `16 GB DF2 +2.23%` / `16 GB plain +0.31%` with Phase 1 async DMA defaults; DGX Spark GB10 `2,200 MHz` cap `stock: false` `640/640` `KL=0.0`, `sm_121` offload refusal `rc=1`, 24-cell ABBA non-regression PASS; `0` `ptxas` spills / `0 B` stack on `sm_120a` & `sm_121a`)](blackwell-fitq-rc-c2211054-qmmf-offload-p2-20261210/README.md)
 
@@ -39,6 +43,6 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - [DGX Spark GB10 (`sm_121a`, 48 SMs, `2,200 MHz` GPU clock limit) qualify](gb10-fitq-rc-34263ee0d-qualify-20261208/README.md) *(unchanged 48-SM `fn_gdn_chain_tpr_short_kh48_bf16` kernel on `526fd92a0`)*
 - [RTX PRO 4500 (`sm_120`, 82 SMs, stock `200 W / 3,090 MHz`) confirm](rtxpro4500-fitq-rc-34263ee0d-confirm-20261208/README.md)
 - [RTX 5090 (`sm_120`, 170 SMs, `450 W` power limit) confirm](rtx5090-fitq-rc-34263ee0d-confirm-20261208/README.md)
-- [4-tier Blackwell high-context & multi-user presets (`262,144` FP8 KV, up to `4.19M–4.72M` capacity, `256K -> 1M` audit)](blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md) *(identical KV/VRAM budget on active pin `c2211054`)*
+- [4-tier Blackwell high-context & multi-user presets (`262,144` FP8 KV, up to `4.19M–4.72M` capacity, `256K -> 1M` audit)](blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md) *(identical KV/VRAM budget on active pin `1b61bf0da`)*
 
 Unverified probes or runs without independent checks must not be committed here.
