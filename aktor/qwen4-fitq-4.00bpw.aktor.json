@@ -22,7 +22,7 @@
     "name": "FITQ",
     "bpw": 4.0
   },
-  "weights_sha256": "4067a98084a28a04bd5837f5b3384c4801297e12c8531ac223e850e24832be2a",
+  "weights_sha256": "1197886db8cc168643509cd2ab92762ff9b76936d09a872a943ed1a69244b796",
   "thinking": "off",
   "request": {
     "chat_template_kwargs": {

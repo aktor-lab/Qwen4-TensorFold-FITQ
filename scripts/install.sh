@@ -68,7 +68,7 @@ Presets (configs/presets/, only card classes with a real-hardware receipt in thi
   rtx-pro-6000-quality  RTX PRO 6000 96 GB: 6.00 bpw + FITQ-6 drafter, auto (up to 256K) x 14 = 3.67M KV (max quality)
   dgx-spark             DGX Spark GB10: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 16 = 4.19M KV (default on GB10)
   dgx-spark-quality     DGX Spark GB10: 6.00 bpw + FITQ-6 drafter, 16K x 8 (max quality on GB10)
-  rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 2 (default on 32 GB)
+  rtx-32gb              32 GB Blackwell: 4.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (default on 32 GB)
   rtx-32gb-quality      32 GB Blackwell: 5.00 bpw + FITQ-6 drafter, auto (up to 256K) x 1 (max quality on 32 GB)
   rtx-16gb              16 GB Blackwell: 3.00 bpw + FITQ-6 drafter, 128K x 1 with expert offload (>= 32 GB RAM, default on 16 GB)
   rtx-16gb-quality      16 GB Blackwell: 4.00 bpw + FITQ-6 drafter, 128K x 1 with expert offload (>= 32 GB RAM)
