@@ -77,7 +77,7 @@ Presets ship in [`configs/presets/`](../configs/presets/) across 4 verified Blac
 
 #### High-Context & Multi-User Capacity (`262,144` FP8 KV)
 
-Measured live on TensorFold `34263ee0` (identical KV/VRAM budget on active pin `1b61bf0da`, `--kv-cache fp8`, prefix caching ON; [receipt](../receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md)):
+Measured live on TensorFold `34263ee0` (identical KV/VRAM budget on active pin `8eb4bb5cd`, `--kv-cache fp8`, prefix caching ON; [receipt](../receipts/blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md)):
 
 | Tier / GPU | Pack + drafter | Default preset | Max verified capacity | Active footprint & retrieval |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@ Measured live on TensorFold `34263ee0` (identical KV/VRAM budget on active pin `
 
 **Preset notes:**
 
-- On the RTX PRO 6000 (`sm_120`, 188 SMs, stock `600 W / 3,090 MHz`), `4.00 bpw` with the FITQ-6 DFlash2 drafter is verified on `526fd92a` (preserved in active pin `1b61bf0da`) (`640/640` exact parity `KL=0`, `4K` prefill `26,230.1 tok/s` `-12.50%` TTFT, `32K` prefill `24,730.3 tok/s` `-10.24%` TTFT, `128K` retrieval `5.27 s`, `c=64` soak `1,115.3 tok/s`) and on `34263ee0` (`policy=rowcost, skip_ingest=true, plain_streams=9`), and both `4.00 bpw` and `6.00 bpw` were verified on previous pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
+- On the RTX PRO 6000 (`sm_120`, 188 SMs, stock `600 W / 3,090 MHz`), `4.00 bpw` with the FITQ-6 DFlash2 drafter is verified on `526fd92a` (preserved in active pin `8eb4bb5cd`) (`640/640` exact parity `KL=0`, `4K` prefill `26,230.1 tok/s` `-12.50%` TTFT, `32K` prefill `24,730.3 tok/s` `-10.24%` TTFT, `128K` retrieval `5.27 s`, `c=64` soak `1,115.3 tok/s`) and on `34263ee0` (`policy=rowcost, skip_ingest=true, plain_streams=9`), and both `4.00 bpw` and `6.00 bpw` were verified on previous pin `376c1fd8` (`1,940/1,940` parity streams, `139,008` tok `KL=0`; see Speed and Release gate above).
 - **No preset yet:** only 24 GB Blackwell cards remain without a dedicated launcher preset (no live 24 GB serving receipt yet). Both `4.00 bpw` and `3.50 bpw` are released; pass `--model <folder>` or use the manual launch lines in Quick start below.
 
 ## Quick start
@@ -109,7 +109,7 @@ tar xf zig-$(uname -m)-linux-0.17.0.tar.xz && export PATH="$PWD/zig-$(uname -m)-
 # 1. Engine (pinned): Zig 0.17.0 + CUDA 13.x. Run the build line for your card.
 # -Dnvcc must be the nvcc of a CUDA 13 install; check it with `<path>/nvcc --version` and change the path if /usr/local/cuda points to another CUDA version.
 git clone -b qwen4-fitq https://github.com/aktor-lab/TensorFold
-git -C TensorFold checkout 1b61bf0dae8deea58670991c32c2a4b65a233d6f
+git -C TensorFold checkout 8eb4bb5cdb7d9ea408ba52a54403f06473a41632
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out)   # DGX Spark (GB10)
@@ -173,7 +173,7 @@ Hosts with little system RAM (`< 48 GiB`, e.g. 32 GB): `tools/start.sh` automati
 
 ### Sampling parameters
 
-What the pinned engine (`1b61bf0da`) takes on the Linux CUDA backend, read from its source:
+What the pinned engine (`8eb4bb5cd`) takes on the Linux CUDA backend, read from its source:
 
 - **`presence_penalty`, `frequency_penalty`:** send `0` or leave them out. This backend applies no penalties, so any nonzero value, including the `presence_penalty: 1.5` of the base model card's sampling values, is refused with HTTP 400. The engine checks the range -2 to 2 first, but on this backend only `0` passes.
 - **`temperature`, `top_p`, `top_k`, `min_p`, `seed`:** accepted per request. `temperature: 0` decodes greedily, `top_k: 0` turns top-k off and `min_p` must be between 0 and 1.
@@ -243,17 +243,17 @@ With the server running, open a second terminal in the same working folder. One 
 # 4.00 bpw
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json \
-  --engine-version 1b61bf0d --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
+  --engine-version 8eb4bb5c --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
 
 # 5.00 bpw
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-5.00bpw.aktor.json \
-  --engine-version 1b61bf0d --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
+  --engine-version 8eb4bb5c --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
 
 # 6.00 bpw
 uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-6.00bpw.aktor.json \
-  --engine-version 1b61bf0d --weights Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq --yes
+  --engine-version 8eb4bb5c --weights Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq --yes
 ```
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM (peak system memory on DGX Spark), 8 sanity checks and the weights check: `--weights` takes the path to the `model.fitq` file the server loaded, hashes it and says `verified` when it matches the Models table above (`declared` otherwise). The manifests send `enable_thinking: false`. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Expected ranges and reference values exist only in the 4.00 bpw manifest, for DGX Spark (GB10); an RTX card and the other tiers have none yet, so there the run reports its numbers without a range check. A 5.00 bpw run prints no expected range yet. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
