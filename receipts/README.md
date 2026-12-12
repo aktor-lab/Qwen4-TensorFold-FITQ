@@ -6,7 +6,11 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - End-to-end server speed receipts (`code`, `prose`, `structured`, plain + drafted)
 - KL / greedy-parity verification records against the full-precision reference
 
-## Active Pin `8eb4bb5cd` Receipts (2026-12-12)
+## Active Pin `3accfe344` Receipts (2026-12-12)
+
+- [TensorFold `3accfe344` Windows build fixes, `req_max_proposed` suffix telemetry & WebP DLL discovery (`fn_int4.cu` `BYTE_IDENTICAL` cubins on `sm_120a` & `sm_121a`, `0` `ptxas` spills on `fitq_dplan.cu`, `6/6` Zig host + Windows cross-compile/port tests PASS; Linux-only server decode on RTX 5090 `450 W` power limit (disclosed) with prior `v1.0.2` `4067a980` pack + pinned `DFlash2-FITQ-6.00bpw` `47406efe`: `--parallel 1` `req_max_proposed=127` / `6,284.92 tok/s` copy vs `--parallel 2` `31` / `2,856.15` exact greedy token identity (`token_sha256` match), JPEG+WebP `--vision` HTTP 200, 8/8 4-workload (4 Plain + 4 DFlash2) exact greedy token identity (`token_sha256` match); no Windows speed claim and no speed claim for newer `v1.0.3` `1197886d` pack)](blackwell-fitq-windows-suffix-3accfe344-20261212/README.md)
+
+## Previous Pin `8eb4bb5cd` Receipts (2026-12-12)
 
 - [TensorFold `8eb4bb5cd` dual-arch `plain8_u1` PDL 2-half overlap + `NW=8` + 32-row quarter-block wave-fill qualification (`0` `ptxas` spills / `0 B` stack across `6` entries on both `sm_120a` & `sm_121a`, `8/8` / `1,024/1,024` exact `KL=0.0` in all three setups: stock RTX PRO 6000 96 GB pinned `v1.0.3` `4.00 bpw` `1197886d` + `DFlash2-FITQ-6.00bpw` `47406efe` `c=1/4/8` ABBA, `16,404`/`32,757` long-ctx HTTP 200 & `20/20` `c=4` soak `219.742 tok/s`; prior-pack `4067a980` `sm_120` `plain c=1` `+1.36%..+1.56%` `4/4` non-overlapping; DGX Spark GB10 `2,200 MHz` cap `stock: false` prior pack `4067a980` + prior drafter `d93c0dcd` `plain c=1` `code +2.663%` & `df2_hybrid c=1` neutral/positive)](blackwell-fitq-plain8-u1-pdl-qtr-8eb4bb5cd-20261212/README.md)
 
@@ -49,6 +53,6 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 - [DGX Spark GB10 (`sm_121a`, 48 SMs, `2,200 MHz` GPU clock limit) qualify](gb10-fitq-rc-34263ee0d-qualify-20261208/README.md) *(unchanged 48-SM `fn_gdn_chain_tpr_short_kh48_bf16` kernel on `526fd92a0`)*
 - [RTX PRO 4500 (`sm_120`, 82 SMs, stock `200 W / 3,090 MHz`) confirm](rtxpro4500-fitq-rc-34263ee0d-confirm-20261208/README.md)
 - [RTX 5090 (`sm_120`, 170 SMs, `450 W` power limit) confirm](rtx5090-fitq-rc-34263ee0d-confirm-20261208/README.md)
-- [4-tier Blackwell high-context & multi-user presets (`262,144` FP8 KV, up to `4.19M–4.72M` capacity, `256K -> 1M` audit)](blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md) *(identical KV/VRAM budget on active pin `8eb4bb5cd`)*
+- [4-tier Blackwell high-context & multi-user presets (`262,144` FP8 KV, up to `4.19M–4.72M` capacity, `256K -> 1M` audit)](blackwell-fitq-high-context-presets-34263ee0d-20261208/README.md) *(identical KV/VRAM budget on active pin `3accfe344`)*
 
 Unverified probes or runs without independent checks must not be committed here.

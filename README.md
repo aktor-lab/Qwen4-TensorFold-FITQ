@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/preview-banner.png" alt="Qwen4-35B-A3B FITQ on TensorFold" width="100%" />
 
-  <sub>Banner figures (greedy <code>T=0</code>, lossless <code>KL=0.0</code>, active pin <code>8eb4bb5cd</code> / <code>8eb4bb5cdb7d</code>): RTX PRO 6000 (stock <code>600 W / 3,090 MHz</code>) &amp; DGX Spark GB10 (<code>2,200 MHz</code> GPU clock cap disclosed, <code>stock: false</code>) — full provenance in <a href="BENCHMARKS.md"><code>BENCHMARKS.md</code></a>.</sub>
+  <sub>Banner figures (greedy <code>T=0</code>, lossless <code>KL=0.0</code>, active pin <code>3accfe344</code> / <code>3accfe344afd</code>): RTX PRO 6000 (stock <code>600 W / 3,090 MHz</code>) &amp; DGX Spark GB10 (<code>2,200 MHz</code> GPU clock cap disclosed, <code>stock: false</code>) — full provenance in <a href="BENCHMARKS.md"><code>BENCHMARKS.md</code></a>.</sub>
 
   <br /><br />
 
@@ -17,7 +17,7 @@
 
 # Qwen4-35B-A3B · FITQ on TensorFold
 
-Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** (`qwen4-fitq` @ [`8eb4bb5cd`](https://github.com/aktor-lab/TensorFold/commit/8eb4bb5cdb7d9ea408ba52a54403f06473a41632) / `8eb4bb5cdb7d`) with a custom **FITQ-6 DFlash2** speculative drafter — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
+Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** (`qwen4-fitq` @ [`3accfe344`](https://github.com/aktor-lab/TensorFold/commit/3accfe344afd72063d806594301e9d293e14a0a8) / `3accfe344afd`) with a custom **FITQ-6 DFlash2** speculative drafter — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
 
 By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**. Out of the box, `./tools/start.sh` launches an OpenAI-compatible server with **FP8 KV cache** (`--kv-cache fp8`), **auto-headroom context up to `262,144` (256K)**, **prefix caching ON**, **native `--vision`**, and **FITQ-6 DFlash2 + `TF_DFLASH2_SUFFIX=1` ON** (with Phase 1 `sm_120` Cold-Expert Offload on 16 GB cards with `>= 32 GB` system RAM).
 
@@ -29,7 +29,7 @@ By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** 
 
 ```sh
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorFold-FITQ
-./scripts/install.sh                  # detects Blackwell GPU, builds pinned TensorFold 8eb4bb5cd + libtfgrammar.so, downloads & SHA-256 verifies weights
+./scripts/install.sh                  # detects Blackwell GPU, builds pinned TensorFold 3accfe344 + libtfgrammar.so, downloads & SHA-256 verifies weights
 ./tools/start.sh --preset rtx-pro-6000 # or omit --preset to auto-detect; run ./tools/verify.sh from a second shell
 ```
 
@@ -39,7 +39,7 @@ Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode**:
 
 ```text
 Clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ and follow AGENTS.md and ENGINE_PIN.json:
-run ./scripts/install.sh (auto-detects the Blackwell GPU, builds pinned TensorFold 8eb4bb5cd + libtfgrammar.so,
+run ./scripts/install.sh (auto-detects the Blackwell GPU, builds pinned TensorFold 3accfe344 + libtfgrammar.so,
 and downloads + SHA-256 verifies the matching FITQ pack and FITQ-6 DFlash2 drafter), start the OpenAI-compatible
 server with ./tools/start.sh, then verify the running server with ./tools/verify.sh and report the receipt.
 ```
@@ -82,9 +82,9 @@ All five `r4096` FITQ packs load directly from a plain Hugging Face download. Sp
 
 ## For Coding Agents & Automation
 
-Machine-readable source of truth: **[`ENGINE_PIN.json`](ENGINE_PIN.json)** (active commit `8eb4bb5cd` / `8eb4bb5cdb7d9ea408ba52a54403f06473a41632`, exact `model.fitq` & `drafter.fitq` SHA-256s) · **[`AGENTS.md`](AGENTS.md)** · **[`RESULTS.md`](RESULTS.md)**.
+Machine-readable source of truth: **[`ENGINE_PIN.json`](ENGINE_PIN.json)** (active commit `3accfe344` / `3accfe344afd72063d806594301e9d293e14a0a8`, exact `model.fitq` & `drafter.fitq` SHA-256s) · **[`AGENTS.md`](AGENTS.md)** · **[`RESULTS.md`](RESULTS.md)**.
 
-| Hardware Class | Preset | Automatic Policy (`8eb4bb5cd`) | Context |
+| Hardware Class | Preset | Automatic Policy (`3accfe344`) | Context |
 |---|---|---|---|
 | **RTX PRO 6000 96 GB** (`188 SMs`, `sm_120`) | `rtx-pro-6000` / `-quality` | `rowcost`, `skip_ingest=true`, `plain_streams=9` | `262,144 × 16` / `14` |
 | **DGX Spark GB10 121 GiB** (`48 SMs`, `sm_121a`) | `dgx-spark` / `-quality` | `plain_streams=9`, DFlash2 active through `c=8` | `262,144 × 16` |
