@@ -146,7 +146,7 @@ TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9 ./TensorFold/out/native/bin/tensorfold-nati
 # DGX Spark max quality: 6.00 bpw + drafter, 8 slots x 16K
 TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-6.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 16384 --parallel 8 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
-# 32 GB (default): 4.00 bpw + drafter, 256K context, 2 streams (170-SM RTX 5090 defaults to plain_streams=9 / rowcost; 82-SM RTX PRO 4500 defaults to plain_streams=5 / legacy)
+# 32 GB (two streams): use --parallel 1 and TF_DFLASH2_SUFFIX=1 for wide single-stream copies on RTX 5090.
 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4-35B-A3B-FITQ-4.00bpw --backend cuda --drafter Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw --context 262144 --parallel 2 --kv-cache fp8 --host 127.0.0.1 --port 8000
 
 # 32 GB (max quality): 5.00 bpw + drafter, 192K context, 1 stream (or --context 65536 --parallel 2 on desktop 32 GB; headless 32 GB fits --context 262144 --parallel 1)
@@ -163,6 +163,31 @@ TF_FLASHNEXT_CHUNK=128 ./TensorFold/out/native/bin/tensorfold-native serve Qwen4
 ```
 
 8-bit FP8 KV cache (`--kv-cache fp8`), prefix caching, and thinking are ON across all presets and Quick Start launches above. Historical benchmark receipts ran cold with `--no-thinking --prompt-cache-gib 0` (or `./tools/start.sh --bench`); append those flags for cold benchmark runs. On TensorFold `526fd92a` (and `34263ee0`), `>112`-SM `sm_120` cards (RTX PRO 6000, RTX 5090) automatically select `policy=rowcost, skip_ingest=true, plain_streams=9` in-engine, while 82-SM RTX PRO 4500 automatically stays at `policy=legacy, skip_ingest=false, plain_streams=5`. On DGX Spark (`sm_121`), `TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS=9` keeps DFlash2 active through `c=8`.
+
+### Check suffix drafting on an RTX 5090
+
+The suffix matcher looks for a repeated sequence of at least six tokens **within the current request**, including its prompt. It proposes what came next only when the policy prefers that over DFlash2. Fresh code and JSON can have few hits. A long verbatim copy gives it many opportunities. The target still verifies each draft.
+
+On the 5090, **start the server with `--parallel 1`**. A server configured for two or more slots caps a lone copy at 31 draft tokens, even with one client. Starting with [`1b61bf0da`](../receipts/blackwell-fitq-dualarch-widecopy-127-20261211/README.md), a single slot can propose up to 127 after a fully accepted 31-token copy. The same policy runs on Windows and Linux. The linked Linux receipt used an earlier 4.00 bpw pack and a 450 W limit. Its rates are workload-specific.
+
+For an existing native build, run this in PowerShell from the folder containing the engine and pack directories. Adjust paths as needed. Set the environment **before** launching the server.
+
+```powershell
+$env:TF_DFLASH2_SUFFIX = "1"
+$env:TF_DFLASH2_SUFFIX_LOG = "1"
+.\TensorFold\zig-out\native\bin\tensorfold-native.exe serve .\Qwen4-35B-A3B-FITQ-4.00bpw `
+  --backend cuda --drafter .\Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw `
+  --context 32768 --parallel 1 --kv-cache fp8 --no-thinking --prompt-cache-gib 0 `
+  --host 127.0.0.1 --port 8000
+```
+
+In Bash, use `export TF_DFLASH2_SUFFIX=1 TF_DFLASH2_SUFFIX_LOG=1` with the same serve flags and local paths. From a second terminal in this recipe repo, run `python tools/suffix_probe.py` (Python 3.9+). This sends two greedy requests, fresh code then a synthetic copy. The copy deliberately exceeds the 1,600-token output cap. A high `longest_exact_run_lines` confirms it reproduced a contiguous block. A short run makes the copy test inconclusive.
+
+Look for `dflash2 suffix close` on server stderr after each request. The client's acceptance rate combines all drafts.
+
+* `req_rounds > 0` means the suffix check ran. If zero, check the server environment and drafter.
+* `req_hits` counts suffix proposals and `req_accepted` counts accepted suffix tokens. On builds with `req_max_proposed`, a value above 31 confirms a wide proposal. On older builds, `req_proposed > 31 × req_hits` also proves this, though a lower average can hide a wide proposal.
+* To isolate the effect, restart with `TF_DFLASH2_SUFFIX=0` and repeat. Compare `token_sha256` for each corresponding request. The probe prints server decode speed separately from prompt processing. Use the counters to diagnose activation, and turn logging off for timed runs.
 
 ### Optional / Opt-in Flags
 

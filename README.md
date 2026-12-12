@@ -94,6 +94,7 @@ Machine-readable source of truth: **[`ENGINE_PIN.json`](ENGINE_PIN.json)** (acti
 
 - **Build & verify:** Zig `0.17.0` + CUDA `13.x` + `libtfgrammar.so` (handled by `./scripts/install.sh`).
 - **Benchmark hygiene:** `./tools/start.sh --bench` (`--no-thinking --prompt-cache-gib 0`), then `./tools/verify.sh` (`0` pass, `2` sanity fail, `3` below range).
+- **[Check suffix drafting on an RTX 5090](docs/MANUAL_INSTALL.md#check-suffix-drafting-on-an-rtx-5090)** with a fresh-code request and a long verbatim copy. Includes PowerShell launch flags and per-request counters.
 - **Deep references:**
   - **[`BENCHMARKS.md`](BENCHMARKS.md)** — full per-workload tables, SHA-256 list, BF16 accuracy & pin history.
   - **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)** — manual Zig/CUDA build, presets, Apple Silicon & CLI/env flags.
