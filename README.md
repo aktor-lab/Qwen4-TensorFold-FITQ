@@ -15,15 +15,67 @@
 
 <br />
 
-# Qwen4-35B-A3B · FITQ on TensorFold
+# Qwen4-35B-A3B · FITQ on TensorFold (`dfly2-qsa` Branch)
 
-Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/qwen4-fitq)** (`qwen4-fitq` @ [`3accfe344`](https://github.com/aktor-lab/TensorFold/commit/3accfe344afd72063d806594301e9d293e14a0a8) / `3accfe344afd`) with a custom **FITQ-6 DFlash2** speculative drafter — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
+Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/dfly2-qsa)** (`dfly2-qsa` @ [`471e27c1b`](https://github.com/aktor-lab/TensorFold/commit/471e27c1bb4e955d44a7ae0e494df5ff542635e9), atop `qwen4-fitq` @ [`3accfe344`](https://github.com/aktor-lab/TensorFold/commit/3accfe344afd72063d806594301e9d293e14a0a8)) with both **FITQ-6 DFly2-QSA** (`0 B` persistent drafter KV, zero-flag adaptive `RegimePolicy`) and **FITQ-6 DFlash2** speculative drafters — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
 
-By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**. Out of the box, `./tools/start.sh` launches an OpenAI-compatible server with **FP8 KV cache** (`--kv-cache fp8`), **auto-headroom context up to `262,144` (256K)**, **prefix caching ON**, **native `--vision`**, and **FITQ-6 DFlash2 + `TF_DFLASH2_SUFFIX=1` ON** (with Phase 1 `sm_120` Cold-Expert Offload on 16 GB cards with `>= 32 GB` system RAM).
+By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** under **[@AktorLab](https://x.com/AktorLab)**. For standard DFlash2 presets, `./tools/start.sh` launches an OpenAI-compatible server with **FP8 KV cache** (`--kv-cache fp8`), **auto-headroom context up to `262,144` (256K)**, **prefix caching ON**, **native `--vision`**, and **FITQ-6 DFlash2 + `TF_DFLASH2_SUFFIX=1` ON** (with Phase 1 `sm_120` Cold-Expert Offload on 16 GB cards with `>= 32 GB` system RAM). For **DFly2-QSA**, see the dedicated zero-flag setup and receipts directly below.
 
 ---
 
-## Quick Start
+## DFly2-QSA Speculative Decoding (`0 B` Persistent Drafter KV, Lossless `KL = 0.0`)
+
+> **Honest Positioning — When to Pick DFly2-QSA vs DFlash2:**
+> - **DFly2-QSA is the right pick for** **`0 B` persistent drafter KV**, **high concurrency (`c=8` / `c=16`, where DFlash2 drops below Plain)**, and **true long-context retrieval beyond DFlash2's 2,048-token sliding window**, with faster per-round latency (`ms/rnd`) than DFlash2 on **every `c=1` workload (`9/9` cells)**.
+> - **DFlash2 still leads** short-context `c=1` and short-prompt `c=8` `tok/s` on higher drafter acceptance `tau`.
+> - **Coverage note:** **No RTX 5090 DFly2-QSA receipts are published yet.**
+
+### Pinned Public Artifacts (`dfly2-qsa`)
+
+- **Engine:** [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/dfly2-qsa) branch `dfly2-qsa` @ [`471e27c1b`](https://github.com/aktor-lab/TensorFold/commit/471e27c1bb4e955d44a7ae0e494df5ff542635e9) (`471e27c1bb4e955d44a7ae0e494df5ff542635e9`)
+- **Target Pack:** [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) (rev `f7e5182ba370`)
+- **DFly2-QSA Drafter Pack:** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw) (rev `57bcf305b116`)
+- **Full Receipt:** **[`receipts/blackwell-fitq-dfly2-qsa-20261218/README.md`](receipts/blackwell-fitq-dfly2-qsa-20261218/README.md)**
+
+### Zero-Flag Usage (Out-of-the-Box Adaptive `RegimePolicy`)
+
+No tuning flags are required: FITQ drafter auto-detection, CUDA-graphed draft & `B >= 1` shared verify (`verify_eagers_bypass = 0`), Tensor Core `m16n8k16` GQA, and the zero-sync `Concurrency × Context × Online tau_ema` `RegimePolicy` are all enabled by default with `0 B` persistent drafter KV and lossless `KL = 0.0` vs plain decode:
+
+```sh
+git clone -b dfly2-qsa https://github.com/aktor-lab/TensorFold.git
+cd TensorFold && git checkout 471e27c1bb4e955d44a7ae0e494df5ff542635e9
+zig build native -Dsm=120 -Dnvcc=/usr/local/cuda/bin/nvcc -Doptimize=fast   # -Dsm=121 for DGX Spark GB10
+
+hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --revision f7e5182ba370 --local-dir ./weights/Qwen4-35B-A3B-FITQ-4.00bpw
+hf download aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw --revision 57bcf305b116 --local-dir ./weights/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw
+
+./out/native/bin/tensorfold-native serve ./weights/Qwen4-35B-A3B-FITQ-4.00bpw \
+  --backend cuda \
+  --drafter ./weights/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw \
+  --kv-cache fp8 \
+  --parallel 16
+```
+
+### Verified Receipts — RTX PRO 6000 96 GB (Stock `600 W / 3,090 MHz`, Zero-Flag, Same-Build Matched)
+
+Timers OFF, `1` warmup + `3` timed median, greedy `T=0`, **`KL = 0.0`** (`128/128` bit-exact BF16 committed target logits, `15/15` greedy token SHA parity, `verify_eagers_bypass = 0`):
+
+| Workload | Plain (`tok/s`) | Matched DFlash2 (`tok/s`) | **DFly2-QSA Zero-Flag (`tok/s`)** | DFly2 vs Plain / DFlash2 |
+|---|---:|---:|---:|---|
+| **`c=16` (`8K` mixed)** | `877.8` | `853.5` | **`986.7`** full / **`1,004.35`** ABBA (peak `1,025.4`) | **`+12.4%`** vs Plain · **`+15.6%`** vs DFlash2 |
+| **`c=8` (`8K` mixed)** | `655.2` | `791.3` | **`788.2`** full / **`796.00`** ABBA | **`+20.3%`** vs Plain · parity with DFlash2 |
+| **`29K` doc retrieval (`c=1`)** | `233.6` | `589.2` (`7.732 ms/rnd`) | **`613.2`** (`7.429 ms/rnd`) | **`2.62×`** vs Plain · **`+4.1%` WIN** vs DFlash2 |
+| **`128K` prose (`c=1`, `0 B` draft KV)** | `226.1` | `397.1` (`7.273 ms/rnd`) | **`362.4`** (`6.731 ms/rnd`, **`-7.5%` ms/rnd**) | **`1.60×`** vs Plain · `-8.7%` vs DFlash2 |
+| **Qualify `c=1` (`prose`/`code`/`conv`/`struct`)** | `243.9` / `243.5` / `243.8` / `243.8` | `450.2` / `514.9` / `397.4` / `451.8` | **`358.7` / `388.5` / `311.6` / `382.5`** | Faster `ms/rnd` on **9/9 `c=1` cells**; DFlash2 leads on `tau` |
+| **Qualify `c=8` (`prose`/`code`/`conv`)** | `1,224.2` / `1,220.5` / `1,236.8` | `1,482.1` / `1,748.0` / `1,471.7` | **`1,304.3` / `1,440.2` / `1,227.7`** | `+6.5%` / `+18.0%` / `-0.7%` vs Plain |
+
+**Cross-GPU Context (pre-squash Blackwell development builds; zero-flag `471e27c1b` re-runs pending; full tables in [`receipts/blackwell-fitq-dfly2-qsa-20261218/README.md`](receipts/blackwell-fitq-dfly2-qsa-20261218/README.md)):**
+- **RTX PRO 4500 32 GB (`sm_120`, stock `200 W / 3,090 MHz`):** `0` expert offload up to `128K c=1` (`259.2 tok/s`, `-322 MiB` VRAM vs DFlash2) and `8K c=8` (**`400.6 tok/s`**, beating DFlash2 `396.3` at `-622 MiB` VRAM), `8K prose c=1` **`268.4 tok/s`** (`+58.1%` vs Plain `169.8`), `KL = 0.0`, `verify_eagers_bypass = 0`.
+- **DGX Spark GB10 128 GB UMA (`sm_121a`, `2,200 MHz` SM clock cap disclosed, `stock: false`):** `8K mixed c=16` **`201.4 tok/s`** (**`+8.2%`** over DFlash2 `186.2`, `+6.3%` over Plain `189.4`), `c=8` **`174.0 tok/s`** (beats DFlash2 `173.7`), `8K prose c=1` **`105.6 tok/s`**, `128K prose c=1` **`98.6 tok/s`** (`0 B` draft KV), `KL = 0.0`, `verify_eagers_bypass = 0`.
+
+---
+
+## Quick Start (DFlash2 Presets)
 
 ### Option 1 — 3-Command Install & Run
 
