@@ -17,7 +17,7 @@
 
 # Qwen4-35B-A3B · FITQ on TensorFold (`dfly2-qsa` Branch)
 
-Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/dfly2-qsa)** (`dfly2-qsa` @ [`471e27c1b`](https://github.com/aktor-lab/TensorFold/commit/471e27c1bb4e955d44a7ae0e494df5ff542635e9), atop `qwen4-fitq` @ [`3accfe344`](https://github.com/aktor-lab/TensorFold/commit/3accfe344afd72063d806594301e9d293e14a0a8)) with both **FITQ-6 DFly2-QSA** (`0 B` persistent drafter KV, zero-flag adaptive `RegimePolicy`) and **FITQ-6 DFlash2** speculative drafters — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
+Verified **FITQ (trellis) quantizations** (`3.00` to `6.00 bpw`) of **`Qwen/Qwen4-35B-A3B`**, served by pinned **[`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/dfly2-qsa)** (`dfly2-qsa` @ [`a2bd64049`](https://github.com/aktor-lab/TensorFold/commit/a2bd640492ab3e57eebd0aa81568cee3bd5f1802), atop `471e27c1b` and `qwen4-fitq` @ [`3accfe344`](https://github.com/aktor-lab/TensorFold/commit/3accfe344afd72063d806594301e9d293e14a0a8)) with both **FITQ-6 DFly2-QSA** (`0 B` persistent drafter KV, zero-flag adaptive `RegimePolicy`) and **FITQ-6 DFlash2** speculative drafters — targeting **NVIDIA Blackwell (`sm_120` & `sm_121`)** and **Apple Silicon**.
 
 By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** under **[@AktorLab](https://x.com/AktorLab)**. For standard DFlash2 presets, `./tools/start.sh` launches an OpenAI-compatible server with **FP8 KV cache** (`--kv-cache fp8`), **auto-headroom context up to `262,144` (256K)**, **prefix caching ON**, **native `--vision`**, and **FITQ-6 DFlash2 + `TF_DFLASH2_SUFFIX=1` ON** (with Phase 1 `sm_120` Cold-Expert Offload on 16 GB cards with `>= 32 GB` system RAM). For **DFly2-QSA**, see the dedicated zero-flag setup and receipts directly below.
 
@@ -26,24 +26,24 @@ By equal co-authors **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** 
 ## DFly2-QSA Speculative Decoding (`0 B` Persistent Drafter KV, Lossless `KL = 0.0`)
 
 > **Honest Positioning — When to Pick DFly2-QSA vs DFlash2:**
-> - **DFly2-QSA is the right pick for** **`0 B` persistent drafter KV**, **high concurrency (`c=8` / `c=16`, where DFlash2 drops below Plain)**, and **true long-context retrieval beyond DFlash2's 2,048-token sliding window**, with faster per-round latency (`ms/rnd`) than DFlash2 on **every `c=1` workload (`9/9` cells)**.
+> - **DFly2-QSA is the right pick for** **`0 B` persistent drafter KV**, **high concurrency (`c=8` / `c=16`, where DFlash2's persistent drafter KV throttles below Plain or triggers expert offload on 32 GB cards)**, and **true long-context retrieval beyond DFlash2's 2,048-token sliding window**, with faster per-round latency (`ms/rnd`) than matched DFlash2 on **every `c=1` workload** (`9/9` on PRO 6000, `8/8` on PRO 4500).
 > - **DFlash2 still leads** short-context `c=1` and short-prompt `c=8` `tok/s` on higher drafter acceptance `tau`.
-> - **Coverage note:** **No RTX 5090 DFly2-QSA receipts are published yet.**
+> - **Provenance & coverage note:** Public `dfly2-qsa` commit [`a2bd64049`](https://github.com/aktor-lab/TensorFold/commit/a2bd640492ab3e57eebd0aa81568cee3bd5f1802) unifies two separately GPU-verified updates atop `471e27c1b` (PRO 6000 Top-96 + high-ID screen & Markov correlated survival; PRO 4500 256t 2-tile B4/B8 screen & SM-aware mid-SM dispatch). Each table below labels the exact verified source build measured (**no combined post-unification GPU re-run yet**). **No RTX 5090 DFly2-QSA receipts are published yet.**
 
 ### Pinned Public Artifacts (`dfly2-qsa`)
 
-- **Engine:** [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/dfly2-qsa) branch `dfly2-qsa` @ [`471e27c1b`](https://github.com/aktor-lab/TensorFold/commit/471e27c1bb4e955d44a7ae0e494df5ff542635e9) (`471e27c1bb4e955d44a7ae0e494df5ff542635e9`)
+- **Engine:** [`aktor-lab/TensorFold`](https://github.com/aktor-lab/TensorFold/tree/dfly2-qsa) branch `dfly2-qsa` @ [`a2bd64049`](https://github.com/aktor-lab/TensorFold/commit/a2bd640492ab3e57eebd0aa81568cee3bd5f1802) (`a2bd640492ab3e57eebd0aa81568cee3bd5f1802`)
 - **Target Pack:** [`aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw) (rev `f7e5182ba370`)
 - **DFly2-QSA Drafter Pack:** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw) (rev `57bcf305b116`)
 - **Full Receipt:** **[`receipts/blackwell-fitq-dfly2-qsa-20261218/README.md`](receipts/blackwell-fitq-dfly2-qsa-20261218/README.md)**
 
 ### Zero-Flag Usage (Out-of-the-Box Adaptive `RegimePolicy`)
 
-No tuning flags are required: FITQ drafter auto-detection, CUDA-graphed draft & `B >= 1` shared verify (`verify_eagers_bypass = 0`), Tensor Core `m16n8k16` GQA, and the zero-sync `Concurrency × Context × Online tau_ema` `RegimePolicy` are all enabled by default with `0 B` persistent drafter KV and lossless `KL = 0.0` vs plain decode:
+No tuning flags are required: FITQ drafter auto-detection, CUDA-graphed draft & `B >= 1` shared verify (`verify_eagers_bypass = 0`), Tensor Core `m16n8k16` GQA, deterministic Top-96 + per-stream high-ID screen rescoring, 256-thread 2-tile B4/B8 screening, and the SM-aware zero-sync Markov correlated-survival `RegimePolicy` are all enabled by default with `0 B` persistent drafter KV and lossless `KL = 0.0` vs plain decode:
 
 ```sh
 git clone -b dfly2-qsa https://github.com/aktor-lab/TensorFold.git
-cd TensorFold && git checkout 471e27c1bb4e955d44a7ae0e494df5ff542635e9
+cd TensorFold && git checkout a2bd640492ab3e57eebd0aa81568cee3bd5f1802
 zig build native -Dsm=120 -Dnvcc=/usr/local/cuda/bin/nvcc -Doptimize=fast   # -Dsm=121 for DGX Spark GB10
 
 hf download aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw --revision f7e5182ba370 --local-dir ./weights/Qwen4-35B-A3B-FITQ-4.00bpw
@@ -56,22 +56,25 @@ hf download aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FITQ-6bpw --revision 57bcf305b116 
   --parallel 16
 ```
 
-### Verified Receipts — RTX PRO 6000 96 GB (Stock `600 W / 3,090 MHz`, Zero-Flag, Same-Build Matched)
+### Verified Receipts — RTX PRO 6000 96 GB (Stock `600 W / 3,090 MHz`, Zero-Flag)
 
-Timers OFF, `1` warmup + `3` timed median, greedy `T=0`, **`KL = 0.0`** (`128/128` bit-exact BF16 committed target logits, `15/15` greedy token SHA parity, `verify_eagers_bypass = 0`):
+Timers OFF, `1` warmup + `3` timed median, greedy `T=0`, **`KL = 0.0`** (`128/128` bit-exact BF16 committed target logits, greedy token SHA parity 100%, `verify_eagers_bypass = 0`). Baseline Plain/DFlash2/DFly2 matched rows were measured on the `471e27c1b`-equivalent build; the **Top-96 + Markov survival** column was measured via same-session 12-workload rotated palindromic ABBA on the PRO 6000 Top-96 + Markov survival source build (unified into `a2bd64049`):
 
-| Workload | Plain (`tok/s`) | Matched DFlash2 (`tok/s`) | **DFly2-QSA Zero-Flag (`tok/s`)** | DFly2 vs Plain / DFlash2 |
-|---|---:|---:|---:|---|
-| **`c=16` (`8K` mixed)** | `877.8` | `853.5` | **`986.7`** full / **`1,004.35`** ABBA (peak `1,025.4`) | **`+12.4%`** vs Plain · **`+15.6%`** vs DFlash2 |
-| **`c=8` (`8K` mixed)** | `655.2` | `791.3` | **`788.2`** full / **`796.00`** ABBA | **`+20.3%`** vs Plain · parity with DFlash2 |
-| **`29K` doc retrieval (`c=1`)** | `233.6` | `589.2` (`7.732 ms/rnd`) | **`613.2`** (`7.429 ms/rnd`) | **`2.62×`** vs Plain · **`+4.1%` WIN** vs DFlash2 |
-| **`128K` prose (`c=1`, `0 B` draft KV)** | `226.1` | `397.1` (`7.273 ms/rnd`) | **`362.4`** (`6.731 ms/rnd`, **`-7.5%` ms/rnd**) | **`1.60×`** vs Plain · `-8.7%` vs DFlash2 |
-| **Qualify `c=1` (`prose`/`code`/`conv`/`struct`)** | `243.9` / `243.5` / `243.8` / `243.8` | `450.2` / `514.9` / `397.4` / `451.8` | **`358.7` / `388.5` / `311.6` / `382.5`** | Faster `ms/rnd` on **9/9 `c=1` cells**; DFlash2 leads on `tau` |
-| **Qualify `c=8` (`prose`/`code`/`conv`)** | `1,224.2` / `1,220.5` / `1,236.8` | `1,482.1` / `1,748.0` / `1,471.7` | **`1,304.3` / `1,440.2` / `1,227.7`** | `+6.5%` / `+18.0%` / `-0.7%` vs Plain |
+| Workload | Plain (`tok/s`, `471e27c1b`-eq) | Matched DFlash2 (`tok/s`, `471e27c1b`-eq) | DFly2-QSA (`471e27c1b`-eq) | **DFly2-QSA Top-96 + Markov (PRO 6000 ABBA)** | Delta vs `471e27c1b`-eq / vs DFlash2 |
+|---|---:|---:|---:|---:|---|
+| **`c=16` (`8K` mixed)** | `877.8` | `853.5` | `986.7` (`997.90` ABBA) | **`1,000.05`** (peak `1,015.5`) | `+0.22%` ABBA · **`+17.2%`** vs DFlash2 |
+| **`c=8` (`8K` mixed)** | `655.2` | `791.3` | `788.2` (`789.35` ABBA) | **`806.30`** (`[above]`, peak `811.7`) | **`+2.15%`** ABBA · **`+23.1%`** vs Plain |
+| **`29K` doc retrieval (`c=1`)** | `233.6` | `589.2` (`7.732 ms/rnd`) | `613.2` (`589.58` ABBA) | **`684.42`** (`tau 4.571 -> 5.447`, `[above]`) | **`+16.09%`** ABBA · **`2.93×`** vs Plain |
+| **`128K` prose (`c=1`, `0 B` draft KV)** | `226.1` | `397.1` (`7.273 ms/rnd`) | `362.4` (`359.45` ABBA) | **`389.18`** (`tau 2.462 -> 2.723`, `[above]`) | **`+8.27%`** ABBA · **`1.72×`** vs Plain |
+| **12-Workload Geomean (`c=1..16`)** | — | — | `466.04` (ABBA) | **`475.08`** (**`9/9 c=1 tau` up: `2.800 -> 2.989`**) | **`+1.94%`** 12-wl GM · **`+0.190`** mean `tau` |
+| **Qualify `c=1` (`prose`/`code`/`conv`/`struct`)** | `243.9` / `243.5` / `243.8` / `243.8` | `450.2` / `514.9` / `397.4` / `451.8` | `358.7` / `388.5` / `311.6` / `382.5` | **`343.5` / `383.8` / `313.4` / `382.1`** (ABBA) | All 4 `tau` up (`+0.051..+0.120`); DFlash2 leads short-ctx `tau` |
 
-**Cross-GPU Context (pre-squash Blackwell development builds; zero-flag `471e27c1b` re-runs pending; full tables in [`receipts/blackwell-fitq-dfly2-qsa-20261218/README.md`](receipts/blackwell-fitq-dfly2-qsa-20261218/README.md)):**
-- **RTX PRO 4500 32 GB (`sm_120`, stock `200 W / 3,090 MHz`):** `0` expert offload up to `128K c=1` (`259.2 tok/s`, `-322 MiB` VRAM vs DFlash2) and `8K c=8` (**`400.6 tok/s`**, beating DFlash2 `396.3` at `-622 MiB` VRAM), `8K prose c=1` **`268.4 tok/s`** (`+58.1%` vs Plain `169.8`), `KL = 0.0`, `verify_eagers_bypass = 0`.
-- **DGX Spark GB10 128 GB UMA (`sm_121a`, `2,200 MHz` SM clock cap disclosed, `stock: false`):** `8K mixed c=16` **`201.4 tok/s`** (**`+8.2%`** over DFlash2 `186.2`, `+6.3%` over Plain `189.4`), `c=8` **`174.0 tok/s`** (beats DFlash2 `173.7`), `8K prose c=1` **`105.6 tok/s`**, `128K prose c=1` **`98.6 tok/s`** (`0 B` draft KV), `KL = 0.0`, `verify_eagers_bypass = 0`.
+### Verified Receipts — RTX PRO 4500 32 GB (Stock `200 W / 3,090 MHz`, Zero-Flag, Active Workstation GUI) & GB10 Context
+
+- **RTX PRO 4500 32 GB (`sm_120`, 82 SMs, stock `200 W / 3,090 MHz`, `~2.8–3.1 GiB` Wayland GUI overhead — verified on the PRO 4500 256t B4/B8 screen + SM-aware mid-SM source build unified into `a2bd64049`, `128/128 KL = 0.0`, `10/10` matched & `24/24` ABBA greedy SHA parity):**
+  - **32 GB `c=8` (`8K` mixed) hero win:** Under `~2.8 GiB` Wayland GUI overhead, matched DFlash2 overflowed 32 GB VRAM and offloaded `2.51 GiB` of target experts (`376.0 tok/s`). Zero-flag DFly2-QSA (`0 B` persistent drafter KV) stayed **100% VRAM-resident with `0` offload (`<30 GiB` total)** and hit **`405.8 tok/s`** matched (**`+7.9%`** vs DFlash2, **`+5.4%`** vs Plain `384.9`) and **`424.05 tok/s`** in palindromic ABBA (**`+3.86%`** `[above]` vs `471e27c1b`-eq `408.30`, peak **`431.3 tok/s`**)!
+  - **`c=1` speed & VRAM:** Faster per round (`ms/rnd`) than matched DFlash2 on **8/8 `c=1` workloads** (`-1.8%` to `-15.8%`) while saving **`324–480 MiB`** VRAM; beats matched DFlash2 outright on **`29K` doc retrieval** (**`430.3 tok/s`** vs `421.5`, `+2.1%`, `2.73×` Plain, `0` offload); `8K_code` **`+0.97%`** `[above]` in ABBA (`201.30 -> 203.25`).
+- **DGX Spark GB10 128 GB UMA (`sm_121a`, `2,200 MHz` SM clock cap disclosed, `stock: false` — pre-squash `sm_121a` build; zero-flag `a2bd64049` re-run pending):** `8K mixed c=16` **`201.4 tok/s`** (**`+8.2%`** over DFlash2 `186.2`, `+6.3%` over Plain `189.4`), `c=8` **`174.0 tok/s`** (beats DFlash2 `173.7`), `8K prose c=1` **`105.6 tok/s`**, `128K prose c=1` **`98.6 tok/s`** (`0 B` draft KV), `KL = 0.0`, `verify_eagers_bypass = 0`. Full per-build tables in **[`receipts/blackwell-fitq-dfly2-qsa-20261218/README.md`](receipts/blackwell-fitq-dfly2-qsa-20261218/README.md)**.
 
 ---
 
