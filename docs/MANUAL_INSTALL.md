@@ -42,7 +42,7 @@ git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ && cd Qwen4-TensorF
 - Builds the grammar library `libtfgrammar.so` beside the engine (`out/native/lib`) with TensorFold's own `zig build grammar` step, from `xgrammar` `v0.2.8` cloned with its submodules into `./engine/toolchain/xgrammar-v0.2.8` (its commit is checked against `ENGINE_PIN.json`). It needs nothing beyond `git` and Zig. **Without this library, structured output (`response_format` `json_object` or `json_schema`, `guided_*`) and tool calls with `tool_choice` `"required"` or a named function are refused with HTTP 400; plain chat works.** `--no-grammar` skips it, and the installer then says at the end what does not work; `--xgrammar <dir>` builds from your own checkout of that tag. With `--engine-bin`, the installer only checks that the library sits in the binary's `../lib` (or beside it) and warns if it does not.
 - Downloads the preset's pack and the FITQ-6 DFlash2 drafter with their companion files into `./weights/<pack>/` and checks `model.fitq` / `drafter.fitq` against the SHA-256 in `ENGINE_PIN.json`. It also reads the source-file list from the pack's FITQ header, downloads every listed file and checks each one against the size and SHA-256 in that header, because TensorFold refuses a folder in which one is missing or differs. Files already on disk are verified and reused, never downloaded again. Hugging Face requests and downloads are retried three times with backoff, and a failure prints the real error.
 - A plain Hugging Face download is enough: the pinned `cabb6ad1` loads a pack without the optional `fitq_stats.json`, so the installer skips it when absent from the repo.
-- Installs the benchmark tool [`aktor-verify`](https://github.com/aktor-lab/aktor-verify) at the tested version `0.1.6` into `./.venv`, after checking the wheel against its pinned SHA-256. `--skip-aktor-verify` installs everything else without it.
+- Installs the benchmark tool [`aktor-verify`](https://github.com/aktor-lab/aktor-verify) at the tested version `0.1.7` into `./.venv`, after checking the wheel against its pinned SHA-256. `--skip-aktor-verify` installs everything else without it.
 - Paths are yours to choose: `--engine-dir`, `--weights-dir`, `--model`, `--venv`, `--nvcc`, `--zig` (or the `FITQ_*` environment variables in `--help`). `--dry-run` prints every step without doing it.
 
 **`tools/start.sh`** picks the preset for the detected card (or `--preset <name>`), checks the engine binary and the pack folders, and runs `tensorfold-native serve` with the preset's flags. Default serving keeps thinking ON, prefix caching ON, passes `--kv-cache fp8` explicitly (8-bit FP8 KV cache is active across all presets; override after `--`, for example `-- --kv-cache bf16`), omits `--context` on `context = "auto"` presets so TensorFold's `cuda_auto_window.zig` auto-sizes up to `262,144` against remaining VRAM after `TENSORFOLD_MEMORY_RESERVE_GIB`, and enables `TF_DFLASH2_SUFFIX=1` on DFlash2 presets (exact `KL=0.0` hybrid suffix drafter; set `TF_DFLASH2_SUFFIX=0` to disable). Pass `--bench` to append `--no-thinking --prompt-cache-gib 0` for cold benchmark runs (keeps `TF_DFLASH2_SUFFIX=1` ON by default on DFlash2 presets; set `TF_DFLASH2_SUFFIX=0` to opt out for isolated ablations). Only the paths come from your machine; if a `--model` folder has a different name than its pack, `--name <pack name>` is added so the served model id stays the pack name. Flags after `--` are appended and printed as additions (for example `-- --context 65536` overrides auto-sizing). `--dry-run` prints the command, `--list-presets` shows what is covered. If `libtfgrammar.so` is not in the engine binary's `../lib`, beside it or on `LD_LIBRARY_PATH`, `start.sh` warns that structured output and forced tool calls will return HTTP 400. It starts a binary that `scripts/install.sh` built from the pinned commit; any other binary needs `--allow-unpinned-engine`. On hosts with `< 48 GiB` total RAM, `tools/start.sh` automatically sets `TF_FLASHNEXT_PLE_HOLD=mapped` (unless `TF_FLASHNEXT_PLE_HOLD` is already set in the environment; set `TF_FLASHNEXT_PLE_HOLD=anon` to override) to keep the ~20.8 GB PLE table in page cache and prevent OOM kills on 32 GB hosts.
@@ -266,24 +266,24 @@ With the server running, open a second terminal in the same working folder. One 
 
 ```sh
 # 4.00 bpw
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-4.00bpw.aktor.json \
   --engine-version 3accfe34 --weights Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
 
 # 5.00 bpw
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-5.00bpw.aktor.json \
   --engine-version 3accfe34 --weights Qwen4-35B-A3B-FITQ-5.00bpw/model.fitq --yes
 
 # 6.00 bpw
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
   --url http://127.0.0.1:8000/v1 --recipe ./Qwen4-TensorFold-FITQ/aktor/qwen4-fitq-6.00bpw.aktor.json \
   --engine-version 3accfe34 --weights Qwen4-35B-A3B-FITQ-6.00bpw/model.fitq --yes
 ```
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM (peak system memory on DGX Spark), 8 sanity checks and the weights check: `--weights` takes the path to the `model.fitq` file the server loaded, hashes it and says `verified` when it matches the Models table above (`declared` otherwise). The manifests send `enable_thinking: false`. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Expected ranges and reference values exist only in the 4.00 bpw manifest, for DGX Spark (GB10); an RTX card and the other tiers have none yet, so there the run reports its numbers without a range check. A 5.00 bpw run prints no expected range yet. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
 
-<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.6/docs/sample-card.png" alt="aktor-verify sample card" width="360">
+<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.7/docs/sample-card.png" alt="aktor-verify sample card" width="360">
 
 Sample card (from a Basalt run on an RTX 5090, to show the layout).
 

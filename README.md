@@ -67,9 +67,25 @@ All five `r4096` FITQ packs load directly from a plain Hugging Face download. Sp
 
 ## Verify Locally (`aktor-verify`)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.7/docs/sample-card.png" alt="aktor-verify receipt card" width="320" />
+</p>
+
+While the server is running, verify your own machine offline in 1–2 minutes (`receipt.json` SHA-256 sealed + `receipt.png` card; nothing is uploaded):
+
 ```sh
 ./tools/verify.sh           # runs structured-output check + aktor-verify offline and writes receipt.json + receipt.png
 ```
+
+Without the helper script, the same tool by hand (pinned to the tested release; `uv` needed):
+
+```sh
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
+  --url http://127.0.0.1:8000/v1 --recipe ./aktor/qwen4-fitq-4.00bpw.aktor.json \
+  --weights ./weights/Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
+```
+
+Exit codes: `0` pass · `2` sanity check failed · `3` below the recipe's expected range · `1` tool error.
 
 ---
 
