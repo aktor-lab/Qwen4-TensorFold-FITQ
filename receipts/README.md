@@ -8,6 +8,7 @@ Store only verified receipts here. Earlier DGX Spark speed runs used a 2,200 MHz
 
 ## Active Pin `3accfe344` Receipts (2026-12-12)
 
+- [RTX 4090 (Ada, manual sm_89 build): 3.50 and 4.00 bpw, single-stream AVP-1 receipts and reproduction steps](rtx4090-ada-fitq-3accfe344-20261213/README.md)
 - [TensorFold `3accfe344` Windows build fixes, `req_max_proposed` suffix telemetry & WebP DLL discovery (`fn_int4.cu` `BYTE_IDENTICAL` cubins on `sm_120a` & `sm_121a`, `0` `ptxas` spills on `fitq_dplan.cu`, `6/6` Zig host + Windows cross-compile/port tests PASS; Linux-only server decode on RTX 5090 `450 W` power limit (disclosed) with prior `v1.0.2` `4067a980` pack + pinned `DFlash2-FITQ-6.00bpw` `47406efe`: `--parallel 1` `req_max_proposed=127` / `6,284.92 tok/s` copy vs `--parallel 2` `31` / `2,856.15` exact greedy token identity (`token_sha256` match), JPEG+WebP `--vision` HTTP 200, 8/8 4-workload (4 Plain + 4 DFlash2) exact greedy token identity (`token_sha256` match); no Windows speed claim and no speed claim for newer `v1.0.3` `1197886d` pack)](blackwell-fitq-windows-suffix-3accfe344-20261212/README.md)
 
 ## Previous Pin `8eb4bb5cd` Receipts (2026-12-12)
