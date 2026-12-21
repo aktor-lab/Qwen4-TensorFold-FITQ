@@ -46,6 +46,18 @@ server with ./tools/start.sh, then verify the running server with ./tools/verify
 
 *(Manual Zig 0.17.0 + CUDA 13.x build, full presets table, per-card launch flags, Apple Silicon M5 Ultra, `--vision`, and optional flags: see **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)**.)*
 
+### Check your speed
+
+*Optional.* With the server running, this measures your own machine in 1–2 minutes and writes a card you can keep or share. It runs locally and uploads nothing.
+
+```sh
+./tools/verify.sh
+```
+
+<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.7/docs/sample-card.png" alt="Sample card" width="300">
+
+*Sample card, to show the layout. More: [aktor-verify](https://github.com/aktor-lab/aktor-verify).*
+
 ---
 
 ## Quant Tiers & Flagship Hardware Speeds
@@ -62,30 +74,6 @@ All five `r4096` FITQ packs load directly from a plain Hugging Face download. Sp
 *\*Paired 48-doc Corpus v1 KL (`ab93977e` 6.00 bpw: `95.82%` top-1, `1` HC flip; `547bafe7` 5.00 bpw: `95.40%` top-1). †Paired 84-doc 7-domain Gate-1 KL for v1.0.3 4.00 bpw `1197886d` (`0.02342 -> 0.02187`, `-6.58%` vs prior `4067a980`; `39.96 GB`, `17.01 GiB` GPU residency; earlier `4.00 bpw` flagship speed rows were measured on prior `4067a980`, see `BENCHMARKS.md`). Also released: **[`3.50 bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-FITQ-3.50bpw)** (`0.05186` KL, 24 GB) and **[`DFlash2-FITQ-6.00bpw`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw)** (`455.7 MB`, installed automatically).*
 
 > **Clock, power & caveat disclosure:** DGX Spark GB10 speed runs used a `2,200 MHz` GPU clock cap (`nvidia-smi -lgc`, `stock: false`; `ce031fa2` vision gate ran at `3,003 MHz` unthrottled); RTX 5090 runs used a `450 W` power cap (`600 W` default); other RTX cards ran stock. Multilingual is the weakest domain at every tier, and 16 GB Cold-Expert Offload requires `>= 32 GB` system RAM (`--preset rtx-16gb-no-offload` for 16 GB RAM hosts). Full per-workload tables, SHA-256 digests, BF16 accuracy, and pin history live in **[`BENCHMARKS.md`](BENCHMARKS.md)**.
-
----
-
-## Verify Locally (`aktor-verify`)
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.7/docs/sample-card.png" alt="aktor-verify receipt card" width="320" />
-</p>
-
-While the server is running, verify your own machine offline in 1–2 minutes (`receipt.json` SHA-256 sealed + `receipt.png` card; nothing is uploaded):
-
-```sh
-./tools/verify.sh           # runs structured-output check + aktor-verify offline and writes receipt.json + receipt.png
-```
-
-Without the helper script, the same tool by hand (pinned to the tested release; `uv` needed):
-
-```sh
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
-  --url http://127.0.0.1:8000/v1 --recipe ./aktor/qwen4-fitq-4.00bpw.aktor.json \
-  --weights ./weights/Qwen4-35B-A3B-FITQ-4.00bpw/model.fitq --yes
-```
-
-Exit codes: `0` pass · `2` sanity check failed · `3` below the recipe's expected range · `1` tool error.
 
 ---
 
