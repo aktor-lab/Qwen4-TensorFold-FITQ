@@ -22,7 +22,7 @@
       "tensorfold-native.sm_121.aarch64.sha256": "645173a704861d7e9f00ec5751b14f634c2513e692e92f3b9117d19656ab1dff",
       "tensorfold-native.sm_120.x86_64.sha256": "5d3c19ef8cd9f062cbd525f435b8aa2c8f9f5e60df5c8e4d400e9f3c2efd5093"
     },
-    "binaries_note": "SHA-256 of the 3accfe344 dual-arch gate binaries: sm_121a ARM64 binary (645173a7) and sm_120a x86_64 binary (5d3c19ef) from the Linux qualification (receipts/blackwell-fitq-windows-suffix-3accfe344-20261212/README.md). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
+    "binaries_note": "SHA-256 of the 3accfe344 dual-arch gate binaries: sm_121 ARM64 binary (645173a7) and sm_120 x86_64 binary (5d3c19ef) built with -Dsm=121 / -Dsm=120 (only the two arch_specific catalog kernels ck_experts and hy4_index_paged compile as sm_121a / sm_120a; the remaining 185 catalog kernels compile as plain sm_121 / sm_120) from the Linux qualification (receipts/blackwell-fitq-windows-suffix-3accfe344-20261212/README.md). They identify the gate binaries; they are not a check for your own build. Builds are not byte-reproducible (the binary embeds build paths), so a fresh build hashes differently. To check your setup, build the pinned commit and run the token check or aktor-verify (README Quick start).",
     "serve_env": {"TF_FLASHNEXT_DFLASH2_PLAIN_STREAMS": "9"},
     "grammar": {
       "library": "libtfgrammar.so",

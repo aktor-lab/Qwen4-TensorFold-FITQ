@@ -113,6 +113,9 @@ git -C TensorFold checkout 3accfe344afd72063d806594301e9d293e14a0a8
 git clone https://github.com/aktor-lab/Qwen4-TensorFold-FITQ   # recipes and aktor-verify manifests
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=120 -p out)   # RTX PRO 6000 / RTX PRO 4500 / RTX 50-series
 (cd TensorFold && zig build native -Doptimize=safe -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -p out)   # DGX Spark (GB10)
+# Note: -Dsm=120 / -Dsm=121 builds plain sm_120 / sm_121 for 185 catalog kernels and sm_120a / sm_121a only for the two arch_specific kernels (ck_experts, hy4_index_paged); tp_mailbox is fixed multi-arch.
+# zig build native installs tensorfold-native only; run zig build install-cuda-test (with the same -Dsm / -Dnvcc) if you also want tf-cuda-test.
+# For native Windows builds (CL=/utf-8 for non-UTF-8 codepages, test-windows-port-host --cache-dir), see TensorFold docs/WINDOWS.md (field notes from @foreverxdord).
 
 # Grammar library for structured output and forced tool calls (without it they return HTTP 400), into TensorFold/out/native/lib.
 git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
